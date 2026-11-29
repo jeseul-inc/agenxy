@@ -49,3 +49,7 @@ venv/
 # Brand identity (identity/): raw Blender renders and page screenshots are rebuilt, not committed
 identity/_build/
 identity/_preview/
+
+# Local-only: product photos for video content, client design docs
+/prototype/video-contents/
+/docs/ideation/clients/
