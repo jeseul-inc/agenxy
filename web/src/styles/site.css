@@ -1,0 +1,578 @@
+/* The marketing site's own pages (decision 62): the login router, the demo login, the privacy
+   policy, the site footer and the inquiry modal. Tokens only; no tinted bands, no shadows beyond
+   the modal's own, nothing under 12px. */
+
+/* ── the agenxy logo (2026-11-30, identity/logo/agenxy) ───────── */
+/* BrandMark: the small cut, sized by its height (24px in the top bars, 20px in the footer). The letters
+   follow the text colour, the open x is --cheek — the design system's pink, allowed for the logo only. */
+.brand-mark {
+  display: block;
+  height: 24px;
+  width: auto;
+  aspect-ratio: 788 / 162;
+  color: var(--ink);
+}
+
+.brand-mark-point {
+  fill: var(--cheek);
+}
+
+/* ── the site footer (2026-11-14) ──────────────────────────── */
+/* 대표 · email (mailto) · 개인정보처리방침 · © — one row that wraps; compact under the small pages */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-6) 0 var(--space-8);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.site-footer-brand {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  align-self: center;
+}
+
+.site-footer-brand .brand-mark {
+  height: 20px;
+}
+
+.site-footer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-items li {
+  white-space: nowrap;
+}
+
+.site-footer a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.site-footer-copy {
+  color: var(--ink-2);
+}
+
+.site-footer.is-compact {
+  justify-content: center;
+  padding: var(--space-4) 0 var(--space-6);
+  border-top: 0;
+}
+
+.site-footer.is-compact .site-footer-brand {
+  display: none;
+}
+
+.site-footer.is-compact .site-footer-items {
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .site-footer:not(.is-compact) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-5) 0 var(--space-6);
+  }
+
+  .site-footer-items {
+    gap: var(--space-1) var(--space-4);
+  }
+}
+
+/* ── login router · demo login ─────────────────────────────── */
+/* the card in the middle, the compact footer at the bottom */
+.auth-page.site-auth {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.site-auth .auth-card {
+  gap: var(--space-4);
+}
+
+.site-auth .auth-card a:not(.btn) {
+  color: var(--accent);
+}
+
+.site-auth-body {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.site-demo-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.site-auth-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.site-auth-more .btn {
+  white-space: nowrap;
+}
+
+/* ── the privacy policy (/privacy) ─────────────────────────── */
+.site-policy-page {
+  min-height: 100%;
+  padding: 0 var(--space-4);
+  background: var(--bg);
+}
+
+.site-policy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(760px, 100%);
+  height: 64px;
+  margin: 0 auto;
+}
+
+.site-policy-brand {
+  display: flex;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-policy {
+  padding: var(--space-2) 0 var(--space-10);
+}
+
+.site-policy .panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.site-policy h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.site-policy-meta {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-policy-prevails,
+.site-policy-intro,
+.site-policy section p,
+.site-policy section li {
+  max-width: var(--measure, 46em);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.site-policy-prevails {
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.site-policy-toc {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.site-policy-toc ol {
+  columns: 2;
+  column-gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.site-policy-toc a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-policy-toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.site-policy section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--space-6);
+}
+
+.site-policy h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-policy section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.site-policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-policy-table th,
+.site-policy-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.site-policy-table th {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-policy-table td {
+  color: var(--ink);
+}
+
+.site-policy-table td:first-child {
+  font-weight: 600;
+}
+
+.site-policy-foot {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.site-policy-foot a {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.site-policy-page .site-footer {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+/* phone: one cell under another, each with its column's name */
+@media (max-width: 640px) {
+  .site-policy .panel {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .site-policy-toc ol {
+    columns: 1;
+  }
+
+  .site-policy-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .site-policy-table tr {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-policy-table td {
+    display: block;
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .site-policy-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* ── the inquiry modal ─────────────────────────────────────── */
+.dialog.is-wide.inquiry-modal {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  margin: 0 auto;
+  overscroll-behavior: contain;
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.inquiry-head h2,
+.inquiry-done h2 {
+  margin: 0 var(--space-10) var(--space-2) 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.inquiry-head p,
+.inquiry-done p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.inquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.inquiry-form .field input,
+.inquiry-form .field select,
+.inquiry-form .field textarea {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.inquiry-form .field textarea {
+  resize: vertical;
+}
+
+.inquiry-form [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.inquiry-error {
+  color: var(--danger) !important;
+  font-size: 12px;
+}
+
+.inquiry-optional {
+  color: var(--ink-3);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.inquiry-phone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.inquiry-phone select {
+  width: auto;
+  max-width: 9.5em; /* "+82 한국" fits; a longer name is cut, the code stays readable */
+}
+
+.inquiry-wants legend {
+  margin-bottom: var(--space-2);
+}
+
+.inquiry-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.inquiry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inquiry-chip.is-on {
+  border-color: var(--accent);
+}
+
+.inquiry-chip input,
+.inquiry-check input {
+  accent-color: var(--accent);
+}
+
+.inquiry-consent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.inquiry-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.inquiry-check input {
+  margin-top: 3px;
+}
+
+.inquiry-consent details {
+  margin-left: var(--space-6);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inquiry-consent summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.inquiry-consent details p {
+  margin: var(--space-2) 0;
+}
+
+.inquiry-consent details a {
+  color: var(--accent);
+}
+
+/* the honeypot: off screen, out of reach — never display:none (some bots skip hidden fields) */
+.inquiry-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inquiry-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.inquiry-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.inquiry-done-icon {
+  color: var(--ok);
+}
+
+.inquiry-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--line);
+  width: 100%;
+  font-size: 14px;
+}
+
+.inquiry-summary dt {
+  color: var(--ink-2);
+}
+
+.inquiry-summary dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* the account just issued: what is typed at the demo login, easy to read and to select */
+.inquiry-account dd.inquiry-mono {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  user-select: all;
+}
+
+.inquiry-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .inquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inquiry-actions .btn {
+    width: 100%;
+  }
+}
+
+.site-auth .site-apply {
+  align-self: flex-start;
+}

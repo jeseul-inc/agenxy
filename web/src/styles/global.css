@@ -1,0 +1,166 @@
+/* Base elements. Colours come from tokens.css only. */
+
+:root {
+  font-family: var(--font);
+  font-size: 14.5px;
+  line-height: var(--leading);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme switches animate their colours — but not the first paint (no flash). */
+:root.theme-ready,
+:root.theme-ready body,
+:root.theme-ready .workspace-card,
+:root.theme-ready .sidebar,
+:root.theme-ready .panel {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── line breaks (DESIGN.md `## 타이포그래피` — 줄바꿈) ─────────────
+   Korean breaks between words, never inside one; Chinese keeps breaking between characters
+   (keep-all would stop it from wrapping at all). Anything still too long (an address, an id,
+   a long English word) may break anywhere rather than push the layout wider. */
+body {
+  overflow-wrap: break-word;
+}
+
+:root:lang(ko) body {
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+.panel-title {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+.dash-hint,
+.settings-hint {
+  text-wrap: pretty;
+}
+
+code,
+kbd,
+.secret,
+.is-id,
+.conn-name,
+.conn-facts dd,
+.statement.users th {
+  overflow-wrap: anywhere;
+}
+
+/* a descriptive paragraph stops at a readable length */
+.view-header p,
+.settings-hint,
+.settings-note,
+.approval-summary,
+.landing-lead {
+  max-width: var(--measure);
+}
+
+/* numbers that change or line up never jump in width */
+td,
+time,
+.chip,
+.stat-value,
+.office-stats b,
+.pinned-badge,
+.live-count,
+.job-percent,
+.step-count,
+.budget-head span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* controls stay on one line: the label is cut with … and the full text is in the tooltip */
+.btn,
+.chip,
+.tab,
+.segmented button,
+.pinned-label,
+.suggestion {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* an icon next to words: centred on the line, never squeezed */
+.lucide {
+  flex-shrink: 0;
+}
+
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    animation-duration: 0.001s !important;
+  }
+}

@@ -7,7 +7,8 @@
  *
  * Checks (PRD docs/prd/v1.3.8_docs-management.md §3.5):
  *   1. A frozen PRD for vN.N.N exists in docs/prd/ (repo layer).
- *   2. Core docs mention vN.N.N: roadmap, architecture, CHANGELOG, README.
+ *   2. Core docs mention vN.N.N: roadmap, architecture, CHANGELOG, README
+ *      (README.md and README.kr.md).
  *      - roadmap/architecture accept the promoted path (docs/) OR the legacy
  *        path (docs/prd/) for backward-compat (v1.3.8 promotion).
  *   3. Conditional: manual ko/en mention vN.N.N ONLY if they exist
@@ -15,6 +16,7 @@
  *      §3.2 †). Absent manual = skip, not fail.
  *   4. Invariant: package.json `files` must not expose anything under docs/
  *      (internal docs must not leak into the npm package).
+ *   5. Invariant: package.json `files` must not ship identity/ (brand identity record)
  *
  * Wired into `npm run prepublishOnly` so a stale doc blocks `npm publish`.
  * Supersedes the v0.8.5 4-docs gate; aligns with feedback_three_docs_pre_publish.
@@ -77,6 +79,7 @@ checkRow("roadmap", ["docs/roadmap.md", "docs/prd/product-roadmap.md"]);
 checkRow("architecture", ["docs/architecture.md", "docs/prd/architecture.md"]);
 checkRow("CHANGELOG", ["CHANGELOG.md"]);
 checkRow("README", ["README.md"]);
+checkRow("README(kr)", ["README.kr.md"]);
 
 // Conditional (manual — only if the product ships a manual).
 checkRow("manual(ko)", ["manual/master-guide_ko.html"], false);
@@ -91,6 +94,18 @@ if (leak.length > 0) {
   failed++;
 } else {
   console.log(`✓ package.json files does not leak docs/`);
+}
+
+// 5. Invariant: identity/ (brand identity record) never ships — also guarded in CI by
+// python/tests/test_identity_not_shipped.py (npm files, Python package, release archive list).
+const identityLeak = (pkg.files ?? []).filter((f) =>
+  /^\.?\/?identity(\/|$)/.test(String(f).trim()),
+);
+if (identityLeak.length > 0) {
+  console.error(`✗ package.json files exposes identity/: ${identityLeak.join(", ")}`);
+  failed++;
+} else {
+  console.log(`✓ package.json files does not ship identity/`);
 }
 
 if (failed > 0) {
