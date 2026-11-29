@@ -19,10 +19,9 @@ for c in pink pink-dark ink white; do
     python3 $S/render_png.py $K/svg/agenxy-symbol-$c.svg -o $K/png/agenxy-symbol-$c-$s.png --size $s
   done
   for h in 100 200 360; do
-    python3 $S/render_png.py $K/svg/agenxy-horizontal-$c.svg -o $K/png/agenxy-horizontal-$c-h$h.png --width $((h * 1110 / 256)) --height $h
     python3 $S/render_png.py $K/svg/agenxy-wordmark-$c.svg -o $K/png/agenxy-wordmark-$c-h$h.png --width $((h * 796 / 190)) --height $h
   done
 done
 
 python3 $K/scripts/board.py
-python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 1500
+python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 1720

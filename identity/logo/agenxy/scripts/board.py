@@ -8,11 +8,14 @@
 from __future__ import annotations
 
 import base64
+import sys
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kit  # noqa: E402
 SVG = ROOT / "svg"
 WEB = ROOT / "web"
 LIGHT = {"bg": "#EEE9DF", "surface": "#FBF9F4", "ink": "#1E1C17", "ink2": "#575143", "line": "#DCD5C6", "accent": "#2867D0"}
@@ -24,6 +27,25 @@ def svg(name: str, h: float | None = None, w: float | None = None) -> str:
     raw = re.sub(r"<desc>.*?</desc>", "", raw)
     size = (f' height="{h:g}"' if h else "") + (f' width="{w:g}"' if w else "")
     return raw.replace("<svg ", f'<svg{size} ', 1).strip()
+
+
+def sym_inline(t: float, inner: float, px: int, fill: str) -> str:
+    """A symbol drawn on the fly (for the before/after row) — same geometry as kit.symbol."""
+    body = "".join(f'<path d="{d}"/>' for d in kit.symbol(t, inner, ref_t=t))
+    return f'<svg width="{px}" height="{px}" viewBox="0 0 256 256"><g fill="{fill}">{body}</g></svg>'
+
+
+def stroke(t: float, inner: float) -> float:
+    """Drawn stroke width on the 256 canvas (twice the round cap's radius)."""
+    import re as _re
+    return 2 * float(_re.search(r"A([0-9.]+) ", kit.symbol(t, inner, ref_t=t)[0]).group(1))
+
+
+def tile(t: float, px: int) -> str:
+    """App-icon look: white x on a pink rounded tile (export_variants' icon is the small cut at 0.62)."""
+    body = "".join(f'<path d="{d}"/>' for d in kit.symbol(t, 158, ref_t=t))
+    return (f'<svg width="{px}" height="{px}" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#E01FAE"/>'
+            f'<g fill="#FFFFFF">{body}</g></svg>')
 
 
 def header_mark(h: float, body: str, point: str) -> str:
@@ -62,6 +84,12 @@ def main() -> None:
     fav.append((png("favicon-16.png", 16) + " " + png("favicon-32.png", 32), "#FFFFFF", "favicon PNG 16 · 32 (1:1)"))
     fav.append((png("apple-touch-icon.png", 90), lt["bg"], "apple-touch 180 (½)"))
 
+    ba = []
+    for label, t, ts in (("전", kit.T_SYM_OLD, kit.T_SYM_SMALL_OLD), ("후", kit.T_SYM, kit.T_SYM_SMALL)):
+        ba.append((sym_inline(t, 168, 96, "#E01FAE"), lt["surface"], f"{label} · 심볼 획 {stroke(t, 168):.1f}/256"))
+        ba.append((" ".join(sym_inline(ts, 176, n, "#E01FAE") for n in (16, 32, 64)), lt["bg"], f"{label} · small 획 {stroke(ts, 176):.1f}/256 — 16/32/64"))
+        ba.append((" ".join(sym_inline(ts, 176, n, "#F25CC8") for n in (16, 32, 64)), dk["bg"], f"{label} · small 다크"))
+        ba.append((tile(ts, 64) + " " + tile(ts, 32), lt["surface"], f"{label} · 앱 아이콘 64/32"))
     small = [
         (svg("agenxy-wordmark-pink", 20), lt["bg"], "보통 컷 20px — x 가 흐림"),
         (svg("agenxy-wordmark-small-pink", 20), lt["bg"], "작은 컷 20px"),
@@ -72,9 +100,6 @@ def main() -> None:
     marks = []
     for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("black", "#FFFFFF"), ("white", "#000000")):
         marks.append((svg(f"agenxy-wordmark-{c}", 56), bg, f"wordmark · {c}"))
-    lock = []
-    for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("white", "#E01FAE")):
-        lock.append((svg(f"agenxy-horizontal-{c}", 64), bg, f"horizontal · {c}"))
     syms = []
     for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("black", "#FFFFFF"), ("white", "#E01FAE")):
         syms.append((svg(f"agenxy-symbol-{c}", 96, 96), bg, f"symbol · {c}"))
@@ -92,14 +117,14 @@ figure{{margin:0;padding:18px 20px 10px;border-radius:10px;border:1px solid #DCD
 figcaption{{font-size:11px;color:#8A8371}} img{{image-rendering:pixelated}}
 </style></head><body>
 <h1>agenxy — 로고 키트 테스트 (A 열린 x · 2026-11-30)</h1>
-<p class="lead">포인트 = x(심볼) 하나만 분홍 — DESIGN.md --cheek #E01FAE(라이트) / #F25CC8(다크). 나머지는 --ink 한 색. 헤더는 실제 크기(높이 24px, 작은 컷).</p>
+<p class="lead">심볼과 워드마크는 나란히 쓰지 않는다 — 둘 중 하나만. 포인트 = x(심볼) 하나만 분홍 — DESIGN.md --cheek #E01FAE(라이트) / #F25CC8(다크). 나머지는 --ink 한 색. 헤더는 실제 크기(높이 24px, 작은 컷).</p>
 <h2>랜딩 머리줄 — 실제 크기</h2>
 {header(lt, "#E01FAE", "라이트 · --bg #EEE9DF · x #E01FAE")}
 {header(dk, "#F25CC8", "다크 · --bg #15161B · x #F25CC8")}
+{row("심볼 굵기 전 → 후 (2026-11-30 얇게, 획 = 256 캔버스 기준 단위)", ba)}
 {row("작은 크기 — 컷 고르기", small)}
 {row("파비콘 · 앱 아이콘 — 16 / 32 / 64px", fav)}
 {row("워드마크 — 색 다섯 가지", marks)}
-{row("가로 록업 — 포인트는 심볼 하나", lock)}
 {row("심볼", syms)}
 </body></html>
 """

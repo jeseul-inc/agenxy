@@ -2,6 +2,8 @@
 
     python3 identity/logo/agenxy/scripts/kit.py          # -> svg/ and web/brand-mark.json (paths for the site)
 
+No lockup: the wordmark and the symbol are never used side by side (user 2026-11-30) — one or the other.
+
 Every mark comes in two cuts — regular (thin, 8 units on a 100-unit x-height) for 24 px and up, and
 small (x1.5) for anything smaller (the site header, favicon-sized text) — and five colourings:
 
@@ -33,8 +35,10 @@ S = L.S
 
 T_REG = 8.0  # stroke on the 100-unit x-height
 T_SMALL = 12.0  # x1.5 — under ~24 px
-T_SYM = 22.0  # symbol stroke on the 256 canvas
-T_SYM_SMALL = T_SYM * 1.35
+T_SYM = 15.0  # symbol stroke on the 256 canvas (was 22 — user 2026-11-30: "x 너무 두껍지 않게")
+T_SYM_SMALL = 20.0  # favicon / app-icon cut (was 29.7), still a clear x at 16 px
+# the kit before 2026-11-30 thinning, kept only for the board's before/after row
+T_SYM_OLD, T_SYM_SMALL_OLD = 22.0, 22.0 * 1.35
 THIN_DARK = 0.94  # light marks on dark grounds look heavier (irradiation)
 X_GAP = 1.6  # how far each stroke of the wordmark's x stops short of the centre, in strokes
 PAD = 16.0
@@ -79,15 +83,6 @@ def symbol(t: float, inner: float = 168, ref_t: float = T_SYM) -> list[str]:
     return move(paths, (256 - w * s) / 2 - x0 * s, (256 - h * s) / 2 - top * s, s)
 
 
-def lockup(sym: list[str], wm: tuple[list[str], float, float], t_word: float) -> tuple[list[str], float, float]:
-    """Symbol + wordmark on one line: the x-height band is 0.44 of the symbol, the gap is half the x-height."""
-    paths, w, _h = wm
-    s = 112.0 / (L.X + t_word)
-    x = 256 + 4
-    y = 128 - (L.X + t_word) * s / 2 - PAD * s
-    return sym + move(paths, x, y, s), math.ceil(x + w * s + 24), 256
-
-
 def write(name: str, paths: list[str], w: float, h: float, body: str, point: str, point_idx: set[int], title: str) -> None:
     groups: dict[str, list[str]] = {}
     for i, d in enumerate(paths):
@@ -116,9 +111,6 @@ def main() -> None:
             inner = 168 if not cut else 176
             sym = symbol(ts2, inner, ref_t=ts)
             write(f"agenxy-symbol{cut}-{cname}", sym, 256, 256, point, point, set(), "agenxy")
-            # the lockup has one point: the symbol. Its wordmark stays body colour.
-            lk = lockup(sym, wm, tw)
-            write(f"agenxy-horizontal{cut}-{cname}", *lk, body, point, set(range(len(sym))), "agenxy")
 
     # the site's header mark: the small cut, tight box (no pad), paths split into body and point
     paths, w, h = wordmark(T_SMALL, pad=0)

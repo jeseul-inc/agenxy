@@ -1,141 +1,71 @@
 
-=== agenxy-horizontal-black.svg  (3625 bytes)
-viewBox 0 0 1110 256 · aspect 4.336 (horizontal)
-colours 1: #000000 · gradients 0 · anchors 133
-margins L44.0 R41.1 T44.0 B20.1 · bbox fill 0.692
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-ink.svg  (3625 bytes)
-viewBox 0 0 1110 256 · aspect 4.336 (horizontal)
-colours 1: #1e1c17 · gradients 0 · anchors 133
-margins L44.0 R41.1 T44.0 B20.1 · bbox fill 0.692
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-pink-dark.svg  (3668 bytes)
-viewBox 0 0 1110 256 · aspect 4.336 (horizontal)
-colours 2: #f25cc8 #ece8df · gradients 0 · anchors 133
-margins L44.9 R42.6 T44.9 B20.4 · bbox fill 0.686
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-pink.svg  (3647 bytes)
-viewBox 0 0 1110 256 · aspect 4.336 (horizontal)
-colours 2: #e01fae #1e1c17 · gradients 0 · anchors 133
-margins L44.0 R41.1 T44.0 B20.1 · bbox fill 0.692
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-small-black.svg  (3026 bytes)
-viewBox 0 0 1104 256 · aspect 4.312 (horizontal)
-colours 1: #000000 · gradients 0 · anchors 133
-margins L40.0 R40.0 T40.0 B22.0 · bbox fill 0.703
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-small-ink.svg  (3026 bytes)
-viewBox 0 0 1104 256 · aspect 4.312 (horizontal)
-colours 1: #1e1c17 · gradients 0 · anchors 133
-margins L40.0 R40.0 T40.0 B22.0 · bbox fill 0.703
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-small-pink-dark.svg  (3675 bytes)
-viewBox 0 0 1104 256 · aspect 4.312 (horizontal)
-colours 2: #f25cc8 #ece8df · gradients 0 · anchors 133
-margins L41.2 R42.2 T41.2 B22.4 · bbox fill 0.695
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-small-pink.svg  (3048 bytes)
-viewBox 0 0 1104 256 · aspect 4.312 (horizontal)
-colours 2: #e01fae #1e1c17 · gradients 0 · anchors 133
-margins L40.0 R40.0 T40.0 B22.0 · bbox fill 0.703
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-small-white.svg  (3653 bytes)
-viewBox 0 0 1104 256 · aspect 4.312 (horizontal)
-colours 1: #ffffff · gradients 0 · anchors 133
-margins L41.2 R42.2 T41.2 B22.4 · bbox fill 0.695
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-horizontal-white.svg  (3646 bytes)
-viewBox 0 0 1110 256 · aspect 4.336 (horizontal)
-colours 1: #ffffff · gradients 0 · anchors 133
-margins L44.9 R42.6 T44.9 B20.4 · bbox fill 0.686
-✔ no issues found
-production-readiness score: 100/100 (heuristic)
-
-=== agenxy-symbol-black.svg  (944 bytes)
+=== agenxy-symbol-black.svg  (936 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #000000 · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-ink.svg  (944 bytes)
+=== agenxy-symbol-ink.svg  (936 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #1e1c17 · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-pink-dark.svg  (944 bytes)
+=== agenxy-symbol-pink-dark.svg  (916 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #f25cc8 · gradients 0 · anchors 28
-margins L44.9 R44.9 T44.9 B44.9 · bbox fill 0.421
+margins L44.6 R44.6 T44.6 B44.6 · bbox fill 0.424
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-pink.svg  (944 bytes)
+=== agenxy-symbol-pink.svg  (936 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-black.svg  (912 bytes)
+=== agenxy-symbol-small-black.svg  (916 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #000000 · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-ink.svg  (912 bytes)
+=== agenxy-symbol-small-ink.svg  (916 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #1e1c17 · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-pink-dark.svg  (928 bytes)
+=== agenxy-symbol-small-pink-dark.svg  (944 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #f25cc8 · gradients 0 · anchors 28
-margins L41.2 R41.2 T41.2 B41.2 · bbox fill 0.46
+margins L40.9 R40.9 T40.9 B40.9 · bbox fill 0.463
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-pink.svg  (912 bytes)
+=== agenxy-symbol-small-pink.svg  (916 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-white.svg  (928 bytes)
+=== agenxy-symbol-small-white.svg  (944 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #ffffff · gradients 0 · anchors 28
-margins L41.2 R41.2 T41.2 B41.2 · bbox fill 0.46
+margins L40.9 R40.9 T40.9 B40.9 · bbox fill 0.463
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-white.svg  (944 bytes)
+=== agenxy-symbol-white.svg  (916 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #ffffff · gradients 0 · anchors 28
-margins L44.9 R44.9 T44.9 B44.9 · bbox fill 0.421
+margins L44.6 R44.6 T44.6 B44.6 · bbox fill 0.424
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
