@@ -41,11 +41,22 @@ def stroke(t: float, inner: float) -> float:
     return 2 * float(_re.search(r"A([0-9.]+) ", kit.symbol(t, inner, ref_t=t)[0]).group(1))
 
 
-def tile(t: float, px: int) -> str:
-    """App-icon look: white x on a pink rounded tile (export_variants' icon is the small cut at 0.62)."""
-    body = "".join(f'<path d="{d}"/>' for d in kit.symbol(t, 158, ref_t=t))
-    return (f'<svg width="{px}" height="{px}" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#E01FAE"/>'
-            f'<g fill="#FFFFFF">{body}</g></svg>')
+def img(name: str, px: int, style: str = "") -> str:
+    b64 = base64.b64encode((WEB / name).read_bytes()).decode()
+    return f'<img src="data:image/png;base64,{b64}" width="{px}" height="{px}" style="{style}" alt="">'
+
+
+def svg_raw(path: Path, px: int) -> str:
+    """As an <img>: favicon.svg carries its own <style>, which would leak into the page if inlined."""
+    b64 = base64.b64encode(path.read_bytes()).decode()
+    return f'<img src="data:image/svg+xml;base64,{b64}" width="{px}" height="{px}" alt="">'
+
+
+
+def zoom_png(name: str, size: int, k: int, bg: str) -> str:
+    b64 = base64.b64encode(name.read_bytes() if isinstance(name, Path) else (WEB / name).read_bytes()).decode()
+    return (f'<img src="data:image/png;base64,{b64}" width="{size * k}" height="{size * k}" '
+            f'style="background:{bg};image-rendering:pixelated" alt="">')
 
 
 def header_mark(h: float, body: str, point: str) -> str:
@@ -78,18 +89,23 @@ def row(title: str, cells: list[tuple[str, str, str]]) -> str:
 def main() -> None:
     lt, dk = LIGHT, DARK
     fav = []
-    for s in (16, 32, 64):
-        fav.append((svg("agenxy-symbol-small-pink", s, s), lt["bg"], f"{s}px 라이트 · small"))
-        fav.append((svg("agenxy-symbol-small-pink-dark", s, s), dk["bg"], f"{s}px 다크 · small"))
-    fav.append((png("favicon-16.png", 16) + " " + png("favicon-32.png", 32), "#FFFFFF", "favicon PNG 16 · 32 (1:1)"))
-    fav.append((png("apple-touch-icon.png", 90), lt["bg"], "apple-touch 180 (½)"))
-
+    before = ROOT / "tests" / "before"
+    for n in (16, 32, 48):
+        old = before / f"favicon-{n}-2026-11-30b.png"
+        fav.append((zoom_png(old, n, 1, lt["bg"]) + " " + zoom_png(old, n, 1, dk["bg"]) + "<br>" + zoom_png(old, n, 128 // n, "#FFFFFF"),
+                    "#FFFFFF", f"이전 {n}px — 실제 · ×{128 // n}"))
+        fav.append((zoom_png(f"favicon-{n}.png", n, 1, lt["bg"]) + " " + zoom_png(f"favicon-{n}.png", n, 1, dk["bg"]) + "<br>"
+                    + zoom_png(f"favicon-{n}.png", n, 128 // n, "#FFFFFF"), "#FFFFFF", f"새 {n}px 컷 — 실제 · ×{128 // n}"))
+    icons = [(img("apple-touch-icon.png", 90), lt["bg"], "apple-touch 180 (½) — --surface 바탕"),
+             (img("icon-dark-512.png", 90), lt["bg"], "다크 512 — 어두운 바탕"),
+             (img("maskable-512.png", 90, "border-radius:50%"), lt["bg"], "maskable — 원으로 잘림"),
+             (svg_raw(WEB / "favicon.svg", 32), lt["bg"], "favicon.svg 라이트"),
+             (svg_raw(WEB / "favicon.svg", 32), dk["bg"], "favicon.svg — 다크 모드면 #F25CC8")]
     ba = []
     for label, t, ts in (("전", kit.T_SYM_OLD, kit.T_SYM_SMALL_OLD), ("후", kit.T_SYM, kit.T_SYM_SMALL)):
         ba.append((sym_inline(t, 168, 96, "#E01FAE"), lt["surface"], f"{label} · 심볼 획 {stroke(t, 168):.1f}/256"))
         ba.append((" ".join(sym_inline(ts, 176, n, "#E01FAE") for n in (16, 32, 64)), lt["bg"], f"{label} · small 획 {stroke(ts, 176):.1f}/256 — 16/32/64"))
         ba.append((" ".join(sym_inline(ts, 176, n, "#F25CC8") for n in (16, 32, 64)), dk["bg"], f"{label} · small 다크"))
-        ba.append((tile(ts, 64) + " " + tile(ts, 32), lt["surface"], f"{label} · 앱 아이콘 64/32"))
     small = [
         (svg("agenxy-wordmark-pink", 20), lt["bg"], "보통 컷 20px — x 가 흐림"),
         (svg("agenxy-wordmark-small-pink", 20), lt["bg"], "작은 컷 20px"),
@@ -101,7 +117,7 @@ def main() -> None:
     for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("black", "#FFFFFF"), ("white", "#000000")):
         marks.append((svg(f"agenxy-wordmark-{c}", 56), bg, f"wordmark · {c}"))
     syms = []
-    for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("black", "#FFFFFF"), ("white", "#E01FAE")):
+    for c, bg in (("pink", lt["surface"]), ("pink-dark", dk["bg"]), ("ink", "#FFFFFF"), ("black", "#FFFFFF"), ("white", "#15161B")):
         syms.append((svg(f"agenxy-symbol-{c}", 96, 96), bg, f"symbol · {c}"))
 
     html = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>agenxy logo kit</title>
@@ -123,7 +139,8 @@ figcaption{{font-size:11px;color:#8A8371}} img{{image-rendering:pixelated}}
 {header(dk, "#F25CC8", "다크 · --bg #15161B · x #F25CC8")}
 {row("심볼 굵기 전 → 후 (2026-11-30 얇게, 획 = 256 캔버스 기준 단위)", ba)}
 {row("작은 크기 — 컷 고르기", small)}
-{row("파비콘 · 앱 아이콘 — 16 / 32 / 64px", fav)}
+{row("파비콘 이전 → 새 컷 (16 · 32 · 48px, 크기마다 따로 그림)", fav)}
+{row("앱 아이콘 — 분홍 타일 없음, 중립 바탕 위 분홍 x", icons)}
 {row("워드마크 — 색 다섯 가지", marks)}
 {row("심볼", syms)}
 </body></html>

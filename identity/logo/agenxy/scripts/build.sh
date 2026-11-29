@@ -4,13 +4,10 @@ set -e
 K=identity/logo/agenxy
 S=skills/logo-design/scripts
 
-python3 $K/scripts/kit.py                                   # svg/ (30) + web/brand-mark.json
-python3 $S/svg_audit.py $K/svg/*.svg > $K/tests/svg-audit.txt
-
-# web icons from the pink symbol; favicon / app icon use the small (heavier) cut
-python3 $S/export_variants.py $K/svg/agenxy-symbol-pink.svg --name agenxy --title agenxy \
-  --icon-bg "#E01FAE" --icon-fg "#FFFFFF" --favicon-source $K/svg/agenxy-symbol-small-pink.svg \
-  --web-icons --only favicon app-icon square --out-dir $K/web
+python3 $K/scripts/kit.py                                   # svg/ (20) + web/brand-mark.json
+# web icons: a slender open x cut per pixel size, pink on nothing / on a neutral tile
+python3 $K/scripts/icons.py
+python3 $S/svg_audit.py $K/svg/*.svg $K/web/favicon.svg $K/web/src/*.svg > $K/tests/svg-audit.txt
 
 # PNG (transparent)
 mkdir -p $K/png
@@ -24,4 +21,4 @@ for c in pink pink-dark ink white; do
 done
 
 python3 $K/scripts/board.py
-python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 1720
+python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 1800
