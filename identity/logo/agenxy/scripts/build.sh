@@ -21,4 +21,4 @@ for c in pink pink-dark ink white; do
 done
 
 python3 $K/scripts/board.py
-python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 3060
+python3 $S/render_png.py $K/tests/board.html -o $K/tests/kit-board.png --width 1400 --height 3780

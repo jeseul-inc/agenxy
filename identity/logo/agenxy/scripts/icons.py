@@ -27,11 +27,15 @@ PINK, PINK_DARK, SURFACE = "#E01FAE", "#F25CC8", "#FBF9F4"
 
 # size: (stroke, margin) in px — margin = canvas edge to the outer cap's edge. The centre opening
 # follows xrule (D = HOLE x B, B = n - 2 margin); on the favicons the inner cap is snapped to 1/8 px.
+# Padding (2026-11-30 — user: "파비콘에서 패딩 조금 있어도 될듯"): about 8 % of the side, picked from
+# 3 / 8 / 9.5 % candidates at real size and zoomed — at 9.5 % the 16 px stroke falls to 1.5 px and blurs.
+# The stroke keeps its share of the x's width (B) from the cut before (16: 0.117 · 32: 0.092 · 48: 0.083).
 CUTS = {
-    16: (1.75, 0.5),  # stroke picked from 1.5-2.0 px candidates at 16 px (board)
-    32: (2.75, 1.0),
-    48: (3.75, 1.5),
+    16: (1.625, 1.25),
+    32: (2.5, 2.5),
+    48: (3.375, 4.0),
 }
+CUTS_PAD_OLD = {16: (1.75, 0.5), 32: (2.75, 1.0), 48: (3.75, 1.5)}  # board only
 SNAP = 0.125
 # large icons on a tile, as fractions of the canvas
 TILE = {"stroke": 0.062, "margin": 0.22}

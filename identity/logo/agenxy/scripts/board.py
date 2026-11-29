@@ -140,9 +140,10 @@ def consistency(lt: dict, dk: dict) -> tuple[list, str]:
         rows.append((name, a, b))
     before = ROOT / "tests" / "before"
     for n, (s, m) in icons.CUTS.items():
-        k_old, k_new = icons.CUTS_OLD[n][2], icons.k_for(n, s, m, icons.SNAP)
-        a, b = icons.hole_of(n, s, m, k_old), icons.hole_of(n, s, m, k_new)
-        cells.append((png_x(before / f"favicon-{n}-2026-11-30c.png", n, m) + " → " + png_x(WEB / f"favicon-{n}.png", n, m),
+        s_old, m_old, k_old = icons.CUTS_OLD[n]
+        k_new = icons.k_for(n, s, m, icons.SNAP)
+        a, b = icons.hole_of(n, s_old, m_old, k_old), icons.hole_of(n, s, m, k_new)
+        cells.append((png_x(before / f"favicon-{n}-2026-11-30c.png", n, m_old) + " → " + png_x(WEB / f"favicon-{n}.png", n, m),
                       "#FFFFFF", f"파비콘 {n}px (PNG, 픽셀 그대로) — D/B {a:.3f} → {b:.3f}"))
         rows.append((f"파비콘 {n}px", a, b))
     for name, spec, k_old in (("앱 아이콘", icons.TILE, icons.TILE_K_OLD), ("maskable", icons.MASKABLE, icons.MASKABLE_K_OLD)):
@@ -171,12 +172,21 @@ def main() -> None:
                     "#FFFFFF", f"이전 {n}px — 실제 · ×{128 // n}"))
         fav.append((zoom_png(f"favicon-{n}.png", n, 1, lt["bg"]) + " " + zoom_png(f"favicon-{n}.png", n, 1, dk["bg"]) + "<br>"
                     + zoom_png(f"favicon-{n}.png", n, 128 // n, "#FFFFFF"), "#FFFFFF", f"새 {n}px 컷 — 실제 · ×{128 // n}"))
-    icons = [(img("apple-touch-icon.png", 90), lt["bg"], "apple-touch 180 (½) — --surface 바탕"),
+    icon_cells = [(img("apple-touch-icon.png", 90), lt["bg"], "apple-touch 180 (½) — --surface 바탕"),
              (img("icon-dark-512.png", 90), lt["bg"], "다크 512 — 어두운 바탕"),
              (img("maskable-512.png", 90, "border-radius:50%"), lt["bg"], "maskable — 원으로 잘림"),
              (svg_raw(WEB / "favicon.svg", 32), lt["bg"], "favicon.svg 라이트"),
              (svg_raw(WEB / "favicon.svg", 32), dk["bg"], "favicon.svg — 다크 모드면 #F25CC8")]
     xc, xtable = consistency(lt, dk)
+    pad = []
+    before = ROOT / "tests" / "before"
+    for n, (s_new, m_new) in icons.CUTS.items():
+        s_old, m_old = icons.CUTS_PAD_OLD[n]
+        z = 128 // n
+        for label, src, m in (("전", before / f"favicon-{n}-2026-11-30d.png", m_old), ("후", WEB / f"favicon-{n}.png", m_new)):
+            pad.append((f'<span style="display:inline-flex;outline:1px solid #DCD5C6">{zoom_png(src, n, z, "#FFFFFF")}</span>'
+                        + "<br>" + zoom_png(src, n, 1, lt["bg"]) + " " + zoom_png(src, n, 1, dk["bg"]),
+                        "#FFFFFF", f"{label} {n}px — 여백 {m:g}px ({m / n * 100:.1f} %) · ×{z} · 실제"))
     ba = []
     for label, t, ts in (("전", kit.T_SYM_OLD, kit.T_SYM_SMALL_OLD), ("후", kit.T_SYM, kit.T_SYM_SMALL)):
         ba.append((sym_inline(t, 168, 96, "#E01FAE"), lt["surface"], f"{label} · 심볼 획 {stroke(t, 168):.1f}/256"))
@@ -213,12 +223,13 @@ figure{{color:#8A8371}} figcaption{{font-size:11px;color:#8A8371}} img{{image-re
 <h2>랜딩 머리줄 — 실제 크기</h2>
 {header(lt, "#E01FAE", "라이트 · --bg #EEE9DF · x #E01FAE")}
 {header(dk, "#F25CC8", "다크 · --bg #15161B · x #F25CC8")}
+{row("파비콘 패딩 전 → 후 (한 변의 약 8 %)", pad)}
 {row(f"x 일관성 — 가운데 빈 자리 D = {xrule.HOLE} × x 바깥 폭, 모든 변형 같은 높이 (전 → 후)", xc)}
 {xtable}
 {row("심볼 굵기 전 → 후 (2026-11-30 얇게, 획 = 256 캔버스 기준 단위)", ba)}
 {row("작은 크기 — 컷 고르기", small)}
 {row("파비콘 이전 → 새 컷 (16 · 32 · 48px, 크기마다 따로 그림)", fav)}
-{row("앱 아이콘 — 분홍 타일 없음, 중립 바탕 위 분홍 x", icons)}
+{row("앱 아이콘 — 분홍 타일 없음, 중립 바탕 위 분홍 x", icon_cells)}
 {row("워드마크 — 색 다섯 가지", marks)}
 {row("심볼", syms)}
 </body></html>

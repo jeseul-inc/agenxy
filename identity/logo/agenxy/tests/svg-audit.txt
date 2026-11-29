@@ -142,7 +142,7 @@ production-readiness score: 100/100 (heuristic)
 === favicon.svg  (647 bytes)
 viewBox 0 0 16 16 · aspect 1.0 (square)
 colours 1: #000000 · gradients 0 · anchors 20
-margins L0.5 R0.5 T0.5 B0.5 · bbox fill 0.879
+margins L1.3 R1.3 T1.3 B1.3 · bbox fill 0.712
 · INFO [style-block] Uses a <style> block; inline fill attributes are more portable across tools.
 production-readiness score: 99/100 (heuristic)
 
@@ -163,21 +163,21 @@ production-readiness score: 100/100 (heuristic)
 === favicon-16.svg  (582 bytes)
 viewBox 0 0 16 16 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 20
-margins L0.5 R0.5 T0.5 B0.5 · bbox fill 0.879
+margins L1.3 R1.3 T1.3 B1.3 · bbox fill 0.712
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== favicon-32.svg  (594 bytes)
+=== favicon-32.svg  (578 bytes)
 viewBox 0 0 32 32 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 20
-margins L1.0 R1.0 T1.0 B1.0 · bbox fill 0.876
+margins L2.5 R2.5 T2.5 B2.5 · bbox fill 0.712
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
 === favicon-48.svg  (594 bytes)
 viewBox 0 0 48 48 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 20
-margins L1.5 R1.5 T1.5 B1.5 · bbox fill 0.879
+margins L4.0 R4.0 T4.0 B4.0 · bbox fill 0.693
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
