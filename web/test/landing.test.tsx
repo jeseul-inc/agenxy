@@ -1,11 +1,15 @@
-// The landing (DESIGN.md `## 랜딩`): five pinned slides moved by the step controller (one gesture =
-// one section, then a hold), the section names at the left edge and Tab going through it, the
+// The landing (DESIGN.md `## 랜딩`, PRD v2.1.0 §3.5 — decision 61): six pinned slides, eight stops (the
+// workflows hold three), moved by the step controller (one gesture = one stop, then a hold), the
+// section names at the left edge and Tab going through it, the
 // stacked 2D fallback (reduced motion · `?webgl=off` · no WebGL · a 3D layer that never draws) with
 // native scroll, each section's content centred in its scene, where the penguin stands for each
-// (staging) and how it walks there, what it does (a pretend typing patter within the stroke limits,
-// the relay, the scroll, the stamp, the wave), that the content never shakes, what may show in front
-// of the content (occlusion), the org chart and its team modal, the cycling prompt, the buttons, and
-// the regression for the penguin that appeared and then disappeared.
+// (staging) and how it walks there, what it does (the wave, a pretend typing patter within the stroke
+// limits, the scroll, the stamp at every workflow, the pointing at the gap and the price), that the
+// content never shakes, what may show in front of the content (occlusion), the story (2026-11-14 —
+// who it is for, the problem and why now, the AI team, the workflows with the old 맡기기 folded in),
+// the gap chart, the org chart with its team members and its team modal, the workflows' flow and
+// approval tiers (= approvals.py), the prices, the buttons, and the regression for the penguin that
+// appeared and then disappeared.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -36,26 +40,32 @@ import {
   stampLift,
   stampState,
   tugAt,
-  UNROLL_MS,
   WAVE_HZ,
   waveAt,
 } from '../src/landing/acting';
-import { PromptAct, relayStep, StampAct, StepsAct } from '../src/landing/Acts';
+import { GAP, GapAct, PricingAct, ScrollAct, WorkflowAct } from '../src/landing/Acts';
 import { fitEraser, makeEraser, ORDER } from '../src/landing/rig';
 import { makeStamp } from '../src/landing/props';
 import { paletteFor } from '../src/office/palette';
-import { BODY, centreOffset, faceX, easeInOutCubic, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, STROKE_DEPTH, STROKE_LIFT, STROKE_LIMITS, STROKE_RATE, strokeAt } from '../src/landing/staging';
+import { BODY, centreOffset, faceX, easeInOutCubic, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, standSpot, STROKE_DEPTH, STROKE_LIFT, STROKE_LIMITS, STROKE_RATE, strokeAt } from '../src/landing/staging';
 import { AGENT_COUNT, TEAMS } from '../src/landing/catalog';
-import { DWELL_MS, GESTURE_GAP_MS, GLIDE_MS, keyStep, Stepper, WheelGesture, type StepperEnv } from '../src/landing/dwell';
+import { GAP_DRAW_MS, SCENE_MS, STEP_LEN, STEP_SETTLE_MS, STEP_STARTS, stepFor, TRACK_LEN } from '../src/landing/scene';
+import { ACT_LEAD_MS, actMsOf, clock, resetClock, startAct } from '../src/landing/clock';
+import { gazeTurn, GAZE_TURN } from '../src/landing/gaze';
+import { follow as followScroll, FOLLOW_RATE, SmoothScroll, wheelPixels, type SmoothEnv } from '../src/landing/smooth';
 import { drawState, follow, GIVE_UP_SECONDS, LIMITS, lookAt, wander } from '../src/landing/gaze';
-import { ACT_YAW, actingWings, actYaw, ARM_CHOICE, bodyTurn, farWing, MAX_STRETCH, MAX_TURN, nearWing, nextFront, outside, pathAt, rectsOverlap, segmentHits, stretchFor, viaPoint } from '../src/landing/arms';
+import { ACT_YAW, actingWings, pointTip, actYaw, ARM_CHOICE, bodyTurn, farWing, MAX_STRETCH, MAX_TURN, nearWing, nextFront, outside, pathAt, rectsOverlap, segmentHits, stretchFor, viaPoint } from '../src/landing/arms';
 import { claimIntro, DROP, INTRO, INTRO_MS, introAt, resetIntro, REST, SQUASH_MAX } from '../src/landing/intro';
 import { makeMorph } from '../src/landing/morph';
 import { useHolder } from '../src/landing/holder';
 import { InquiryProvider } from '../src/marketing/Inquiry';
 import { Landing } from '../src/landing/Landing';
-import { HOLD_ANSWER_MS, HOLD_TYPED_MS, PromptTyper, TYPE_MS } from '../src/landing/PromptTyper';
-import { SECTIONS, stepAt } from '../src/landing/sections';
+import { MOVED_ANCHORS, SECTIONS, STOPS, type ActId } from '../src/landing/sections';
+import { DOMAINS, TIER, WORKFLOW_EXAMPLES } from '../src/landing/workflows';
+import { APPROVED_AFTER_MS, ASSIGN_FIRST_MS, ASSIGN_STEP_MS, charMs, flowAt, flowLength, flowStill, HOLD_TYPED_MS, STAMP_MS, TEAM_MS, TYPE_MAX_MS, TYPE_MIN_MS, TYPE_MS } from '../src/landing/flow';
+
+/** Every staging (sections.ts `ActId`). */
+const ACTS: ActId[] = ['wave', 'type', 'unroll', 'stamp', 'point'];
 
 // the 3D chunk itself is not loaded in jsdom — a stand-in that says it has drawn (or, per test, fails)
 const canvas = vi.hoisted(() => ({ behaviour: 'draw' as 'draw' | 'never' | 'fail' }));
@@ -101,13 +111,20 @@ function stubWebGL() {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() => ({ getExtension: () => null })) as never);
 }
 
-/** jsdom lays nothing out: each section stop sits one screen (900px) below the last. */
+/**
+ * jsdom lays nothing out: the page as the CSS lays it (2026-11-30 — the pinned stage) — a screen of
+ * 900px, the track from the top of the page, each stop's anchor where its share of the scroll starts.
+ */
 const SCREEN = 900;
+/** Where a stop is on the page (px from the top). */
+const Y = (anchor: string) => STEP_STARTS[STOPS.findIndex((x) => x.anchor === anchor)] * SCREEN;
 function stubLayout() {
+  Object.defineProperty(window, 'innerHeight', { value: SCREEN, configurable: true });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-    const n = Number((this as HTMLElement).style?.getPropertyValue('--n') || 0);
-    const top = this.classList.contains('landing-stop') ? n * SCREEN - window.scrollY : 0;
-    return { top, bottom: top + SCREEN, left: 0, right: 0, width: 0, height: SCREEN, x: 0, y: top, toJSON() {} } as DOMRect;
+    const st = STOPS.find((x) => x.anchor === this.id);
+    const top = st ? Y(st.anchor) - window.scrollY : 0;
+    const height = st ? 1 : SCREEN;
+    return { top, bottom: top + height, left: 0, right: 0, width: 0, height, x: 0, y: top, toJSON() {} } as DOMRect;
   });
 }
 
@@ -121,7 +138,11 @@ function stubScroll() {
   }) as never);
 }
 
+/** A scroll a while after the last one (the stage changes at most once per STEP_SETTLE_MS). */
+let later = 0;
 function scrollTo(y: number) {
+  later += 10 * STEP_SETTLE_MS;
+  vi.spyOn(performance, 'now').mockReturnValue(later);
   Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
   act(() => {
     window.dispatchEvent(new Event('scroll'));
@@ -162,7 +183,7 @@ const live = () => {
   vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id));
 };
 
-/** Live landing on a fake clock (timers, frames and `performance.now`) — for the step controller. */
+/** Live landing on a fake clock (timers, frames and `performance.now`) — for the smoothed wheel. */
 const liveOnClock = () => {
   stubMotion(false);
   stubWebGL();
@@ -186,55 +207,140 @@ afterEach(() => {
 });
 
 describe('stepping the slides', () => {
-  it('picks the stop nearest the scroll position, changing halfway between two', () => {
-    const stops = [0, 900, 1800, 2700, 3600];
-    expect(stepAt(0, stops)).toBe(0);
-    expect(stepAt(449, stops)).toBe(0);
-    expect(stepAt(450, stops)).toBe(1);
-    expect(stepAt(1800, stops)).toBe(2);
-    expect(stepAt(9999, stops)).toBe(4);
-    expect(stepAt(-50, stops)).toBe(0);
-    expect(stepAt(10, [])).toBe(0);
+  it('the stop is the last one whose anchor the page has reached', () => {
+    expect(stepFor([0, 900, 1800])).toBe(0);
+    expect(stepFor([-899, 1, 901])).toBe(1); // (a pixel of rounding)
+    expect(stepFor([-1800, -900, 0])).toBe(2);
+    expect(stepFor([-5000, -4000, -3000])).toBe(2);
+    expect(stepFor([300, 1200])).toBe(0); // above the first: the first
+    expect(stepFor([])).toBe(0);
   });
 
-  it('live: one stop per section, the stage pinned, the slide from the native scroll position', () => {
+  it('live (2026-11-30): one pinned stage — the slides one on top of the other, a stop anchor per share of the scroll, the stage from the native scroll position', () => {
     live();
     const { container } = landing();
     const main = container.querySelector('.landing')!;
     expect(main.getAttribute('data-mode')).toBe('live');
-    const stops = [...container.querySelectorAll('.landing-stop')];
-    expect(stops.map((s) => s.id)).toEqual(SECTIONS.map((s) => `landing-${s.id}`));
-    expect(container.querySelector('.landing-pin .landing-stage')).toBeTruthy();
+    expect(SECTIONS.map((s) => s.id)).toEqual(['hero', 'problem', 'now', 'org', 'workflows', 'pricing', 'contact']);
+    // every stop is a real place on the page: an anchor in the track where its share of the scroll starts
+    const stops = STOPS.map((s) => document.getElementById(s.anchor)!);
+    expect(stops.map((s) => s.id)).toEqual([
+      'landing-hero',
+      'landing-problem',
+      'landing-now',
+      'landing-org',
+      'landing-workflows',
+      'landing-workflows-sourcing',
+      'landing-workflows-sns',
+      'landing-pricing',
+      'landing-contact',
+    ]);
+    for (const [i, el] of stops.entries()) {
+      expect(el.tagName).toBe('SPAN');
+      expect(el.className).toBe('landing-stop');
+      expect(el.style.top).toMatch(/svh$/);
+      expect(parseFloat(el.style.top)).toBeCloseTo(STEP_STARTS[i] * 100, 1);
+    }
+    // the slides all live in the one pinned stage, in page order (a screen reader reads them all)
+    const track = screen.getByTestId('landing-track');
+    expect(track.style.getPropertyValue('--track')).toBe(String(TRACK_LEN));
+    const pin = track.querySelector('.landing-pin')!;
+    expect([...pin.querySelectorAll('[data-slide]')].map((s) => s.getAttribute('data-slide'))).toEqual(SECTIONS.map((s) => s.id));
+    for (const sec of SECTIONS) expect(pin.querySelector(`[data-slide="${sec.id}"]`)!.getAttribute('data-act')).toBe(sec.act);
+    expect(pin.querySelector('.landing-stage')).toBeTruthy();
     const on = () => container.querySelector('.landing-slide.is-on')!.getAttribute('data-slide');
+    const workflow = () => screen.getByTestId('landing-workflow').getAttribute('data-workflow');
+    expect(container.querySelectorAll('.landing-slide.is-on')).toHaveLength(1);
     expect(on()).toBe('hero');
-    scrollTo(SCREEN * 2);
-    expect(on()).toBe('team');
-    expect(main.getAttribute('data-section')).toBe('team');
+    // just short of the next stop: still this one
+    scrollTo(Y('landing-problem') - 10);
+    expect(on()).toBe('hero');
+    scrollTo(Y('landing-org'));
+    expect(on()).toBe('org');
+    expect(main.getAttribute('data-section')).toBe('org');
     expect(container.querySelector('.landing-slide.is-hero')!.classList.contains('is-passed')).toBe(true);
-    scrollTo(SCREEN * 3 + 300);
-    expect(on()).toBe('control');
-    scrollTo(SCREEN * 4);
-    expect(on()).toBe('start');
-    expect(css).toMatch(/\.landing-pin \{[^}]*position: sticky;/);
-    // CSS snap is gone: a hard flick glided straight past mandatory stops — the controller steps instead
+    expect(container.querySelector('.landing-slide.is-pricing')!.classList.contains('is-passed')).toBe(false);
+    scrollTo(Y('landing-workflows') + 100);
+    expect(on()).toBe('workflows');
+    expect(workflow()).toBe('finance');
+    // the next two stops keep the same slide and card; only the workflow changes
+    scrollTo(Y('landing-workflows-sourcing'));
+    expect(on()).toBe('workflows');
+    expect(workflow()).toBe('sourcing');
+    scrollTo(Y('landing-workflows-sns'));
+    expect(workflow()).toBe('sns');
+    expect(container.querySelectorAll('.landing-slide.is-passed')).toHaveLength(4);
+    scrollTo(Y('landing-pricing'));
+    expect(on()).toBe('pricing');
+    scrollTo(Y('landing-contact'));
+    expect(on()).toBe('contact');
+    // past the track: the stage stays on the last one while the footer comes up
+    scrollTo((TRACK_LEN + 0.5) * SCREEN);
+    expect(on()).toBe('contact');
+    // back up: the earlier one again
+    scrollTo(Y('landing-now'));
+    expect(on()).toBe('now');
+    // the stage holds the screen: sticky in a track one screen longer than its scroll
+    expect(rule('.landing-flow')).toMatch(/height: calc\(\(var\(--track\) \+ 1\) \* 100svh\);/);
+    expect(rule('.landing-pin')).toMatch(/position: sticky;[\s\S]*top: 0;[\s\S]*height: 100svh;/);
+    expect(rule('.landing-flow .landing-slide')).toMatch(/position: absolute;[\s\S]*inset: 0;[\s\S]*pointer-events: none;/);
+    expect(rule('.landing-flow .landing-slide.is-on')).toMatch(/pointer-events: auto;/);
+    expect(rule('.landing-stage')).toMatch(/position: absolute;/);
     expect(css).not.toMatch(/scroll-snap-type: y/);
-    expect(css).not.toMatch(/\.landing-stop \{[^}]*scroll-snap/);
+    expect(css).not.toMatch(/\.landing-steps|\.landing-substop/);
+  });
+
+  it('a fast flick lands on where it stops: the stage changes at most once per STEP_SETTLE_MS, the last change always coming through', () => {
+    live();
+    const { container } = landing();
+    const on = () => container.querySelector('.landing-slide.is-on')!.getAttribute('data-slide');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const flick = (y: number) => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+      act(() => void window.dispatchEvent(new Event('scroll')));
+    };
+    vi.spyOn(performance, 'now').mockReturnValue(1_000_000);
+    flick(Y('landing-problem'));
+    expect(on()).toBe('problem'); // the first change at once
+    flick(Y('landing-now'));
+    flick(Y('landing-org'));
+    flick(Y('landing-workflows'));
+    expect(on()).toBe('problem'); // the ones flicked past never show
+    act(() => void vi.advanceTimersByTime(STEP_SETTLE_MS));
+    expect(on()).toBe('workflows');
+    expect(STEP_SETTLE_MS).toBeGreaterThanOrEqual(100);
+    expect(STEP_SETTLE_MS).toBeLessThanOrEqual(250);
+  });
+
+  it('tabbing into a slide that is not up scrolls the track to it', () => {
+    live();
+    const spy = stubScroll();
+    landing('en');
+    const pricing = screen.getByRole('button', { name: 'Book a call' });
+    act(() => pricing.focus());
+    expect(spy).toHaveBeenCalledWith({ top: Y('landing-pricing'), left: 0, behavior: 'instant' });
   });
 
   it('the progress nav points at the stops and marks the slide that is up', () => {
     live();
     landing();
     const nav = screen.getByRole('navigation', { name: 'Sections' });
-    const links = within(nav).getAllByRole('link');
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>(':scope > ol > li > a')];
     expect(links.map((a) => a.getAttribute('href'))).toEqual(SECTIONS.map((s) => `#landing-${s.id}`));
-    for (const a of links) expect(document.querySelector(a.getAttribute('href')!)!.classList.contains('landing-stop')).toBe(true);
+    for (const a of within(nav).getAllByRole('link')) expect(STOPS.map((st) => `#${st.anchor}`)).toContain(a.getAttribute('href'));
     expect(links[0].getAttribute('aria-current')).toBe('step');
-    scrollTo(SCREEN);
+    scrollTo(Y('landing-problem'));
     expect(links[1].getAttribute('aria-current')).toBe('step');
     expect(links[1].className).toBe('is-on');
     expect(links[0].getAttribute('aria-current')).toBeNull();
     // section names only — no numbers (user, 2026-11-09)
-    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'Work', 'Team', 'Control', 'Get started']);
+    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'The problem', 'Now', 'AI team', 'Workflows', 'Pricing', 'Contact']);
+    // under 워크플로우: a small dot per workflow, pointing at its stop; the one up is marked
+    const dots = within(nav).getAllByRole('link', { name: /^(Finance|Sourcing|Social media)$/ });
+    expect(dots.map((a) => a.getAttribute('href'))).toEqual(['#landing-workflows', '#landing-workflows-sourcing', '#landing-workflows-sns']);
+    scrollTo(Y('landing-workflows-sourcing'));
+    expect(links[4].getAttribute('aria-current')).toBe('step');
+    expect(dots.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'step', null]);
     expect(nav.textContent).not.toMatch(/\d/);
     expect(nav.querySelector('.landing-progress-index')).toBeNull();
   });
@@ -255,8 +361,15 @@ describe('stepping the slides', () => {
   it('every heading is plain HTML, the section number above it is gone', () => {
     live();
     landing();
-    expect(screen.getByRole('heading', { level: 1, name: 'Say what you need. The team gets to work.' })).toBeTruthy();
-    for (const name of ['Ask in one place. The work happens at every desk.', `${AGENT_COUNT} agents in ${TEAMS.length} teams`, 'You make the decisions', 'Try it, then decide']) {
+    expect(screen.getByRole('heading', { level: 1, name: 'Make your company an AI agent company' })).toBeTruthy();
+    for (const name of [
+      'You pay for AI. Is the work still the same?',
+      'The companies that start now pull ahead',
+      'An AI team shaped to your company, working beside your people',
+      'Ask in one line; it stops where you approve',
+      'Builds from ₩6,000,000. The call is free.',
+      'Try it, then decide',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
     }
     expect(document.querySelector('.landing-index')).toBeNull();
@@ -265,17 +378,16 @@ describe('stepping the slides', () => {
   });
 });
 
-/** A page of five stops, a fake clock and frames that run when the clock passes 16 ms. */
+/** A page 5000px long, a fake clock and frames that run when the clock passes 16 ms. */
 function fakePage(start = 0) {
   let t = 0;
   let y = start;
-  let locked = false;
   const frames: { at: number; cb: () => void; id: number }[] = [];
   let nextId = 1;
-  const log: string[] = [];
-  const env: StepperEnv = {
+  const env: SmoothEnv = {
     now: () => t,
     scrollY: () => y,
+    maxY: () => 5000,
     scrollTo: (to) => void (y = to),
     frame: (cb) => {
       const id = nextId++;
@@ -286,9 +398,6 @@ function fakePage(start = 0) {
       const i = frames.findIndex((f) => f.id === id);
       if (i >= 0) frames.splice(i, 1);
     },
-    stops: () => [0, 900, 1800, 2700, 3600],
-    locked: () => locked,
-    onLog: (l) => log.push(l),
   };
   const advance = (ms: number) => {
     const end = t + ms;
@@ -297,174 +406,127 @@ function fakePage(start = 0) {
       for (const f of frames.splice(0).filter((f) => (f.at <= t ? true : (frames.push(f), false)))) f.cb();
     }
   };
-  return { env, advance, y: () => y, lock: (v: boolean) => (locked = v), log, at: () => t };
+  return { env, advance, y: () => y, jump: (to: number) => void (y = to) };
 }
 
-describe('one gesture, one section (dwell)', () => {
-  it('a hard flick — a burst of wheel events with its inertia tail — moves exactly one section', () => {
+describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서 자연스러워야")', () => {
+  it('a wheel turn always moves the page by its own amount — nothing is held or swallowed — gliding, not jumping', () => {
     const page = fakePage();
-    const s = new Stepper(page.env);
-    // 60 events 16 ms apart: rising for 5, then the long decaying tail of a trackpad
-    for (let i = 0; i < 60; i++) {
-      s.wheel(i < 5 ? 30 * (i + 1) : 150 * 0.9 ** (i - 5));
-      page.advance(16);
-    }
-    page.advance(GLIDE_MS + DWELL_MS);
-    expect(page.y()).toBe(900);
-    expect(page.log.filter((l) => l.includes('->'))).toEqual([expect.stringMatching(/wheel -> section 2$/)]);
-  });
-
-  it('holds at the section: a new gesture inside the glide or the dwell is ignored, after it it steps', () => {
-    const page = fakePage();
-    const s = new Stepper(page.env);
-    s.wheel(120);
-    expect(s.busy()).toBe(true);
-    page.advance(GLIDE_MS + 50);
-    expect(page.y()).toBe(900);
-    // the dwell: a fresh flick after a quiet gap still does nothing
-    page.advance(GESTURE_GAP_MS + 20);
-    s.wheel(120);
-    page.advance(GLIDE_MS);
-    expect(page.y()).toBe(900);
-    expect(s.busyUntil).toBeGreaterThan(0);
-    // once the hold is over, the next flick moves on
-    page.advance(DWELL_MS);
-    expect(s.busy()).toBe(false);
-    s.wheel(-120);
-    page.advance(GLIDE_MS + DWELL_MS);
-    expect(page.y()).toBe(0);
-  });
-
-  it('a second flick on top of the first one’s inertia (the deltas rise again) is a new gesture', () => {
-    const g = new WheelGesture();
-    let now = 0;
-    const feed = (d: number, busy = false) => g.feed(d, (now += 16), busy);
-    expect(feed(10)).toBe(0);
-    expect(feed(30)).toBe(1);
-    for (let i = 0; i < 20; i++) expect(feed(60 * 0.85 ** i)).toBe(0); // the tail, decaying
-    expect(feed(70)).toBe(1); // rises sharply: a new flick
-    expect(feed(-200, true)).toBe(0); // the page is busy: spent, whatever it is
-  });
-
-  it('a resting finger’s jitter never steps; a mouse notch does', () => {
-    const g = new WheelGesture();
-    expect(g.feed(3, 0, false)).toBe(0);
-    expect(g.feed(-2, 20, false)).toBe(0);
-    expect(g.feed(4, 40, false)).toBe(0);
-    expect(g.feed(100, 1000, false)).toBe(1);
-  });
-
-  it('the keyboard steps through the same controller and retargets at once (two presses, two sections)', () => {
-    const page = fakePage();
-    const s = new Stepper(page.env);
-    const key = (k: string, shiftKey = false) => {
-      const to = keyStep({ key: k, shiftKey, altKey: false, ctrlKey: false, metaKey: false }, s.current(), 4);
-      if (to !== null) s.go(to, 'key');
-    };
-    key('PageDown');
-    page.advance(100);
-    key('ArrowDown');
+    const s = new SmoothScroll(page.env);
+    s.wheel(400);
+    page.advance(16);
+    expect(page.y()).toBeGreaterThan(0);
+    expect(page.y()).toBeLessThan(400); // a glide, not a jump
+    page.advance(120);
+    expect(page.y()).toBeGreaterThan(200); // half the way in ~0.11 s, like the reference
     page.advance(1200);
-    expect(page.y()).toBe(1800);
-    key(' ');
-    page.advance(1200);
-    expect(page.y()).toBe(2700);
-    key(' ', true);
-    page.advance(1200);
-    expect(page.y()).toBe(1800);
-    key('End');
-    page.advance(1200);
-    expect(page.y()).toBe(3600);
-    key('Home');
-    page.advance(1200);
-    expect(page.y()).toBe(0);
-    expect(keyStep({ key: 'a', shiftKey: false, altKey: false, ctrlKey: false, metaKey: false }, 0, 4)).toBeNull();
-    expect(keyStep({ key: 'ArrowDown', shiftKey: false, altKey: false, ctrlKey: true, metaKey: false }, 0, 4)).toBeNull();
-  });
-
-  it('a scroll that rests between two stops (scrollbar, resize, history) settles on the nearest', () => {
-    const page = fakePage(1300);
-    const s = new Stepper(page.env);
-    s.settle();
-    page.advance(1200);
-    expect(page.y()).toBe(900);
-  });
-
-  it('while a modal holds the page, the wheel is the modal’s — the controller lets it be', () => {
-    const page = fakePage();
-    const s = new Stepper(page.env);
-    page.lock(true);
-    expect(s.wheel(200)).toBe(false);
+    expect(page.y()).toBe(400);
+    // every turn counts, also while the page is still moving — no hold, no "one gesture = one section"
+    s.wheel(400);
+    page.advance(50);
+    s.wheel(400);
     page.advance(1500);
-    expect(page.y()).toBe(0);
+    expect(page.y()).toBe(1200);
+    for (let i = 0; i < 12; i++) {
+      s.wheel(400);
+      page.advance(500);
+    }
+    page.advance(1500);
+    expect(page.y()).toBe(5000); // within the page
+    s.wheel(-300);
+    page.advance(1500);
+    expect(page.y()).toBe(4700);
   });
 
-  it('on the page: a wheel burst on the live landing glides one section and holds; a burst in the hold is ignored', () => {
+  it('the ease is an exponential follow: half the gap in ln2 / rate, smooth, there in the end', () => {
+    const half = (Math.LN2 / FOLLOW_RATE) * 1000;
+    expect(half).toBeGreaterThan(90);
+    expect(half).toBeLessThan(140);
+    expect(followScroll(0, 100, half)).toBeCloseTo(50, 0);
+    expect(followScroll(99.8, 100, 16)).toBe(100);
+    expect(wheelPixels({ deltaY: 3, deltaMode: 1 }, 900)).toBe(48);
+    expect(wheelPixels({ deltaY: 1, deltaMode: 2 }, 900)).toBe(900);
+  });
+
+  it('keys, the scrollbar and touch are the browser’s: after one, the next turn starts from where the page is', () => {
+    const page = fakePage();
+    const s = new SmoothScroll(page.env);
+    page.jump(2000); // the scrollbar, a key, a swipe
+    s.sync();
+    s.wheel(100);
+    page.advance(1500);
+    expect(page.y()).toBe(2100);
+    s.to(300); // a section name, a tab
+    page.advance(1500);
+    expect(page.y()).toBe(300);
+  });
+
+  it('on the page: every wheel turn moves the live landing on — through the sections, never held at one', () => {
     liveOnClock();
-    const scrolled = stubScroll();
+    stubScroll();
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: SCREEN * 40, configurable: true });
     const { container } = landing();
     act(() => void vi.advanceTimersByTime(50));
     const on = () => container.querySelector('.landing-slide.is-on')!.getAttribute('data-slide');
-    const burst = () => {
-      for (let i = 0; i < 20; i++) {
-        const e = new WheelEvent('wheel', { deltaY: 90, cancelable: true });
-        window.dispatchEvent(e);
-        expect(e.defaultPrevented).toBe(true); // the page never scrolls natively under the controller
-        act(() => void vi.advanceTimersByTime(16));
-      }
-    };
-    burst();
-    act(() => void vi.advanceTimersByTime(GLIDE_MS + 100));
-    expect(window.scrollY).toBe(SCREEN);
-    expect(on()).toBe('what');
-    burst(); // inside the dwell
-    act(() => void vi.advanceTimersByTime(GLIDE_MS + 100));
-    expect(window.scrollY).toBe(SCREEN);
-    act(() => void vi.advanceTimersByTime(DWELL_MS));
-    act(() => void vi.advanceTimersByTime(GESTURE_GAP_MS + 10));
-    burst();
-    act(() => void vi.advanceTimersByTime(GLIDE_MS + 100));
-    expect(window.scrollY).toBe(SCREEN * 2);
-    expect(on()).toBe('team');
-    // the keyboard goes through it too
-    fireEvent.keyDown(window, { key: 'PageUp' });
-    act(() => void vi.advanceTimersByTime(GLIDE_MS + 100));
-    expect(window.scrollY).toBe(SCREEN);
-    // and a modal holds it still
+    const ys: number[] = [];
+    for (let i = 0; i < 8; i++) {
+      const e = new WheelEvent('wheel', { deltaY: 450, cancelable: true });
+      window.dispatchEvent(e);
+      expect(e.defaultPrevented).toBe(true); // smoothed by us, never dropped
+      act(() => void vi.advanceTimersByTime(700));
+      ys.push(window.scrollY);
+    }
+    // ~450 more every turn (the glide nearly there after 0.7 s), right through the section boundaries
+    for (let i = 1; i < ys.length; i++) expect(ys[i] - ys[i - 1]).toBeGreaterThan(400);
+    act(() => void vi.advanceTimersByTime(2000));
+    expect(window.scrollY).toBe(450 * 8);
+    expect(on()).toBe(STOPS[stepFor(STEP_STARTS.map((y) => y * SCREEN - 450 * 8))].section);
+    expect(on()).toBe('now');
+    // a pinch-zoom or a modal keeps its wheel
+    const zoom = new WheelEvent('wheel', { deltaY: 100, ctrlKey: true, cancelable: true });
+    window.dispatchEvent(zoom);
+    expect(zoom.defaultPrevented).toBe(false);
     const release = lockScroll();
     const held = new WheelEvent('wheel', { deltaY: 200, cancelable: true });
     window.dispatchEvent(held);
-    act(() => void vi.advanceTimersByTime(2000));
-    expect(window.scrollY).toBe(SCREEN);
+    expect(held.defaultPrevented).toBe(false);
     release();
-    expect(scrolled).toHaveBeenCalled();
   });
 
-  it('the progress links and Tab go through the controller too (native scroll position stays the truth)', () => {
+  it('the section names and the workflow tabs glide to their place (the hash stays for back)', () => {
     liveOnClock();
     stubScroll();
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: SCREEN * 40, configurable: true });
     landing();
     act(() => void vi.advanceTimersByTime(50));
-    const link = screen.getByRole('link', { name: /Team/ });
-    fireEvent.click(link);
-    act(() => void vi.advanceTimersByTime(1100));
-    expect(window.scrollY).toBe(SCREEN * 2);
-    expect(window.location.hash).toBe('#landing-team');
-    // Tab into a slide that is not up brings it up
-    const login = document.querySelector<HTMLElement>('[data-slide="start"] .landing-final-cta')!;
-    act(() => login.focus());
-    act(() => void vi.advanceTimersByTime(1100));
-    expect(window.scrollY).toBe(SCREEN * 4);
+    const nav = screen.getByRole('navigation', { name: 'Sections' });
+    fireEvent.click(within(nav).getByRole('link', { name: 'Pricing' }));
+    expect(window.location.hash).toBe('#landing-pricing');
+    act(() => void vi.advanceTimersByTime(2000));
+    expect(window.scrollY).toBe(Y('landing-pricing'));
+    fireEvent.click(screen.getByTestId('landing-workflow-tab-sns'));
+    act(() => void vi.advanceTimersByTime(2000));
+    expect(window.scrollY).toBe(Y('landing-workflows-sns'));
   });
 
-  it('the stacked page keeps plain native scroll — no controller, the wheel untouched', () => {
+  it('the stacked page keeps plain native scroll — the wheel untouched', () => {
     stubMotion(true);
-    stubWebGL();
     landing();
-    const e = new WheelEvent('wheel', { deltaY: 200, cancelable: true });
+    const e = new WheelEvent('wheel', { deltaY: 400, cancelable: true });
     window.dispatchEvent(e);
     expect(e.defaultPrevented).toBe(false);
-    expect(css).toMatch(/html:has\(\.landing\[data-mode="static"\]\) \{\s*scroll-behavior: smooth;/);
+  });
+
+  it('the swap (2026-11-30): on time, not by scroll — the message rises in from below a line at a time, the one left goes up and out; the picture fades over', () => {
+    expect(css).not.toMatch(/animation-timeline: view\(\)/);
+    // waiting below (ahead) · gone above (passed) · in place (up)
+    expect(rule('.landing-pin .landing-copy > *')).toMatch(/opacity: 0;[\s\S]*translate: 0 56px;[\s\S]*cubic-bezier\(0\.55, 0\.085, 0\.68, 0\.53\)/);
+    expect(rule('.landing-pin .landing-slide.is-passed .landing-copy > *')).toMatch(/translate: 0 -40px;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > *')).toMatch(/opacity: 1;[\s\S]*translate: 0 0;[\s\S]*transition-duration: 0\.5s, 0\.6s;[\s\S]*cubic-bezier\(0\.215, 0\.61, 0\.355, 1\);[\s\S]*transition-delay: 0\.18s;/);
+    // a line at a time
+    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > :nth-child(2)')).toMatch(/transition-delay: 0\.25s;/);
+    expect(rule('.landing-pin .landing-scene')).toMatch(/opacity: 0;[\s\S]*transition: opacity 0\.26s ease-in;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-scene')).toMatch(/opacity: 1;[\s\S]*transition: opacity 0\.4s ease-out 0\.15s;/);
   });
 });
 
@@ -480,29 +542,31 @@ describe('the scene: the content centred, the penguin around it', () => {
       // one centred block per scene — the penguin's spot is read from it
       expect(scene.querySelectorAll('[data-content]'), s.id).toHaveLength(1);
     }
-    expect(within(screen.getByTestId('landing-scene-hero')).getByTestId('landing-prompt')).toBeTruthy();
-    expect(within(screen.getByTestId('landing-scene-what')).getAllByRole('heading', { level: 3 })).toHaveLength(3);
-    expect(within(screen.getByTestId('landing-scene-team')).getByTestId('landing-org')).toBeTruthy();
-    expect(within(screen.getByTestId('landing-scene-control')).getByTestId('landing-approval')).toBeTruthy();
-    expect(within(screen.getByTestId('landing-scene-start')).getAllByRole('link', { name: 'Try the demo' })).toHaveLength(1);
+    expect(within(screen.getByTestId('landing-scene-hero')).getByTestId('landing-hero-penguin')).toBeTruthy();
+    expect(within(screen.getByTestId('landing-scene-problem')).getByTestId('landing-ask')).toBeTruthy();
+    expect(within(screen.getByTestId('landing-scene-now')).getByTestId('landing-gap')).toBeTruthy();
+    expect(within(screen.getByTestId('landing-scene-org')).getByTestId('landing-org')).toBeTruthy();
+    expect(within(screen.getByTestId('landing-scene-workflows')).getAllByTestId('landing-workflow')).toHaveLength(1);
+    expect(within(screen.getByTestId('landing-scene-pricing')).getAllByRole('heading', { level: 3 })).toHaveLength(3);
+    expect(within(screen.getByTestId('landing-scene-contact')).getAllByRole('link', { name: 'Try the demo' })).toHaveLength(1);
     expect(container.querySelector('.landing-present')).toBeNull();
   });
 
   it('the content block sits in the middle of its scene (CSS), and nothing slides under the penguin', () => {
-    expect(rule('.landing-pin .landing-scene')).toMatch(/display: grid;[\s\S]*place-items: center;[\s\S]*height: 100%;/);
+    expect(rule('.landing-flow .landing-scene')).toMatch(/display: grid;[\s\S]*place-items: center;[\s\S]*min-height: calc\(100svh - var\(--landing-gnb\)\);/);
     // the slide only fades: a slide that moved would move the spot the penguin walks to
-    expect(rule('.landing-pin .landing-slide')).not.toMatch(/transform|translate/);
-    expect(rule('.landing-pin .landing-slide.is-on')).not.toMatch(/transform|translate/);
+    expect(rule('.landing-flow .landing-slide')).not.toMatch(/transform|translate/);
     // the canvas covers the scene column (a little past it), the same grid as the slides
     expect(rule('.landing-stage')).toMatch(/grid-template-columns: var\(--landing-cols\);/);
     expect(rule('.landing-mascot')).toMatch(/grid-column: 2;[\s\S]*height: 100%;/);
     expect(rule('.landing-scene')).toMatch(/grid-column: 2;/);
     // layers: the content, the 3D canvas over it, never catching clicks — and no 2D poster at all
     expect(css).not.toMatch(/\.landing-poster/);
-    expect(rule('.landing-pin .landing-slide')).toMatch(/z-index: 2;/);
+    expect(rule('.landing-flow .landing-slide')).toMatch(/z-index: 2;/);
     expect(rule('.landing-canvas')).toMatch(/z-index: 3;[\s\S]*pointer-events: none;/);
-    // the prompt box never grows as it types (the spot would creep)
-    expect(rule('.landing-prompt-text')).toMatch(/height: calc\(2 \* 1\.5em\);[\s\S]*overflow: hidden;/);
+    // the request line keeps two lines' room in every workflow, so the card (and the button the stamp
+    // lands on) stays the same size from stop to stop
+    expect(rule('.landing-workflow-typed')).toMatch(/height: calc\(2 \* 1\.45em\);[\s\S]*overflow: hidden;/);
   });
 
   it('a centred block is centred within a pixel; an off-centre one is not', () => {
@@ -517,24 +581,36 @@ describe('the scene: the content centred, the penguin around it', () => {
   it('the marks the canvas reads: the content, what hides the body, the wings’ targets', () => {
     live();
     landing();
-    for (const s of SECTIONS) expect(screen.getByTestId(`landing-scene-${s.id}`).querySelector('[data-front]'), s.id).toBeTruthy();
-    // the penguin stands behind the prompt box and the last card: nothing of it shows under them either
-    expect(screen.getByTestId('landing-scene-hero').querySelector('[data-front="ground"]')).toBeTruthy();
-    expect(screen.getByTestId('landing-scene-start').querySelector('[data-front="ground"]')).toBeTruthy();
-    // the relay: a wing hands the request to card 1 (which wing comes from the geometry — arms.ts)
-    const what = screen.getByTestId('landing-scene-what');
-    expect(what.querySelector('li')!.querySelector('[data-hand]')).toBeTruthy();
-    const team = screen.getByTestId('landing-scene-team');
-    expect(team.querySelector('[data-rod]')).toBeTruthy();
-    expect(team.querySelectorAll('[data-front]')).toHaveLength(2); // the paper shown so far + the roll
-    const control = screen.getByTestId('landing-scene-control');
-    expect(control.querySelector('[data-stamp-target]')!.textContent).toContain('Approve');
-    expect(control.querySelector('[data-hand]')).toBeNull();
+    // (the first section has nothing in front of the penguin since 2026-11-24 — it stands on its own)
+    for (const s of SECTIONS.filter((x) => x.id !== 'hero')) expect(screen.getByTestId(`landing-scene-${s.id}`).querySelector('[data-front]'), s.id).toBeTruthy();
+    expect(screen.getByTestId('landing-scene-hero').querySelector('[data-front]')).toBeNull();
+    // the penguin stands behind the workflow card and the last card: nothing of it shows under them either
+    for (const id of ['workflows', 'contact']) expect(screen.getByTestId(`landing-scene-${id}`).querySelector('[data-front="ground"]'), id).toBeTruthy();
+    // the price: a wing goes out to card 1, the build price (which wing comes from the geometry — arms.ts)
+    const pricing = screen.getByTestId('landing-scene-pricing');
+    expect(pricing.querySelector('li')!.querySelector('[data-hand]')).toBeTruthy();
+    expect(pricing.querySelectorAll('[data-hand]')).toHaveLength(1);
+    // the gap: a wing goes out to the bracket between the two lines; 문제: to the undone steps
+    const now = screen.getByTestId('landing-scene-now');
+    expect(now.querySelectorAll('[data-hand]')).toHaveLength(1);
+    expect(now.querySelector('[data-hand]')!.classList.contains('is-gap')).toBe(true);
+    const problem = screen.getByTestId('landing-scene-problem');
+    expect(problem.querySelectorAll('[data-hand]')).toHaveLength(1);
+    expect(problem.querySelector('[data-hand]')!.classList.contains('is-ask')).toBe(true);
+    const org = screen.getByTestId('landing-scene-org');
+    expect(org.querySelector('[data-rod]')).toBeTruthy();
+    expect(org.querySelectorAll('[data-front]')).toHaveLength(2); // the paper shown so far + the roll
+    const workflows = screen.getByTestId('landing-scene-workflows');
+    expect(workflows.querySelector('.landing-approve')!.textContent).toContain('Approve');
+    expect(workflows.querySelector('[data-hand]')).toBeNull();
+    // each section's staging (sections.ts — one act per section, the two cards share the wave)
+    // the workflows type (2026-11-14 ②): the prompt box is the card's top row; the stamp is the card's own animation
+    expect(Object.fromEntries(SECTIONS.map((x) => [x.id, x.act]))).toEqual({ hero: 'wave', problem: 'point', now: 'point', org: 'unroll', workflows: 'type', pricing: 'point', contact: 'wave' });
   });
 
   it('phone: the scene first with the content centred in what is left, the message under it; the canvas covers the stage', () => {
     const phone = css.slice(css.indexOf('@media (max-width: 860px)'));
-    expect(phone).toMatch(/\.landing-pin \.landing-scene \{[^}]*order: -1;[^}]*flex: 1 1 auto;/);
+    expect(phone).toMatch(/\.landing-flow \.landing-scene \{[^}]*order: -1;[^}]*flex: 1 1 auto;/);
     expect(phone).toMatch(/\.landing-mascot \{[^}]*position: absolute;[^}]*inset: 0;/);
   });
 });
@@ -552,8 +628,8 @@ describe('where the penguin stands (staging)', () => {
     expect(penguinHeight({ width: 390, height: 560 }, true)).toBeLessThan(h);
   });
 
-  it('hero: centred over the prompt box, shoulders just above its top edge, the feet hidden behind it', () => {
-    const s = spotFor('hero', box, h, false);
+  it('type (워크플로우 — the prompt box on top of the card): centred over it, shoulders just above its top edge, the feet hidden behind it', () => {
+    const s = spotFor('type', box, h, false);
     expect(s.x).toBe(box.left + box.width / 2);
     const shoulder = s.y - (1 - BODY.shoulder) * h;
     expect(shoulder).toBeLessThan(box.top);
@@ -563,55 +639,59 @@ describe('where the penguin stands (staging)', () => {
     expect(s.lean).toBe(0);
   });
 
-  it('what: beside the step cards on their right, turned to them; on a phone over their upper right', () => {
-    const s = spotFor('what', box, h, false);
+  it('point (문제 · 지금 · 가격, v3): beside the content on its right, turned to it, the near (pointing) shoulder outside the edge; on a phone over the upper right', () => {
+    const s = spotFor('point', box, h, false);
     expect(s.x).toBeGreaterThan(right);
     expect(s.turn).toBeLessThan(0);
-    const p = spotFor('what', box, 170, true);
+    // the near wing is the one that points (v3 — no wing crosses the body): its shoulder stands outside
+    expect(s.x - BODY.shoulderX * Math.cos(s.turn) * h).toBeGreaterThan(right);
+    const p = spotFor('point', box, 170, true);
     expect(p.x).toBeLessThan(right);
     expect(p.x + BODY.halfWidth * 170).toBeLessThanOrEqual(right + 2);
     expect(headOf(p).y).toBeLessThan(box.top);
   });
 
-  it('team: behind the paper’s upper-left corner, leaning out to the left; the eyes above the rod', () => {
-    const s = spotFor('team', box, h, false);
-    expect(s.x).toBeGreaterThan(box.left); // the body is behind the paper
-    expect(s.lean).toBeGreaterThan(0.2); // leaning out to the reader's left
-    expect(headOf(s).x).toBeLessThan(s.x);
-    const eyes = s.y - Math.cos(s.lean) * (1 - BODY.eyes) * h;
-    expect(eyes).toBeLessThan(box.top); // the face peeks over the top edge
+  it('unroll (AI 팀, v3): behind the middle of the paper’s top edge, upright, both wings out on the rod; the face above it', () => {
+    const s = spotFor('unroll', box, h, false);
+    expect(s.x).toBe(box.left + box.width / 2); // behind the paper, in the middle
+    expect(s.lean).toBe(0);
+    const eyes = s.y - (1 - BODY.eyes) * h;
+    expect(eyes).toBeLessThan(box.top); // the face above the rod
+    expect(s.y - (1 - BODY.shoulder) * h).toBeLessThan(box.top); // the shoulders too — the wings come out over the edge
     expect(s.y).toBeLessThan(bottom); // the feet are hidden behind the paper
+    expect(actingWings('unroll', s.x, s.x).wings).toEqual(['L', 'R']);
   });
 
-  it('control: just outside the card’s lower-left corner, turned to it', () => {
-    const s = spotFor('control', box, h, false);
+  it('stamp (워크플로우): just outside the card’s lower-left corner, turned to it', () => {
+    const s = spotFor('stamp', box, h, false);
     expect(s.x).toBeLessThan(box.left);
     expect(s.y).toBeGreaterThan(bottom);
     expect(s.turn).toBeGreaterThan(0.2);
-    const p = spotFor('control', box, 170, true);
+    const p = spotFor('stamp', box, 170, true);
     expect(p.h).toBeLessThan(170); // a smaller penguin on a phone
     expect(p.x).toBeLessThan(box.left);
   });
 
-  it('start: behind the last card’s upper right, head and shoulders above it', () => {
-    const s = spotFor('start', box, h, false);
+  it('wave (시작 · 문의): behind the card’s upper right, head and shoulders above it', () => {
+    const s = spotFor('wave', box, h, false);
     expect(s.x).toBeGreaterThan(box.left + box.width / 2);
     expect(s.x).toBeLessThan(right);
     expect(headOf(s).y).toBeLessThan(box.top);
     expect(s.y).toBeLessThan(bottom);
   });
 
-  it('every section has its own spot', () => {
-    const spots = SECTIONS.map((sec) => spotFor(sec.id, box, h, false));
+  it('every act has its own spot (the scroll holds its rod where the prompt box is typed — the same spot behind a top edge)', () => {
+    const spots = ACTS.filter((a) => a !== 'unroll').map((a) => spotFor(a, box, h, false));
     const keys = new Set(spots.map((s) => `${Math.round(s.x)}:${Math.round(s.y)}`));
-    expect(keys.size).toBe(SECTIONS.length);
+    expect(keys.size).toBe(ACTS.length - 1);
+    expect(spotFor('unroll', box, h, false)).toEqual(spotFor('type', box, h, false));
   });
 
   it('walks between spots in ~0.7 s, eased at both ends, with a small hop — no jump', () => {
     expect(MOVE_MS).toBeGreaterThanOrEqual(600);
     expect(MOVE_MS).toBeLessThanOrEqual(800);
-    const a = spotFor('hero', box, h, false);
-    const b = spotFor('control', box, h, false);
+    const a = spotFor('type', box, h, false);
+    const b = spotFor('stamp', box, h, false);
     expect(moveAt(a, b, 0).x).toBeCloseTo(a.x);
     expect(moveAt(a, b, MOVE_MS)).toEqual(b);
     // eased: slow at the start and the end, fastest in the middle
@@ -630,9 +710,16 @@ describe('where the penguin stands (staging)', () => {
   });
 });
 
+/** A fake clock for the act timers (clock.ts runs on performance.now and animation frames). */
+const actClock = () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date', 'performance', 'requestAnimationFrame', 'cancelAnimationFrame'] });
+  resetClock();
+  return (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+};
+
 describe('the acting', () => {
-  it('every act breathes on the idle clip — the office typing clip (the body bob behind the trembling) is not used', () => {
-    expect(ACT_CLIP).toEqual({ hero: 'idle', what: 'idle', team: 'idle', control: 'idle', start: 'idle' });
+  it('every act breathes on the standing clip — the office clips sit on a chair, and the office typing clip (the trembling) is not used', () => {
+    expect(ACT_CLIP).toEqual({ wave: 'stand', type: 'stand', unroll: 'stand', stamp: 'stand', point: 'stand' });
     expect(ACT_DELAY_MS).toBeGreaterThan(MOVE_MS); // the act starts once the penguin has arrived
   });
 
@@ -658,26 +745,10 @@ describe('the acting', () => {
     for (let t = 0; t < 2; t += 1 / 60) expect(Math.abs(strokeAt(t + 1 / 60, 'L') - strokeAt(t, 'L'))).toBeLessThan(0.4);
     // small strokes
     expect(STROKE_DEPTH + STROKE_LIFT).toBeLessThan(0.06);
-    // the box tells the canvas only whether it is typing — no per-character tap
-    vi.useFakeTimers();
-    render(
-      <I18nProvider locale="en">
-        <div className="landing-pin is-acting">
-          <PromptAct on acting still={false} />
-        </div>
-      </I18nProvider>,
-    );
-    act(() => void vi.advanceTimersByTime(TYPE_MS * 3));
-    expect(cues.typing).toBe(true);
-    expect(document.querySelector('.landing-act.is-prompt')!.getAttribute('data-tap')).toBeNull();
-    for (let i = 0; i < 40; i++) act(() => void vi.advanceTimersByTime(TYPE_MS));
-    act(() => void vi.advanceTimersByTime(HOLD_TYPED_MS));
-    expect(screen.getByTestId('landing-answer').classList.contains('is-on')).toBe(true);
-    expect(cues.typing).toBe(false); // it holds still while the answer shows
   });
 
-  it('the content never shakes: no animation or transform on the prompt box or the approval card', () => {
-    for (const sel of ['.landing-act.is-prompt', '.landing-prompt-box', '.landing-approval', '.landing-preview', '.landing-act.is-stamp']) {
+  it('the content never shakes: no animation or transform on the gap chart or the approval card', () => {
+    for (const sel of ['.landing-act.is-gap', '.landing-gap-plot', '.landing-approval', '.landing-preview', '.landing-act.is-flow', '.landing-workflow-ask', '.landing-workflow-pieces', '.landing-task-chip']) {
       for (const m of css.matchAll(new RegExp(`(^|\\n)([^\\n{}]*${sel.replace(/[.[\]]/g, '\\$&')}[^\\n{},]*)\\{([^}]*)\\}`, 'g'))) {
         if (/\.landing-approve\b|\.landing-stamp-mark|\.landing-decline|\.btn/.test(m[2])) continue; // the button and its ink, not the card
         expect(m[3], m[2]).not.toMatch(/animation|transform|translate|rotate/);
@@ -708,84 +779,199 @@ describe('the acting', () => {
     expect(stampState(STAMP_APPROVED_MS)).toBe('approved');
   });
 
-  it('the stamp sequence on the card: waiting → pressed at the hit (mark) → approved; the card stays still', () => {
-    vi.useFakeTimers();
+  it('the workflow card (2026-11-14 ②): the request types in (the penguin patters), Chief hands each agent its piece one after another, the team approval lights, the stamp lands — again at every stop', () => {
+    // the timeline itself
+    const chars = 30;
+    expect(charMs(chars)).toBe(TYPE_MS);
+    // a longer request types faster to stay within TYPE_MAX_MS — but never under TYPE_MIN_MS a character (readable)
+    expect(charMs(36) * 36).toBeLessThanOrEqual(TYPE_MAX_MS);
+    expect(charMs(200)).toBe(TYPE_MIN_MS);
+    expect(TYPE_MIN_MS).toBeGreaterThanOrEqual(35);
+    expect(flowAt(-1, chars, 3)).toMatchObject({ typed: 0, typing: false, pieces: ['waiting', 'waiting', 'waiting'], team: false, stamp: 'waiting' });
+    expect(flowAt(TYPE_MS * 10, chars, 3)).toMatchObject({ typed: 10, typing: true, pieces: ['waiting', 'waiting', 'waiting'] });
+    const typed = chars * TYPE_MS;
+    const first = typed + HOLD_TYPED_MS + ASSIGN_FIRST_MS;
+    expect(flowAt(first - 1, chars, 3)).toMatchObject({ typed: chars, typing: false, pieces: ['waiting', 'waiting', 'waiting'] });
+    expect(flowAt(first, chars, 3).pieces).toEqual(['on', 'waiting', 'waiting']);
+    expect(flowAt(first + ASSIGN_STEP_MS, chars, 3).pieces).toEqual(['done', 'on', 'waiting']);
+    const all = first + 3 * ASSIGN_STEP_MS;
+    expect(flowAt(all, chars, 3)).toMatchObject({ pieces: ['done', 'done', 'done'], team: false });
+    expect(flowAt(all + TEAM_MS, chars, 3)).toMatchObject({ team: true, stamp: 'waiting' });
+    expect(flowAt(all + TEAM_MS + STAMP_MS, chars, 3).stamp).toBe('pressed');
+    expect(flowAt(all + TEAM_MS + STAMP_MS + APPROVED_AFTER_MS, chars, 3)).toMatchObject({ stamp: 'approved', done: true });
+    expect(flowLength(chars, 3)).toBe(all + TEAM_MS + STAMP_MS + APPROVED_AFTER_MS);
+    expect(flowStill(chars, 3)).toMatchObject({ typed: chars, pieces: ['done', 'done', 'done'], stamp: 'waiting' });
+
+    // on the card (2026-11-26): on time from when its example comes up — not by the scroll
+    const go = actClock();
+    const ask = 'Sort out this month’s profit and loss, and see to the supplier payments';
+    const askChars = Array.from(ask).length;
     render(
       <I18nProvider locale="en">
-        <StampAct on acting />
+        <WorkflowAct on acting stacked={false} />
       </I18nProvider>,
     );
-    const card = screen.getByTestId('landing-approval');
-    const approve = card.querySelector<HTMLElement>('[data-stamp-target]')!;
-    expect(card.getAttribute('data-state')).toBe('waiting');
-    expect(within(card).getByText('Waiting for approval')).toBeTruthy();
-    expect(cues.stampAt).toBeGreaterThan(-Infinity);
-    act(() => void vi.advanceTimersByTime(ACT_DELAY_MS + STAMP_IMPACT_MS - 10));
-    expect(card.getAttribute('data-state')).toBe('waiting');
-    act(() => void vi.advanceTimersByTime(20));
-    expect(card.getAttribute('data-state')).toBe('pressed');
-    act(() => void vi.advanceTimersByTime(STAMP_APPROVED_MS - STAMP_IMPACT_MS));
-    expect(card.getAttribute('data-state')).toBe('approved');
-    expect(within(card).getByText('Approved')).toBeTruthy();
-    expect(approve.textContent).toBe('Approve');
-    expect(approve.parentElement!.querySelector('[data-testid="landing-stamp-mark"]')).toBeTruthy();
-    // the buttons come last in the card — the bottom-left corner the penguin reaches from
-    expect(card.lastElementChild!.className).toBe('landing-approval-actions');
+    const card = () => screen.getByTestId('landing-workflow');
+    const shown = () => card().querySelector('.landing-workflow-typed')!.textContent;
+    const pieces = () => [...card().querySelectorAll('.landing-workflow-pieces li')].map((li) => li.getAttribute('data-state'));
+    const per = charMs(askChars);
+    act(() => startAct('workflows', 0));
+    expect(shown()).toBe('');
+    go(ACT_LEAD_MS + per * 10 + 5);
+    expect(shown()!.length).toBe(10);
+    expect(card().querySelector('.landing-caret')).toBeTruthy();
+    expect(cues.typing).toBe(true); // the penguin patters while it types
+    expect(pieces()).toEqual(['waiting', 'waiting', 'waiting']);
+    const handOut = askChars * per + HOLD_TYPED_MS + ASSIGN_FIRST_MS;
+    go(handOut - per * 10 + 10);
+    expect(shown()).toBe(ask);
+    expect(cues.typing).toBe(false);
+    expect(pieces()).toEqual(['on', 'waiting', 'waiting']);
+    go(ASSIGN_STEP_MS);
+    expect(pieces()).toEqual(['done', 'on', 'waiting']);
+    go(2 * ASSIGN_STEP_MS + TEAM_MS);
+    expect(pieces()).toEqual(['done', 'done', 'done']);
+    expect(card().querySelectorAll('.landing-workflow-gate.is-up')).toHaveLength(2);
+    go(STAMP_MS + APPROVED_AFTER_MS + 50);
+    expect(card().getAttribute('data-state')).toBe('approved');
+    expect(within(card()).getByText('Approved')).toBeTruthy();
+    expect(card().querySelector('[data-testid="landing-stamp-mark"]')).toBeTruthy();
+    expect(card().lastElementChild!.className).toBe('landing-approval-actions');
     expect(css).toMatch(/\.landing-approval\.is-pressed \.landing-approve \{[^}]*translate: 0 1px;/);
-    expect(css).toMatch(/\.landing-approval\.is-approved \.landing-approve \{[^}]*border-color: var\(--ok\);[^}]*color: var\(--ok\);/);
     expect(css).toMatch(/\.landing-approval:not\(\.is-waiting\) \.landing-stamp-mark \{[^}]*opacity: 0\.9;/);
+    expect(css).toMatch(/\.landing-workflow-pieces li\.is-on \.landing-task-chip \{[^}]*outline-color: var\(--accent\);/);
+    expect(css).toMatch(/\.landing-task-chip > \.icon \{[^}]*color: var\(--ok\);/);
+    // the next example (the next third of the block): it starts from the beginning, at the same speed
+    act(() => startAct('workflows', 1));
+    expect(card().getAttribute('data-workflow')).toBe('sourcing');
+    expect(shown()).toBe('');
+    go(ACT_LEAD_MS + per * 4 + 5);
+    expect(shown()!.length).toBeGreaterThan(2); // typing again, at its own speed
+    // left before it finished (the page went on to 가격): it stops — the finished picture, no rush
+    act(() => startAct('pricing'));
+    expect(card().getAttribute('data-workflow')).toBe('sns');
+    expect(pieces()).toEqual(['done', 'done', 'done']);
+    expect(cues.typing).toBe(false);
+    // back again: plays from the start
+    act(() => startAct('workflows', 0));
+    expect(shown()).toBe('');
     cleanup();
     resetCues();
+    resetClock();
+    // not acting: the finished picture — typed, handed out, waiting for the owner; no patter
     render(
       <I18nProvider locale="en">
-        <StampAct on acting={false} />
+        <WorkflowAct on acting={false} stacked={false} />
       </I18nProvider>,
     );
-    act(() => void vi.advanceTimersByTime(5000));
-    expect(screen.getByTestId('landing-approval').getAttribute('data-state')).toBe('waiting');
-    expect(cues.stampAt).toBe(-Infinity);
+    expect(shown()).toBe(ask);
+    expect(card().querySelector('.landing-caret')).toBeNull();
+    expect(pieces()).toEqual(['done', 'done', 'done']);
+    expect(card().getAttribute('data-state')).toBe('waiting');
+    expect(cues.typing).toBe(false);
   });
 
-  it('the relay: the wing hands the request to card 1, then the cards light up in turn — accent working, ok done', () => {
+  it('the pointing (가격): on time from the section’s arrival — the wing goes out to price card 1, which lights while it is there, then back; leaving stops it', () => {
     expect(relayAt(0)).toBe(-1);
     expect(relayAt(RELAY.reach)).toBe(0);
-    expect(relayAt(RELAY.reach + RELAY.step)).toBe(1);
-    expect(relayAt(RELAY.reach + 3 * RELAY.step + 1)).toBe(3);
     expect(relayHand(-1)).toBe(0);
     expect(relayHand(RELAY.reach)).toBeCloseTo(1);
     expect(relayHand(RELAY.reach + 2000)).toBe(0);
-    expect(relayStep(0, 1)).toBe('done');
-    expect(relayStep(1, 1)).toBe('on');
-    expect(relayStep(2, 1)).toBe('waiting');
-    vi.useFakeTimers();
+    const go = actClock();
     render(
       <I18nProvider locale="en">
-        <StepsAct on acting />
+        <PricingAct on acting />
       </I18nProvider>,
     );
-    const states = () => [...document.querySelectorAll('.landing-step')].map((li) => li.getAttribute('data-state'));
-    expect(states()).toEqual(['waiting', 'waiting', 'waiting']);
-    act(() => void vi.advanceTimersByTime(ACT_DELAY_MS + RELAY.reach + 10));
-    expect(states()).toEqual(['on', 'waiting', 'waiting']);
-    expect(document.querySelector('[data-gaze]')).toBe(document.querySelectorAll('.landing-step')[0]);
-    act(() => void vi.advanceTimersByTime(RELAY.step));
-    expect(states()).toEqual(['done', 'on', 'waiting']);
-    act(() => void vi.advanceTimersByTime(2 * RELAY.step));
-    expect(states()).toEqual(['done', 'done', 'done']);
-    expect(css).toMatch(/\.landing-step\.is-on \{[^}]*outline-color: var\(--accent\);/);
-    expect(css).toMatch(/\.landing-step\.is-done \.landing-step-badge \{[^}]*color: var\(--ok\);/);
-    // without acting it is the finished picture
+    const lit = () => [...document.querySelectorAll('.landing-price')].map((li) => li.classList.contains('is-on'));
+    act(() => startAct('pricing'));
+    expect(lit()).toEqual([false, false, false]);
+    go(ACT_LEAD_MS + RELAY.reach + 20);
+    expect(lit()).toEqual([true, false, false]);
+    expect(document.querySelector('[data-gaze]')).toBe(document.querySelectorAll('.landing-price')[0]);
+    go(RELAY.step + RELAY.release);
+    expect(lit()).toEqual([false, false, false]);
+    go(10_000);
+    expect(lit()).toEqual([false, false, false]); // once
+    // re-entered and left half way: the light goes out with the section
+    act(() => startAct('workflows', 2));
+    act(() => startAct('pricing'));
+    go(ACT_LEAD_MS + RELAY.reach + 20);
+    expect(lit()).toEqual([true, false, false]);
+    act(() => startAct('contact'));
+    expect(lit()).toEqual([false, false, false]);
+    expect(css).toMatch(/\.landing-price\.is-on \{[^}]*outline-color: var\(--accent\);/);
     cleanup();
+    resetClock();
     render(
       <I18nProvider locale="en">
-        <StepsAct on acting={false} />
+        <PricingAct on acting={false} />
       </I18nProvider>,
     );
-    expect(states()).toEqual(['done', 'done', 'done']);
+    expect(lit()).toEqual([false, false, false]);
   });
 
-  it('the scroll unrolls once the penguin has arrived, on the same clock as the wing; the wave is slow', () => {
-    expect(css).toContain(`transition: --unroll ${UNROLL_MS}ms cubic-bezier(0.33, 1, 0.5, 1) ${ACT_DELAY_MS}ms;`);
+  it('the gap (지금): on time — the lines draw in, then the wing points at the bracket, which lights up and is looked at', () => {
+    const go = actClock();
+    render(
+      <I18nProvider locale="en">
+        <GapAct on acting />
+      </I18nProvider>,
+    );
+    const chart = () => document.querySelector('.landing-gap')!;
+    const team = () => Number(chart().querySelector('.landing-gap-team')!.getAttribute('stroke-dashoffset'));
+    act(() => startAct('problem')); // the section before: not begun yet
+    expect(team()).toBe(1);
+    act(() => startAct('now'));
+    expect(team()).toBe(1);
+    go(ACT_LEAD_MS + GAP_DRAW_MS / 2);
+    expect(team()).toBeGreaterThan(0.4);
+    expect(team()).toBeLessThan(0.6);
+    expect(chart().classList.contains('is-on')).toBe(false);
+    go(GAP_DRAW_MS / 2 + RELAY.reach + 20);
+    expect(team()).toBe(0);
+    expect(chart().classList.contains('is-on')).toBe(true);
+    expect(document.querySelector('[data-gaze]')).toBe(document.querySelector('.landing-gap-bracket'));
+    go(RELAY.step + RELAY.release);
+    expect(chart().classList.contains('is-on')).toBe(false);
+    // the hand mark sits on the bracket, halfway between the two lines' ends
+    const hand = document.querySelector<HTMLElement>('[data-hand]')!;
+    expect(hand.style.left).toBe(`${(GAP.bracket / 400) * 100}%`);
+    expect(hand.style.top).toBe(`${((GAP.team.y + GAP.sub.y) / 2 / 240) * 100}%`);
+    // passed: drawn, still
+    act(() => startAct('org'));
+    expect(team()).toBe(0);
+    expect(chart().classList.contains('is-on')).toBe(false);
+    cleanup();
+    resetClock();
+    render(
+      <I18nProvider locale="en">
+        <GapAct on acting={false} />
+      </I18nProvider>,
+    );
+    expect(team()).toBe(0); // not acting: drawn
+  });
+
+  it('the paper unrolls on time when the AI team arrives; passed it stays unrolled, ahead it is rolled; the tug and the wave stay small and slow', () => {
+    const go = actClock();
+    render(
+      <I18nProvider locale="en">
+        <ScrollAct on acting onOpen={() => {}} />
+      </I18nProvider>,
+    );
+    const unroll = () => Number((document.querySelector('.landing-scroll') as HTMLElement).style.getPropertyValue('--unroll'));
+    act(() => startAct('now'));
+    expect(unroll()).toBe(0); // ahead: rolled
+    act(() => startAct('org'));
+    expect(unroll()).toBe(0);
+    go(ACT_LEAD_MS + 600);
+    expect(unroll()).toBeGreaterThan(0.3);
+    expect(unroll()).toBeLessThan(1);
+    go(2000);
+    expect(unroll()).toBe(1);
+    act(() => startAct('workflows', 0));
+    expect(unroll()).toBe(1); // passed: unrolled
+    expect(css).not.toMatch(/transition: --unroll/);
     expect(css).toMatch(/@property --unroll \{[^}]*initial-value: 1;/);
     expect(css).toMatch(/\.landing-scroll-sheet \{[^}]*clip-path: inset\(0 -1px calc\(\(1 - var\(--unroll\)\) \* 100%\) -1px\);/);
     expect(tugAt(-1)).toBe(0);
@@ -795,9 +981,40 @@ describe('the acting', () => {
     expect(waveAt(5000).raise).toBe(0);
   });
 
+  it('the act clock (2026-11-26 — "섹션에 도달하면 정해진 속도"): time since the section arrived, the same however fast the page scrolls; passed = finished, ahead = not begun', () => {
+    resetClock();
+    startAct('now', 0, 1000);
+    expect(clock).toMatchObject({ section: 'now', sub: 0, startedAt: 1000 });
+    expect(actMsOf('now', 1000 + ACT_LEAD_MS + 700)).toBe(700);
+    expect(actMsOf('now', 1000)).toBe(0); // the lead
+    expect(actMsOf('problem', 5000)).toBe(Infinity); // above: finished
+    expect(actMsOf('pricing', 5000)).toBe(0); // below: not begun
+    // the same section again does not restart it (a scroll inside the hold)
+    startAct('now', 0, 3000);
+    expect(clock.startedAt).toBe(1000);
+    // a new example in the workflows does
+    startAct('workflows', 0, 4000);
+    startAct('workflows', 1, 6000);
+    expect(clock.startedAt).toBe(6000);
+    // every act has a length (the workflows: each example its own)
+    for (const id of ['hero', 'problem', 'now', 'org', 'pricing', 'contact'] as const) expect(SCENE_MS[id], id).toBeGreaterThan(1000);
+    resetClock();
+  });
+
+  it('every stop holds the stage for about a screen of scroll; the track is their sum', () => {
+    for (const sec of SECTIONS) {
+      expect(STEP_LEN[sec.id], sec.id).toBe(1.4); // 2026-11-30 ②
+    }
+    expect(STEP_STARTS).toHaveLength(STOPS.length);
+    expect(STEP_STARTS[0]).toBe(0);
+    for (let i = 1; i < STOPS.length; i++) expect(STEP_STARTS[i] - STEP_STARTS[i - 1]).toBeCloseTo(STEP_LEN[STOPS[i - 1].section]);
+    expect(TRACK_LEN).toBeCloseTo(STEP_STARTS[STOPS.length - 1] + STEP_LEN.contact);
+  });
+
   it('every act animation waits for acting — the poster and the stacked page show the finished picture', () => {
     const gated = [...css.matchAll(/\n([^\n{}]+)\{[^}]*(animation: landing-|--unroll: 0)/g)].map((m) => m[1].trim());
-    for (const sel of gated) expect(sel).toMatch(/^\.landing-pin\.is-acting |^\.landing-approval:not|caret/);
+    // (the message's rise is scroll-driven, not an act — it is the same with or without the penguin)
+    for (const sel of gated) expect(sel).toMatch(/^\.landing-flow\.is-acting |^\.landing-approval:not|caret|^\.landing-flow \.landing-copy|^@supports \(animation-timeline/);
     expect(css).not.toMatch(/(^|\n)\.landing-act \{[^}]*opacity: 0/);
     expect(css).not.toMatch(/(^|\n)\.landing-slide \{[^}]*opacity: 0/);
   });
@@ -812,45 +1029,56 @@ describe('what shows in front of the content (occlusion)', () => {
     const h = 290;
     const box = { left: 700, top: 300, width: 380, height: 260 };
     const cx = box.left + box.width / 2;
-    const picked = Object.fromEntries(SECTIONS.map(({ id }) => [id, actingWings(id, spotFor(id, box, h, false).x, cx)]));
-    // relay: the penguin is right of the cards → its far (left) wing; scroll: the paper is to its right
-    // → its far (right) wing, on the knob at the paper's left end; hero: both type; start: the far one waves
-    expect(picked.what.wings).toEqual(['L']);
-    expect(picked.team.wings).toEqual(['R']);
-    expect(picked.hero.wings).toEqual(['L', 'R']);
-    expect(picked.start).toEqual({ wings: ['L', 'R'], wave: 'L' });
-    // the approval card is the measured exception: the near wing stamps (ARM_CHOICE)
-    expect(ARM_CHOICE.control).toBe('near');
-    expect(picked.control.wings).toEqual(['L']);
+    const picked = Object.fromEntries(ACTS.map((a) => [a, actingWings(a, spotFor(a, box, h, false).x, cx)]));
+    // point (v3): the penguin is right of the cards → its NEAR wing (its right, on the reader's left) —
+    // the far one cannot cross the body any more; unroll: both wings on the rod; type: both; wave: the far one waves
+    expect(ARM_CHOICE.point).toBe('near');
+    expect(picked.point.wings).toEqual(['R']);
+    expect(picked.unroll.wings).toEqual(['L', 'R']);
+    expect(picked.type.wings).toEqual(['L', 'R']);
+    expect(picked.wave).toEqual({ wings: ['L', 'R'], wave: 'L' });
+    // the workflow card is the measured exception: the near wing stamps (ARM_CHOICE)
+    expect(ARM_CHOICE.stamp).toBe('near');
+    expect(picked.stamp.wings).toEqual(['L']);
     // mirrored content flips every choice — it comes from where things are, not from the section
-    expect(actingWings('what', 400, 700).wings).toEqual(['R']);
-    expect(actingWings('control', 1200, 900).wings).toEqual(['R']);
-    expect(actingWings('start', 500, 800).wave).toBe('R');
+    expect(actingWings('point', 400, 700).wings).toEqual(['L']);
+    // the pointing tip stops just outside the content on the line to the mark — never into the card
+    const card = { left: 700, top: 300, right: 1080, bottom: 560 };
+    const tip = pointTip({ x: 1150, y: 300 }, { x: 900, y: 300 }, card, 10);
+    expect(tip).toEqual({ x: 1090, y: 300 });
+    expect(segmentHits({ x: 1150, y: 300 }, tip, card)).toBe(false);
+    expect(pointTip({ x: 1150, y: 250 }, { x: 900, y: 450 }, card, 0).x).toBeGreaterThanOrEqual(card.right - 1e-9);
+    expect(actingWings('stamp', 1200, 900).wings).toEqual(['R']);
+    expect(actingWings('wave', 500, 800).wave).toBe('R');
     // the body turns towards the content to bring the far wing round, within natural limits
-    expect(actYaw('what', 1200, 900)).toBeLessThan(0);
-    expect(actYaw('what', 400, 700)).toBeGreaterThan(0);
-    for (const id of ['hero', 'team', 'control', 'start'] as const) expect(actYaw(id, 1200, 900)).toBe(0);
+    expect(actYaw('point', 1200, 900)).toBeLessThan(0);
+    expect(actYaw('point', 400, 700)).toBeGreaterThan(0);
+    for (const id of ['type', 'unroll', 'stamp'] as const) expect(actYaw(id, 1200, 900)).toBe(0);
+    // the wave turns the body a little so the raised wing's face shows (a hinge in the frontal plane)
+    expect(actYaw('wave', 1200, 900)).toBeLessThan(0);
+    expect(Math.abs(actYaw('wave', 1200, 900))).toBeLessThan(ACT_YAW);
     expect(Math.abs(bodyTurn(-0.18, -ACT_YAW))).toBeLessThanOrEqual(MAX_TURN);
     expect(Math.abs(bodyTurn(-0.6, -0.6))).toBe(MAX_TURN);
-    // a clay wing stretches to reach across the body, never past its limit
+    // the v3 wing is a rigid paddle on a hinge: it never stretches to reach (the body turns instead)
+    expect(MAX_STRETCH).toBe(1);
     expect(stretchFor(50, 100)).toBe(1);
-    expect(stretchFor(130, 100)).toBeCloseTo(1.326, 2);
-    expect(stretchFor(500, 100)).toBe(MAX_STRETCH);
+    expect(stretchFor(130, 100)).toBe(1);
+    expect(stretchFor(500, 100)).toBe(1);
     expect(ORDER.eraser).toBeLessThan(ORDER.front);
   });
 
   it('the near-wing stamp: its shoulder stands outside the card’s edge — a wing rooted behind the card could never come in front', () => {
     const h = 290;
     const box = { left: 700, top: 300, width: 380, height: 260 };
-    const control = spotFor('control', box, h, false);
-    expect(control.x + BODY.shoulderX * Math.cos(control.turn) * h).toBeLessThan(box.left);
-    const phone = spotFor('control', box, 170, true);
+    const stamp = spotFor('stamp', box, h, false);
+    expect(stamp.x + BODY.shoulderX * Math.cos(stamp.turn) * h).toBeLessThan(box.left);
+    const phone = spotFor('stamp', box, 170, true);
     expect(phone.x + BODY.shoulderX * Math.cos(phone.turn) * phone.h).toBeLessThan(box.left);
-    // beside the cards the face stays clear of them even with the body turned to act
-    const what = spotFor('what', box, h, false);
-    expect(faceX(what.x, h, bodyTurn(what.turn, -ACT_YAW)) - BODY.face.half * h).toBeGreaterThan(box.left + box.width - 0.1 * h);
-    // behind the content (hero, start, phone relay) the shoulders are above the top edge
-    for (const s of [spotFor('hero', box, h, false), spotFor('start', box, h, false), spotFor('what', box, 170, true)]) expect(s.y - (1 - BODY.shoulder) * s.h).toBeLessThan(box.top);
+    // beside the price cards the face stays clear of them even with the body turned to act
+    const point = spotFor('point', box, h, false);
+    expect(faceX(point.x, h, bodyTurn(point.turn, -ACT_YAW)) - BODY.face.half * h).toBeGreaterThan(box.left + box.width - 0.1 * h);
+    // behind the content (prompt box, the cards, phone pointing) the shoulders are above the top edge
+    for (const s of [spotFor('type', box, h, false), spotFor('wave', box, h, false), spotFor('point', box, 170, true)]) expect(s.y - (1 - BODY.shoulder) * s.h).toBeLessThan(box.top);
   });
 
   it('the wing goes round the edge: drawn in front only once it is clear of the content, behind again once clear on the way back', () => {
@@ -958,7 +1186,7 @@ describe('the penguin', () => {
     const mascot = () => screen.getByTestId('landing-mascot');
     const before = mascot();
     for (let i = 0; i < SECTIONS.length; i++) {
-      scrollTo(SCREEN * i);
+      scrollTo(Y(`landing-${SECTIONS[i].id}`));
       expect(mascot()).toBe(before);
     }
     expect(container.querySelectorAll('.landing-mascot')).toHaveLength(1);
@@ -967,8 +1195,8 @@ describe('the penguin', () => {
   it('acts only once the 3D penguin has drawn', async () => {
     live();
     const { container } = landing();
-    expect(container.querySelector('.landing-pin.is-acting')).toBeNull();
-    await waitFor(() => expect(container.querySelector('.landing-pin.is-acting')).toBeTruthy());
+    expect(container.querySelector('.landing-flow.is-acting')).toBeNull();
+    await waitFor(() => expect(container.querySelector('.landing-flow.is-acting')).toBeTruthy());
   });
 
   it('looks at the cursor with the head, the body following a little, within limits and damped', () => {
@@ -989,6 +1217,39 @@ describe('the penguin', () => {
       expect(Math.abs(p.x)).toBeLessThanOrEqual(1);
       expect(Math.abs(p.y)).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe('the look keeps the body’s shape (2026-11-26 — "몸 형태는 원래 형태를 유지하고 시선만")', () => {
+  it('the gaze is a rigid turn of the whole penguin — never a bone bent inside the one skinned body', () => {
+    // the look a cursor asks for becomes a yaw and a small tilt of the whole model, within the turn limit
+    const far = lookAt({ x: 1, y: 1 });
+    const g = gazeTurn(far);
+    expect(g.yaw).toBeCloseTo((far.body + far.yaw) * GAZE_TURN.yaw);
+    expect(g.pitch).toBeCloseTo(far.pitch * GAZE_TURN.pitch);
+    expect(Math.abs(bodyTurn(0, g.yaw))).toBeLessThanOrEqual(MAX_TURN);
+    expect(gazeTurn(lookAt({ x: 0, y: 0 }))).toEqual({ yaw: 0, pitch: 0 });
+    // applied to a group (the holder), a rotation changes no scale and no shape: the head and body
+    // bones under it keep their own transforms — only the whole thing turns
+    const holder = new THREE.Group();
+    const body = new THREE.Bone();
+    const head = new THREE.Bone();
+    head.position.set(0, 0.4, 0);
+    body.add(head);
+    holder.add(body);
+    const before = { head: head.quaternion.clone(), headScale: head.scale.clone(), body: body.quaternion.clone(), bodyScale: body.scale.clone() };
+    holder.rotation.set(g.pitch, g.yaw, 0);
+    holder.updateMatrixWorld(true);
+    expect(head.quaternion.equals(before.head)).toBe(true);
+    expect(body.quaternion.equals(before.body)).toBe(true);
+    expect(head.scale.equals(before.headScale)).toBe(true);
+    expect(body.scale.equals(before.bodyScale)).toBe(true);
+    const ws = head.getWorldScale(new THREE.Vector3());
+    for (const v of [ws.x, ws.y, ws.z]) expect(v).toBeCloseTo(1, 10); // no squash or stretch anywhere
+    // and the canvas no longer turns the head bone with the gaze (that bent the face and upper body)
+    const canvasSrc = readFileSync(join(process.cwd(), 'src', 'landing', 'MascotCanvas.tsx'), 'utf8');
+    expect(canvasSrc).not.toMatch(/rig\.head\?\.quaternion\.multiply/);
+    expect(canvasSrc).toMatch(/holder\.rotation\.set\(gaze\.pitch, bodyTurn\(cur\.turn \+ pp\.yaw, gaze\.yaw\), cur\.lean\)/);
   });
 });
 
@@ -1045,9 +1306,9 @@ describe('regression: the penguin that appeared, then disappeared', () => {
     expect(container.querySelector('.landing-mascot.is-ready')).toBeNull();
     expect(screen.queryByTestId('landing-static-mascot')).toBeNull();
     // the content shows as usual (the finished pictures — no acting yet)
-    expect(screen.getByTestId('landing-prompt')).toBeTruthy();
-    expect(screen.getByTestId('landing-approval').getAttribute('data-state')).toBe('waiting');
-    expect(container.querySelector('.landing-pin.is-acting')).toBeNull();
+    expect(screen.getByTestId('landing-gap')).toBeTruthy();
+    expect(screen.getByTestId('landing-workflow').getAttribute('data-state')).toBe('waiting');
+    expect(container.querySelector('.landing-flow.is-acting')).toBeNull();
   });
 
   it('a 3D layer that gives up falls back to the stacked page with the 2D penguin', async () => {
@@ -1148,24 +1409,59 @@ describe('the entrance: a clay ball that becomes the penguin', () => {
   });
 });
 
+describe('the site footer (2026-11-14)', () => {
+  const check = (footer: HTMLElement, owner: string, policy: string) => {
+    expect(within(footer).getByText(owner)).toBeTruthy();
+    expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
+    expect(within(footer).getByRole('link', { name: policy }).getAttribute('href')).toBe('/privacy');
+    expect(footer.textContent).toContain(`© ${new Date().getFullYear()} 주식회사 제슬`);
+    expect(footer.textContent).toContain('주식회사 제슬');
+    expect(footer.textContent).toContain('서울 강남구 언주로134길 18, 5층 라32호');
+  };
+
+  it('live: after the sections — outside the flow, every stop and anchor where it was', () => {
+    live();
+    const { container } = landing('ko');
+    const footer = screen.getByTestId('site-footer');
+    check(footer, '대표 정승원', '개인정보처리방침');
+    expect(footer.className).not.toContain('is-compact');
+    expect(footer.previousElementSibling!.classList.contains('landing-flow')).toBe(true);
+    expect(footer.closest('.landing-flow')).toBeNull();
+    for (const st of STOPS) expect(container.querySelector(`#${st.anchor}`), st.anchor).toBeTruthy();
+    expect(container.querySelector('.landing-pin')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
+  });
+
+  it('stacked: after the last section; en names the representative in Latin letters', () => {
+    stubMotion(true);
+    const { container } = landing('en');
+    const footer = screen.getByTestId('site-footer');
+    check(footer, 'Representative Seungwon Jung', 'Privacy policy');
+    expect(footer.previousElementSibling!.classList.contains('landing-stack')).toBe(true);
+    expect(container.querySelector('.landing-stack')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
+  });
+});
+
 describe('stacked fallback', () => {
-  it('reduced motion: the sections stacked, the 2D penguin, the prompt standing still, no acting', () => {
+  it('reduced motion: the sections stacked, the 2D penguin, the gap not lit, no acting', () => {
     stubMotion(true);
     stubWebGL();
     vi.useFakeTimers();
     const { container } = landing();
     expect(container.querySelector('.landing')!.getAttribute('data-mode')).toBe('static');
     expect(container.querySelector('.landing-stage')).toBeNull();
-    expect(container.querySelector('.landing-stop')).toBeNull();
+    expect(container.querySelector('.landing-pin')).toBeNull();
     expect(container.querySelector('.landing-stack')).toBeTruthy();
     for (const s of SECTIONS) expect(document.getElementById(`landing-${s.id}`)!.tagName).toBe('SECTION');
     expect(container.querySelectorAll('.landing-slide.is-on')).toHaveLength(SECTIONS.length);
     expect(screen.getByTestId('landing-static-mascot').querySelector('svg.penguin')).toBeTruthy();
-    const text = () => screen.getByTestId('landing-prompt').querySelector('.landing-prompt-text')!.textContent;
-    expect(text()).toBe('Sum up last month’s profit and loss');
     act(() => void vi.advanceTimersByTime(20_000));
-    expect(text()).toBe('Sum up last month’s profit and loss');
-    expect(screen.getByTestId('landing-approval').getAttribute('data-state')).toBe('waiting');
+    expect(document.querySelector('.landing-gap')!.classList.contains('is-on')).toBe(false);
+    expect(cues.relayAt).toBe(-Infinity);
+    // the three workflows one under another, each with its own heading and its request
+    const cards = screen.getAllByTestId('landing-workflow');
+    expect(cards.map((c) => c.getAttribute('data-workflow'))).toEqual(['finance', 'sourcing', 'sns']);
+    for (const c of cards) expect(c.getAttribute('data-state')).toBe('waiting');
+    expect(screen.queryByRole('tab')).toBeNull();
     expect(cues.stampAt).toBe(-Infinity);
   });
 
@@ -1193,8 +1489,8 @@ describe('stacked fallback', () => {
   });
 });
 
-describe('section 3: the org chart and the team modal', () => {
-  it('draws the owner and Chief on top, the teams below, names in the reader’s language', () => {
+describe('section 3: the AI team (the org chart — agents and team members) and the team modal', () => {
+  it('draws the owner (who approves) and Chief on top, the teams below as faces — a few words only, names in the reader’s language', () => {
     landing('ko');
     const org = screen.getByTestId('landing-org');
     // no "owner and Chief" caption any more — the line from 대표 down to 임원 says it; the button still does
@@ -1211,8 +1507,35 @@ describe('section 3: the org chart and the team modal', () => {
       '비즈니스 3명 · 에이전트 보기',
       '브랜드 2명 · 에이전트 보기',
     ]);
-    expect(within(org).getByText('재무')).toBeTruthy();
+    // the owner approves: an ok check beside 대표
+    expect(org.querySelector('[data-org="owner"] .landing-org-approves')).toBeTruthy();
+    // faces, not names (2026-11-14 — a few words on the paper): the names are the faces' tooltips
+    expect(within(org).getByTitle('재무')).toBeTruthy();
+    expect(within(org).queryByText('재무')).toBeNull();
+    expect(org.querySelectorAll('.landing-org-face')).toHaveLength(AGENT_COUNT - 1 + 2);
+    expect(org.textContent).toBe('대표임원프로덕트엔지니어링비즈니스브랜드');
     expect(within(org).queryByText('PRODUCT')).toBeNull();
+    // a team member (an example, no name) in the business and the brand team — a person, not a penguin
+    const people = [...org.querySelectorAll('[data-person]')];
+    expect(people.map((n) => [n.closest('[data-org="dept"]')!.querySelector('.landing-org-label')!.textContent, n.getAttribute('title')])).toEqual([
+      ['비즈니스', '팀원 (예시)'],
+      ['브랜드', '팀원 (예시)'],
+    ]);
+    for (const n of people) {
+      expect(n.querySelector('.landing-person-face')).toBeTruthy();
+      expect(n.querySelector('svg.penguin')).toBeNull();
+    }
+    // the message (2026-11-24 — "결정은 사람, 모든 일이 남아요, 에이전트/사람 태그 제거. 설명도 () 제거해서 좀 줄여"):
+    // the title, a short plain lead, the three domain lines, see all — no legend, no other lines, no brackets
+    const copy = document.querySelector('[data-slide="org"] .landing-copy')!;
+    expect(copy.querySelector('h2')!.textContent).toBe('회사에 맞춘 AI 팀이 팀원 옆에서 일해요');
+    expect(copy.querySelector('.landing-lead')!.textContent).toBe('구축할 때 회사가 하는 일을 듣고 AI 팀을 꾸려요. 업종마다 맡기는 일이 달라요.');
+    expect(copy.textContent).not.toMatch(/[()（）]/);
+    expect(copy.querySelector('.landing-legend')).toBeNull();
+    expect(copy.querySelectorAll('.landing-points')).toHaveLength(1);
+    expect(copy.querySelector('.landing-points')!.classList.contains('landing-domain-lines')).toBe(true);
+    expect(copy.textContent).not.toContain('결정은 사람이 해요');
+    expect(copy.textContent).not.toContain('모든 일이 남아요');
   });
 
   it('a team opens the modal at that team: the agent cards side by side, scrolling sideways', async () => {
@@ -1265,46 +1588,226 @@ describe('section 3: the org chart and the team modal', () => {
   });
 });
 
-describe('the prompt to Chief', () => {
-  const box = () => screen.getByTestId('landing-prompt');
-  const text = () => box().querySelector('.landing-prompt-text')!.textContent;
-  const answered = () => screen.getByTestId('landing-answer').classList.contains('is-on');
-
-  it('types an example, says who took it, then moves to the next', () => {
-    vi.useFakeTimers();
-    render(
-      <I18nProvider locale="en">
-        <PromptTyper still={false} />
-      </I18nProvider>,
-    );
-    const first = 'Sum up last month’s profit and loss';
-    expect(text()).toBe('');
-    for (let i = 0; i < 6; i++) act(() => void vi.advanceTimersByTime(TYPE_MS));
-    expect(text()).toBe(first.slice(0, 6));
-    expect(answered()).toBe(false);
-    for (let i = 6; i < first.length + 1; i++) act(() => void vi.advanceTimersByTime(TYPE_MS));
-    expect(text()).toBe(first);
-    act(() => void vi.advanceTimersByTime(HOLD_TYPED_MS));
-    expect(answered()).toBe(true);
-    expect(screen.getByTestId('landing-answer').textContent).toBe('Finance is on it');
-    act(() => void vi.advanceTimersByTime(HOLD_ANSWER_MS));
-    expect(answered()).toBe(false);
-    for (let i = 0; i < 60; i++) act(() => void vi.advanceTimersByTime(TYPE_MS));
-    expect(text()).toBe('Draft the product page for next week’s new item');
+describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-11-25 ②)', () => {
+  it('문제: general-purpose AI answers but does not get the work done — it does not know the company, carry the work on or stop where it must', () => {
+    landing('ko');
+    const slide = document.querySelector('[data-slide="problem"]') as HTMLElement;
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI 는 결제했는데, 일은 그대로인가요?');
+    const copy = slide.querySelector('.landing-copy')!.textContent!;
+    expect(copy).toContain('ChatGPT · Claude 같은 범용 AI');
+    expect(copy).toContain('여러 AI 에이전트가 일을 나눠 맡게');
+    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['우리 회사를 몰라요', '이어서 하지 못해요', '멈출 곳을 몰라요']);
+    // the picture: a question, the general AI's answer, and four steps still undone — five words
+    const ask = within(slide).getByTestId('landing-ask');
+    expect(ask.querySelector('.landing-ask-a b')!.textContent).toBe('범용 AI');
+    expect([...ask.querySelectorAll('.landing-ask-steps li')].map((li) => li.textContent)).toEqual(['자료', '순서', '인계', '승인']);
+    expect(ask.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^범용 AI 가 질문에 답하는 동안/);
+    expect(SECTIONS.find((x) => x.id === 'problem')!.act).toBe('point');
   });
 
-  it('lists every example for screen readers', () => {
-    render(
-      <I18nProvider locale="ko">
-        <PromptTyper still />
-      </I18nProvider>,
-    );
-    const list = screen.getByRole('list', { name: '요청 예시' });
-    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
-      '지난달 손익 정리해줘 재무에게 맡겼어요',
-      '다음 주 신상품 상세 페이지 시안 만들어줘 크리에이티브에게 맡겼어요',
-      '재고가 적은 상품 목록 뽑아줘 데이터 분석가에게 맡겼어요',
+  it('지금: the industry has started, the gap widens faster, start now — no numbers in either section', () => {
+    landing('ko');
+    const slide = document.querySelector('[data-slide="now"]') as HTMLElement;
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('지금 시작한 회사가 앞서 나가요');
+    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['업계는 이미 시작했어요', '격차는 점점 더 빠르게 벌어져요', '지금 시작하면 앞설 수 있어요']);
+    expect(document.querySelector('.landing-progress')!.textContent).toContain('지금');
+    expect(document.querySelector('.landing-progress')!.textContent).not.toContain('왜 지금');
+    // no statistic anywhere (no source to cite — so no numbers at all)
+    for (const locale of ['ko', 'en', 'zh-CN'] as const) {
+      cleanup();
+      landing(locale);
+      for (const id of ['problem', 'now']) expect(document.querySelector(`[data-slide="${id}"]`)!.textContent, `${locale} ${id}`).not.toMatch(/\d|%/);
+    }
+  });
+
+  it('the copy the user gave (2026-11-25 ②): the hero line, no "(워크플로우)", AI 에이전트가', () => {
+    landing('ko');
+    expect(screen.getByText('소규모 비즈니스 AX 솔루션').closest('[data-slide="hero"]')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사를 AI 에이전트 회사로');
+    expect(document.querySelector('.landing')!.textContent).not.toContain('(워크플로우)');
+    expect(document.querySelector('.landing')!.textContent).not.toMatch(/AI 가 /);
+  });
+
+  it('the picture: two lines from one start, a bracket where they part, four words — no axis values', () => {
+    landing('ko');
+    const chart = screen.getByTestId('landing-gap');
+    expect([...chart.querySelectorAll('.landing-gap-label')].map((l) => l.textContent)).toEqual(['AI 팀', '구독만', '격차', '지금']);
+    expect(chart.querySelectorAll('.landing-gap-lines path')).toHaveLength(3); // the two lines and the bracket
+    expect(chart.querySelector('text')).toBeNull();
+    // the paid subscription is the icon under the flat line; the AI team is penguins at the top of the climbing one
+    expect(chart.querySelector('.landing-gap-label.is-sub svg')).toBeTruthy();
+    expect(chart.querySelectorAll('.landing-gap-label.is-team svg.penguin')).toHaveLength(3);
+    // the picture says it in words for screen readers
+    expect(chart.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^같은 곳에서 출발한 두 회사/);
+  });
+
+  it('who it is for: the three domains in the first section and, one line each, in the AI team (what that business hands over) — the workflows are shared examples', () => {
+    landing('ko');
+    expect(DOMAINS).toEqual(['logistics', 'commerce', 'it']);
+    // "업종은 AI 팀 섹션에서 다뤄" (2026-11-14): the lines sit in the AI team's message, not the workflows'
+    const lines = [...screen.getByTestId('landing-domain-lines').querySelectorAll('li')];
+    expect(screen.getByTestId('landing-domain-lines').closest('[data-slide="org"]')).toBeTruthy();
+    expect(lines.map((li) => [li.querySelector('b')!.textContent, !!li.querySelector('svg')])).toEqual([
+      ['물류', true],
+      ['커머스', true],
+      ['IT 서비스', true],
     ]);
+    expect(lines.map((li) => li.textContent!.slice(li.querySelector('b')!.textContent!.length))).toEqual([
+      '운송 · 정산 내역 정리와 거래처 대금 준비',
+      '공급처 견적 비교 · 발주서 초안과 상품 게시물',
+      '매달 손익 · 비용 정리와 새 소식 게시물',
+    ]);
+    const workflows = document.querySelector('[data-slide="workflows"] .landing-copy')!;
+    expect(workflows.querySelector('.landing-domain-lines')).toBeNull();
+    expect(workflows.textContent).toContain('아래 세 가지는 업종과 관계없이 쓰는 예시예요.');
+    // the domain lines stay on a phone (the other lines of the message do not)
+    const phone = css.slice(css.indexOf('@media (max-width: 860px)'));
+    expect(phone).toMatch(/\.landing-flow \.landing-slide \.landing-points:not\(\.landing-domain-lines\)/);
+  });
+
+  it('the old 맡기기 anchor opens the workflows (that is where the request went)', () => {
+    expect(MOVED_ANCHORS).toEqual({ 'landing-delegate': 'landing-workflows' });
+    live();
+    window.history.replaceState(null, '', '/#landing-delegate');
+    landing();
+    expect(window.location.hash).toBe('#landing-workflows');
+    window.history.replaceState(null, '', '/');
+  });
+});
+
+describe('section 4: three workflows — what runs on its own, where it stops for approval', () => {
+  const approvals = readFileSync(join(process.cwd(), '..', 'python', 'src', 'solosquad', 'approvals.py'), 'utf8');
+  /** approvals.py `RECOMMENDED`: category → owner | team (decision 51). */
+  const recommended = Object.fromEntries(
+    [...approvals.slice(approvals.indexOf('RECOMMENDED'), approvals.indexOf('}', approvals.indexOf('RECOMMENDED'))).matchAll(/"(\w+)": Tier\.(OWNER|TEAM)/g)].map((m) => [m[1], m[2].toLowerCase()]),
+  );
+
+  it('the approval tiers are the engine’s recommended table (approvals.py RECOMMENDED — C54)', () => {
+    expect(Object.keys(recommended).length).toBeGreaterThan(5);
+    for (const [category, tier] of Object.entries(TIER)) expect(recommended[category], category).toBe(tier);
+    // every workflow: a team approval, then the owner's — money out (payment · purchase) is the owner's
+    for (const w of WORKFLOW_EXAMPLES) {
+      expect(TIER[w.team.category], w.id).toBe('team');
+      expect(TIER[w.owner.category], w.id).toBe('owner');
+    }
+    expect(WORKFLOW_EXAMPLES.map((w) => [w.id, w.team.category, w.owner.category])).toEqual([
+      ['finance', 'review', 'payment'],
+      ['sourcing', 'review', 'purchase'],
+      ['sns', 'publish', 'payment'],
+    ]);
+  });
+
+  it('each card is the flow (the old 맡기기 folded in): the prompt box to Chief → Chief hands each agent its piece → the team approval → the owner approval with the button the stamp lands on', () => {
+    stubMotion(true);
+    landing('ko');
+    const cards = screen.getAllByTestId('landing-workflow');
+    expect(cards).toHaveLength(3);
+    const asks = ['이번 달 손익 정리하고, 거래처 대금도 챙겨 줘', '공급처 세 곳 견적 비교해서 발주서 초안 만들어 줘', '신상품 나오는 주에 맞춰 SNS 게시물 준비해 줘'];
+    cards.forEach((card, i) => {
+      expect(within(card).getByRole('heading', { level: 3 }).classList.contains('sr-only')).toBe(true);
+      expect(within(card).getByText('예시 화면')).toBeTruthy();
+      // the prompt box to Chief (the typing is for the eye; screen readers get the whole flow in one line)
+      expect(within(card).getByTestId('landing-workflow-ask').textContent).toBe(`임원에게${asks[i]}`);
+      expect(within(card).getByTestId('landing-workflow-ask').getAttribute('aria-hidden')).toBe('true');
+      expect(card.querySelector('p.sr-only')!.textContent).toMatch(new RegExp(`^요청: ${asks[i]} — `));
+      expect(card.querySelector('.landing-workflow-chief')!.textContent).toBe('임원');
+      // each agent with its piece of work (a short chip), set down
+      const pieces = [...card.querySelectorAll('.landing-workflow-pieces li')];
+      expect(pieces).toHaveLength(3);
+      for (const li of pieces) {
+        expect(li.querySelector('svg.penguin')).toBeTruthy();
+        expect(li.getAttribute('data-state')).toBe('done');
+        expect(li.querySelector('.landing-task-chip')!.textContent!.length).toBeLessThan(20);
+      }
+      // few words: no step sentences, no "에이전트가 해요 · 사람이 해요" rows, no reasons
+      expect(within(card).queryByText('에이전트가 해요')).toBeNull();
+      expect(within(card).queryByText('사람이 해요')).toBeNull();
+      const gates = [...card.querySelectorAll('.landing-workflow-gate')];
+      expect(gates.map((g) => g.getAttribute('data-tier'))).toEqual(['team', 'owner']);
+      expect(gates[0].querySelector('.chip')!.textContent).toMatch(/^팀 승인 · (비즈니스|브랜드)$/);
+      expect(gates[1].querySelector('.chip')!.textContent).toBe('대표 승인');
+      expect(gates[1].textContent).not.toContain('돈이 나가는 일이라');
+      // the button is the card's last row, after the owner's approval
+      expect(card.lastElementChild!.querySelector('.landing-approve')!.textContent).toBe('승인');
+    });
+    expect(cards[2].querySelector('.landing-workflow-gate[data-tier="team"] .chip')!.textContent).toBe('팀 승인 · 브랜드');
+    // why it stops is in the message: before money goes out, the owner approves
+    expect(document.querySelector('[data-slide="workflows"] .landing-lead')!.textContent).toContain('돈이 나가는 일 앞에서는 멈추고 대표님 승인을 기다려요.');
+    // the note says only finance works today (PRD §3.5.4 — no present-tense promise for sourcing · SNS)
+    expect(document.querySelector('[data-slide="workflows"] .landing-aside')!.textContent).toContain('재무 관리는 지금 바로 써요. 상품 소싱 · SNS 마케팅은 구축할 때 회사가 쓰는 서비스에 맞춰 연결해요.');
+  });
+
+  it('live: one card, its tabs are the three workflows, the one up is selected', () => {
+    live();
+    landing('en');
+    const tabs = within(screen.getByRole('tablist', { name: 'Example workflows' })).getAllByRole('tab');
+    expect(tabs.map((b) => [b.textContent, b.getAttribute('aria-selected')])).toEqual([
+      ['Finance', 'true'],
+      ['Sourcing', 'false'],
+      ['Social media', 'false'],
+    ]);
+    scrollTo(Y('landing-workflows-sns'));
+    expect(screen.getByRole('tab', { name: 'Social media' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getAllByTestId('landing-workflow')).toHaveLength(1);
+  });
+});
+
+describe('section 5: pricing (user decision 2026-11-12)', () => {
+  const amounts = (text: string) => text.match(/\d[\d,]*/g) ?? [];
+
+  it.each([
+    ['ko', '600만원부터', 'VAT 별도', '무료', '상담 신청하기'],
+    ['en', 'from ₩6,000,000', 'plus VAT', 'Free', 'Book a call'],
+    ['zh-CN', '600万韩元起', '不含增值税', '免费', '申请咨询'],
+  ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, usage at cost — no other amount', (locale, build, vat, free, cta) => {
+    stubMotion(true);
+    landing(locale);
+    const scene = screen.getByTestId('landing-scene-pricing');
+    const cards = [...scene.querySelectorAll('.landing-price')];
+    expect(cards).toHaveLength(3);
+    expect(cards[0].querySelector('.landing-price-amount')!.textContent).toBe(`${build}${vat}`);
+    expect(cards[1].querySelector('.landing-price-amount')!.textContent).toBe(free);
+    // the only amount on the slide is the build's (3 = the three months)
+    const slide = document.querySelector('[data-slide="pricing"]')!.textContent!;
+    expect(new Set(amounts(slide))).toEqual(new Set(locale === 'en' ? ['6,000,000', '3'] : ['600', '3']));
+    expect(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: cta })).toBeTruthy();
+  });
+
+  it('the button opens the request modal with 상담 picked (an exact quote comes from the call)', async () => {
+    landing('ko');
+    fireEvent.click(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: '상담 신청하기' }));
+    const dialog = await screen.findByRole('dialog', { name: '데모 계정 신청하기' });
+    expect((within(dialog).getByLabelText('상담') as HTMLInputElement).checked).toBe(true);
+    expect((within(dialog).getByLabelText('데모 계정') as HTMLInputElement).checked).toBe(false);
+  });
+});
+
+describe('section 1: the penguin alone (2026-11-24 — "첫번째 섹션은 인포그래픽 제거하고 펭귄만 조금 큰 사이즈로")', () => {
+  it('no card on the right — an empty box the size of the (larger) penguin, which stands on its bottom edge and waves', () => {
+    live();
+    landing('ko');
+    const scene = screen.getByTestId('landing-scene-hero');
+    expect(scene.querySelector('.landing-company, .landing-domains, .landing-faces')).toBeNull();
+    const stand = within(scene).getByTestId('landing-hero-penguin');
+    expect(stand.hasAttribute('data-content')).toBe(true);
+    expect(stand.hasAttribute('data-stand')).toBe(true);
+    expect(stand.hasAttribute('data-front')).toBe(false); // nothing in front of it
+    expect(stand.textContent).toBe('');
+    expect(rule('.landing-flow .landing-act.is-stand')).toMatch(/height: min\(52svh, 440px\);/);
+    // the spot: the feet at the middle of the bottom edge, as tall as the box — taller than elsewhere
+    const box = { left: 800, top: 200, width: 300, height: 440 };
+    expect(standSpot(box)).toEqual({ x: 950, y: 640, h: 440, lean: 0, turn: 0 });
+    expect(standSpot(box).h).toBeGreaterThan(penguinHeight({ width: 720, height: 836 }, false));
+    expect(SECTIONS[0].act).toBe('wave');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사를 AI 에이전트 회사로');
+    expect(TEAMS.length).toBe(5);
+  });
+
+  it('stacked: a large 2D penguin in its place', () => {
+    stubMotion(true);
+    landing('ko');
+    expect(screen.getByTestId('landing-static-mascot').querySelector('svg.penguin')).toBeTruthy();
+    expect(screen.queryByTestId('landing-hero-penguin')).toBeNull();
   });
 });
 
@@ -1327,7 +1830,7 @@ describe('the buttons', () => {
 
   it('데모 체험하기 · 로그인 in the first slide (under the message) and the last; the last also opens the request modal (PRD §3.5.2 rev10)', async () => {
     landing();
-    for (const id of ['hero', 'start']) {
+    for (const id of ['hero', 'contact']) {
       const slide = document.querySelector(`[data-slide="${id}"]`) as HTMLElement;
       const links = within(slide).getAllByRole('link');
       expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
@@ -1341,12 +1844,29 @@ describe('the buttons', () => {
     const hero = document.querySelector('[data-slide="hero"]') as HTMLElement;
     expect(within(hero).getAllByRole('link')[0].closest('.landing-copy')).toBeTruthy();
     expect(screen.getAllByRole('link', { name: 'Try the demo' })).toHaveLength(3);
-    const start = document.querySelector('[data-slide="start"]') as HTMLElement;
+    const start = document.querySelector('[data-slide="contact"]') as HTMLElement;
     expect(within(start).getByRole('heading', { name: 'Try it, then decide' })).toBeTruthy();
+    // no other slide has a link (the workflow tabs and the price button are buttons)
+    for (const id of ['problem', 'now', 'org', 'workflows', 'pricing']) expect(within(document.querySelector(`[data-slide="${id}"]`) as HTMLElement).queryAllByRole('link'), id).toEqual([]);
     fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Apply for one' }));
     const dialog = await screen.findByRole('dialog', { name: 'Apply for a demo account' });
     // opened from the last section: a demo account is pre-checked
     expect((within(dialog).getByLabelText('A demo account') as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('the brand in the top bar, on the last card and in the footer is agenxy — lower case in every language, Korean particles after a vowel', () => {
+    for (const [locale, line] of [
+      ['ko', 'agenxy는 소규모 비즈니스의 일을 나눠 맡는 AI 팀이에요.'],
+      ['en', 'agenxy is an AI team that shares out the work of a small business.'],
+      ['zh-CN', 'agenxy 是一支为小企业分担工作的 AI 团队。'],
+    ] as const) {
+      cleanup();
+      landing(locale);
+      expect(document.querySelector('.landing-top .landing-brand')!.textContent).toBe('agenxy');
+      expect(screen.getByText(line)).toBeTruthy();
+      expect(screen.getByTestId('site-footer').querySelector('[data-testid="brand-mark"]')!.textContent).toBe('agenxy');
+      expect(document.body.textContent).not.toMatch(/SoloSquad/);
+    }
   });
 
   it('the landing asks the engine nothing (it is the marketing site only)', () => {

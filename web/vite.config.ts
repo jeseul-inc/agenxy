@@ -88,15 +88,53 @@ function agentCatalog(): Plugin {
 
 /**
  * `vite build --mode marketing` (decision 62): the same index.html with the marketing entry — the
- * landing, the login router, the demo login and the privacy page, no app shell — written to
+ * landing, the login router, the demo login and the privacy policy, no app shell — written to
  * `../marketing/public` for the site Worker's static assets. Customer servers never serve the landing.
  */
 function marketingEntry(): Plugin {
   return {
     name: 'solosquad-marketing-entry',
     // 'pre': before Vite reads the entry script out of the page
-    transformIndexHtml: { order: 'pre', handler: (html) => html.replace('/src/main.tsx', '/src/marketing/main.tsx') },
+    transformIndexHtml: { order: 'pre', handler: (html) => marketingHtml(html) },
   };
+}
+
+/**
+ * The marketing page's head (2026-11-27): the public brand is agenxy (lower case — the product inside
+ * stays SoloSquad, the customer build keeps index.html as it is) — the title, a description and the
+ * Open Graph tags for link previews.
+ */
+export const MARKETING_HEAD = {
+  title: 'agenxy',
+  description: '소규모 비즈니스 AX 솔루션 — 우리 회사를 AI 에이전트 회사로.',
+} as const;
+export const MARKETING_ICONS = {
+  ico: '/src/marketing/brand/favicon.ico',
+  svg: '/src/marketing/brand/favicon.svg',
+  appleTouch: '/src/marketing/brand/apple-touch-icon.png',
+} as const;
+export function marketingHtml(html: string): string {
+  const { title, description } = MARKETING_HEAD;
+  const meta = [
+    `<meta name="description" content="${description}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${title}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+  ].join('\n    ');
+  // the agenxy logo's icons (2026-11-30, identity/logo/agenxy): Vite hashes them into the marketing build only
+  const icons = [
+    `<link rel="icon" href="${MARKETING_ICONS.ico}" sizes="48x48" />`,
+    `<link rel="icon" href="${MARKETING_ICONS.svg}" type="image/svg+xml" />`,
+    `<link rel="apple-touch-icon" href="${MARKETING_ICONS.appleTouch}" />`,
+  ].join('\n    ');
+  return html
+    .replace('/src/main.tsx', '/src/marketing/main.tsx')
+    // the app's web manifest names the product (SoloSquad, installable office) — not this site
+    .replace(/\s*<link rel="manifest"[^>]*>/, '')
+    // the app's icons are the product's; the site has its own
+    .replace(/\s*<link rel="(icon|apple-touch-icon)"[^>]*>/g, '')
+    .replace(/<title>[^<]*<\/title>/, `${icons}\n    <title>${title}</title>\n    ${meta}`);
 }
 
 // The engine serves the build from the same origin (PRD v2.1.0 W5 · I2). In development,
@@ -109,6 +147,9 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), officeAssets(), agentCatalog(), ...(marketing ? [marketingEntry()] : [])],
     server: {
       port: 5180,
+      // the request modal and the demo login share the registration-number, phone and password
+      // rules with the marketing Worker and CLI (marketing/scripts/lib — one source of truth)
+      fs: { allow: [here, join(here, '..', 'marketing', 'scripts', 'lib')] },
       // SOLOSQUAD_API points the proxy at another engine (a second local demo on its own port);
       // in marketing mode /api is the marketing Worker (`wrangler dev`, 8787)
       proxy: { '/api': { target: process.env.SOLOSQUAD_API ?? (marketing ? 'http://127.0.0.1:8787' : 'http://127.0.0.1:7420'), changeOrigin: false } },

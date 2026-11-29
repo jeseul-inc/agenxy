@@ -8,19 +8,19 @@
 // content never moves with the penguin (no nudge, no shake), the only repeating motion is the
 // typing patter (staging.ts `STROKE_RATE`, 3–4 strokes a second).
 import { MOVE_MS } from './staging';
-import type { SectionId } from './sections';
+import type { ActId } from './sections';
 
 /** Start times (`performance.now()` ms) of the timelines that are playing — one landing per page. */
 export const cues = {
   /** The prompt box is typing (the wings patter) — eased in and out by the canvas. */
   typing: false,
-  /** The relay of the step cards, from `relayAt`. */
+  /** The wing pointing at the price card, from `relayAt`. */
   relayAt: -Infinity,
   /** The stamp: raise · strike · lift, from `stampAt`. */
   stampAt: -Infinity,
   /** The scroll: the paper starts to unroll at `unrollAt`. */
   unrollAt: -Infinity,
-  /** The wave on the last card, from `waveAt`. */
+  /** The wave on the company card and the last card, from `waveAt`. */
   waveAt: -Infinity,
 };
 
@@ -35,37 +35,40 @@ export function resetCues() {
 }
 
 /**
- * The clip under the wings in every act: `idle` (a slow breath). The office's `typing` clip is not
- * used here — it bobs the body six times a second and flaps the wings, made for a desk-sized
- * penguin; at landing size it read as trembling (the 2026-11-09 "덜덜 떨림").
+ * The clip under the wings in every act: `stand` (a slow breath on its feet — the office clips are
+ * seated, on a chair). The office's `typing` clip is not used here — made for a desk-sized penguin;
+ * at landing size a fast patter read as trembling (the 2026-11-09 "덜덜 떨림"). The landing falls back
+ * to `idle` on a GLB without `stand`.
  */
 export const ACT_CLIP = {
-  hero: 'idle',
-  what: 'idle',
-  team: 'idle',
-  control: 'idle',
-  start: 'idle',
-} as const satisfies Record<SectionId, string>;
+  wave: 'stand',
+  type: 'stand',
+  unroll: 'stand',
+  stamp: 'stand',
+  point: 'stand',
+} as const satisfies Record<ActId, string>;
 
 /** How long after a slide comes in its act starts (ms) — after the penguin has walked over. */
 export const ACT_DELAY_MS = MOVE_MS + 120;
 
 /** The wings glide between marks at this rate (1/s) and come in and out at that one. */
-export const WING_GLIDE = 6;
-export const WING_WEIGHT_RATE = 4;
+export const WING_GLIDE = 10;
+export const WING_WEIGHT_RATE = 6.5;
 
-// ── what: the relay along the step cards ─────────────────────────────
+// ── point: the wing out to a price card ────────────────────────────────
 
-/** The wing hands the request to card 1, then each card lights up in turn (ms from `relayAt`). */
+/** The wing reaches card 1, then the cards light up in turn (ms from `relayAt`). */
 export const RELAY = {
   /** the wing reaches card 1 */
-  reach: 650,
+  reach: 390,
   /** a card stays lit this long before the request moves on */
-  step: 1100,
+  step: 660,
   /** the wing goes back to rest after handing over */
-  release: 600,
+  release: 360,
 } as const;
 export const RELAY_STEPS = 3;
+/** The wing's beat on card 1 before it goes back (ms). */
+export const RELAY_BEAT = 210;
 
 /** -1 = not started, 0 … 2 = that card is lit (the ones before it done), 3 = all done. */
 export function relayAt(ms: number): number {
@@ -77,23 +80,23 @@ export function relayAt(ms: number): number {
 export function relayHand(ms: number): number {
   if (ms < 0) return 0;
   if (ms < RELAY.reach) return easeInOut(ms / RELAY.reach);
-  const back = ms - RELAY.reach - 350;
+  const back = ms - RELAY.reach - RELAY_BEAT;
   if (back < 0) return 1;
   return 1 - easeInOut(back / RELAY.release);
 }
 
-// ── team: unrolling the scroll ──────────────────────────────────────────
+// ── unroll: the scroll ──────────────────────────────────────────
 
 /** The paper comes down over this long (landing.css `--unroll` transition), a small settle at the end. */
-export const UNROLL_MS = 1600;
+export const UNROLL_MS = 960;
 /** The wing on the rod's knob gives it a small tug as the paper lets go (fraction of the height). */
 export const TUG = 0.02;
 export function tugAt(ms: number): number {
-  if (ms < 0 || ms > 700) return 0;
-  return Math.sin((ms / 700) * Math.PI) * TUG;
+  if (ms < 0 || ms > 420) return 0;
+  return Math.sin((ms / 420) * Math.PI) * TUG;
 }
 
-// ── control: the stamp ─────────────────────────────────────────────────
+// ── stamp: the owner's approval ────────────────────────────────────────────────
 
 export const STAMP = {
   /** lift the stamp up, past where it will strike from (anticipation) */
@@ -172,19 +175,19 @@ export function stampState(ms: number): StampState {
   return 'approved';
 }
 
-// ── start: a wave ───────────────────────────────────────────────────────
+// ── wave ───────────────────────────────────────────────────────────
 
 /** Two and a half slow waves, then the wing settles (the rate is well under the typing limit). */
 export const WAVE_HZ = 1.2;
-export const WAVE_MS = 2100;
+export const WAVE_MS = 1260;
 /** How far the waving wing swings sideways (fraction of the height). */
 export const WAVE_SWING = 0.06;
 
 /** The waving wing's swing (-1 … 1) and how raised it is (0 … 1), `ms` from `waveAt`. */
 export function waveAt(ms: number): { swing: number; raise: number } {
   if (ms < 0) return { swing: 0, raise: 0 };
-  const raise = ms < 400 ? easeInOut(ms / 400) : ms < WAVE_MS ? 1 : 1 - easeInOut((ms - WAVE_MS) / 500);
-  const env = ms < WAVE_MS ? Math.min(1, ms / 400) : 0;
+  const raise = ms < 240 ? easeInOut(ms / 240) : ms < WAVE_MS ? 1 : 1 - easeInOut((ms - WAVE_MS) / 300);
+  const env = ms < WAVE_MS ? Math.min(1, ms / 240) : 0;
   return { swing: Math.sin((ms / 1000) * WAVE_HZ * 2 * Math.PI) * env, raise: Math.max(0, raise) };
 }
 

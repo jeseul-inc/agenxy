@@ -1,0 +1,16 @@
+export const PHONE_MAX: { kr: number; cn: number; other: number };
+export const PHONE_MIN_OTHER: number;
+export function phoneDigits(raw: unknown): string;
+export function phoneMax(country: string | null | undefined): number;
+export function chinaLocal(digits: string): string;
+export function formatPhone(raw: string, country: string | null | undefined): string;
+export function checkPhone(raw: unknown, country: string | null | undefined): { ok: true; digits: string } | { ok: false; error: 'required' | 'invalid' };
+export const DIAL_CODES: string[];
+export const DIAL_OTHER: 'other';
+export function dialForCountry(country: string | null | undefined): string | null;
+export function isDial(dial: unknown): boolean;
+export function koreaLocal(digits: string): string;
+export function dialMax(dial: string): number;
+export function formatDialPhone(raw: string, dial: string): string;
+export function checkDialPhone(raw: unknown, dial: unknown): { ok: true; e164: string } | { ok: false; error: 'required' | 'invalid' };
+export function dialOf(e164: string): string;

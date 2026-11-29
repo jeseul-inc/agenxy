@@ -54,6 +54,11 @@ export const ERROR_KEYS: Record<ErrorCode, MessageKey> = {
   company_field_too_long: 'error.company_field_too_long',
   company_country_invalid: 'error.company_country_invalid',
   company_control_corporation_only: 'error.company_control_corporation_only',
+  entity_name_required: 'error.entity_name_required',
+  entity_registration_invalid: 'error.entity_registration_invalid',
+  entity_unknown: 'error.entity_unknown',
+  entity_primary_locked: 'error.entity_primary_locked',
+  entity_in_use: 'error.entity_in_use',
   snapshot_invalid: 'error.snapshot_invalid',
   snapshot_keys_required: 'error.snapshot_keys_required',
   snapshot_unavailable: 'error.snapshot_unavailable',
@@ -86,8 +91,6 @@ export const ERROR_KEYS: Record<ErrorCode, MessageKey> = {
   calendar_agent_access_invalid: 'error.calendar_agent_access_invalid',
   digest_since_invalid: 'error.digest_since_invalid',
   digest_until_invalid: 'error.digest_until_invalid',
-  demo_read_only: 'error.demo_read_only',
-  demo_expired: 'error.demo_expired',
 };
 
 export function isErrorCode(code: unknown): code is ErrorCode {
