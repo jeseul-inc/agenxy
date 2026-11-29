@@ -18,21 +18,37 @@ import sys
 import tempfile
 from pathlib import Path
 
+import xrule
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 SKILL = ROOT.parents[2] / "skills" / "logo-design" / "scripts"
 PINK, PINK_DARK, SURFACE = "#E01FAE", "#F25CC8", "#FBF9F4"
 
-# size: (stroke, margin, k) in px — margin = canvas edge to the outer cap's edge,
-# k = centre to the inner cap's centre along each axis (the open centre is 2k - stroke wide)
+# size: (stroke, margin) in px — margin = canvas edge to the outer cap's edge. The centre opening
+# follows xrule (D = HOLE x B, B = n - 2 margin); on the favicons the inner cap is snapped to 1/8 px.
 CUTS = {
-    16: (1.75, 0.5, 2.0),  # picked from 1.5-2.0 px candidates at 16 px (board)
-    32: (2.75, 1.0, 3.75),
-    48: (3.75, 1.5, 5.5),
+    16: (1.75, 0.5),  # stroke picked from 1.5-2.0 px candidates at 16 px (board)
+    32: (2.75, 1.0),
+    48: (3.75, 1.5),
 }
+SNAP = 0.125
 # large icons on a tile, as fractions of the canvas
-TILE = {"stroke": 0.062, "margin": 0.22, "k": 0.105}
-MASKABLE = {"stroke": 0.055, "margin": 0.3, "k": 0.09}  # inside the 80 % safe circle
+TILE = {"stroke": 0.062, "margin": 0.22}
+MASKABLE = {"stroke": 0.055, "margin": 0.3}  # inside the 80 % safe circle
+# before xrule (board only): k = centre to the inner cap's centre along each axis
+CUTS_OLD = {16: (1.75, 0.5, 2.0), 32: (2.75, 1.0, 3.75), 48: (3.75, 1.5, 5.5)}
+TILE_K_OLD, MASKABLE_K_OLD = 0.105, 0.09
+
+
+def k_for(n: float, stroke: float, margin: float, snap: float = 0) -> float:
+    k = xrule.axis_k(n - 2 * margin, stroke)
+    return round(k / snap) * snap if snap else k
+
+
+def hole_of(n: float, stroke: float, margin: float, k: float) -> float:
+    """D / B actually drawn."""
+    return xrule.hole_ratio(n - 2 * margin, stroke, k * math.sqrt(2))
 
 
 def f(v: float) -> str:
@@ -85,19 +101,19 @@ def main() -> None:
     src = WEB / "src"
     src.mkdir(exist_ok=True)
     # favicons: one cut per pixel size, transparent
-    for n, (s, m, k) in CUTS.items():
-        (src / f"favicon-{n}.svg").write_text(svg_doc(n, x_paths(n, s, m, k), PINK), encoding="utf-8")
+    for n, (s, m) in CUTS.items():
+        (src / f"favicon-{n}.svg").write_text(svg_doc(n, x_paths(n, s, m, k_for(n, s, m, SNAP)), PINK), encoding="utf-8")
     # favicon.svg = the 16 px cut (tabs draw it at 16, or 32 on a 2x screen), pink follows the colour scheme
-    (WEB / "favicon.svg").write_text(svg_doc(16, x_paths(16, *CUTS[16]), PINK, adaptive=True), encoding="utf-8")
+    (WEB / "favicon.svg").write_text(svg_doc(16, x_paths(16, *CUTS[16], k_for(16, *CUTS[16], SNAP)), PINK, adaptive=True), encoding="utf-8")
     t = TILE
     (src / "app-icon.svg").write_text(
-        svg_doc(512, x_paths(512, t["stroke"] * 512, t["margin"] * 512, t["k"] * 512), PINK, bg=SURFACE), encoding="utf-8")
+        svg_doc(512, x_paths(512, t["stroke"] * 512, t["margin"] * 512, k_for(512, t["stroke"] * 512, t["margin"] * 512)), PINK, bg=SURFACE), encoding="utf-8")
     (src / "app-icon-dark.svg").write_text(
-        svg_doc(512, x_paths(512, t["stroke"] * 512, t["margin"] * 512, t["k"] * 512), PINK_DARK, bg="#15161B"),
+        svg_doc(512, x_paths(512, t["stroke"] * 512, t["margin"] * 512, k_for(512, t["stroke"] * 512, t["margin"] * 512)), PINK_DARK, bg="#15161B"),
         encoding="utf-8")
     mk = MASKABLE
     (src / "maskable.svg").write_text(
-        svg_doc(512, x_paths(512, mk["stroke"] * 512, mk["margin"] * 512, mk["k"] * 512), PINK, bg=SURFACE),
+        svg_doc(512, x_paths(512, mk["stroke"] * 512, mk["margin"] * 512, k_for(512, mk["stroke"] * 512, mk["margin"] * 512)), PINK, bg=SURFACE),
         encoding="utf-8")
 
     for n in CUTS:
@@ -132,8 +148,9 @@ def main() -> None:
         '<meta name="theme-color" content="#15161B" media="(prefers-color-scheme: dark)">\n',
         encoding="utf-8",
     )
-    for n, (s, m, k) in CUTS.items():
-        print(f"{n}px: stroke {s}px, arm {arm(n, s, m, k):.2f} of the side, open centre {2 * k - s:.2f}px")
+    for n, (s, m) in CUTS.items():
+        k = k_for(n, s, m, SNAP)
+        print(f"{n}px: stroke {s}px, arm {arm(n, s, m, k):.2f} of the side, hole D/B {hole_of(n, s, m, k):.3f}")
     print("wrote", WEB)
 
 

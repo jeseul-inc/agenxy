@@ -15,7 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import icons  # noqa: E402
 import kit  # noqa: E402
+import letters as L  # noqa: E402
+import xrule  # noqa: E402
 SVG = ROOT / "svg"
 WEB = ROOT / "web"
 LIGHT = {"bg": "#EEE9DF", "surface": "#FBF9F4", "ink": "#1E1C17", "ink2": "#575143", "line": "#DCD5C6", "accent": "#2867D0"}
@@ -86,6 +89,78 @@ def row(title: str, cells: list[tuple[str, str, str]]) -> str:
     return f"<h2>{title}</h2><div class=row>{inner}</div>"
 
 
+X_H = 88  # every x in the consistency row is drawn at this height
+
+
+def kit_x(t: float, gap_k: float | None, fill: str) -> str:
+    """The kit's x alone (wordmark / symbol geometry), cropped to its outer box."""
+    shapes = kit.x_open(t, gap_k=gap_k)
+    x0, y0, x1, y1 = L.shapes_bbox(shapes, t)
+    body = "".join(f'<path d="{d}"/>' for d in L.shapes_to_paths(shapes, t))
+    return (f'<svg height="{X_H}" width="{X_H}" viewBox="{x0:g} {L.F - y1:g} {x1 - x0:g} {y1 - y0:g}">'
+            f'<g fill="{fill}">{body}</g></svg>')
+
+
+def kit_hole(t: float, gap_k: float | None) -> float:
+    g = t * gap_k if gap_k is not None else xrule.inner_from_centre(100 + t, t)
+    return xrule.hole_ratio(100 + t, t, g)
+
+
+def icon_x(n: float, s: float, m: float, k: float, fill: str) -> str:
+    body = "".join(f'<path d="{d}"/>' for d in icons.x_paths(n, s, m, k))
+    return f'<svg height="{X_H}" width="{X_H}" viewBox="{m:g} {m:g} {n - 2 * m:g} {n - 2 * m:g}"><g fill="{fill}">{body}</g></svg>'
+
+
+def png_x(path: Path, n: int, m: float) -> str:
+    """A favicon PNG, cropped to the x's box and blown up with hard pixels (the hinting as drawn)."""
+    b64 = base64.b64encode(path.read_bytes()).decode()
+    z = X_H / (n - 2 * m)
+    return (f'<span style="display:inline-block;width:{X_H}px;height:{X_H}px;overflow:hidden;background:#fff">'
+            f'<img src="data:image/png;base64,{b64}" width="{n * z:g}" height="{n * z:g}" '
+            f'style="margin:{-m * z:g}px 0 0 {-m * z:g}px;image-rendering:pixelated" alt=""></span>')
+
+
+def consistency(lt: dict, dk: dict) -> tuple[list, str]:
+    """Every x before -> after at one height, plus the measured D/B."""
+    cells, rows = [], []
+    thin = kit.THIN_DARK
+    kits = [
+        ("워드마크 보통", kit.T_REG, kit.X_GAP_OLD, "#E01FAE", lt["surface"]),
+        ("워드마크 작은 컷", kit.T_SMALL, kit.X_GAP_OLD, "#E01FAE", lt["surface"]),
+        ("워드마크 보통 · pink-dark/white(-6 %)", kit.T_REG * thin, kit.X_GAP_OLD, "#F25CC8", dk["bg"]),
+        ("워드마크 작은 컷 · -6 %", kit.T_SMALL * thin, kit.X_GAP_OLD, "#F25CC8", dk["bg"]),
+        ("심볼 보통", kit.T_SYM, kit.SYM_GAP_OLD, "#E01FAE", lt["surface"]),
+        ("심볼 작은 컷", kit.T_SYM_SMALL, kit.SYM_GAP_OLD, "#E01FAE", lt["surface"]),
+        ("심볼 보통 · -6 %", kit.T_SYM * thin, kit.SYM_GAP_OLD, "#F25CC8", dk["bg"]),
+        ("심볼 작은 컷 · -6 %", kit.T_SYM_SMALL * thin, kit.SYM_GAP_OLD, "#F25CC8", dk["bg"]),
+    ]
+    for name, t, g_old, fill, bg in kits:
+        a, b = kit_hole(t, g_old), kit_hole(t, None)
+        cells.append((kit_x(t, g_old, fill) + " → " + kit_x(t, None, fill), bg, f"{name} — D/B {a:.3f} → {b:.3f}"))
+        rows.append((name, a, b))
+    before = ROOT / "tests" / "before"
+    for n, (s, m) in icons.CUTS.items():
+        k_old, k_new = icons.CUTS_OLD[n][2], icons.k_for(n, s, m, icons.SNAP)
+        a, b = icons.hole_of(n, s, m, k_old), icons.hole_of(n, s, m, k_new)
+        cells.append((png_x(before / f"favicon-{n}-2026-11-30c.png", n, m) + " → " + png_x(WEB / f"favicon-{n}.png", n, m),
+                      "#FFFFFF", f"파비콘 {n}px (PNG, 픽셀 그대로) — D/B {a:.3f} → {b:.3f}"))
+        rows.append((f"파비콘 {n}px", a, b))
+    for name, spec, k_old in (("앱 아이콘", icons.TILE, icons.TILE_K_OLD), ("maskable", icons.MASKABLE, icons.MASKABLE_K_OLD)):
+        s, m = spec["stroke"] * 512, spec["margin"] * 512
+        k_new = icons.k_for(512, s, m)
+        a, b = icons.hole_of(512, s, m, k_old * 512), icons.hole_of(512, s, m, k_new)
+        cells.append((icon_x(512, s, m, k_old * 512, "#E01FAE") + " → " + icon_x(512, s, m, k_new, "#E01FAE"),
+                      lt["surface"], f"{name} — D/B {a:.3f} → {b:.3f}"))
+        rows.append((name, a, b))
+    table = "".join(f"<tr><td>{n}</td><td>{a:.3f}</td><td>{b:.3f}</td><td>{round((b / xrule.HOLE - 1) * 100, 1) + 0.0:+.1f} %</td></tr>"
+                    for n, a, b in rows)
+    real = (f'{img("favicon-16.png", 16)} {img("favicon-32.png", 32)} {img("favicon-48.png", 48)} '
+            f'{svg("agenxy-symbol-pink", 32, 32)} {header_mark(24, lt["ink"], "#E01FAE")}')
+    cells.append((real, lt["bg"], "실제 크기 — 파비콘 16 · 32 · 48 · 심볼 32 · 워드마크 24"))
+    tbl = (f'<table class="t"><tr><th>변형</th><th>전 D/B</th><th>후 D/B</th><th>규칙 {xrule.HOLE} 대비</th></tr>{table}</table>')
+    return cells, tbl
+
+
 def main() -> None:
     lt, dk = LIGHT, DARK
     fav = []
@@ -101,6 +176,7 @@ def main() -> None:
              (img("maskable-512.png", 90, "border-radius:50%"), lt["bg"], "maskable — 원으로 잘림"),
              (svg_raw(WEB / "favicon.svg", 32), lt["bg"], "favicon.svg 라이트"),
              (svg_raw(WEB / "favicon.svg", 32), dk["bg"], "favicon.svg — 다크 모드면 #F25CC8")]
+    xc, xtable = consistency(lt, dk)
     ba = []
     for label, t, ts in (("전", kit.T_SYM_OLD, kit.T_SYM_SMALL_OLD), ("후", kit.T_SYM, kit.T_SYM_SMALL)):
         ba.append((sym_inline(t, 168, 96, "#E01FAE"), lt["surface"], f"{label} · 심볼 획 {stroke(t, 168):.1f}/256"))
@@ -130,13 +206,15 @@ h1{{font-size:22px;margin:0 0 4px}} h2{{font-size:15px;margin:28px 0 10px}} p.le
 .cap{{position:absolute;left:28px;bottom:-1px;font-size:11px}}
 .row{{display:flex;flex-wrap:wrap;gap:10px}}
 figure{{margin:0;padding:18px 20px 10px;border-radius:10px;border:1px solid #DCD5C6;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:120px}}
-figcaption{{font-size:11px;color:#8A8371}} img{{image-rendering:pixelated}}
+figure{{color:#8A8371}} figcaption{{font-size:11px;color:#8A8371}} img{{image-rendering:pixelated}} table.t{{border-collapse:collapse;margin:10px 0;font-size:12px}} table.t td,table.t th{{border:1px solid #DCD5C6;padding:3px 10px;text-align:right}} table.t td:first-child,table.t th:first-child{{text-align:left}}
 </style></head><body>
 <h1>agenxy — 로고 키트 테스트 (A 열린 x · 2026-11-30)</h1>
 <p class="lead">심볼과 워드마크는 나란히 쓰지 않는다 — 둘 중 하나만. 포인트 = x(심볼) 하나만 분홍 — DESIGN.md --cheek #E01FAE(라이트) / #F25CC8(다크). 나머지는 --ink 한 색. 헤더는 실제 크기(높이 24px, 작은 컷).</p>
 <h2>랜딩 머리줄 — 실제 크기</h2>
 {header(lt, "#E01FAE", "라이트 · --bg #EEE9DF · x #E01FAE")}
 {header(dk, "#F25CC8", "다크 · --bg #15161B · x #F25CC8")}
+{row(f"x 일관성 — 가운데 빈 자리 D = {xrule.HOLE} × x 바깥 폭, 모든 변형 같은 높이 (전 → 후)", xc)}
+{xtable}
 {row("심볼 굵기 전 → 후 (2026-11-30 얇게, 획 = 256 캔버스 기준 단위)", ba)}
 {row("작은 크기 — 컷 고르기", small)}
 {row("파비콘 이전 → 새 컷 (16 · 32 · 48px, 크기마다 따로 그림)", fav)}

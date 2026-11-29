@@ -24,6 +24,7 @@ import math
 from pathlib import Path
 
 import letters as L
+import xrule
 from geom import f as fmt
 from geom import move
 from pen import Pen
@@ -40,7 +41,7 @@ T_SYM_SMALL = 20.0  # favicon / app-icon cut (was 29.7), still a clear x at 16 p
 # the kit before 2026-11-30 thinning, kept only for the board's before/after row
 T_SYM_OLD, T_SYM_SMALL_OLD = 22.0, 22.0 * 1.35
 THIN_DARK = 0.94  # light marks on dark grounds look heavier (irradiation)
-X_GAP = 1.6  # how far each stroke of the wordmark's x stops short of the centre, in strokes
+X_GAP_OLD, SYM_GAP_OLD = 1.6, 1.25  # before xrule (board only): inner cap centre, in strokes from the centre
 PAD = 16.0
 
 COLOURS = {
@@ -54,10 +55,13 @@ COLOURS = {
 N_BEFORE_X = 7  # a(ring + stem) g(ring + tail) e(arc + bar) n(arch)
 
 
-def x_open(t: float, w: float = 100.0, gap_k: float = 1.25) -> list[tuple]:
-    """x as four strokes from the corners that stop short of the centre — the centre is left open."""
+def x_open(t: float, w: float = 100.0, gap_k: float | None = None) -> list[tuple]:
+    """x as four strokes from the corners that stop short of the centre — the centre is left open.
+
+    The opening follows xrule (D = HOLE x the x's outer width). gap_k (inner cap centre = gap_k
+    strokes from the centre) is the drafts' old way, kept only to draw the board's "before" row."""
     d = math.hypot(w, L.X) / 2
-    g = t * gap_k
+    g = t * gap_k if gap_k is not None else xrule.inner_from_centre(w + t, t)
     c = (w / 2, L.X / 2)
     out = []
     for sx, sy in ((0, 0), (w, 0), (0, L.X), (w, L.X)):
@@ -67,7 +71,7 @@ def x_open(t: float, w: float = 100.0, gap_k: float = 1.25) -> list[tuple]:
 
 
 def wordmark(t: float, pad: float = PAD) -> tuple[list[str], float, float]:
-    gl = [L.r_a(), L.r_g(), L.r_e(), L.r_n(), x_open(t, gap_k=X_GAP), L.r_y()]
+    gl = [L.r_a(), L.r_g(), L.r_e(), L.r_n(), x_open(t), L.r_y()]
     paths, w, top, bot = L.word(gl, t, 24)
     return move(paths, pad, pad - top), w + 2 * pad, bot - top + 2 * pad
 

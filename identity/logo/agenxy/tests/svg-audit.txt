@@ -1,40 +1,40 @@
 
-=== agenxy-symbol-black.svg  (936 bytes)
+=== agenxy-symbol-black.svg  (932 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #000000 · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-ink.svg  (936 bytes)
+=== agenxy-symbol-ink.svg  (932 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #1e1c17 · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-pink-dark.svg  (916 bytes)
+=== agenxy-symbol-pink-dark.svg  (912 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #f25cc8 · gradients 0 · anchors 28
 margins L44.6 R44.6 T44.6 B44.6 · bbox fill 0.424
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-pink.svg  (936 bytes)
+=== agenxy-symbol-pink.svg  (932 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 28
 margins L44.0 R44.0 T44.0 B44.0 · bbox fill 0.431
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-black.svg  (916 bytes)
+=== agenxy-symbol-small-black.svg  (924 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #000000 · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-ink.svg  (916 bytes)
+=== agenxy-symbol-small-ink.svg  (924 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #1e1c17 · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
@@ -48,7 +48,7 @@ margins L40.9 R40.9 T40.9 B40.9 · bbox fill 0.463
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-small-pink.svg  (916 bytes)
+=== agenxy-symbol-small-pink.svg  (924 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #e01fae · gradients 0 · anchors 28
 margins L40.0 R40.0 T40.0 B40.0 · bbox fill 0.473
@@ -62,7 +62,7 @@ margins L40.9 R40.9 T40.9 B40.9 · bbox fill 0.463
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-symbol-white.svg  (916 bytes)
+=== agenxy-symbol-white.svg  (912 bytes)
 viewBox 0 0 256 256 · aspect 1.0 (square)
 colours 1: #ffffff · gradients 0 · anchors 28
 margins L44.6 R44.6 T44.6 B44.6 · bbox fill 0.424
@@ -83,7 +83,7 @@ margins L16.0 R16.0 T16.0 B16.0 · bbox fill 0.798
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-pink-dark.svg  (2901 bytes)
+=== agenxy-wordmark-pink-dark.svg  (2897 bytes)
 viewBox 0 0 796 190 · aspect 4.189 (horizontal)
 colours 2: #ece8df #f25cc8 · gradients 0 · anchors 105
 margins L17.4 R17.4 T16.2 B16.2 · bbox fill 0.793
@@ -97,42 +97,42 @@ margins L16.0 R16.0 T16.0 B16.0 · bbox fill 0.798
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-small-black.svg  (2267 bytes)
+=== agenxy-wordmark-small-black.svg  (2251 bytes)
 viewBox 0 0 820 194 · aspect 4.227 (horizontal)
 colours 1: #000000 · gradients 0 · anchors 105
 margins L16.0 R16.0 T16.0 B16.0 · bbox fill 0.802
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-small-ink.svg  (2267 bytes)
+=== agenxy-wordmark-small-ink.svg  (2251 bytes)
 viewBox 0 0 820 194 · aspect 4.227 (horizontal)
 colours 1: #1e1c17 · gradients 0 · anchors 105
 margins L16.0 R16.0 T16.0 B16.0 · bbox fill 0.802
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-small-pink-dark.svg  (2900 bytes)
+=== agenxy-wordmark-small-pink-dark.svg  (2898 bytes)
 viewBox 0 0 820 194 · aspect 4.227 (horizontal)
 colours 2: #ece8df #f25cc8 · gradients 0 · anchors 105
 margins L18.2 R18.2 T16.4 B16.4 · bbox fill 0.795
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-small-pink.svg  (2289 bytes)
+=== agenxy-wordmark-small-pink.svg  (2273 bytes)
 viewBox 0 0 820 194 · aspect 4.227 (horizontal)
 colours 2: #1e1c17 #e01fae · gradients 0 · anchors 105
 margins L16.0 R16.0 T16.0 B16.0 · bbox fill 0.802
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-small-white.svg  (2878 bytes)
+=== agenxy-wordmark-small-white.svg  (2876 bytes)
 viewBox 0 0 820 194 · aspect 4.227 (horizontal)
 colours 1: #ffffff · gradients 0 · anchors 105
 margins L18.2 R18.2 T16.4 B16.4 · bbox fill 0.795
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== agenxy-wordmark-white.svg  (2879 bytes)
+=== agenxy-wordmark-white.svg  (2875 bytes)
 viewBox 0 0 796 190 · aspect 4.189 (horizontal)
 colours 1: #ffffff · gradients 0 · anchors 105
 margins L17.4 R17.4 T16.2 B16.2 · bbox fill 0.793
@@ -181,7 +181,7 @@ margins L1.5 R1.5 T1.5 B1.5 · bbox fill 0.879
 ✔ no issues found
 production-readiness score: 100/100 (heuristic)
 
-=== maskable.svg  (702 bytes)
+=== maskable.svg  (694 bytes)
 viewBox 0 0 512 512 · aspect 1.0 (square)
 colours 2: #fbf9f4 #e01fae · gradients 0 · anchors 25
 margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
