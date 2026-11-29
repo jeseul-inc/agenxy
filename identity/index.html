@@ -104,7 +104,7 @@
   <p>2026-11-10 에 다시 그린 펭귄(브랜치 <code>feat/v2.1-penguin-redesign</code>, 커밋 <code>60f182f</code>)을 있는 그대로 기록한 페이지다. 다시 디자인하기 전에 무엇이 이상한지 보려고 만들었다. 값은 <a href="character/spec.md">character/spec.md</a>, 색은 <a href="character/palette.json">palette.json</a>.</p>
   <p class="note">이 폴더는 어떤 배포물(npm · Python 휠 · curl/irm 압축본 · 웹 빌드)에도 들어가지 않는다 — <a href="README.md">README.md</a>.</p>
   <nav>
-    <a href="#character">캐릭터 현황</a><a href="#palette">팔레트</a><a href="#ratios">비율 표</a><a href="#motion">모션</a><a href="#landing">랜딩 모션</a><a href="#issues">알려진 문제</a>
+    <a href="#character">캐릭터 현황</a><a href="#palette">팔레트</a><a href="#ratios">비율 표</a><a href="#motion">모션</a><a href="#landing">랜딩 모션</a><a href="#logo">로고</a><a href="#issues">알려진 문제</a>
   </nav>
 </header>
 
@@ -306,6 +306,14 @@
     <figure class="wide"><img src="motion/landing/team-unroll.webp" alt="두루마리" loading="lazy"><figcaption><b>두루마리 펼치기 (team)</b>종이 1600 ms · 손잡이 당김 700 ms. 시트는 펼쳐진 뒤의 장면<span class="src">acting.ts UNROLL_MS · tugAt — s2-1440-light · 2026-11-10</span></figcaption></figure>
     <figure class="wide"><img src="motion/landing/control-stamp.webp" alt="도장" loading="lazy"><figcaption><b>도장 찍기 (control)</b>620 · 280 · 150 · 240 · 620 ms, 찍는 순간 몸 4 % 납작<span class="src">acting.ts STAMP · squashAt · props.ts — s3-1440-light · 2026-11-10</span></figcaption></figure>
     <figure class="wide"><img src="motion/landing/start-wave.webp" alt="손 흔들기" loading="lazy"><figcaption><b>손 흔들기 (start)</b>1.2 Hz · 2100 ms(두 번 반)<span class="src">acting.ts waveAt — s4-1440-light · 2026-11-10</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="logo">
+  <h2>로고 — agenxy (마케팅 사이트 공개 브랜드)</h2>
+  <p class="lead">열린 x — 네 획이 가운데로 모이다 멈춘 x 가 포인트. 포인트색은 <code>--cheek</code> 분홍(라이트 #E01FAE · 다크 #F25CC8), 나머지는 <code>--ink</code>. 제품 SoloSquad 의 로고가 아니다. 규칙 · 파일: <a href="logo/agenxy/README.md">logo/agenxy/README.md</a>.</p>
+  <div class="grid g2">
+    <figure class="wide"><img src="logo/agenxy/tests/kit-board.png" alt="agenxy 로고 키트 테스트 보드" loading="lazy"><figcaption><b>키트 테스트 보드</b>머리줄 실제 크기 · 심볼 굵기 전→후 · 작은 크기 컷 · 16/32/64px · 색 다섯 가지 (록업 없음 — 심볼과 워드마크 중 하나만)<span class="src">logo/agenxy/scripts/board.py · 2026-11-30</span></figcaption></figure>
   </div>
 </section>
 

@@ -90,6 +90,10 @@
         "DESCRIPTION_NO_TRIGGER"
       ]
     },
+    "skills/3d-previz-edit/SKILL.md": {
+      "errors": [],
+      "warnings": []
+    },
     "skills/agent-manager/SKILL.md": {
       "errors": [],
       "warnings": []
@@ -152,6 +156,10 @@
         "DESCRIPTION_NO_TRIGGER"
       ]
     },
+    "skills/logo-design/SKILL.md": {
+      "errors": [],
+      "warnings": []
+    },
     "skills/market-research/SKILL.md": {
       "errors": [],
       "warnings": [
@@ -192,6 +200,10 @@
         "DESCRIPTION_NO_TRIGGER"
       ]
     },
+    "skills/previz-assembly/SKILL.md": {
+      "errors": [],
+      "warnings": []
+    },
     "skills/primitive-review/SKILL.md": {
       "errors": [],
       "warnings": [
@@ -204,11 +216,23 @@
         "DESCRIPTION_NO_TRIGGER"
       ]
     },
+    "skills/rea-video/SKILL.md": {
+      "errors": [],
+      "warnings": []
+    },
+    "skills/reference-video-analysis/SKILL.md": {
+      "errors": [],
+      "warnings": []
+    },
     "skills/retrospective/SKILL.md": {
       "errors": [],
       "warnings": [
         "DESCRIPTION_NO_TRIGGER"
       ]
+    },
+    "skills/rig-motion-clearance/SKILL.md": {
+      "errors": [],
+      "warnings": []
     },
     "skills/skill-manager/SKILL.md": {
       "errors": [],
