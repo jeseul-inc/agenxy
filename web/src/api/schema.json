@@ -31,14 +31,8 @@
     "ScopeRef": {
       "$ref": "#/$defs/ScopeRef"
     },
-    "DemoInfo": {
-      "$ref": "#/$defs/DemoInfo"
-    },
     "Me": {
       "$ref": "#/$defs/Me"
-    },
-    "DemoRestarted": {
-      "$ref": "#/$defs/DemoRestarted"
     },
     "TotpBegin": {
       "$ref": "#/$defs/TotpBegin"
@@ -169,6 +163,15 @@
     "Company": {
       "$ref": "#/$defs/Company"
     },
+    "LegalEntity": {
+      "$ref": "#/$defs/LegalEntity"
+    },
+    "EntityList": {
+      "$ref": "#/$defs/EntityList"
+    },
+    "BusinessEntity": {
+      "$ref": "#/$defs/BusinessEntity"
+    },
     "SnapshotSettings": {
       "$ref": "#/$defs/SnapshotSettings"
     },
@@ -222,9 +225,7 @@
     "ScopeWorkspace",
     "ScopeOrg",
     "ScopeRef",
-    "DemoInfo",
     "Me",
-    "DemoRestarted",
     "TotpBegin",
     "AccessPolicy",
     "AuditEntry",
@@ -268,6 +269,9 @@
     "PasskeyAdded",
     "ServerFacts",
     "Company",
+    "LegalEntity",
+    "EntityList",
+    "BusinessEntity",
     "SnapshotSettings",
     "SnapshotRunResult",
     "CalendarItem",
@@ -933,13 +937,20 @@
             "$ref": "#/$defs/ConnectionBudget"
           },
           "type": "array"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/BudgetSuggestion"
+          },
+          "type": "array"
         }
       },
       "required": [
         "month_start",
         "warn_at",
         "org",
-        "connections"
+        "connections",
+        "suggestions"
       ],
       "type": "object",
       "title": "Budget"
@@ -986,6 +997,82 @@
       ],
       "type": "object",
       "title": "BudgetLine"
+    },
+    "BudgetSuggestion": {
+      "additionalProperties": false,
+      "description": "What Chief suggests next to a warning (C9) — shown, never applied by itself.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "switch_connection",
+            "raise_budget"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to_connection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "subject",
+        "to_connection",
+        "budget_usd"
+      ],
+      "type": "object",
+      "title": "BudgetSuggestion"
+    },
+    "BusinessEntity": {
+      "additionalProperties": false,
+      "description": "A 사업's 소속 법인 (`org.yaml entity_id`).",
+      "properties": {
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explicit": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entity_id",
+        "explicit"
+      ],
+      "type": "object",
+      "title": "BusinessEntity"
     },
     "CalendarAgentAccess": {
       "additionalProperties": false,
@@ -1752,6 +1839,65 @@
             }
           ]
         },
+        "eligibility_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "entity",
+                "server"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "eligibility_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "eligibility_country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "eligibility_entity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "source": {
           "default": "core",
           "enum": [
@@ -1775,73 +1921,15 @@
         "eligible",
         "eligibility_reason",
         "eligibility_source",
+        "eligibility_by",
+        "eligibility_provider",
+        "eligibility_country",
+        "eligibility_entity",
+        "entity_id",
         "source"
       ],
       "type": "object",
       "title": "ConnectionOut"
-    },
-    "DemoInfo": {
-      "additionalProperties": false,
-      "description": "The demo account signed in, and what the demo server locks (PRD §3.6.4 ③).",
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "label": {
-          "type": "string"
-        },
-        "expires": {
-          "type": "number"
-        },
-        "locked": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "contact_url": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "suggestions": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "id",
-        "label",
-        "expires",
-        "locked",
-        "contact_url",
-        "suggestions"
-      ],
-      "type": "object",
-      "title": "DemoInfo"
-    },
-    "DemoRestarted": {
-      "additionalProperties": false,
-      "properties": {
-        "workflows": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "workflows"
-      ],
-      "type": "object",
-      "title": "DemoRestarted"
     },
     "Digest": {
       "additionalProperties": false,
@@ -2528,6 +2616,39 @@
       "type": "object",
       "title": "EngineEvent"
     },
+    "EntityBusiness": {
+      "additionalProperties": false,
+      "properties": {
+        "org": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "org",
+        "name"
+      ],
+      "type": "object",
+      "title": "EntityBusiness"
+    },
+    "EntityList": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/LegalEntity"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities"
+      ],
+      "type": "object",
+      "title": "EntityList"
+    },
     "ErrorBody": {
       "additionalProperties": false,
       "description": "Every error answer (`web_api/errors.py`). The web shows `code` in the person's language\n(`error.<code>`, `params` in its placeholders) — never `error`, which is for logs.",
@@ -2610,6 +2731,11 @@
         "company_field_too_long",
         "company_country_invalid",
         "company_control_corporation_only",
+        "entity_name_required",
+        "entity_registration_invalid",
+        "entity_unknown",
+        "entity_primary_locked",
+        "entity_in_use",
         "snapshot_invalid",
         "snapshot_keys_required",
         "snapshot_unavailable",
@@ -2641,9 +2767,7 @@
         "calendar_reorder_invalid",
         "calendar_agent_access_invalid",
         "digest_since_invalid",
-        "digest_until_invalid",
-        "demo_read_only",
-        "demo_expired"
+        "digest_until_invalid"
       ],
       "type": "string",
       "title": "ErrorCode"
@@ -2739,6 +2863,140 @@
       "type": "object",
       "title": "LedgerTotals"
     },
+    "LegalEntity": {
+      "additionalProperties": false,
+      "description": "One of the customer's legal entities (법인, 2026-11-14) — `core.db` `entities`.",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "corporation",
+                "sole_proprietor",
+                "foreign"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "registration_no": {
+          "type": "string"
+        },
+        "registration_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "business",
+                "corporate",
+                "uscc",
+                "foreign"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "representative": {
+          "type": "string"
+        },
+        "country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "controlled_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_primary": {
+          "type": "boolean"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "created": {
+          "type": "number"
+        },
+        "updated": {
+          "type": "number"
+        },
+        "businesses": {
+          "items": {
+            "$ref": "#/$defs/EntityBusiness"
+          },
+          "type": "array"
+        },
+        "connections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removable": {
+          "type": "boolean"
+        },
+        "blocked_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "primary",
+                "in_use"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "registration_no",
+        "registration_kind",
+        "representative",
+        "country",
+        "address",
+        "controlled_by",
+        "is_primary",
+        "complete",
+        "created",
+        "updated",
+        "businesses",
+        "connections",
+        "removable",
+        "blocked_by"
+      ],
+      "type": "object",
+      "title": "LegalEntity"
+    },
     "Me": {
       "additionalProperties": false,
       "properties": {
@@ -2802,21 +3060,6 @@
             }
           ],
           "default": null
-        },
-        "demo": {
-          "default": false,
-          "type": "boolean"
-        },
-        "demo_info": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/DemoInfo"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
         }
       },
       "required": [
@@ -2827,9 +3070,7 @@
         "locale",
         "relogin",
         "scopes",
-        "last_scope",
-        "demo",
-        "demo_info"
+        "last_scope"
       ],
       "type": "object",
       "title": "Me"

@@ -1,9 +1,10 @@
-/* Landing (`/`, outside the shell) — DESIGN.md `## 랜딩`. A pinned stage one screen high: the
-   section names at the left edge, the message, and the scene where each section's content sits
-   in the middle; the 3D penguin walks to a spot by the content and acts on it (landing/staging.ts).
+/* Landing (`/`, outside the shell) — DESIGN.md `## 랜딩`. One pinned stage, one screen high: the
+   section names at the left edge, the message, and the scene where each section's content sits in
+   the middle; the 3D penguin's canvas is in the same stage and the penguin walks to the spot of the
+   section that is up and acts on it (landing/staging.ts).
    Tokens only; no gradients, tinted bands or shadows; nothing under 12px.
-   data-mode="live" = pinned slides + 3D + the step controller (landing/dwell.ts) ·
-   "static" = the same sections stacked, 2D penguin, native scroll. */
+   data-mode="live" = the pinned stage + 3D + the smoothed wheel (2026-11-30 — the screen holds, the
+   stage swaps per stop) · "static" = the same sections stacked, 2D penguin, native scroll. */
 
 .landing {
   /* the left margin holds the section names (.landing-progress) */
@@ -18,11 +19,6 @@
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
-}
-
-/* live: the step controller moves the page (no CSS snap — a hard flick would glide past the stops) */
-html:has(.landing[data-mode="live"]) {
-  overscroll-behavior-y: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -84,10 +80,8 @@ html:has(.landing[data-mode="live"]) {
 }
 
 .landing-brand {
+  display: flex;
   margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
 }
 
 .landing-top-actions {
@@ -106,36 +100,33 @@ html:has(.landing[data-mode="live"]) {
   gap: 0;
 }
 
-/* ── the track: one screen of scroll per section, the stage pinned in it ─ */
-.landing-track {
+/* ── live: the pinned stage (2026-11-30 — like the reference's scale-up system). A track
+   `--track` screens of scroll long (scene.ts TRACK_LEN) plus the stage itself; the stage is sticky at
+   its top, so the screen holds still while the page scrolls through the track. Every stop owns its
+   share of that scroll (scene.ts STEP_LEN); its anchor sits where the share starts ── */
+.landing-flow {
   position: relative;
-  height: calc(var(--steps) * 100vh);
-  height: calc(var(--steps) * 100svh);
+  height: calc((var(--track) + 1) * 100vh);
+  height: calc((var(--track) + 1) * 100svh);
 }
 
-/* one stop per section — where the controller glides to, what the progress links point at */
-.landing-stop {
-  position: absolute;
-  top: calc(var(--n) * 100vh);
-  top: calc(var(--n) * 100svh);
-  left: 0;
-  width: 1px;
-  height: 100vh;
-  height: 100svh;
-  pointer-events: none;
-}
-
-/* the stage's layers: the slides (2) < the 3D canvas (3) — no 2D poster on the live page */
 .landing-pin {
   position: sticky;
   top: 0;
-  z-index: 0;
   height: 100vh;
   height: 100svh;
-  overflow: hidden;
 }
 
-/* thin grid: the message column's edges, hairlines in --line (none inside the scene) */
+/* a stop's anchor (top set inline) — what the section names, the tabs and a link's hash go to */
+.landing-stop {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* thin grid: the message column's edges, hairlines in --line (none inside the scene) — on the screen, not the page */
 .landing-grid {
   position: absolute;
   inset: var(--landing-gnb) 0 0;
@@ -154,10 +145,11 @@ html:has(.landing[data-mode="live"]) {
   border-right: 1px solid var(--line);
 }
 
-/* ── the penguin: one canvas over the scene column; it walks to each section's spot ── */
-/* no z-index here — the canvas takes its own layer in the pin */
+/* ── the penguin: one canvas over the scene column of the pinned stage; it walks to the spot of
+   the section that is up, inside the same frame ── */
 .landing-stage {
   position: absolute;
+  z-index: 3;
   inset: var(--landing-gnb) 0 0;
   width: var(--landing-w);
   margin: 0 auto;
@@ -255,28 +247,71 @@ html:has(.landing[data-mode="live"]) {
   min-width: 0;
 }
 
-/* slides only fade — nothing slides under the penguin while it walks */
-.landing-pin .landing-slide {
+/* a section: every slide in the same place in the pinned stage, one on top of the other — only the
+   one up takes clicks. The slide itself never moves (the penguin's spot is read from its content) */
+.landing-flow .landing-slide {
   position: absolute;
-  inset: var(--landing-gnb) 0 0;
+  inset: 0;
   z-index: 2;
+  box-sizing: border-box;
   width: var(--landing-w);
+  height: 100vh;
+  height: 100svh;
   margin: 0 auto;
-  opacity: 0;
+  padding-top: var(--landing-gnb);
   pointer-events: none;
-  /* the outgoing slide clears first, the incoming one follows — a short overlap, never two titles on top of each other */
-  transition: opacity 0.28s ease;
 }
 
-.landing-pin .landing-slide.is-on {
+.landing-flow .landing-slide.is-on {
+  pointer-events: auto;
+}
+
+/* the swap (scene.ts SWAP): the message of the stop that is up rises in from below, a line at a time
+   (power3-out, staggered); the one left goes up and out (power2-in, quick). Behind = above: scrolling
+   back, the message comes down from above and the one left drops below. Time, not scroll position */
+.landing-pin .landing-copy > * {
+  opacity: 0;
+  translate: 0 56px;
+  transition:
+    opacity 0.28s cubic-bezier(0.55, 0.085, 0.68, 0.53),
+    translate 0.28s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+.landing-pin .landing-slide.is-passed .landing-copy > * {
+  translate: 0 -40px;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > * {
   opacity: 1;
-  transition-duration: 0.45s;
+  translate: 0 0;
+  transition-property: opacity, translate;
+  transition-duration: 0.5s, 0.6s;
+  transition-timing-function: ease-out, cubic-bezier(0.215, 0.61, 0.355, 1);
   transition-delay: 0.18s;
 }
 
-.landing-pin .landing-slide.is-on .landing-copy,
-.landing-pin .landing-slide.is-on .landing-act {
-  pointer-events: auto;
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(2) {
+  transition-delay: 0.25s;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(3) {
+  transition-delay: 0.32s;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(n + 4) {
+  transition-delay: 0.39s;
+}
+
+/* the picture fades out, the next one fades in once the old has gone (it never moves — the penguin
+   stands by it) */
+.landing-pin .landing-scene {
+  opacity: 0;
+  transition: opacity 0.26s ease-in;
+}
+
+.landing-pin .landing-slide.is-on .landing-scene {
+  opacity: 1;
+  transition: opacity 0.4s ease-out 0.15s;
 }
 
 .landing-copy {
@@ -296,10 +331,11 @@ html:has(.landing[data-mode="live"]) {
 }
 
 /* the content block sits in the middle of the scene; the penguin finds its own spot around it */
-.landing-pin .landing-scene {
+.landing-flow .landing-scene {
   position: relative;
   display: grid;
   place-items: center;
+  min-height: calc(100svh - var(--landing-gnb));
   height: 100%;
   padding: var(--space-6) var(--space-8);
 }
@@ -310,29 +346,28 @@ html:has(.landing[data-mode="live"]) {
   width: 100%;
 }
 
-.landing-pin .landing-act.is-prompt {
-  width: min(100%, 480px);
-}
-
-/* the cards sit left of the middle so the penguin beside their right edge — far enough out for its
-   face to stay clear of them while it turns to act — and the cards are centred together */
-.landing-pin .landing-act.is-relay {
-  width: min(60%, 360px);
+/* the price cards sit left of the middle so the penguin beside their right edge — far enough out
+   for its face to stay clear of them while it turns to act — and the cards are centred together */
+.landing-flow .landing-act.is-relay {
+  width: min(60%, 400px);
   margin-right: min(32%, 240px);
 }
 
-.landing-pin .landing-act.is-scroll {
+/* the gap chart is the picture of its section: a little wider than the price cards */
+.landing-flow .landing-act.is-gap {
+  width: min(64%, 460px);
+}
+
+.landing-flow .landing-act.is-scroll {
   width: min(84%, 520px);
 }
 
-/* the card sits right of the middle so the penguin at its lower-left corner — far enough out for its
-   near shoulder to clear the card's edge (staging.ts besideEdge) — and the card are centred together */
-.landing-pin .landing-act.is-stamp {
-  width: min(56%, 380px);
-  margin-left: min(32%, 240px);
+/* the workflow card, centred; the penguin stands behind its top edge, over the prompt box (type) */
+.landing-flow .landing-act.is-flow {
+  width: min(100%, 460px);
 }
 
-.landing-pin .landing-act.is-sign {
+.landing-flow .landing-act.is-sign {
   width: min(100%, 460px);
 }
 
@@ -377,231 +412,7 @@ html:has(.landing[data-mode="live"]) {
   place-items: center;
 }
 
-/* ── hero: the prompt box — it never moves; the penguin patters above its top edge ── */
-.landing-prompt-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--card-pad);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.landing-prompt-to {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--accent);
-}
-
-/* a fixed height: the box never grows as it types (the penguin's spot is read from it) */
-.landing-prompt-text {
-  height: calc(2 * 1.5em);
-  margin: 0;
-  overflow: hidden;
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.5;
-}
-
-.landing-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: var(--accent);
-  animation: landing-blink 1s steps(1) infinite;
-}
-
-@keyframes landing-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.landing-prompt-answer {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 24px;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.landing-prompt-answer.is-on {
-  opacity: 1;
-}
-
-.landing-prompt-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin: 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-}
-
-.landing-prompt-send {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* ── what it does: the relay — the request lights the cards up one after another ── */
-.landing-steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* the lit card: an accent ring drawn inside the border (no layout change, no shadow) */
-.landing-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  column-gap: var(--space-3);
-  row-gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  outline: 2px solid transparent;
-  outline-offset: -1px;
-  transition: outline-color 0.3s ease;
-}
-
-.landing-step.is-on {
-  outline-color: var(--accent);
-}
-
-.landing-step-badge {
-  display: grid;
-  grid-row: span 2;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-.landing-step.is-on .landing-step-badge {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.landing-step.is-done .landing-step-badge {
-  background: color-mix(in srgb, var(--ok) 14%, var(--surface));
-  color: var(--ok);
-}
-
-.landing-step-words h3 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-
-.landing-step-words p {
-  margin: var(--space-1) 0 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* what the step holds — space kept, shown once the request has reached it */
-.landing-step-proof {
-  display: flex;
-  grid-column: 2;
-  align-items: center;
-  min-width: 0;
-  min-height: 28px;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.landing-step.is-on .landing-step-proof,
-.landing-step.is-done .landing-step-proof {
-  opacity: 1;
-}
-
-.landing-ask {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  max-width: 100%;
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 13px;
-  font-weight: 650;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.landing-ask .icon {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-}
-
-.landing-handoff {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--ink-2);
-}
-
-.landing-handoff > .icon {
-  margin: 0 var(--space-1);
-}
-
-.landing-artifact {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.landing-artifact > .icon {
-  flex-shrink: 0;
-  color: var(--ok);
-}
-
-.landing-artifact-by {
-  color: var(--ink-2);
-  font-weight: 400;
-}
-
-/* the right wing hands the request to card 1 at its right edge */
-/* card 1's lower right: the far wing comes down to it in front of the belly, below the face */
+/* price card 1's lower right: the far wing comes down to it in front of the belly, below the face */
 .landing-hand.is-card {
   top: 82%;
   right: var(--space-2);
@@ -629,16 +440,7 @@ html:has(.landing[data-mode="live"]) {
   position: relative;
 }
 
-/* acting: rolled up while away (once the slide has faded), unrolled on entry — UNROLL_MS · ACT_DELAY_MS (acting.ts) */
-.landing-pin.is-acting .landing-scroll {
-  --unroll: 0;
-  transition: --unroll 0s linear 0.3s;
-}
-
-.landing-pin.is-acting .landing-slide.is-on .landing-scroll {
-  --unroll: 1;
-  transition: --unroll 1600ms cubic-bezier(0.33, 1, 0.5, 1) 840ms;
-}
+/* acting: `--unroll` is set inline from the scroll through the section (Acts.tsx ScrollAct — rewinds) */
 
 .landing-scroll-sheet {
   /* the wings hang over the top of the paper — the chart starts below them */
@@ -732,8 +534,8 @@ html:has(.landing[data-mode="live"]) {
 .landing-org-top > .landing-org-node {
   grid-column: 2;
   justify-self: start;
-  max-width: calc(100% + 10px);
-  margin-left: -10px; /* half the 20px icon */
+  max-width: calc(100% + 14px);
+  margin-left: -14px; /* half the 28px icon */
 }
 
 .landing-org[data-layout="tree"] .landing-org-top {
@@ -765,12 +567,6 @@ html:has(.landing[data-mode="live"]) {
   font-weight: 600;
 }
 
-.landing-org-count {
-  color: var(--ink-2);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
 .landing-org-teams {
   display: grid;
   grid-template-columns: repeat(var(--org-cols, 2), minmax(0, 1fr));
@@ -795,50 +591,6 @@ html:has(.landing[data-mode="live"]) {
   position: relative;
 }
 
-.landing-org-team .landing-org-label::after {
-  position: absolute;
-  top: calc(50% + 4px);
-  bottom: calc(-1 * var(--lorg-gap));
-  left: var(--org-spine-x);
-  border-left: 1px solid var(--line);
-  content: "";
-}
-
-.landing-org-members {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.landing-org-members > .landing-org-node {
-  position: relative;
-  padding-left: var(--org-indent);
-}
-
-.landing-org-members > .landing-org-node::before {
-  position: absolute;
-  top: 0;
-  left: var(--org-spine-x);
-  width: calc(var(--org-indent) - var(--org-spine-x) - 3px);
-  height: 50%;
-  border-bottom: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  content: "";
-}
-
-.landing-org-members > .landing-org-node:last-child::before {
-  border-bottom-left-radius: 4px;
-}
-
-.landing-org-members > .landing-org-node:not(:last-child)::after {
-  position: absolute;
-  top: 50%;
-  bottom: 0;
-  left: var(--org-spine-x);
-  border-left: 1px solid var(--line);
-  content: "";
-}
-
 .landing-org-node {
   display: flex;
   align-items: center;
@@ -849,27 +601,37 @@ html:has(.landing[data-mode="live"]) {
   font-weight: 600;
 }
 
-.landing-org-name {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 .landing-org-avatar {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--surface-2);
   color: var(--ink-2);
 }
 
+/* the owner approves: an ok check beside 대표 */
+.landing-org-approves {
+  color: var(--ok);
+}
+
+/* a team's faces in one row under its name (the names are the tooltips and the team modal) */
+.landing-org-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-left: var(--org-indent);
+}
+
+.landing-org-face {
+  display: inline-flex;
+}
+
 .landing-org-avatar .icon {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
 }
 
 .landing-dot {
@@ -1028,55 +790,6 @@ html:has(.landing[data-mode="live"]) {
   position: relative;
 }
 
-.landing-approval-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 40px;
-}
-
-/* the reason and the "example" label, under the head */
-.landing-approval-foot {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.landing-live-text {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.landing-live-text b {
-  font-size: 13.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.landing-live-text span {
-  color: var(--ink-2);
-  font-size: 12.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.landing-approval-head .chip {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.landing-approval-reason {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 13px;
-}
-
 /* the buttons along the bottom, approve first (bottom left — the stamp comes from the corner) */
 .landing-approval-actions {
   /* room for the stamp mark around the approve button */
@@ -1206,28 +919,6 @@ html:has(.landing[data-mode="live"]) {
   text-wrap: balance;
 }
 
-.landing-faces {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-/* the fifteen agents in their team colours, a little overlapped */
-.landing-faces-row {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.landing-faces-row > * + * {
-  margin-left: -6px;
-}
-
-.landing-faces-label {
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .landing-final-cta {
   min-height: 52px;
   padding: 0 var(--space-8);
@@ -1290,12 +981,545 @@ html:has(.landing[data-mode="live"]) {
   text-decoration: underline;
 }
 
-.landing-foot {
+/* the site footer under the last section (2026-11-14, site.css .site-footer): after the sections on
+   both pages; the message column's width */
+.landing-footer.site-footer {
+  position: relative;
+  z-index: 1;
   width: var(--landing-w);
   margin: 0 auto;
-  padding: var(--space-6) 0 var(--space-8);
+}
+
+/* ── the six sections' own parts (PRD v2.1.0 §3.5 — decision 61) ─────── */
+/* the workflows' three stops: three small dots under its name */
+.landing-progress .landing-progress-stops {
+  flex-direction: row;
+  gap: 0;
+  padding-left: var(--space-5);
+}
+
+.landing-progress .landing-progress-stops a {
+  justify-content: center;
+  width: 18px;
+  min-height: 18px;
+}
+
+.landing-progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.landing-progress .landing-progress-stops a.is-on .landing-progress-dot {
+  background: var(--accent);
+}
+
+/* a short line under the message (where to ask, who sets the teams, what works today) */
+.landing-aside {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.landing-aside > .icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* a team member: a round person silhouette in --ink-2, never a penguin */
+.landing-person-face {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.landing-person-face .icon {
+  width: 62%;
+  height: 62%;
+}
+
+/* ② 왜 지금: the gap chart — two lines from one start, a bracket where they part. A picture: no
+   axis values, no numbers. The plot keeps the SVG's 400 × 240 so the labels sit on its points. */
+.landing-gap {
+  margin: 0;
+  padding: var(--space-6) var(--space-8) var(--space-6) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.landing-gap-plot {
+  position: relative;
+  aspect-ratio: 400 / 240;
+}
+
+.landing-gap-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+
+.landing-gap-lines path,
+.landing-gap-lines line {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.landing-gap-axis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.landing-gap-team {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.landing-gap-sub {
+  stroke: var(--ink-3);
+  stroke-width: 2.5;
+}
+
+.landing-gap-bracket {
+  stroke: var(--warn);
+  stroke-width: 2;
+  transition: stroke-width 0.18s ease;
+}
+
+.landing-gap.is-on .landing-gap-bracket {
+  stroke-width: 3.5;
+}
+
+.landing-gap-start {
+  fill: var(--ink);
+}
+
+.landing-gap-end.is-team {
+  fill: var(--accent);
+}
+
+.landing-gap-end.is-sub {
+  fill: var(--ink-3);
+}
+
+.landing-gap-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* above the climbing line's end: three penguins and "AI 팀" */
+.landing-gap-label.is-team {
+  translate: -70% calc(-100% - 10px);
+  color: var(--accent);
+}
+
+.landing-gap-faces {
+  display: inline-flex;
+}
+
+.landing-gap-faces > * + * {
+  margin-left: -6px;
+}
+
+/* under the flat line's end: the card that was paid for, and "구독만" */
+.landing-gap-label.is-sub {
+  translate: -70% 10px;
+  color: var(--ink-2);
+}
+
+.landing-gap-label.is-gap {
+  translate: 10px -50%;
+  color: var(--warn);
+}
+
+.landing-gap.is-on .landing-gap-label.is-gap {
+  font-weight: 800;
+}
+
+.landing-gap-label.is-now {
+  translate: -50% 6px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* ④ 워크플로우: the workflow card — the same rows in all three, the owner's button at the lower left */
+.landing-workflow {
+  gap: var(--space-3);
+}
+
+.landing-workflow-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.landing-workflow-tabs {
+  display: inline-flex;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.landing-workflow-tabs button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.landing-workflow-tabs button.is-on {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.landing-workflow-name {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* an approval, one row: the tier chip · what it is · (the owner's) its state */
+.landing-workflow-gate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
+}
+
+.landing-workflow-gate > .chip {
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.landing-workflow-gate-words {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ① the prompt box: the request to Chief types itself in — two lines' room in every card */
+.landing-workflow-ask {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.landing-workflow-to {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--accent);
+}
+
+/* a fixed height: the box never grows as it types (the penguin's spot is read from the card) */
+.landing-workflow-typed {
+  height: calc(2 * 1.45em);
+  margin: 0;
+  overflow: hidden;
+}
+
+.landing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: landing-blink 1s steps(1) infinite;
+}
+
+@keyframes landing-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* the line from the request down to Chief */
+.landing-workflow-ask::after {
+  position: absolute;
+  top: 100%;
+  left: 24px;
+  height: var(--space-3);
+  border-left: 1px solid var(--line-strong);
+  content: "";
+}
+
+/* ② · ③ Chief hands it out: Chief on the left, a spine, a tick into each piece of work */
+.landing-workflow-split {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.landing-workflow-chief {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.landing-workflow-chief b {
+  font-weight: 700;
+}
+
+.landing-workflow-chief::after {
+  position: absolute;
+  top: 14px;
+  left: 100%;
+  width: var(--space-3);
+  border-top: 1px solid var(--line-strong);
+  content: "";
+}
+
+.landing-workflow-pieces {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0 0 0 var(--space-4);
+  list-style: none;
+}
+
+.landing-workflow-pieces::before {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  border-left: 1px solid var(--line-strong);
+  content: "";
+}
+
+/* ②·③ one agent and the piece of work Chief hands it: the line out to the agent is drawn, then the
+   task chip is set down beside it (accent ring = going out now, ok check = set down — the app's
+   colours). Not handed out yet: no line, an empty bar keeps the chip's room. */
+.landing-workflow-pieces li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 30px;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.landing-workflow-pieces li > b {
+  color: var(--ink-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.landing-workflow-pieces li::before {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--space-4));
+  width: 0;
+  border-top: 1.5px solid var(--accent);
+  content: "";
+  transition:
+    width 0.21s ease,
+    border-color 0.18s ease;
+}
+
+.landing-workflow-pieces li:not(.is-waiting)::before {
+  width: calc(var(--space-4) - 4px);
+}
+
+.landing-workflow-pieces li.is-done::before {
+  border-top-color: var(--line-strong);
+}
+
+.landing-task-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: 8px;
+  background: var(--surface-2);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  font-size: 13px;
+  font-weight: 650;
+  transition:
+    opacity 0.18s ease,
+    outline-color 0.18s ease;
+}
+
+.landing-task-chip > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landing-task-chip > .icon {
+  flex-shrink: 0;
+  color: var(--ok);
+}
+
+/* not handed out yet: an empty bar (what it will say is not shown before Chief hands it out) */
+.landing-workflow-pieces li.is-waiting .landing-task-chip {
+  width: 9em;
+  opacity: 0.6;
+}
+
+.landing-workflow-pieces li.is-waiting .landing-task-chip > * {
+  visibility: hidden;
+}
+
+.landing-workflow-pieces li.is-on .landing-task-chip {
+  outline-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+/* ④ the approvals wait, faint, until the work is handed out */
+.landing-flow.is-acting .landing-slide.is-on .landing-workflow-gate:not(.is-up) {
+  opacity: 0.45;
+}
+
+.landing-workflow-gate {
+  transition: opacity 0.18s ease;
+}
+
+.landing-workflow .landing-approval-actions {
+  padding-top: var(--space-2);
+  border-top: 0;
+}
+
+/* the stacked page: the three cards one under another */
+.landing-act.is-flow.is-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+
+/* ⑤ 가격: three cards — the build (from ₩6,000,000, VAT on top), the free call, usage at cost */
+.landing-prices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-price {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color 0.18s ease;
+}
+
+.landing-price.is-on {
+  outline-color: var(--accent);
+}
+
+.landing-price-words h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.landing-price-words p {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.landing-price-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  text-align: right;
+}
+
+.landing-price-amount b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.landing-price:first-child .landing-price-amount b {
+  color: var(--accent);
+}
+
+.landing-price-amount span {
   color: var(--ink-3);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 /* ── static (reduced motion · no WebGL · a short screen): stacked, two columns ── */
@@ -1327,14 +1551,14 @@ html:has(.landing[data-mode="live"]) {
 
 /* no rod without the 3D penguin: the paper is a plain card */
 .landing-stack .landing-scroll-sheet,
-.landing-pin:not(.is-acting) .landing-scroll-sheet {
+.landing-flow:not(.is-acting) .landing-scroll-sheet {
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
 .landing-stack .landing-scroll-roll,
-.landing-pin:not(.is-acting) .landing-scroll-roll {
+.landing-flow:not(.is-acting) .landing-scroll-roll {
   display: none;
 }
 
@@ -1360,38 +1584,41 @@ html:has(.landing[data-mode="live"]) {
 /* ── phone and narrow ─────────────────────────────────────────────────── */
 /* a low screen: the org chart's rows close up so the paper still fits */
 @media (max-height: 820px) {
-  .landing-pin .landing-scroll-sheet {
+  /* the penguin stands behind the workflow card's top edge: on a short screen the tall card goes a
+     little below the middle so its head stays under the top bar */
+  .landing-flow .landing-act.is-flow {
+    margin-top: calc(2 * var(--space-12));
+  }
+
+  .landing-flow .landing-scroll-sheet {
     padding-top: var(--space-6);
     padding-bottom: var(--space-3);
   }
 
-  .landing-pin .landing-org {
+  .landing-flow .landing-org {
     gap: var(--space-2);
   }
 
-  .landing-pin .landing-org-top,
-  .landing-pin .landing-org-team {
+  .landing-flow .landing-org-top,
+  .landing-flow .landing-org-team {
     --lorg-gap: var(--space-1);
     padding: var(--space-1) var(--space-2);
   }
 
-  .landing-pin .landing-org-top {
+  .landing-flow .landing-org-top {
     row-gap: var(--space-3);
   }
 
-  .landing-pin .landing-org-node {
+  .landing-flow .landing-org-node {
     min-height: 20px;
     font-size: 13px;
   }
 
-  .landing-pin .landing-org-teams {
+  .landing-flow .landing-org-teams {
     row-gap: var(--space-3);
     padding-top: var(--space-2);
   }
 
-  .landing-pin .landing-step {
-    padding-block: var(--space-2);
-  }
 }
 
 @media (max-width: 860px) {
@@ -1434,48 +1661,92 @@ html:has(.landing[data-mode="live"]) {
   }
 
   /* the scene first (the content centred in what is left), the message under it */
-  .landing-pin .landing-slide {
+  .landing-flow .landing-slide {
     display: flex;
     flex-direction: column;
   }
 
-  .landing-pin .landing-scene {
+  /* (room above the content for the penguin's head — it stands behind the card's top edge — so
+     the top bar never cuts it) */
+  .landing-flow .landing-scene {
     order: -1;
     flex: 1 1 auto;
     min-height: 0;
     height: auto;
-    padding: var(--space-4) 0;
+    padding: calc(var(--space-16) + var(--space-2)) 0 var(--space-4);
   }
 
-  .landing-pin .landing-act.is-prompt,
-  .landing-pin .landing-act.is-relay {
+  .landing-flow .landing-act.is-relay {
     width: 100%;
     margin-right: 0;
   }
 
-  /* the penguin is over card 1's upper right: its wing hands the request down onto the top edge */
-  /* near the cards' right end: the far wing reaches it from over card 1's upper right */
+  /* near the price cards' right end: the far wing reaches it from over card 1's upper right */
   .landing-hand.is-card {
     top: 0;
     right: 14%;
   }
 
-  .landing-pin .landing-act.is-scroll {
+  .landing-flow .landing-act.is-scroll {
     width: calc(100% - 40px);
   }
 
-  /* the card right of the middle: the penguin needs the room at its lower-left corner */
-  .landing-pin .landing-act.is-stamp {
-    justify-self: end;
-    width: calc(100% - 100px);
-    margin-left: 0;
-  }
-
-  .landing-pin .landing-act.is-sign {
+  .landing-flow .landing-act.is-flow {
     width: calc(100% - 24px);
   }
 
-  .landing-pin .landing-copy {
+  .landing-flow .landing-act.is-sign {
+    width: calc(100% - 24px);
+  }
+
+  /* a phone screen has room for the title and the lead only: the rest of the message stays on the
+     stacked page and the larger screens */
+  .landing-flow .landing-slide .landing-points:not(.landing-domain-lines),
+.landing-flow .landing-slide .landing-aside {
+    display: none;
+  }
+
+  /* near the gap chart's upper right (the climbing line's end): the far wing reaches it from over the top */
+  .landing-hand.is-gap {
+    top: 8% !important;
+    left: 70% !important;
+  }
+
+  .landing-gap {
+    padding: var(--space-5) var(--space-6) var(--space-4) var(--space-3);
+  }
+
+  .landing-workflow {
+    gap: var(--space-2);
+  }
+
+  .landing-workflow-tabs button {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+
+  .landing-workflow-gate {
+    padding-top: var(--space-2);
+  }
+
+  /* a narrow card: what the approval is wraps under its chip instead of being cut */
+  .landing-workflow-gate-words {
+    white-space: normal;
+  }
+
+  .landing-price {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .landing-price-amount {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .landing-flow .landing-copy {
     flex: none;
     align-self: stretch;
     padding: 0 0 var(--space-6);
@@ -1518,14 +1789,6 @@ html:has(.landing[data-mode="live"]) {
     margin-bottom: 0;
   }
 
-  .landing-prompt-box {
-    padding: var(--card-pad-compact);
-  }
-
-  .landing-prompt-text {
-    font-size: 15px;
-  }
-
   .landing-act.is-sign {
     gap: var(--space-4);
     padding: var(--space-8) var(--card-pad-compact) var(--card-pad-compact);
@@ -1535,24 +1798,12 @@ html:has(.landing[data-mode="live"]) {
     font-size: 19px;
   }
 
-  .landing-faces-row > * + * {
-    margin-left: -10px;
-  }
-
-  .landing-step {
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .landing-step-words p {
-    font-size: 12.5px;
-  }
-
   .landing-points {
     gap: var(--space-2);
   }
 
   /* a phone screen has no room for it; the org chart's rows open the same modal */
-  .landing-pin .landing-org-all {
+  .landing-flow .landing-org-all {
     display: none;
   }
 
@@ -1608,18 +1859,160 @@ html:has(.landing[data-mode="live"]) {
 
 @media (prefers-reduced-motion: reduce) {
   .landing-canvas,
-  .landing-pin .landing-slide,
-  .landing-prompt-answer,
+  .landing-flow .landing-slide,
   .landing-progress a,
   .landing-progress-mark,
-  .landing-step,
-  .landing-step-badge,
-  .landing-step-proof,
+  .landing-price,
+  .landing-workflow-tabs button,
   .landing-top {
     transition: none;
   }
 
   .landing-caret {
     animation: none;
+  }
+}
+
+/* ① 시작 (2026-11-24): no card — the box is the penguin (staging.ts standSpot), a little larger than elsewhere */
+.landing-flow .landing-act.is-stand {
+  width: auto;
+  height: min(52svh, 440px);
+  aspect-ratio: 0.7;
+}
+
+@media (max-width: 860px) {
+  .landing-flow .landing-act.is-stand {
+    height: min(40svh, 280px);
+  }
+}
+
+/* ② 문제 (2026-11-25 ②): a question and the general AI's answer, and under them the company's four
+   steps still undone — dashed boxes with gaps. Five words; the answer's grey lines fill in by scroll */
+.landing-flow .landing-act.is-ask {
+  width: min(64%, 440px);
+}
+
+.landing-ask {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.landing-ask-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* the question: a short bar on the right */
+.landing-ask-q {
+  align-self: flex-end;
+  width: 46%;
+  height: 28px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--surface-2);
+}
+
+/* the answer: who answers, then three grey lines that fill in */
+.landing-ask-a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 82%;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+}
+
+.landing-ask-a b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landing-ask-line {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+/* the work: four steps, dashed (not done), the links between them broken */
+.landing-ask-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-ask-steps li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-btn);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.landing-ask-steps li + li::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 3px);
+  width: calc(var(--space-4) - 6px);
+  border-top: 1.5px dashed var(--line-strong);
+  content: "";
+}
+
+/* pointed at: the undone steps show up in the attention colour */
+.landing-ask.is-on .landing-ask-steps li {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+/* the steps' right end: the far wing reaches there from beside the card */
+.landing-hand.is-ask {
+  right: var(--space-8);
+  bottom: calc(var(--space-6) + 22px);
+}
+
+@media (max-width: 860px) {
+  .landing-flow .landing-act.is-ask {
+    width: 100%;
+  }
+
+  .landing-ask {
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  .landing-ask-steps {
+    gap: var(--space-2);
+  }
+
+  .landing-ask-steps li + li::before {
+    width: calc(var(--space-2) - 4px);
+  }
+
+  .landing-hand.is-ask {
+    top: 0;
+    right: 14%;
+    bottom: auto;
   }
 }

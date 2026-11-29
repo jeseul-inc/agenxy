@@ -2,9 +2,9 @@
 // plain penguin from the office loader (office/penguinAsset.ts), coloured by the office palette
 // (light = day, dark = evening overtime). The canvas covers the scene column; each section's content
 // is centred there and the penguin walks to a spot picked from that content's box (staging.ts) and
-// acts on it (DESIGN.md `## 랜딩` — 자리 · 연기): it patters above the prompt box, hands the request
-// to the step cards, peeks over the scroll and holds its rod, stamps the approval from the card's
-// corner, waves from behind the last card. The head follows the cursor, toned down while acting.
+// acts on it (DESIGN.md `## 랜딩` — 자리 · 연기): it waves from behind the company card, patters
+// above the prompt box, peeks over the scroll and holds its rod, stamps each workflow's owner
+// approval from the card's corner, points at the price card, waves again from behind the last card. The head follows the cursor, toned down while acting.
 //
 // It enters once per page load as a clay ball that drops in, squashes, stretches and settles into
 // the penguin (intro.ts · morph.ts); nothing of it shows before that — no 2D poster.
@@ -32,15 +32,17 @@ import { paletteFor } from '../office/palette';
 import { preloadPenguin, useSoloPenguin } from '../office/penguinAsset';
 import { SkyLight } from '../office/SkyLight';
 import { ACT_CLIP, cues, now, relayHand, squashAt, STAMP_TOTAL_MS, stampAside, stampLift, stampTilt, tugAt, WAVE_SWING, waveAt, WING_GLIDE } from './acting';
-import { actingWings, actYaw, ARM_MS, bodyTurn, EDGE_MARGIN, nextFront, outside, pathAt, rectsOverlap, segmentHits, stretchFor, viaPoint, type Pt, type Rect } from './arms';
-import { drawState, follow, GAZE_ACTING, lookAt, wander, type Look, type Pointer } from './gaze';
+import { actingWings, pointTip, actYaw, ARM_MS, WAVE_RAISE, WAVE_SWING_DEG, WAVE_TWIST, bodyTurn, EDGE_MARGIN, nextFront, outside, pathAt, rectsOverlap, segmentHits, stretchFor, viaPoint, type Pt, type Rect } from './arms';
+import { drawState, follow, GAZE_ACTING, gazeTurn, lookAt, wander, type Look, type Pointer } from './gaze';
 import { useHolder } from './holder';
 import { claimIntro, introAt, REST, type IntroPose } from './intro';
 import { makeMorph, type Morph } from './morph';
 import { makeRod, makeStamp, STAMP_LENGTH } from './props';
 import { aim, atDepth, fitEraser, makeEraser, ORDER, rayAt, reach, useFrontPass, type Side } from './rig';
-import type { SectionId } from './sections';
-import { headOf, moveAt, MOVE_MS, penguinHeight, spotFor, STROKE_DEPTH, STROKE_LIFT, strokeAt, type Box, type Spot } from './staging';
+import type { ActId, SectionId } from './sections';
+import { ASK_MS, GAP_DRAW_MS } from './scene';
+import { actMsOf } from './clock';
+import { BODY, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, standSpot, STROKE_DEPTH, STROKE_LIFT, strokeAt, type Box, type Spot } from './staging';
 
 preloadPenguin();
 
@@ -70,8 +72,10 @@ export interface LandingStats {
 }
 
 export interface MascotCanvasProps {
-  /** The section on stage — which act. */
-  act: SectionId;
+  /** The section on stage — its slide holds the content the penguin stands by. */
+  section: SectionId;
+  /** What the penguin does there (sections.ts `ActId`). */
+  act: ActId;
   /** Acting on the content (otherwise the clip alone, the wings at rest). */
   acting: boolean;
   theme: Theme;
@@ -200,8 +204,8 @@ function occluderOf(slide: Element, bottom: number): Rect | null {
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const SIDES = ['L', 'R'] as const;
 
-function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFail, stats }: MascotCanvasProps) {
-  const { penguin, clips } = useSoloPenguin();
+function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, pin, onReady, onFail, stats }: MascotCanvasProps) {
+  const { penguin, joints, clips } = useSoloPenguin();
   const palette = paletteFor(theme);
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
   const gl = useThree((s) => s.gl);
@@ -247,7 +251,7 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
   );
   const current = useRef<THREE.AnimationAction | null>(null);
   useLayoutEffect(() => {
-    const next = actions.get(ACT_CLIP[act]) ?? actions.get('idle') ?? null;
+    const next = actions.get(ACT_CLIP[clipAct] as ClipName) ?? actions.get('idle') ?? null;
     if (!next || next === current.current) return;
     const prev = current.current;
     next.reset();
@@ -255,7 +259,7 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
     next.play();
     if (prev) next.crossFadeFrom(prev, CROSSFADE, false);
     current.current = next;
-  }, [act, actions]);
+  }, [clipAct, actions]);
 
   const rig = useMemo(
     () => ({
@@ -326,8 +330,9 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
     scale: (rig.body?.scale ?? new THREE.Vector3(1, 1, 1)).clone(),
   });
   const p = useRef({ stamp: 0, rod: 0, acting: 0, typing: 0, yaw: 0 });
-  const move = useRef<{ act: SectionId | null; from: Spot | null; at: number; cur: Spot | null }>({ act: null, from: null, at: 0, cur: null });
   const fps = useRef({ n: 0, at: 0 });
+  /** The walk to the section that is up: from where, since when, and where the penguin was last frame. */
+  const walk = useRef<{ section: SectionId | null; from: Spot | null; at: number; last: Spot | null }>({ section: null, from: null, at: -Infinity, last: null });
   const drawn = useRef<'waiting' | 'drawn' | 'empty'>('waiting');
   const running = useRef(0);
   /** When the entrance began (null = not yet decided, -Infinity = skipped) and whether the acting may start. */
@@ -372,27 +377,36 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
 
     const pp = p.current;
     pp.acting += ((acting ? 1 : 0) - pp.acting) * k(4);
-    pp.typing += ((acting && act === 'hero' && cues.typing ? 1 : 0) - pp.typing) * k(5);
 
-    // ── where the penguin stands: the spot for this section's content, walked to over MOVE_MS ──
+    // ── where the penguin stands (2026-11-30 — the pinned stage): every slide is in the one frame;
+    // the penguin walks, on time, from wherever it is to the spot of the section that is up (read
+    // from its slide's live content box every frame). A new section mid-walk turns it from where it
+    // is — never a jump.
     const rect = gl.domElement.getBoundingClientRect();
     const stage = pin.current;
-    const slide = stage?.querySelector<HTMLElement>(`[data-slide="${act}"]`) ?? null;
+    const slide = stage?.querySelector<HTMLElement>(`[data-slide="${section}"]`) ?? null;
     const content = boxOf(slide?.querySelector('[data-content]'));
     const sceneBox = boxOf(slide?.querySelector('.landing-scene'));
-    const m = move.current;
-    let target = m.cur;
-    if (content && sceneBox) target = spotFor(act, content, penguinHeight(sceneBox, mobile), mobile);
-    if (!target) return;
-    if (m.act !== act) {
-      m.from = m.cur ?? target;
-      m.at = m.cur ? t : -Infinity;
-      m.act = act;
+    const standing = !!slide?.querySelector('[data-content][data-stand]');
+    const act = (slide?.dataset.act as ActId) ?? 'wave';
+    if (!content || !sceneBox) return;
+    const target = standing ? standSpot(content) : spotFor(act, content, penguinHeight(sceneBox, mobile), mobile);
+    const wk = walk.current;
+    if (wk.section !== section) {
+      wk.from = wk.last ?? target;
+      wk.section = section;
+      wk.at = t;
     }
-    const cur = moveAt(m.from ?? target, target, t - m.at);
-    m.cur = cur;
-    const settled = t - m.at >= MOVE_MS;
+    const walkMs = t - wk.at;
+    const cur = wk.from ? moveAt(wk.from, target, walkMs) : target;
+    wk.last = cur;
+    const settled = walkMs >= MOVE_MS;
+    // the act on time from the section's arrival (clock.ts — never by the scroll); none while walking
+    const ms = section === 'workflows' ? 0 : actMsOf(section, t);
+    // the pointing starts after the scene's lead-in (문제: the answer; 지금: the graph drawing)
+    const relayMs = section === 'now' ? ms - GAP_DRAW_MS : section === 'problem' ? ms - ASK_MS : ms;
     const live = acting && settled;
+    pp.typing += ((live && act === 'type' && cues.typing ? 1 : 0) - pp.typing) * k(5);
 
     const H = cur.h;
     const zoom = H / dims.current.height;
@@ -414,7 +428,7 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       if (!pose.done) {
         const h = dims.current.height;
         // the ball rests on the top edge of the content the penguin stands behind, else on its feet
-        const behind = content && cur.x > content.left && cur.x < content.left + content.width && cur.y > content.top;
+        const behind = !standing && content && cur.x > content.left && cur.x < content.left + content.width && cur.y > content.top;
         const floor = behind ? Math.min(0.6 * h, Math.max(0, (cur.y - content.top) / zoom)) : 0;
         tmp.ball.copy(mo.core);
         tmp.ball.y = Math.max(mo.core.y, floor + mo.radius);
@@ -432,8 +446,8 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
     }
 
     // the stamp's hit squashes the body a little
-    const stampMs = t - cues.stampAt;
-    if (rig.body && act === 'control') {
+    const stampMs = -1; // no section stamps since 2026-11-14 ② (the card's own animation)
+    if (rig.body && act === 'stamp') {
       const sy = squashAt(stampMs);
       if (sy !== 1) rig.body.scale.multiply(tmp.v.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy)));
     }
@@ -454,8 +468,11 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
     // the body turns towards the content while acting, so the far wing comes round in front of it
     const contentCx = content ? content.left + content.width / 2 : cur.x;
     pp.yaw += ((live ? actYaw(act, cur.x, contentCx) : 0) - pp.yaw) * k(3);
-    holder.rotation.set(0, bodyTurn(cur.turn + pp.yaw, l.body), cur.lean);
-    rig.head?.quaternion.multiply(tmp.q.setFromEuler(tmp.e.set(l.pitch, l.yaw, 0, 'YXZ')));
+    // the gaze turns the whole penguin, rigidly (2026-11-26 — "몸 형태는 원래 형태를 유지하고 시선만"): the
+    // v3 penguin is one skinned body, so turning the head bone bent the face and the upper body out of
+    // shape; the head bone is left to its clip
+    const gaze = gazeTurn(l);
+    holder.rotation.set(gaze.pitch, bodyTurn(cur.turn + pp.yaw, gaze.yaw), cur.lean);
     holder.updateMatrixWorld(true);
 
     // ── the wings: which act (the one on the content's side), each one's target on the page ──
@@ -463,10 +480,10 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
     const occluder = slide ? occluderOf(slide, rect.bottom) : null;
     const marks: Record<Side, Pt | null> = { L: null, R: null };
     let actTarget: Pt | null = null;
-    const stampMark = act === 'control' ? mark('[data-stamp-target]') : null;
-    const handMark = act === 'what' ? mark('[data-hand]') : null;
+    const stampMark = act === 'stamp' ? mark('[data-stamp-target]') : null;
+    const handMark = act === 'point' ? mark('[data-hand]') : null;
     // team: the rod along the paper's top edge; the wing takes the knob on the penguin's side
-    const rodMark = act === 'team' ? mark('[data-rod]') : null;
+    const rodMark = act === 'unroll' ? mark('[data-rod]') : null;
     const sheet = mark('.landing-scroll');
     let knob: Pt | null = null;
     let rodWidth = 0;
@@ -474,37 +491,57 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       const c = centre(rodMark);
       rodWidth = sheet.getBoundingClientRect().width / zoom;
       const dir = cur.x < c.x ? -1 : 1;
-      knob = { x: c.x + dir * (rodWidth / 2 + 0.022) * zoom, y: c.y };
+      // v3: both wings hold the rod from above (no wing reaches the far knob) — the rod's middle sets its depth
+      knob = { x: c.x + 0 * dir, y: c.y };
     }
-    if (act === 'what' && handMark) actTarget = centre(handMark);
-    else if (act === 'control' && stampMark) {
+    if (act === 'point' && handMark) {
+      // the near wing points from outside the content: its tip stops just before the card's edge on the
+      // line to the mark (v3 — arms.ts pointTip), from the near shoulder's spot
+      const near = actingWings(act, cur.x, content ? content.left + content.width / 2 : cur.x).wings[0];
+      const sx = cur.x + (near === 'R' ? -1 : 1) * BODY.shoulderX * cur.h * Math.cos(cur.turn);
+      const shoulder0 = { x: sx, y: cur.y - (1 - BODY.shoulder) * cur.h };
+      const occ = slide ? occluderOf(slide, rect.bottom) : null;
+      // aimed level with the shoulder (or above it), so the wing is raised out to the side and reads as
+      // pointing — a wing aimed down at the card would only hang
+      const markPt = centre(handMark);
+      const aimAt = { x: markPt.x, y: Math.min(markPt.y, shoulder0.y + 0.02 * cur.h) };
+      actTarget = occ ? pointTip(shoulder0, aimAt, occ, 0.04 * cur.h) : aimAt;
+    }
+    else if (act === 'stamp' && stampMark) {
       // the stamp lands on the button's end nearest the penguin (it comes from beside the card)
       const r = stampMark.getBoundingClientRect();
       const near = cur.x < r.left + r.width / 2;
       const inset = Math.min(r.width / 2, 0.11 * H);
       actTarget = { x: near ? r.left + inset : r.right - inset, y: r.top + r.height / 2 };
     }
-    else if (act === 'team') actTarget = knob;
+    else if (act === 'unroll') actTarget = knob;
     const { wings: actingSet, wave } = actingWings(act, cur.x, contentCx);
     const stampSide: Side = actingSet[0] ?? 'R';
     if (live && content) {
-      const edge = content.top + 0.015 * H;
-      if (act === 'hero' || act === 'start') {
-        marks.L = { x: cur.x + REACH * H, y: edge };
-        marks.R = { x: cur.x - REACH * H, y: edge };
+      // standing on its own: the wings rest at its sides, a little below the shoulders (nothing to lean on)
+      const edge = standing ? cur.y - (1 - BODY.shoulder - 0.2) * H : content.top + 0.015 * H;
+      const reachOut = standing ? REACH + 0.1 : REACH;
+      if (act === 'type' || act === 'wave' || act === 'unroll') {
+        // unroll (v3): the wings further out along the rod, just above the paper's top edge
+        const out = act === 'unroll' ? reachOut + 0.34 : reachOut;
+        const y = act === 'unroll' ? content.top - 0.06 * H : edge;
+        marks.L = { x: cur.x + out * H, y };
+        marks.R = { x: cur.x - out * H, y };
       } else if (actTarget) marks[actingSet[0]] = actTarget;
     }
 
     // the rod sits at the depth where the wing on the knob reaches it
-    const rodBone = act === 'team' && actingSet[0] ? rig.wings[actingSet[0]].bone : null;
+    const rodBone = act === 'unroll' && actingSet[0] ? rig.wings[actingSet[0]].bone : null;
     const rodOn = live && !!knob && !!rodMark && !!rodBone;
     if (rodOn && knob && rodMark && rodBone) {
       const c = centre(rodMark);
       rodBone.getWorldPosition(tmp.shoulder);
       const r = handLength * (rodBone.getWorldScale(tmp.w).y || 1);
       reach(rayAt(knob.x, knob.y, rect, camera, tmp.ray), tmp.shoulder, r, tmp.goal);
-      toWorld(c.x, c.y, tmp.goal.z, rod.group.position);
-      rod.group.position.y += tugAt(t - cues.unrollAt) * dims.current.height;
+      // v3: the penguin stands behind the paper, so the rod lies in front of its chest — a little nearer
+      // the camera than the wing tips that hold it
+      toWorld(c.x, c.y, tmp.goal.z + 0.06, rod.group.position);
+      rod.group.position.y += tugAt(ms) * dims.current.height;
       rod.setLength(rodWidth);
     }
 
@@ -520,14 +557,14 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       const goalMark = actingSet.includes(side) ? marks[side] : null;
       if (goalMark) {
         // a new section starts from its own mark (never glides over from the last one)
-        wing.at = wing.at && wing.u > 0 && wing.act === act ? { x: wing.at.x + (goalMark.x - wing.at.x) * k(WING_GLIDE), y: wing.at.y + (goalMark.y - wing.at.y) * k(WING_GLIDE) } : { ...goalMark };
+        wing.at = wing.at && wing.u > 0 && wing.act === section ? { x: wing.at.x + (goalMark.x - wing.at.x) * k(WING_GLIDE), y: wing.at.y + (goalMark.y - wing.at.y) * k(WING_GLIDE) } : { ...goalMark };
         wing.rect = occluder;
-        wing.act = act;
+        wing.act = section;
       }
 
       // along the path: out and in over ARM_MS; the relay's hand follows its own curve (out · beat · back)
       const before = wing.u;
-      if (act === 'what' && actingSet.includes(side) && live) wing.u = relayHand(t - cues.relayAt);
+      if (act === 'point' && actingSet.includes(side) && live) wing.u = relayHand(relayMs);
       else wing.u = Math.max(0, Math.min(1, wing.u + ((goalMark ? 1 : -1) * dt * 1000) / ARM_MS));
       const du = wing.u - before;
 
@@ -538,15 +575,15 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
 
       if (wing.u > 0 && wing.at) {
         let { x, y } = wing.at;
-        if (act === 'hero') {
+        if (act === 'type') {
           // pretend typing: small alternating strokes above the keys, eased in and out with the box
           y += pp.typing * (-STROKE_LIFT * H + (STROKE_LIFT + STROKE_DEPTH) * H * strokeAt(t / 1000, side));
-        } else if (act === 'start' && side === wave) {
-          const w = waveAt(t - cues.waveAt);
+        } else if (act === 'wave' && side === wave) {
+          const w = waveAt(ms);
           const out = side === 'L' ? 1 : -1;
           x += out * (w.raise * 0.17 * H + w.swing * WAVE_SWING * H);
           y -= w.raise * 0.42 * H;
-        } else if (act === 'control' && side === stampSide && wing.rect) {
+        } else if (act === 'stamp' && side === stampSide && wing.rect) {
           // held aside — beside the card's corner, outside it — until the stamp comes over the button
           const dir = cur.x < x ? -1 : 1;
           const clearX = dir < 0 ? wing.rect.left - EDGE_MARGIN * H - 0.06 * zoom : wing.rect.right + EDGE_MARGIN * H + 0.06 * zoom;
@@ -558,11 +595,13 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       const r = tmp.tip.distanceTo(tmp.shoulder);
       const rest = toPage(tmp.tip);
       let tipPt = rest;
-      const holding = act === 'control' && side === stampSide;
+      const holding = act === 'stamp' && side === stampSide;
       const hang = holding ? STAMP_GRIP * STAMP_LENGTH + stampLift(stampMs) : 0;
       let stretchTo = 1;
-      if (wing.u > 0 && wing.to && wing.rect) {
-        const via = viaPoint(wing.rect, shoulderPt, wing.to, EDGE_MARGIN * H);
+      // nothing in front of a standing penguin: the wing goes straight out (no edge to go round)
+      const viaOf = (to: Pt) => (wing.rect ? viaPoint(wing.rect, shoulderPt, to, EDGE_MARGIN * H) : { x: (rest.x + to.x) / 2, y: (rest.y + to.y) / 2 });
+      if (wing.u > 0 && wing.to && (wing.rect || standing)) {
+        const via = viaOf(wing.to);
         const at = pathAt({ from: rest, via, to: wing.to }, wing.u);
         // the far wing reaches across the body: a clay stretch when the point is past its length
         stretchTo = stretchFor(Math.hypot(at.x - shoulderPt.x, at.y - hang * zoom - shoulderPt.y), r * zoom);
@@ -573,13 +612,13 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
         bone.updateMatrixWorld(true);
         bone.localToWorld(tmp.tip.copy(tmp.tipLocal).multiplyScalar(handLength));
       }
-      if (wing.u > 0 && wing.to && wing.rect) {
-        const via = viaPoint(wing.rect, shoulderPt, wing.to, EDGE_MARGIN * H);
+      if (wing.u > 0 && wing.to && (wing.rect || standing)) {
+        const via = viaOf(wing.to);
         const at = pathAt({ from: rest, via, to: wing.to }, wing.u);
         const reachR = r * wing.stretch;
-        if (act === 'what') {
-          // the far wing sweeps out at full length (round the belly, not foreshortened towards the
-          // camera, where it would pass in front of the face)
+        if (act === 'point') {
+          // the pointing wing goes out at full length (raised sideways on its hinge, not foreshortened
+          // towards the camera — the v3 wing has no forward swing)
           const dx = at.x - shoulderPt.x;
           const dy = at.y - shoulderPt.y;
           const len = Math.hypot(dx, dy);
@@ -597,12 +636,21 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
         // fully on the path once it has left the rest pose a little (the start is behind anyway)
         const weight = Math.min(1, wing.u / 0.12);
         aim(bone, tmp.shoulder, tmp.tip, tmp.goal, weight);
+        // a rigid wing on its hinge: keep only the raise and the twist, within the limits (contract §5)
+        joints.clamp(side);
+        if (act === 'wave' && side === wave) {
+          // the wave itself is a hinge pose (penguin_prod `c_wave`): raised, swinging, the face turned out
+          const w = waveAt(ms);
+          const now = joints.angles(side);
+          const k = Math.min(1, w.raise);
+          joints.set(side, now.raise + (WAVE_RAISE + WAVE_SWING_DEG * w.swing - now.raise) * k, now.twist + (WAVE_TWIST - now.twist) * k);
+        }
         tipPt = toPage(bone.localToWorld(tmp.tip.copy(tmp.tipLocal).multiplyScalar(handLength)));
       }
       tips[side] = tipPt;
       const box = wing.rect ?? occluder;
       let clear = !box || !segmentHits(shoulderPt, tipPt, box);
-      if (box && act === 'control' && side === stampSide && pp.stamp > 0.05) {
+      if (box && act === 'stamp' && side === stampSide && pp.stamp > 0.05) {
         // the stamp hangs under the tip: it must be off the card too before the pass changes
         const half = 0.05 * zoom * pp.stamp;
         clear &&= !rectsOverlap({ left: tipPt.x - half, right: tipPt.x + half, top: tipPt.y - (1 - STAMP_GRIP) * STAMP_LENGTH * zoom * pp.stamp, bottom: tipPt.y + STAMP_GRIP * STAMP_LENGTH * zoom * pp.stamp }, box);
@@ -619,9 +667,11 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       pathNow[side] = Math.round(wing.u * 100) / 100;
     }
     front.set(frontNow);
+    // the joint fillets follow the wings' final pose this frame
+    joints.update();
 
     // props: grow in for their act, shrink away after; the stamp is drawn in front only with its wing
-    pp.stamp += ((act === 'control' && live ? 1 : 0) - pp.stamp) * k(6);
+    pp.stamp += ((act === 'stamp' && live ? 1 : 0) - pp.stamp) * k(6);
     pp.rod += ((rodOn ? 1 : 0) - pp.rod) * k(6);
     stamp.group.scale.setScalar(Math.max(0.0001, pp.stamp));
     rod.group.scale.setScalar(Math.max(0.0001, pp.rod));
@@ -633,20 +683,23 @@ function Mascot({ act, acting, theme, mobile, pointer, touch, pin, onReady, onFa
       stamp.group.quaternion.setFromEuler(tmp.e.set(stampMs > 0 && stampMs < STAMP_TOTAL_MS ? stampTilt(stampMs) : 0, 0, 0));
     }
 
-    // wipe the body out behind the content of each slide that is showing (two while they cross-fade)
-    // — from the first frame, so the entrance is hidden behind the content like the penguin is
+    // wipe the body out behind the content of the slide that is up (and a picture still fading out) —
+    // eased in over the end of the walk, so the penguin is never cut off mid-way across the frame
     let used = 0;
     if (stage) {
-      for (const el of stage.querySelectorAll<HTMLElement>('.landing-slide')) {
+      const hide = Math.max(0, Math.min(1, (walkMs - 0.55 * MOVE_MS) / (0.45 * MOVE_MS)));
+      const shown = [...stage.querySelectorAll<HTMLElement>('.landing-slide')]
+        .map((el) => ({ el, opacity: parseFloat(getComputedStyle(el.querySelector('.landing-scene') ?? el).opacity || '0') }))
+        .filter((x) => x.opacity >= 0.01)
+        .sort((a, b) => (a.el === slide ? -1 : b.el === slide ? 1 : 0));
+      for (const { el, opacity } of hide > 0 ? shown : []) {
         if (used >= erasers.length) break;
-        const opacity = parseFloat(getComputedStyle(el).opacity || '0');
-        if (opacity < 0.01) continue;
         const box = el === slide && occluder ? occluder : occluderOf(el, rect.bottom);
         if (!box) continue;
         const eraser = erasers[used++];
         fitEraser(eraser, box, 1, rect, camera, tmp.ray);
         // a card that is still fading in already hides the body (no penguin seen through it)
-        eraser.material.opacity = Math.min(1, opacity * ERASE_GAIN);
+        eraser.material.opacity = Math.min(1, opacity * ERASE_GAIN) * hide;
         eraser.visible = true;
       }
     }

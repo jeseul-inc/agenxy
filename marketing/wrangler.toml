@@ -1,5 +1,5 @@
 # SoloSquad marketing site (decision 62, PRD v2.1.0 §3.6): the landing, the login router, the demo
-# login and the demo account request. Static pages = the marketing build of web/
+# login, the demo itself (/demo/app — frontend only, 2026-11-13) and the demo account request. Static pages = the marketing build of web/
 # (`npm --prefix ../web run build:marketing` writes ./public); /api/* = src/index.ts with D1.
 # Deploy steps: README.md.
 name = "solosquad-marketing"
@@ -9,26 +9,29 @@ compatibility_date = "2026-10-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-# /login · /login/help · /demo · /privacy are client routes of one page
+# /login · /login/help · /demo · /privacy · /demo/app/… are client routes of one page; the Worker
+# sees /demo/app first and lets it through only with a demo session, and /policy first to send it
+# on to /privacy with a 301
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api/*", "/demo/app", "/demo/app/*", "/policy", "/policy/"]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "solosquad-marketing"
-# `wrangler d1 create solosquad-marketing` prints the id — paste it here before the first deploy
+# `wrangler d1 create solosquad-marketing --location apac` prints the id — paste it here before the
+# first deploy. The privacy policy (/privacy §6) states the APAC location hint: keep them in step
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"
 
-# the retention sweep: inquiries past retain_until (and their log) are deleted every day
+# the retention sweep, every day: inquiries past retain_until (and their log), demo usage events and
+# ended demo accounts older than RETAIN_DAYS
 [triggers]
 crons = ["17 3 * * *"]
 
 [vars]
-# where the demo login form posts (the demo server's login, demo mode)
-DEMO_LOGIN_URL = "https://demo.example.invalid/api/auth/demo-login"
-# the consent text the request modal shows; bump it when the text changes (C52 · DM6)
-CONSENT_VERSION = "2026-11-11.draft"
+# the consent text the request modal shows; bump it when the text changes (C52 · DM6) — and the
+# privacy policy with it (web/src/marketing/messages/site.ts policyEffective · policy.ts)
+CONSENT_VERSION = "2026-11-14.2.draft"
 # days an inquiry is kept (L9 — recommended one year; legal review pending)
 RETAIN_DAYS = "365"
 # Cloudflare Turnstile is off by default: it does not load from mainland China (L5)
@@ -41,9 +44,19 @@ INQUIRY_LIMIT_PER_HOUR = "5"
 INQUIRY_LIMIT_PER_EMAIL_DAY = "3"
 ROUTE_LIMIT_PER_MIN = "10"
 ROUTE_LIMIT_PER_HOUR = "60"
+# the demo login (per hashed IP it shares the two limits above): attempts per demo ID an hour; usage events per account
+DEMO_LOGIN_LIMIT_PER_ID_HOUR = "20"
+DEMO_EVENT_LIMIT_PER_MIN = "30"
+DEMO_EVENT_LIMIT_PER_HOUR = "300"
+# a request that asks for a demo account gets one at once (2026-11-13): it lasts DEMO_DAYS; one hashed
+# IP gets at most DEMO_ISSUE_LIMIT_PER_IP_DAY new accounts a day (on top of the request limits above —
+# past it the request is kept for the agency, without an account)
+DEMO_DAYS = "14"
+DEMO_ISSUE_LIMIT_PER_IP_DAY = "3"
 
 # Secrets — `wrangler secret put <NAME>` (locally: .dev.vars, see .dev.vars.example):
 #   FORM_SECRET       signs the form-opened token (minimum fill time)
 #   IP_SALT           salts the IP hash used only for the rate limits
+#   DEMO_SECRET       signs the demo session cookie (required for the demo login)
 #   NOTIFY_WEBHOOK    optional: where a new request is announced (no contact details — DM4)
 #   TURNSTILE_SECRET  only when TURNSTILE_ENABLED = "true"

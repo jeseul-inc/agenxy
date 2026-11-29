@@ -1,151 +1,88 @@
-# 데모 서버 절차서 (v2.1)
+# 데모 절차서 (v2.1 — 프론트 전용 데모)
 
-> **대상:** 에이전시 담당자 · **근거:** PRD v2.1.0 §3.6.3 ~ §3.6.4 · 결정 62 (2026-11-11) · DM1 ~ DM3
-> **한 줄:** 고객 서버와 **같은 엔진 · 같은 웹 빌드**를 `core/server.yaml` `mode: demo` 로 띄운 서버 1대. 에이전트는 대본(`scripted` 하네스)으로만 말하고, 데모 계정마다 예시 회사(모아 리빙) 사본이 하나씩 생기며, 설정은 전부 읽기 전용이다.
-> **원칙:** 데모 서버에는 문의 번호만 있다 — 신청자 이름 · 연락처는 마케팅 사이트 D1 에만. 비밀번호는 발급 때 한 번만 출력되고 해시만 남는다.
+> **대상:** 에이전시 담당자 · **근거:** 결정 62 · 사용자 결정 2026-11-13 ("데모는 하나의 형태도 버전 관리 · 프론트 단에서 사무실 확대해 보고 정해진 기능 눌러 보는 것 · 데모 계정은 문의로 이어지게 · 설정에서 고객사 이름만 표시")
+> **한 줄:** 데모는 **마케팅 사이트의 `/demo/app`** 에서 도는 고객 웹 화면 그대로의 사본이다. 데모 서버 · 엔진 · VM 없음. 화면은 브라우저 안 엔진(`web/src/demo/`)에 묻고, **아무것도 저장하지 않는다**(새로 고치면 처음 상태).
+> **원칙:** 데모 계정 · 사용 기록은 마케팅 사이트 D1 에만. 비밀번호는 해시만 남는다 — 평문은 신청한 브라우저의 완료 화면(또는 `issue` 를 돌린 터미널)에 한 번만 나온다.
 
-## 0. 무엇이 다른가 (demo 모드가 서버에서 강제하는 것)
+## 0. 세 가지는 각각 따로다
 
-| | 고객 서버 | 데모 서버 (`mode: demo`) |
+| | 무엇 | 어디서 관리 |
 |---|---|---|
-| 에이전트 | 연결(구독 · API 키)로 모델 호출 | 대본 하네스 `scripted` — 모델 호출 0 · 비용 0. 연결 풀(`connections.yaml`)은 비어 있고, 대본 연결은 메모리에만 있다(주소 = 닫힌 포트 `127.0.0.1:9`) |
-| 실행 정책 | 고객 설정 | 사본마다 `외부 API · 구독 CLI · 사내 LLM` 금지, 로컬만 |
-| 워크플로우 | 고객 워크플로우 | 재무 관리 · 상품 소싱 · SNS 마케팅 — 단계가 대본 시간대로 진행, 승인 지점(팀 승인 · 대표 승인)에서 멈춤, 거절 = 대본의 거절 갈래. 결제 · 발주 · 게시는 "데모 — 실제로 보내지 않아요" 산출물만 |
-| 로그인 | 계정 + 일회용 코드(또는 패스키) | 데모 계정만 · 비밀번호만 · 대소문자 무시(`samsungdemo` = `samsungDemo`) · 만료 뒤 `demo_expired` |
-| 범위 | 대표 = 모든 org | 데모 계정 = **자기 사본(org) 하나의 대표**(다른 사본은 404) |
-| 설정 | 대표가 바꿈 | 잠금 표 전부 `403 demo_read_only`(아래 5절) · 화면에 "데모에서는 바꿀 수 없어요" |
-| 사용 기록 | 없음 | `core.db` `demo_usage`(아래 6절) |
+| 고객사 기본 형태 | 고객사에 처음 들어가는 SoloSquad | 이 저장소의 엔진 · 웹 |
+| 에이전시(어드민) | 고객사들을 관리하는 쪽 | 별도 |
+| **데모** | 기본 형태에서 공개할 수 있는 부분 + 예시 데이터 + 정해진 워크플로우 | 이 저장소 `web/src/demo/` — 버전 관리되는 하나의 형태 |
 
-## 1. VM 준비 (DM1 권장 — 에이전시 명의 작은 VM 1대)
+고객사 커스텀은 고객사 코드 자산으로 관리한다. 데모는 고객사마다 다르지 않다 — **모두 같은 데모**(예시 회사 모아 리빙)를 보고, 계정마다 다른 것은 설정 > 회사의 법인명(그 계정의 회사 이름)과 데모 띠의 만료일뿐이다.
 
-- **2 vCPU · 4GB · 서울 리전**, Ubuntu LTS. 대본 하네스라 모델 프로세스가 없어 이 정도로 충분하다(사본 수십 개).
-- 도메인 `demo.<에이전시 도메인>` → VM. 방화벽 443 · 관리용 SSH 만.
-- 리버스 프록시 · 자동 TLS · `service install` 은 **고객 구축 절차서(`v2.1-customer-cloud-setup.md`) 2 ~ 4절 그대로** — 데모 서버가 그 절차서의 상시 리허설이 된다.
+## 1. 데모가 하는 것 · 하지 않는 것
 
-```bash
-# 엔진 설치는 고객 서버와 같다 (절차서 3절)
-export SOLOSQUAD_HOME=/var/lib/solosquad          # 데이터 폴더 (core.db · 사본들)
-```
+- **화면**: 대시보드 · 사무실(3D 확대 · 축소) · 과제(승인) · 워크플로우 · 산출물 · 일정 · 대화 · 설정 — 고객 웹 컴포넌트 그대로(포크 없음, 이음매 `api/transport.ts` · `shell/surface.tsx`).
+- **정해진 워크플로우 세 개**: 재무 관리 · 상품 소싱 · SNS 마케팅. **지금 실행**(또는 대화의 추천 요청)을 누르면 대본이 돈다 — 에이전트 단계 ≈ 3초(사무실에서 그 에이전트가 일함) · 도구 단계 ≈ 1.5초 · 승인 지점에서 멈춤(팀 승인 → 대표 승인). 승인 = 다음 단계, 거절 = 대본의 거절 갈래(지급 보류 · 재협상 · 광고 없이 게시). 결제 · 발주 · 게시는 "데모 — 실제로 보내지 않아요" 산출물만.
+- **어제의 기록**: 처음부터 끝난 실행 셋(SNS 는 광고비 거절)과 대화 하나 — 대시보드 "자리를 비운 동안" 이 비지 않게.
+- **언어**: ko · en · zh-CN. 이 기기에서 고른 언어가 없으면 계정의 언어(문의의 언어). 설정 > 언어에서 바꾸면 그 언어로 처음부터.
+- **설정**: 언어 · 화면만 열려 있고 나머지는 "데모에서는 바꿀 수 없어요"(보기만).
+- **저장 없음**: 실행 · 승인 · 대화는 메모리에만. 새로 고침 · **처음 상태로** = 처음.
+- **사무실 새 창**(2026-11-14): 새 창은 연 창의 데모를 함께 보여 준다(연 창의 메모리 엔진에 묻는다 — `web/src/demo/link.ts`). 어느 창에서 승인해도 양쪽에 보인다. 연 창을 닫거나 새로 고치면 새 창은 "데모로 돌아가기 · 이 창 닫기" 만 보여 준다.
+- **사용 기록**: 로그인 · 로그아웃 · 본 화면(주소, id 는 뺌) · 누른 버튼(실행 · 승인 · 거절 · 대본 요청 종류 · 확인 표시 · 처음 상태로 · 잠긴 설정 · 상담 요청). 입력한 글 · IP · 브라우저 정보는 남기지 않는다. 보관 1년(문의와 같이, 매일 정리).
 
-## 2. `demo init` — 데모 서버 만들기
+예시 데이터 · 대본을 바꾸려면 `web/src/demo/data/{ko,en,zh-CN}.json`(회사 · 사람 · 일정 · 워크플로우 단계 · 에이전트 답 · 산출물 · 추천 요청)을 고치고 마케팅 사이트를 다시 배포한다(`marketing/` `npm run deploy`). 세 언어 파일은 같은 키를 가진다(`web/test/demo.test.tsx`).
 
-```bash
-solosquad demo init /srv/demo \
-  --marketing-url https://<마케팅 사이트 주소> \
-  --step-seconds 4 \
-  --nightly-reset 04:00
-```
+## 2. 신청하면 바로 발급된다 (2026-11-13)
 
-만들어지는 것:
+검토 단계가 없다. 신청 모달에서 **데모 계정**을 고르고 보내면 마케팅 Worker 가 그 자리에서 계정을 만들고, 완료 화면에 바로 보여 준다(법인(사업자)등록번호 · 아이디 · 비밀번호 · 사용 기간 + **데모 시작하기** — 로그인 칸에 번호와 아이디가 채워진다, 비밀번호는 채우지 않는다).
 
-- `core/server.yaml` — `mode: demo`, `demo:` 설정(아래), `access.two_factor: false`, 나라 KR
-- 고객 회사(회사 탭) = **모아 리빙 주식회사 (예시 회사)** — 한국 ↔ 중국 생활용품 유통, 이름 · 주소 모두 예시
-- `demo/template/` — 계정마다 복사되는 예시 회사: `workflows/`(세 시나리오) · `artifact-kinds/` · `knowledge/company.md` · `files/`(은행 내역 · 마켓 정산 · 지급 대상 · 공급처 견적 3곳 · 발주 품목 · 지난주 반응 · 한 주 일정 · 게시 초안). **예시 숫자를 바꾸려면 이 폴더를 고치고 `demo reset --all`.**
-- 아직 org 는 없다 — 사본은 발급할 때 생긴다.
+- **아이디** = 신청한 이메일(소문자).
+- **비밀번호** = 이메일 첫 알파벳의 영단어 + 신청 때 적은 **전화번호 뒤 4자리**. 예) `abc123@gmail.com` · `010-1234-5678` → `apple5678`. 첫 글자가 알파벳이 아니면 이메일에서 처음 나오는 알파벳, 알파벳이 하나도 없으면 `squad`.
+  a apple · b banana · c cat · d dog · e egg · f fish · g grape · h house · i ice · j juice · k kite · l lemon · m moon · n nest · o orange · p penguin · q queen · r river · s squad · t tiger · u umbrella · v violin · w water · x xray · y yellow · z zebra (`marketing/scripts/lib/demo-password.mjs`)
+- **사용 기간** = 14일(`DEMO_DAYS`).
+- **같은 이메일로 다시 신청**하면 계정은 그대로 — 비밀번호는 새 전화번호로, 번호 · 회사 이름 · 언어는 새 신청으로 바뀌고, 기간은 지금부터 14일(더 길게 남아 있으면 그대로).
+- **발급하지 않는 경우**(신청은 `new` 로 남는다): 회수한 계정, 내부 계정과 같은 아이디, 한 IP 가 오늘 새 계정 3개를 이미 받음(`DEMO_ISSUE_LIMIT_PER_IP_DAY`). 이때 완료 화면은 "확인하고 데모 계정을 메일로 보내 드려요" 이고, 에이전시가 `issue` 로 발급한다.
+- 메일로도 보내는 것은 나중 일 — Worker 의 `sendDemoMail`(`marketing/src/mail.ts`)이 그 자리이고 지금은 아무것도 보내지 않는다. 그래서 완료 화면은 메일을 약속하지 않는다.
 
-`core/server.yaml` 의 `demo:` (PRD §3.6.4 · DM2 · DM3):
+번호는 숫자만 받는다: 한국 회사는 **개인사업자**(사업자등록번호 10자리, `123-45-67890`) / **법인**(법인등록번호 13자리, `123456-1234567`)을 골라 검증 숫자까지 맞아야 하고, 다른 나라는 숫자 4–20자리. 전화번호도 숫자만(한국 번호는 `010-1234-5678` 처럼 하이픈이 저절로).
 
-| 키 | 기본 | 뜻 |
-|---|---|---|
-| `step_seconds` | 4 | 에이전트 한 단계 시간(도구 단계는 절반). 첫 승인 지점까지 ≈ 10 ~ 15초 (PRD ≤ 60초) |
-| `chat_seconds` | 1.5 | 대본 대화 답이 흘러나오는 시간 |
-| `default_days` | 14 | 발급 기본 기간 |
-| `nightly_reset` | `"04:00"` | 매일 이 시각(서버 시간)에 모든 사본을 템플릿으로 다시 만든다. `null` = 끔 |
-| `idle_minutes` | 30 | 방문자 런타임은 로그인 때 뜨고 이만큼 쉬면 내린다 |
-| `delete_after_days` | 7 | 만료 · 회수 뒤 이만큼 지나면 사본을 지운다(사용 기록은 남김) |
-| `usage_keep_days` | 365 | 만료 뒤 이만큼 지나면 그 계정의 사용 기록을 지운다(L9 — 문의 보유와 같이) |
-| `marketing_url` | — | 데모 로그인 폼을 받을 `Origin` · 실패 시 돌아갈 곳(`/demo?error=1`) |
-| `contact_url` | `<marketing_url>/?contact=demo` | 데모 띠의 "상담 요청" 링크 |
-
-서버 띄우기 — 고객 서버와 같은 명령, 모드는 파일이 정한다:
+### 다시 발급 (`issue`)
 
 ```bash
-solosquad serve -s /srv/demo --port 7420      # "DEMO MODE — scripted agents, settings read-only"
-solosquad service install -s /srv/demo        # 상시 운영 (절차서 4절)
+cd marketing
+node scripts/inquiry.mjs list --status new --remote
+node scripts/inquiry.mjs show <문의 번호> --remote
+node scripts/inquiry.mjs issue <문의 번호> [--days 14] [--company-no <숫자> --kind business|corporate|foreign] [--phone <숫자>] --remote
 ```
 
-## 3. 문의에서 발급하기
+- 비밀번호를 잊었을 때 · 번호를 고칠 때 · 계정 없이 남은 신청에. 아이디 = 신청 이메일, 비밀번호 = 같은 규칙(전화번호가 없는 옛 신청은 `--phone`, 그것도 없으면 16자 무작위).
+- 비밀번호가 **이 터미널에 한 번만** 나오고, 그 언어의 메일 초안(로그인 주소 · 번호 · 아이디 · 비밀번호 · 기간)이 뒤따른다. 에이전시 메일함에서 보낸다.
 
-마케팅 관리자 스크립트(`marketing/scripts/inquiry.ts issue <id>`)가 ssh 로 부르는 명령 — 직접 쳐도 같다:
+방문자는 `https://<마케팅 사이트>/demo` 에서 번호 · 아이디(이메일) · 비밀번호를 넣는다 → `/demo/app`. 번호는 숫자끼리 비교한다(하이픈 상관없음). 무엇이 틀렸든(번호 · 아이디 · 비밀번호 · 만료 · 회수) 같은 한 문장으로 돌아온다. 로그인 시도는 IP 마다(분 10 · 시간 60), 아이디마다(시간 20) 제한된다. 비밀번호 규칙이 쉬운 만큼(이메일과 전화번호를 알면 짐작할 수 있다) 번호 · 시도 제한 · 예시 데이터뿐인 데모가 지키는 선이다.
+
+## 3. 운영 명령
 
 ```bash
-ssh demo 'solosquad demo issue --id samsungDemo --inquiry <문의 번호> --days 14 --locale ko -s /srv/demo'
+node scripts/inquiry.mjs demo list --remote                       # 아이디(이메일) · 상태 · 만료(없으면 no end) · internal/customer · 번호 · 언어 · 로그인 수 · 마지막 로그인 · 문의 · 회사
+node scripts/inquiry.mjs demo extend <아이디> --days 7 --remote      # 만료일(지났으면 지금)부터 7일 더
+node scripts/inquiry.mjs demo revoke <아이디> --remote               # 즉시 끝 — 열려 있던 세션도 바로 끊긴다
+node scripts/inquiry.mjs demo delete <아이디> --remote               # 계정과 사용 기록을 지운다(테스트 데이터용)
+node scripts/inquiry.mjs demo usage <아이디> --remote                # 로그인 · 본 화면 · 누른 버튼 요약
 ```
 
-출력(마지막 세 줄은 스크립트가 읽는 고정 형식):
+문의 번호로도 된다: `inquiry.mjs extend <문의 번호> --days 7` · `inquiry.mjs revoke <문의 번호>`. 연장 · 회수는 문의의 `demo_expires_at` 과 기록에도 남는다.
 
-```
-issued samsungDemo · inquiry <문의 번호> · expires 2026-11-25 18:58
-login id: samsungDemo
-password: Xk7m…   (shown once — only its hash is kept)
-demo_id=samsungDemo
-password=<16자>
-expires=2026-11-25 18:58
-```
-
-- **아이디 형식** `<slug>Demo`(대문자 D) — 영문 · 숫자, 영문으로 시작, 겹치면 `samsungDemo2`. 대소문자 무시로 유일. 형식이 틀리면 거절.
-- 발급하면 그 계정 몫 **사본 1개**(org `samsungdemo` · 워크스페이스 `hq` 본사)가 생긴다: 세 워크플로우 · 예시 사람 2명(김재무 · 이마케 — 지어낸 이름, 로그인 불가) · 일정 · **어제 돌린 것처럼 끝난 실행 · 산출물 · 승인 기록**(대시보드 "자리를 비운 동안" 이 비지 않게).
-- 서버가 돌고 있어도 된다 — 서버가 몇 초 안에 새 계정을 알아본다(재시작 없음).
-- 다른 언어 방문자: `--locale en` · `--locale zh-CN`(화면 언어 — 방문자가 언어 탭에서 바꿀 수도 있다).
-
-데모 로그인 경로 두 가지:
-
-1. **마케팅 사이트 `/demo`** — 폼이 `POST https://demo.<도메인>/api/auth/demo-login`(form-urlencoded `username` · `password`, 최상위 이동)으로 직접 보낸다 → 성공 303 `/dashboard` · 실패(틀림 · 없는 아이디 · 만료 모두 같게) 303 `<marketing_url>/demo?error=1`. `Origin` 이 `marketing_url`(또는 서버 자신의 `public_url`)이 아니면 받지 않는다.
-2. **데모 서버의 `/login?demo=1`** — 같은 웹의 데모 로그인(아이디 · 비밀번호만, 코드 칸 없음). 만료면 "데모 기간이 끝났어요".
-
-## 4. 운영 명령
+### 내부 계정 (대표 · 에이전시용)
 
 ```bash
-solosquad demo list -s /srv/demo                                   # 아이디 · 문의 · 상태 · 만료
-solosquad demo extend --id samsungDemo --days 7 -s /srv/demo       # 만료를 지금부터 7일로 (만료된 계정도 다시 로그인)
-solosquad demo revoke --id samsungDemo -s /srv/demo                # 즉시 끝: 로그인 꺼짐 + 사본 삭제 (사용 기록은 남음)
-solosquad demo reset  --id samsungDemo -s /srv/demo                # 그 계정 사본을 처음 상태로
-solosquad demo reset  --all -s /srv/demo                           # 모든 활성 계정
+node scripts/inquiry.mjs demo create --id solosquad --company-no 1234567890 --kind business --company-name SoloSquad --no-expiry --remote
 ```
 
-- 서버가 돌고 있으면 `reset` · `revoke` 는 **행만 바꾸고 서버가 몇 초 안에 적용**한다(런타임이 쥔 파일을 CLI 가 건드리지 않는다). 서버가 꺼져 있으면 그 자리에서 한다.
-- 방문자도 사이드바 아래 **처음 상태로** 로 자기 사본을 언제든 되돌린다(로그인은 유지). 워크플로우 화면의 **시나리오 다시 시작** 은 열린 실행만 멈추고 세 시나리오를 다시 시작한다(지난 기록은 남김).
+- 만료 없음(`--no-expiry`, 또는 `--days N`) · 검증 숫자 검사 없음(숫자 4–20자리, `--kind business` 면 10자리로 `123-45-67890` 처럼 보임) · `internal` 표시. 신청은 내부 계정을 건드리지 못한다.
+- **비밀번호는 표준 입력으로만** — 터미널이면 두 번 물어 보고(화면에 안 보임), 파이프로 줄 수도 있다. 명령줄 인자로 주지 않는다(셸 기록 · 프로세스 목록에 남는다). 리포 · 파일에 적지 않는다.
 
-### 밤 초기화
+## 4. 준비 · 점검
 
-서버가 `nightly_reset`(기본 04:00) 에 스스로 한다 — 모든 활성 사본을 템플릿으로 다시 만들고 `reset {by: nightly}` 를 남긴다. 서버 안 타이머 대신 cron 을 쓰려면 `nightly_reset: null` 로 끄고:
+- 비밀 값 `DEMO_SECRET`(`npx wrangler secret put DEMO_SECRET`) — 없으면 아무도 데모에 로그인하지 못한다. 바꾸면 모두 로그아웃된다.
+- 마이그레이션 `0003_demo_accounts.sql` · `0004_demo_auto_issue.sql` 적용(`npm run migrate:remote`).
+- 로컬에서 해 보기: `marketing/README.md` "Run it locally".
+- 점검: `/demo/app` 을 세션 없이 열면 `/demo` 로 간다. `node scripts/inquiry.mjs demo list --remote` 로 활성 계정.
 
-```cron
-0 4 * * *  SOLOSQUAD_HOME=/var/lib/solosquad /usr/local/bin/solosquad demo reset --all -s /srv/demo
-```
+## 5. 예전 데모 서버(엔진 demo 모드)
 
-## 5. 잠금 표 (PRD §3.6.4 ③ · C59)
-
-서버가 `403 demo_read_only` 로 막고(`web_api/app.py` `DEMO_READ_ONLY` · `SELF_LOCKED`), 웹은 `/api/me` `demo_info.locked` 로 같은 표를 받아 잠근다. 테스트가 표 전수를 부른다(`python/tests/test_demo.py`).
-
-| 잠금 | 무엇 |
-|---|---|
-| 설정 | 회사 · 접속 정책(서버 · 워크스페이스) · 스냅샷 대상 · 지금 스냅샷 · 승인 등급 · 워크플로우 켜고 끄기 · 일정 구분 · 태그 · 에이전트 열람 범위 |
-| 사람 · 계정 | 구성원 추가 · 역할 · 할당 · 끄기 · 비밀번호 재설정 · 팀 소속 · 직함 · 내 비밀번호 · 패스키 · 일회용 코드 |
-| 연결 | API 키 추가 · 토글 · 삭제(메신저 연결은 아직 서버 기능이 없다) |
-| 되돌릴 수 없는 일 | 일정 항목 · 할 일 지우기 · 스냅샷 |
-| 올리기 | 파일 업로드(데모 시나리오는 예시 파일로만 돈다) |
-| **열어 둠** | 화면 언어 · 화면 테마 · 승인 · 거절 · 지금 실행 · 대화(추천 요청) · 일정 · 할 일 추가 · 고치기 · 산출물 확인 표시 · 로그아웃 · 처음 상태로 |
-
-## 6. 사용 기록 내보내기 (PRD §3.6.3 · C61)
-
-```bash
-ssh demo 'solosquad demo usage --id samsungDemo --format csv -s /srv/demo'        # 요약 1행
-ssh demo 'solosquad demo usage --all --format csv -s /srv/demo' > usage.csv       # 계정마다 1행
-ssh demo 'solosquad demo usage --id samsungDemo --events --format csv --since 2026-11-01 -s /srv/demo'
-```
-
-요약 열: `demo_id · inquiry_id`(D1 문의와 붙이는 열) · 상태 · 발급 · 만료 · 첫 로그인 · 첫 로그인까지 걸린 날 · 로그인 · 거절된 로그인 · 세션 수 · 총 분 · 마지막 · 기기 · 시작한 시나리오 · 끝까지 돈 시나리오 · 승인 / 거절 클릭 · 요청 수 · 대본과 맞은 요청 · 눌러 본 잠긴 설정 · 초기화 · 본 화면. **합친 결과는 담당자 컴퓨터에서만 보고 어디에도 다시 올리지 않는다.**
-
-수집하는 것과 하지 않는 것은 `python/README.md` "데모 모드 — 수집하는 데이터" 에 적혀 있다(동의 문구 개정은 PRD §3.6.3 고지 `[검토 필요]`).
-
-## 7. 점검
-
-```bash
-curl -s https://demo.<도메인>/api/health          # {"ok": true, …}
-solosquad demo list -s /srv/demo                  # 활성 계정
-journalctl -u solosquad -n 50                     # "DEMO MODE" 줄 · reconcile 오류
-```
-
-- 방문자가 "아무것도 안 움직인다" — 런타임이 쉬는 중이면 다음 화면 새로고침(`/api/me`)에서 깨어난다. 계속이면 `demo reset --id …`.
-- 모델 호출이 의심되면 — 가계부(`/api/o/<사본>/w/hq/ledger`)의 `harness` 가 전부 `scripted` · 비용 0 이어야 한다.
+2026-11-13 에 없앴다 — `solosquad demo …` 명령, `server.yaml mode: demo`, `/api/auth/demo-login`, 대본 하네스, 계정마다의 사본이 모두 사라졌다. 예전 데모 서버의 `core.db` 에 남은 `demo_*` 표는 쓰이지 않는다(지우는 마이그레이션은 두지 않았다 — 고객 서버에는 처음부터 없다). 그 VM 은 내려도 된다.

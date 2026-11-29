@@ -17,7 +17,7 @@
 //   once it is clear again, outside the edge.
 //
 // Plain numbers, no three.js and no DOM, so the choice and the switch are testable.
-import type { SectionId } from './sections';
+import type { ActId } from './sections';
 
 export type Side = 'L' | 'R';
 
@@ -53,22 +53,51 @@ export function farWing(penguinX: number, contentCentreX: number): Side {
  * the near wing stamps, coming round the card's left edge from outside it (its shoulder stands
  * outside the edge, staging.ts). Re-check when the redesigned (taller) penguin lands.
  */
-export const ARM_CHOICE = { what: 'far', team: 'far', control: 'near' } as const satisfies Partial<Record<SectionId, 'far' | 'near'>>;
+export const ARM_CHOICE = { point: 'near', stamp: 'near' } as const satisfies Partial<Record<ActId, 'far' | 'near'>>;
 
 /**
- * The wings that act in a section (and so the only ones that may come in front of its content).
- * - hero: both — the prompt box is in front of the penguin's middle; the hands come up from behind
- *   it, over the top edge, and type.
- * - what · team: the wing away from the content (the relay to card 1, the rod's knob); the near one
- *   stays tucked. control: the near wing (`ARM_CHOICE`); the far one stays at rest.
- * - start: both — the far (outside) wing waves, the near one rests on the top edge.
- * `wave` = which wing waves in `start`.
+ * The v3 penguin (2026-11-25 ③ — wing limits raise −8…112°, twist ±15°, no forward swing): the far
+ * wing can no longer cross the body, so `point` uses the NEAR wing — the penguin stands just outside
+ * the content's edge, turned to it, the wing raised sideways towards the mark — and stops the tip
+ * just outside the content (`pointTip`), so the wing never goes into the card. `unroll` holds the
+ * rod with both wings from behind the paper's top edge (like the typing).
  */
-export function actingWings(id: SectionId, penguinX: number, contentCentreX: number): { wings: Side[]; wave: Side | null } {
+export function pointTip(shoulder: Pt, mark: Pt, r: Rect, margin: number): Pt {
+  // where the line shoulder → mark enters the rectangle (Liang–Barsky t0), then `margin` back towards the shoulder
+  const dx = mark.x - shoulder.x;
+  const dy = mark.y - shoulder.y;
+  let t0 = 0;
+  for (const [p, q] of [
+    [-dx, shoulder.x - r.left],
+    [dx, r.right - shoulder.x],
+    [-dy, shoulder.y - r.top],
+    [dy, r.bottom - shoulder.y],
+  ] as [number, number][]) {
+    if (p === 0) continue;
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+  }
+  if (t0 <= 0) return mark; // the shoulder is inside (should not happen) — no clipping
+  const len = Math.hypot(dx, dy) || 1;
+  const back = Math.max(0, t0 - margin / len);
+  return { x: shoulder.x + dx * back, y: shoulder.y + dy * back };
+}
+
+/**
+ * The wings that act (and so the only ones that may come in front of the content).
+ * - type: both — the prompt box is in front of the penguin's middle; the hands come up from behind
+ *   it, over the top edge, and type.
+ * - point · unroll: the wing away from the content (out to price card 1, the rod's knob); the near
+ *   one stays tucked. stamp: the near wing (`ARM_CHOICE`); the far one stays at rest.
+ * - wave: both — the far (outside) wing waves, the near one rests on the top edge.
+ * `wave` = which wing waves.
+ */
+export function actingWings(id: ActId, penguinX: number, contentCentreX: number): { wings: Side[]; wave: Side | null } {
   switch (id) {
-    case 'hero':
+    case 'type':
+    case 'unroll':
       return { wings: ['L', 'R'], wave: null };
-    case 'start':
+    case 'wave':
       return { wings: ['L', 'R'], wave: farWing(penguinX, contentCentreX) };
     default:
       return { wings: [ARM_CHOICE[id] === 'near' ? nearWing(penguinX, contentCentreX) : farWing(penguinX, contentCentreX)], wave: null };
@@ -79,25 +108,40 @@ export function actingWings(id: SectionId, penguinX: number, contentCentreX: num
  * The turn of the body towards the content while acting (rad, + = towards the reader's right),
  * on top of the spot's own turn, eased in with the acting. Enough for the far wing to come round in
  * front of the body, little enough that the face stays well in view (`MAX_TURN` in all). Only where
- * the far wing reaches across the body (the relay); none in the hero and the last card (the penguin
+ * the far wing reaches across the body (point); none over the prompt box and behind the cards (the penguin
  * is behind the content, facing the reader), none on the scroll (the far wing is already on the
  * rod's side; turning would hide the peeking face) and none for the near-wing stamp.
  */
 export const ACT_YAW = 0.5;
+/**
+ * The wave turns the body a little too (14°, the r12 wave): the wing is a hinge in the body's
+ * frontal plane, so seen straight on a raised wing shows only its edge — turned, its white inner
+ * face shows (asset contract §5: the wing never twists more than ±15°; the body turns instead).
+ */
+export const WAVE_YAW = 0.24;
 export const MAX_TURN = 0.72;
-export function actYaw(id: SectionId, penguinX: number, contentCentreX: number): number {
-  if (id !== 'what') return 0;
-  return Math.sign(contentCentreX - penguinX) * ACT_YAW;
+export function actYaw(id: ActId, penguinX: number, contentCentreX: number): number {
+  if (id === 'point') return Math.sign(contentCentreX - penguinX) * ACT_YAW;
+  // the waving (far) wing's side comes forward — also when the penguin stands on its own (no offset)
+  if (id === 'wave') return (farWing(penguinX, contentCentreX) === 'L' ? -1 : 1) * WAVE_YAW;
+  return 0;
 }
+
+/** The waving wing on its hinge (degrees from rest): raised to `WAVE_RAISE`, swinging ±`WAVE_SWING_DEG`, twisted `WAVE_TWIST` to show its face. */
+export const WAVE_RAISE = 96;
+export const WAVE_SWING_DEG = 12;
+export const WAVE_TWIST = -12;
 
 /** The body's whole turn: the spot's and the acting one, within natural limits (the face stays visible). */
 export const bodyTurn = (spotTurn: number, act: number) => Math.max(-MAX_TURN, Math.min(MAX_TURN, spotTurn + act));
 
 /**
- * How far a clay wing may stretch along its length to reach (1 = its own length). The far wing
- * reaches across the body, so it may need a little more than its own length; never more than this.
+ * How far a wing may stretch along its length to reach (1 = its own length). The v3 wing is a rigid
+ * leather paddle on a hinge (asset contract §5 — raise ≤ 112°, twist ±15°, no forward swing): it
+ * never stretches. What it cannot reach in its hinge plane it does not reach — the body turns
+ * instead (`actYaw`), and office/joint.ts clamps every aimed wing back onto its hinge.
  */
-export const MAX_STRETCH = 1.55;
+export const MAX_STRETCH = 1;
 export function stretchFor(distance: number, length: number): number {
   if (length <= 0) return 1;
   return Math.max(1, Math.min(MAX_STRETCH, (distance / length) * 1.02));
@@ -175,7 +219,7 @@ export interface ArmPath {
 /** How far out of the edge the wing goes round (fraction of the penguin's height). */
 export const EDGE_MARGIN = 0.06;
 /** The trip rest → round the edge → target (ms) — calm, like the walk. */
-export const ARM_MS = 760;
+export const ARM_MS = 460;
 
 const ease = (x: number) => {
   const v = Math.max(0, Math.min(1, x));
