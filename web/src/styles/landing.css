@@ -285,7 +285,7 @@
   opacity: 1;
   translate: 0 0;
   transition-property: opacity, translate;
-  transition-duration: 0.5s, 0.7s;
+  transition-duration: 0.5s, 0.6s;
   transition-timing-function: ease-out, cubic-bezier(0.215, 0.61, 0.355, 1);
   transition-delay: 0.18s;
 }
@@ -311,7 +311,7 @@
 
 .landing-pin .landing-slide.is-on .landing-scene {
   opacity: 1;
-  transition: opacity 0.5s ease-out 0.15s;
+  transition: opacity 0.4s ease-out 0.15s;
 }
 
 .landing-copy {

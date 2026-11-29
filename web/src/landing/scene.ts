@@ -9,13 +9,14 @@ import { STOPS, type SectionId } from './sections';
 
 /** How many screens of scroll one stop of a section holds the stage (the workflows: each example). */
 export const STEP_LEN: Record<SectionId, number> = {
-  hero: 1,
-  problem: 1.2,
-  now: 1.2,
-  org: 1.2,
-  workflows: 1.1,
-  pricing: 1.1,
-  contact: 1,
+  // 2026-11-30 ②: 1.4 screens each (user: "스크롤 길이 1.4배로")
+  hero: 1.4,
+  problem: 1.4,
+  now: 1.4,
+  org: 1.4,
+  workflows: 1.4,
+  pricing: 1.4,
+  contact: 1.4,
 };
 
 /** Where each stop starts in the track (screens from its top), in STOPS order. */
@@ -41,7 +42,7 @@ export function stepFor(tops: number[]): number {
 export const STEP_SETTLE_MS = 160;
 
 /** The stage's swap (ms — landing.css): the old message leaves upward, the new one rises in from below. */
-export const SWAP = { leave: 280, rise: 700, riseDelay: 180, stagger: 70, fadeIn: 500, fadeOut: 260 } as const;
+export const SWAP = { leave: 280, rise: 600, riseDelay: 180, stagger: 70, fadeIn: 400, fadeOut: 260 } as const;
 
 /** 문제: the question and the general AI's answer come in first (ms), then the penguin points at the undone steps. */
 export const ASK_MS = 1200;

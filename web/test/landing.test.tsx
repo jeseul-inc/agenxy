@@ -481,7 +481,7 @@ describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서
     act(() => void vi.advanceTimersByTime(2000));
     expect(window.scrollY).toBe(450 * 8);
     expect(on()).toBe(STOPS[stepFor(STEP_STARTS.map((y) => y * SCREEN - 450 * 8))].section);
-    expect(on()).toBe('org');
+    expect(on()).toBe('now');
     // a pinch-zoom or a modal keeps its wheel
     const zoom = new WheelEvent('wheel', { deltaY: 100, ctrlKey: true, cancelable: true });
     window.dispatchEvent(zoom);
@@ -522,11 +522,11 @@ describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서
     // waiting below (ahead) · gone above (passed) · in place (up)
     expect(rule('.landing-pin .landing-copy > *')).toMatch(/opacity: 0;[\s\S]*translate: 0 56px;[\s\S]*cubic-bezier\(0\.55, 0\.085, 0\.68, 0\.53\)/);
     expect(rule('.landing-pin .landing-slide.is-passed .landing-copy > *')).toMatch(/translate: 0 -40px;/);
-    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > *')).toMatch(/opacity: 1;[\s\S]*translate: 0 0;[\s\S]*transition-duration: 0\.5s, 0\.7s;[\s\S]*cubic-bezier\(0\.215, 0\.61, 0\.355, 1\);[\s\S]*transition-delay: 0\.18s;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > *')).toMatch(/opacity: 1;[\s\S]*translate: 0 0;[\s\S]*transition-duration: 0\.5s, 0\.6s;[\s\S]*cubic-bezier\(0\.215, 0\.61, 0\.355, 1\);[\s\S]*transition-delay: 0\.18s;/);
     // a line at a time
     expect(rule('.landing-pin .landing-slide.is-on .landing-copy > :nth-child(2)')).toMatch(/transition-delay: 0\.25s;/);
     expect(rule('.landing-pin .landing-scene')).toMatch(/opacity: 0;[\s\S]*transition: opacity 0\.26s ease-in;/);
-    expect(rule('.landing-pin .landing-slide.is-on .landing-scene')).toMatch(/opacity: 1;[\s\S]*transition: opacity 0\.5s ease-out 0\.15s;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-scene')).toMatch(/opacity: 1;[\s\S]*transition: opacity 0\.4s ease-out 0\.15s;/);
   });
 });
 
@@ -1000,8 +1000,7 @@ describe('the acting', () => {
 
   it('every stop holds the stage for about a screen of scroll; the track is their sum', () => {
     for (const sec of SECTIONS) {
-      expect(STEP_LEN[sec.id], sec.id).toBeGreaterThanOrEqual(1);
-      expect(STEP_LEN[sec.id], sec.id).toBeLessThanOrEqual(1.5);
+      expect(STEP_LEN[sec.id], sec.id).toBe(1.4); // 2026-11-30 ②
     }
     expect(STEP_STARTS).toHaveLength(STOPS.length);
     expect(STEP_STARTS[0]).toBe(0);

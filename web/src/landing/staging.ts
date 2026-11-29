@@ -114,7 +114,7 @@ export function headOf(s: Spot): { x: number; y: number } {
 // ── the move between sections ──────────────────────────────────────────
 
 /** The move from one spot to the next (ms) — eased, about as long as the page's glide (a wheel notch's ease, smooth.ts). */
-export const MOVE_MS = 720;
+export const MOVE_MS = 620;
 /** A small hop over the way (fraction of the height) and a lean into the direction of travel (rad). */
 export const MOVE_ARC = 0.05;
 export const MOVE_LEAN = 0.07;
