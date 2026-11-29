@@ -1,0 +1,548 @@
+/* ── 셸: Arc 레이아웃 ─────────────────────────────────────────── */
+
+.workspace {
+  height: 100%;
+  display: flex;
+  padding: 8px 8px 8px 0;
+  transition: background 0.4s ease;
+}
+
+.workspace-card {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+/* ── 사이드바(LNB) ────────────────────────────────────────────── */
+
+.sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 10px 4px 14px;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 30px;
+}
+
+.history {
+  display: flex;
+  gap: 2px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: transparent;
+}
+
+.icon-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+kbd {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* 즐겨찾기 타일 */
+.pinned {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pinned-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pinned-tile:hover {
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+
+.pinned-tile.active {
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.pinned-icon {
+  font-size: 17px;
+}
+
+.pinned-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.pinned-label {
+  white-space: nowrap;
+}
+
+/* 배지는 타일 안 오른쪽 끝 — 라벨이 길면 라벨이 말줄임된다(배지는 줄지 않는다) */
+.pinned-tile .pinned-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pinned-tile .pinned-badge {
+  flex-shrink: 0;
+}
+
+/* 하루와 나눈 대화 — Arc 의 탭 목록 자리 */
+.chat-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.chat-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+.live-count {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+/* 다른 화면(사무실 · 대시보드 · 실시간 작업)에서 쓰는 진행 중 표시점 */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: live-ping 1.6s infinite;
+}
+
+@keyframes live-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  80%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+.session-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Arc 의 탭 행 — 선택된 대화는 흰 바탕 */
+.session-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  transition: background 0.15s ease;
+}
+
+.session-item:hover {
+  background: transparent;
+}
+
+.session-item.active {
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.session-title {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.session-meta {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.new-request {
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.new-request:hover {
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+
+.sidebar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 2px 4px;
+}
+
+/* 팀원 화면으로 보는 중 — 카드 맨 위에 붙는 띠 */
+.viewer-banner {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+/* ── 설정 다이얼로그 ──────────────────────────────────────────── */
+
+.settings {
+  width: min(520px, 92vw);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+}
+
+.settings-group {
+  margin: 14px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.settings-row input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 14px;
+  outline: none;
+}
+
+.settings-row input:focus {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--surface));
+}
+
+.settings-hint {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.settings-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+/* ── 커맨드 바 ────────────────────────────────────────────────── */
+
+.command-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 16vh;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+}
+
+.command-bar {
+  width: min(620px, 92vw);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+}
+
+.command-bar input {
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  background: transparent;
+  font-size: 18px;
+}
+
+.command-bar ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.command-bar li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.command-bar li button.is-active {
+  background: var(--surface-2);
+}
+
+.command-icon {
+  width: 22px;
+  text-align: center;
+}
+
+.command-label {
+  flex: 1;
+  font-size: 15px;
+}
+
+.command-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ── 뷰 공통 ──────────────────────────────────────────────────── */
+
+.view {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-12) var(--space-16);
+}
+
+.view-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.view-header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.view-header p {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+
+.panel {
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel-title {
+  margin: 0 0 var(--title-gap);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip.is-accent {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+}
+
+.chip.is-ok {
+  background: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  color: var(--ok);
+}
+
+.chip.is-warn {
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  color: var(--warn);
+}
+
+.chip.is-danger {
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.segmented button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.segmented button.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--line);
+  transition: background 0.2s ease;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.2s ease;
+}
+
+.toggle[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.toggle[aria-checked='true']::after {
+  transform: translateX(16px);
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+}
+
+.btn.is-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn.is-primary:hover {
+  filter: brightness(1.08);
+}
+
+.empty {
+  padding: var(--space-8) var(--card-pad);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .sidebar { width: 220px; }
+  .view { padding: var(--space-6) var(--space-4) var(--space-10); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
