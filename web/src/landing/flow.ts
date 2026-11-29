@@ -7,20 +7,22 @@
 import type { StampState } from './acting';
 
 /** One character every this many ms — but the whole request in at most `TYPE_MAX_MS`. */
-export const TYPE_MS = 70;
-export const TYPE_MAX_MS = 2400;
+export const TYPE_MS = 42;
+export const TYPE_MAX_MS = 1440;
+/** …but never faster than this per character (ms) — the request stays readable as it types. */
+export const TYPE_MIN_MS = 35;
 /** Typed: held this long before Chief starts handing out the work. */
-export const HOLD_TYPED_MS = 400;
+export const HOLD_TYPED_MS = 240;
 /** The first piece goes out this long after the hold; the next ones this far apart. */
-export const ASSIGN_FIRST_MS = 300;
-export const ASSIGN_STEP_MS = 650;
+export const ASSIGN_FIRST_MS = 180;
+export const ASSIGN_STEP_MS = 390;
 /** All handed out: the team approval lights up after this; the owner's stamp after that. */
-export const TEAM_MS = 700;
-export const STAMP_MS = 900;
+export const TEAM_MS = 420;
+export const STAMP_MS = 540;
 /** From the stamp's hit to "승인했어요". */
-export const APPROVED_AFTER_MS = 260;
+export const APPROVED_AFTER_MS = 160;
 
-export const charMs = (chars: number) => (chars > 0 ? Math.min(TYPE_MS, TYPE_MAX_MS / chars) : TYPE_MS);
+export const charMs = (chars: number) => (chars > 0 ? Math.max(TYPE_MIN_MS, Math.min(TYPE_MS, TYPE_MAX_MS / chars)) : TYPE_MS);
 
 export type PieceState = 'waiting' | 'on' | 'done';
 

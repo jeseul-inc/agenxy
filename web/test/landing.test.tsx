@@ -62,7 +62,7 @@ import { InquiryProvider } from '../src/marketing/Inquiry';
 import { Landing } from '../src/landing/Landing';
 import { MOVED_ANCHORS, SECTIONS, STOPS, type ActId } from '../src/landing/sections';
 import { DOMAINS, TIER, WORKFLOW_EXAMPLES } from '../src/landing/workflows';
-import { APPROVED_AFTER_MS, ASSIGN_FIRST_MS, ASSIGN_STEP_MS, charMs, flowAt, flowLength, flowStill, HOLD_TYPED_MS, STAMP_MS, TEAM_MS, TYPE_MAX_MS, TYPE_MS } from '../src/landing/flow';
+import { APPROVED_AFTER_MS, ASSIGN_FIRST_MS, ASSIGN_STEP_MS, charMs, flowAt, flowLength, flowStill, HOLD_TYPED_MS, STAMP_MS, TEAM_MS, TYPE_MAX_MS, TYPE_MIN_MS, TYPE_MS } from '../src/landing/flow';
 
 /** Every staging (sections.ts `ActId`). */
 const ACTS: ActId[] = ['wave', 'type', 'unroll', 'stamp', 'point'];
@@ -783,7 +783,10 @@ describe('the acting', () => {
     // the timeline itself
     const chars = 30;
     expect(charMs(chars)).toBe(TYPE_MS);
-    expect(charMs(200) * 200).toBeLessThanOrEqual(TYPE_MAX_MS); // a long request still types in ≤ 2.4 s
+    // a longer request types faster to stay within TYPE_MAX_MS — but never under TYPE_MIN_MS a character (readable)
+    expect(charMs(36) * 36).toBeLessThanOrEqual(TYPE_MAX_MS);
+    expect(charMs(200)).toBe(TYPE_MIN_MS);
+    expect(TYPE_MIN_MS).toBeGreaterThanOrEqual(35);
     expect(flowAt(-1, chars, 3)).toMatchObject({ typed: 0, typing: false, pieces: ['waiting', 'waiting', 'waiting'], team: false, stamp: 'waiting' });
     expect(flowAt(TYPE_MS * 10, chars, 3)).toMatchObject({ typed: 10, typing: true, pieces: ['waiting', 'waiting', 'waiting'] });
     const typed = chars * TYPE_MS;

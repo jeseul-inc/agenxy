@@ -219,7 +219,7 @@ export interface ArmPath {
 /** How far out of the edge the wing goes round (fraction of the penguin's height). */
 export const EDGE_MARGIN = 0.06;
 /** The trip rest → round the edge → target (ms) — calm, like the walk. */
-export const ARM_MS = 760;
+export const ARM_MS = 460;
 
 const ease = (x: number) => {
   const v = Math.max(0, Math.min(1, x));

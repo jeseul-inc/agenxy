@@ -1098,7 +1098,7 @@
 .landing-gap-bracket {
   stroke: var(--warn);
   stroke-width: 2;
-  transition: stroke-width 0.3s ease;
+  transition: stroke-width 0.18s ease;
 }
 
 .landing-gap.is-on .landing-gap-bracket {
@@ -1371,8 +1371,8 @@
   border-top: 1.5px solid var(--accent);
   content: "";
   transition:
-    width 0.35s ease,
-    border-color 0.3s ease;
+    width 0.21s ease,
+    border-color 0.18s ease;
 }
 
 .landing-workflow-pieces li:not(.is-waiting)::before {
@@ -1399,8 +1399,8 @@
   font-size: 13px;
   font-weight: 650;
   transition:
-    opacity 0.3s ease,
-    outline-color 0.3s ease;
+    opacity 0.18s ease,
+    outline-color 0.18s ease;
 }
 
 .landing-task-chip > span {
@@ -1436,7 +1436,7 @@
 }
 
 .landing-workflow-gate {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.18s ease;
 }
 
 .landing-workflow .landing-approval-actions {
@@ -1473,7 +1473,7 @@
   background: var(--surface);
   outline: 2px solid transparent;
   outline-offset: -1px;
-  transition: outline-color 0.3s ease;
+  transition: outline-color 0.18s ease;
 }
 
 .landing-price.is-on {
@@ -1967,8 +1967,8 @@
   font-size: 13px;
   font-weight: 700;
   transition:
-    border-color 0.3s ease,
-    color 0.3s ease;
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .landing-ask-steps li + li::before {

@@ -4,7 +4,7 @@
 // (a section, or one of the workflows' examples) owns `STEP_LEN` screens of that scroll. Reaching a
 // stop swaps the stage on time (the message rises in, the picture fades over, the penguin walks to its
 // spot inside the same frame); the acts run on time (clock.ts). Plain numbers.
-import { RELAY, UNROLL_MS, WAVE_MS } from './acting';
+import { RELAY, RELAY_BEAT, UNROLL_MS, WAVE_MS } from './acting';
 import { STOPS, type SectionId } from './sections';
 
 /** How many screens of scroll one stop of a section holds the stage (the workflows: each example). */
@@ -45,20 +45,20 @@ export const STEP_SETTLE_MS = 160;
 export const SWAP = { leave: 280, rise: 600, riseDelay: 180, stagger: 70, fadeIn: 400, fadeOut: 260 } as const;
 
 /** 문제: the question and the general AI's answer come in first (ms), then the penguin points at the undone steps. */
-export const ASK_MS = 1200;
+export const ASK_MS = 720;
 
 /** 왜 지금: the two lines and the bracket draw in first (ms), then the penguin points at the gap. */
-export const GAP_DRAW_MS = 1200;
+export const GAP_DRAW_MS = 720;
 /** The pointing, out and back (ms — relayHand). */
-export const POINT_MS = RELAY.reach + 350 + RELAY.release + 800;
-export const WAVE_TOTAL_MS = WAVE_MS + 500;
+export const POINT_MS = RELAY.reach + RELAY_BEAT + RELAY.release + 480;
+export const WAVE_TOTAL_MS = WAVE_MS + 300;
 
 /** How long each scene's act is (ms — the workflows play one example per third, each flow.ts long). */
 export const SCENE_MS: Record<Exclude<SectionId, 'workflows'>, number> = {
   hero: WAVE_TOTAL_MS,
   problem: ASK_MS + POINT_MS,
   now: GAP_DRAW_MS + POINT_MS,
-  org: UNROLL_MS + 200,
+  org: UNROLL_MS + 120,
   pricing: POINT_MS,
   contact: WAVE_TOTAL_MS,
 };

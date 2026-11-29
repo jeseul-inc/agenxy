@@ -52,21 +52,23 @@ export const ACT_CLIP = {
 export const ACT_DELAY_MS = MOVE_MS + 120;
 
 /** The wings glide between marks at this rate (1/s) and come in and out at that one. */
-export const WING_GLIDE = 6;
-export const WING_WEIGHT_RATE = 4;
+export const WING_GLIDE = 10;
+export const WING_WEIGHT_RATE = 6.5;
 
 // ── point: the wing out to a price card ────────────────────────────────
 
 /** The wing reaches card 1, then the cards light up in turn (ms from `relayAt`). */
 export const RELAY = {
   /** the wing reaches card 1 */
-  reach: 650,
+  reach: 390,
   /** a card stays lit this long before the request moves on */
-  step: 1100,
+  step: 660,
   /** the wing goes back to rest after handing over */
-  release: 600,
+  release: 360,
 } as const;
 export const RELAY_STEPS = 3;
+/** The wing's beat on card 1 before it goes back (ms). */
+export const RELAY_BEAT = 210;
 
 /** -1 = not started, 0 … 2 = that card is lit (the ones before it done), 3 = all done. */
 export function relayAt(ms: number): number {
@@ -78,7 +80,7 @@ export function relayAt(ms: number): number {
 export function relayHand(ms: number): number {
   if (ms < 0) return 0;
   if (ms < RELAY.reach) return easeInOut(ms / RELAY.reach);
-  const back = ms - RELAY.reach - 350;
+  const back = ms - RELAY.reach - RELAY_BEAT;
   if (back < 0) return 1;
   return 1 - easeInOut(back / RELAY.release);
 }
@@ -86,12 +88,12 @@ export function relayHand(ms: number): number {
 // ── unroll: the scroll ──────────────────────────────────────────
 
 /** The paper comes down over this long (landing.css `--unroll` transition), a small settle at the end. */
-export const UNROLL_MS = 1600;
+export const UNROLL_MS = 960;
 /** The wing on the rod's knob gives it a small tug as the paper lets go (fraction of the height). */
 export const TUG = 0.02;
 export function tugAt(ms: number): number {
-  if (ms < 0 || ms > 700) return 0;
-  return Math.sin((ms / 700) * Math.PI) * TUG;
+  if (ms < 0 || ms > 420) return 0;
+  return Math.sin((ms / 420) * Math.PI) * TUG;
 }
 
 // ── stamp: the owner's approval ────────────────────────────────────────────────
@@ -177,15 +179,15 @@ export function stampState(ms: number): StampState {
 
 /** Two and a half slow waves, then the wing settles (the rate is well under the typing limit). */
 export const WAVE_HZ = 1.2;
-export const WAVE_MS = 2100;
+export const WAVE_MS = 1260;
 /** How far the waving wing swings sideways (fraction of the height). */
 export const WAVE_SWING = 0.06;
 
 /** The waving wing's swing (-1 … 1) and how raised it is (0 … 1), `ms` from `waveAt`. */
 export function waveAt(ms: number): { swing: number; raise: number } {
   if (ms < 0) return { swing: 0, raise: 0 };
-  const raise = ms < 400 ? easeInOut(ms / 400) : ms < WAVE_MS ? 1 : 1 - easeInOut((ms - WAVE_MS) / 500);
-  const env = ms < WAVE_MS ? Math.min(1, ms / 400) : 0;
+  const raise = ms < 240 ? easeInOut(ms / 240) : ms < WAVE_MS ? 1 : 1 - easeInOut((ms - WAVE_MS) / 300);
+  const env = ms < WAVE_MS ? Math.min(1, ms / 240) : 0;
   return { swing: Math.sin((ms / 1000) * WAVE_HZ * 2 * Math.PI) * env, raise: Math.max(0, raise) };
 }
 
