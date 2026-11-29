@@ -1,22 +1,47 @@
-// Each section's pinned scene (DESIGN.md `## 랜딩`, 2026-11-25): a block `len` screens tall with its
-// scene sticky inside — the scene holds the screen while the page scrolls through the block. Between
-// two scenes the penguin walks from one to the other by how far the next one has come in
-// (`handover`), measured from both scenes' live boxes every frame — it never waits behind. The acts
-// themselves run on time (clock.ts, 2026-11-26): this file has how long each one is. Plain numbers.
+// The landing's pinned stage (DESIGN.md `## 랜딩`, 2026-11-30 — user: "화면은 제자리에 있는데 텍스트가 아래에서
+// 올라오는 것처럼 바뀌고, 펭귄은 … 섹션 화면 안에서 해당 섹션에 정해진 위치로 이동하면서 인포그래픽 요소도 사라졌다가
+// 다음 인포그래픽 나타나게"): one screen holds still while the page scrolls through a track; every stop
+// (a section, or one of the workflows' examples) owns `STEP_LEN` screens of that scroll. Reaching a
+// stop swaps the stage on time (the message rises in, the picture fades over, the penguin walks to its
+// spot inside the same frame); the acts run on time (clock.ts). Plain numbers.
 import { RELAY, UNROLL_MS, WAVE_MS } from './acting';
-import type { SectionId } from './sections';
+import { STOPS, type SectionId } from './sections';
 
-/** How many screens of scroll each section's block is (the scene holds the screen for `len − 1`). */
-export const SCENE_LEN: Record<SectionId, number> = {
-  // 2026-11-26: the acts run on time, not on scroll distance — a hold long enough to feel deliberate
-  hero: 1.8,
-  problem: 2.2,
-  now: 2.4,
-  org: 2.2,
-  workflows: 4.6,
-  pricing: 2,
-  contact: 1.6,
+/** How many screens of scroll one stop of a section holds the stage (the workflows: each example). */
+export const STEP_LEN: Record<SectionId, number> = {
+  hero: 1,
+  problem: 1.2,
+  now: 1.2,
+  org: 1.2,
+  workflows: 1.1,
+  pricing: 1.1,
+  contact: 1,
 };
+
+/** Where each stop starts in the track (screens from its top), in STOPS order. */
+export const STEP_STARTS: number[] = STOPS.reduce<number[]>((acc, _st, i) => [...acc, i === 0 ? 0 : acc[i - 1] + STEP_LEN[STOPS[i - 1].section]], []);
+
+/** The scroll the track holds the stage for (screens) — then the pin lets go and the footer comes. */
+export const TRACK_LEN = STEP_STARTS[STEP_STARTS.length - 1] + STEP_LEN[STOPS[STOPS.length - 1].section];
+
+/**
+ * The stop for the stops' tops on the screen (px — each stop's anchor, in order): the last one the
+ * page has reached (its top at or above the top of the screen). Above the first: the first.
+ */
+export function stepFor(tops: number[]): number {
+  let at = 0;
+  for (let i = 0; i < tops.length; i++) if (tops[i] <= 1) at = i;
+  return at;
+}
+
+/**
+ * The stage changes at most once per this many ms (ms): a fast flick through several stops shows the
+ * one it lands on instead of flashing each one between (the last change always comes through).
+ */
+export const STEP_SETTLE_MS = 160;
+
+/** The stage's swap (ms — landing.css): the old message leaves upward, the new one rises in from below. */
+export const SWAP = { leave: 280, rise: 700, riseDelay: 180, stagger: 70, fadeIn: 500, fadeOut: 260 } as const;
 
 /** 문제: the question and the general AI's answer come in first (ms), then the penguin points at the undone steps. */
 export const ASK_MS = 1200;
@@ -36,37 +61,3 @@ export const SCENE_MS: Record<Exclude<SectionId, 'workflows'>, number> = {
   pricing: POINT_MS,
   contact: WAVE_TOTAL_MS,
 };
-
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-
-/** How far through its block the page is: 0 = the scene has just reached the top, 1 = it is about to leave. */
-export function progressOf(block: { top: number; height: number }, screen: number): number {
-  const run = block.height - screen;
-  if (run <= 0) return block.top <= 0 ? 1 : 0;
-  return clamp01(-block.top / run);
-}
-
-/**
- * The workflows' three examples: which one is up — a third of the block each (the example's own
- * motion runs on time, clock.ts). `local` = how far through its third (kept for the tests).
- */
-export function workflowAt(progress: number, examples: number): { at: number; local: number } {
-  const x = clamp01(progress) * examples;
-  // (a hair of slack: a stop anchor sits exactly on a third, and the progress is rounded)
-  const at = Math.min(examples - 1, Math.floor(x + 0.005));
-  return { at, local: clamp01((x - at - 0.04) / 0.7) };
-}
-
-/**
- * Which scene the penguin is with: the block at the top of the screen (`i`), and how far the next
- * one has come in (`handover` 0 … 1 — the next block's top from the bottom of the screen to the top).
- * `blocks` = each block's box on the screen, in page order.
- */
-export function sceneAt(blocks: { top: number; height: number }[], screen: number): { i: number; handover: number } {
-  if (!blocks.length) return { i: 0, handover: 0 };
-  let i = blocks.findIndex((b) => b.top <= 0 && b.top + b.height > 0);
-  if (i < 0) i = blocks[0].top > 0 ? 0 : blocks.length - 1;
-  const next = blocks[i + 1];
-  if (!next) return { i, handover: 0 };
-  return { i, handover: clamp01((screen - next.top) / screen) };
-}

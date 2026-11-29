@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Mascot } from '../characters/PenguinIcon';
 import { LocalePicker } from '../components/LocalePicker';
@@ -16,10 +16,10 @@ import '../marketing/messages';
 import { useTeamModal } from './LandingOrgChart';
 import type { Pointer } from './MascotCanvas';
 import { MascotStage } from './MascotStage';
-import { firstStop, MOVED_ANCHORS, SECTIONS, sectionAnchor, stepAt, STOPS, type SectionId } from './sections';
+import { firstStop, MOVED_ANCHORS, SECTIONS, sectionAnchor, STOPS, type SectionId } from './sections';
 import { DOMAINS, WORKFLOW_EXAMPLES } from './workflows';
 import { resetClock, startAct } from './clock';
-import { progressOf, sceneAt, SCENE_LEN, workflowAt } from './scene';
+import { STEP_SETTLE_MS, STEP_STARTS, stepFor, TRACK_LEN } from './scene';
 import '../styles/landing.css';
 
 export type LandingMode = 'live' | 'static';
@@ -28,7 +28,7 @@ export type LandingMode = 'live' | 'static';
 export const LOGIN = '/login';
 export const DEMO = '/demo';
 
-/** Shorter than this, a slide does not fit one screen — the page stacks its sections instead. */
+/** Shorter than this, a slide does not fit one screen — the page stacks its sections instead (also on a phone held sideways). */
 export const MIN_STAGE_HEIGHT = 600;
 
 /**
@@ -40,33 +40,39 @@ export function landingMode(): LandingMode {
   return webglForcedOff() || prefersReducedMotion() || short || !hasWebGL() ? 'static' : 'live';
 }
 
-const stopOffsets = () => STOPS.map((s) => document.getElementById(s.anchor)).map((el) => (el ? el.getBoundingClientRect().top + window.scrollY : 0));
-
 /**
- * Which stop is up (native scroll is the truth). Live: the section whose scene holds the screen — the
- * next one once it has come more than half way in (scene.ts `sceneAt`, the same as the penguin) — and,
- * in the workflows, the example whose third of the block the page is in. Stacked: the nearest stop.
+ * Which stop is up (native scroll is the truth — the pinned stage, 2026-11-30): the last stop whose
+ * anchor in the track the page has reached (scene.ts `stepFor`). The stage changes at most once per
+ * `STEP_SETTLE_MS`, the last change always coming through: a fast flick lands on where it stops
+ * instead of flashing every stop on the way (and whatever was playing is cut off — clock.ts).
  */
 function useStep(enabled: boolean) {
   const [step, setStep] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let frame = 0;
+    let timer = 0;
+    let shown = -1;
+    let at = -Infinity;
+    const show = (i: number) => {
+      timer = 0;
+      if (i === shown) return;
+      shown = i;
+      at = performance.now();
+      setStep(i);
+    };
     const measure = () => {
       frame = 0;
       setScrolled(window.scrollY > 4);
       if (!enabled) return;
-      const blocks = SECTIONS.map((s) => document.getElementById(sectionAnchor(s.id)));
-      if (blocks.some((b) => !b)) {
-        setStep(stepAt(window.scrollY, stopOffsets()));
-        return;
-      }
-      const boxes = blocks.map((b) => b!.getBoundingClientRect());
-      const { i, handover } = sceneAt(boxes, window.innerHeight);
-      const n = Math.min(SECTIONS.length - 1, handover >= 0.5 ? i + 1 : i);
-      const sec = SECTIONS[n];
-      const sub = sec.stops ? workflowAt(progressOf(boxes[n], window.innerHeight), sec.stops.length).at : 0;
-      setStep(firstStop(sec.id) + sub);
+      const tops = STOPS.map((s) => document.getElementById(s.anchor)?.getBoundingClientRect().top ?? Infinity);
+      const i = stepFor(tops);
+      if (timer) window.clearTimeout(timer);
+      timer = 0;
+      if (i === shown) return;
+      const wait = at + STEP_SETTLE_MS - performance.now();
+      if (wait <= 0) show(i);
+      else timer = window.setTimeout(() => show(i), wait);
     };
     const on = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -78,6 +84,7 @@ function useStep(enabled: boolean) {
       window.removeEventListener('scroll', on);
       window.removeEventListener('resize', on);
       if (frame) cancelAnimationFrame(frame);
+      if (timer) window.clearTimeout(timer);
       resetClock();
     };
   }, [enabled]);
@@ -184,11 +191,12 @@ function movedAnchor() {
  * the other, one picture that carries its point with a few words; the 3D penguin walks to a spot by
  * it and acts on it (waves from behind the company card, points at the gap, peeks over the scroll,
  * types the workflow request in, points at the build price, waves from behind the last card). The
- * page scrolls naturally (2026-11-24 — like the reference: nothing pins or holds, the wheel only
- * smoothed): the sections flow by, the penguin's canvas stays over the screen and the penguin goes
- * with the section nearest the middle — it walks to that section's content and plays its act as
- * the section comes in. The workflows are three screens tall with their slide sticky inside, one
- * example per third of the way through. Reduced motion, no WebGL and short
+ * stage is pinned (2026-11-30 — like the reference's scale-up system): the screen holds still while
+ * the page scrolls through a track, each stop owning its share of the scroll; reaching one swaps the
+ * stage on time — the message leaves upward and the next rises in from below, the picture fades out
+ * and the next fades in, and the penguin walks to that section's spot inside the same frame and plays
+ * its act. Scrolling back plays it the other way (the message comes down from above). The workflows
+ * are three stops, one example each. Reduced motion, no WebGL and short
  * screens get the same sections stacked (the three workflows one under another) with the 2D penguin
  * and native scroll. The landing is the marketing site's only (decision 62 — customer servers open
  * on their login): 데모 체험하기 (primary, `/demo`) and 로그인 (`/login`, the login router) in the top
@@ -285,9 +293,11 @@ export function Landing() {
 
   const slide = (id: SectionId, copy: ReactNode, act: ReactNode) => {
     const on = !live || active === id;
+    // live: every slide sits in the one pinned stage; the ones passed wait above (their message left
+    // upward), the ones ahead below (theirs rises in from there) — landing.css
     const passed = live && SECTIONS.findIndex((s) => s.id === id) < SECTIONS.findIndex((s) => s.id === active);
     const section = SECTIONS.find((s) => s.id === id)!;
-    const body = (
+    return (
       <section
         key={id}
         id={live ? undefined : sectionAnchor(id)}
@@ -302,27 +312,16 @@ export function Landing() {
         </div>
       </section>
     );
-    if (!live) return body;
-    // every section (2026-11-25): a block `len` screens tall, its scene sticky inside — the scene holds
-    // the screen while the scroll through the block plays its act (scene.ts), then the next one comes in
-    const len = SCENE_LEN[id];
-    const first = firstStop(id);
-    const subs = section.stops?.slice(1) ?? [];
-    return (
-      <div key={id} id={sectionAnchor(id)} className="landing-steps" style={{ '--len': len } as CSSProperties} data-testid={`landing-steps-${id}`}>
-        {subs.map((_, i) => (
-          <span
-            key={i}
-            id={STOPS[first + i + 1].anchor}
-            className="landing-substop"
-            // where that example's third of the hold starts
-            style={{ top: `calc(${(((i + 1) / (subs.length + 1)) * (len - 1) * 100).toFixed(3)}svh)` }}
-            aria-hidden="true"
-          />
-        ))}
-        {body}
-      </div>
-    );
+  };
+
+  // keyboard (2026-11-30): a slide that is not up is see-through but still in the page — tabbing into
+  // it scrolls the track to its stop, so the stage shows what has the focus
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const sl = (e.target as Element).closest?.('[data-slide]') as HTMLElement | null;
+    const id = sl?.dataset.slide as SectionId | undefined;
+    if (!id || id === active) return;
+    const el = document.getElementById(STOPS[firstStop(id)].anchor);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, left: 0, behavior: 'instant' });
   };
 
   const isOn = (id: SectionId) => live && active === id;
@@ -506,13 +505,20 @@ export function Landing() {
       </nav>
 
       {live ? (
-        <div className={`landing-flow ${acting ? 'is-acting' : ''}`} ref={stage}>
-          <div className="landing-grid" aria-hidden="true">
-            <span />
-            <span />
+        // the pinned stage (2026-11-30): a track `TRACK_LEN` screens of scroll long, the stage sticky at
+        // its top; each stop's anchor sits where its share of the scroll starts (scene.ts STEP_STARTS)
+        <div className={`landing-flow ${acting ? 'is-acting' : ''}`} style={{ '--track': TRACK_LEN } as CSSProperties} data-testid="landing-track">
+          {STOPS.map((st, i) => (
+            <span key={st.anchor} id={st.anchor} className="landing-stop" style={{ top: `${(STEP_STARTS[i] * 100).toFixed(2)}svh` }} aria-hidden="true" />
+          ))}
+          <div className="landing-pin" ref={stage} onFocus={onFocus}>
+            <div className="landing-grid" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+            <MascotStage section={active} acting={acting} theme={theme} mobile={mobile} pointer={pointer} touch={touch} pin={stage} onReady={onReady} onFail={fail} />
+            {slides}
           </div>
-          <MascotStage section={active} acting={acting} theme={theme} mobile={mobile} pointer={pointer} touch={touch} pin={stage} onReady={onReady} onFail={fail} />
-          {slides}
         </div>
       ) : (
         <div className="landing-stack">{slides}</div>

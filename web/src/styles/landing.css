@@ -1,10 +1,10 @@
-/* Landing (`/`, outside the shell) — DESIGN.md `## 랜딩`. The sections one screen each, in the page's
-   own flow: the section names at the left edge, the message, and the scene where each section's
-   content sits in the middle; the 3D penguin's canvas stays over the screen and the penguin walks to
-   the section nearest the middle and acts on it (landing/staging.ts).
+/* Landing (`/`, outside the shell) — DESIGN.md `## 랜딩`. One pinned stage, one screen high: the
+   section names at the left edge, the message, and the scene where each section's content sits in
+   the middle; the 3D penguin's canvas is in the same stage and the penguin walks to the spot of the
+   section that is up and acts on it (landing/staging.ts).
    Tokens only; no gradients, tinted bands or shadows; nothing under 12px.
-   data-mode="live" = sections in the flow + 3D + the smoothed wheel (landing/smooth.ts — nothing
-   pins or holds, 2026-11-24) · "static" = the same sections stacked, 2D penguin, native scroll. */
+   data-mode="live" = the pinned stage + 3D + the smoothed wheel (2026-11-30 — the screen holds, the
+   stage swaps per stop) · "static" = the same sections stacked, 2D penguin, native scroll. */
 
 .landing {
   /* the left margin holds the section names (.landing-progress) */
@@ -100,23 +100,25 @@
   gap: 0;
 }
 
-/* ── live: the sections in the page's flow (2026-11-24 — no pinned stage, no stops held) ── */
+/* ── live: the pinned stage (2026-11-30 — like the reference's scale-up system). A track
+   `--track` screens of scroll long (scene.ts TRACK_LEN) plus the stage itself; the stage is sticky at
+   its top, so the screen holds still while the page scrolls through the track. Every stop owns its
+   share of that scroll (scene.ts STEP_LEN); its anchor sits where the share starts ── */
 .landing-flow {
   position: relative;
+  height: calc((var(--track) + 1) * 100vh);
+  height: calc((var(--track) + 1) * 100svh);
 }
 
-/* a section (2026-11-25): a block `--len` screens tall (scene.ts SCENE_LEN), its scene sticky inside —
-   the scene holds the screen while the scroll through the block plays its act, then the next one
-   comes in. The page is never held: the scroll is the browser's */
-.landing-steps {
-  position: relative;
-  height: calc(var(--len) * 100vh);
-  height: calc(var(--len) * 100svh);
+.landing-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
 }
 
-/* the later stops of a section (the workflows' examples, at its thirds — top set inline) — what the
-   section names and the tabs glide to */
-.landing-substop {
+/* a stop's anchor (top set inline) — what the section names, the tabs and a link's hash go to */
+.landing-stop {
   position: absolute;
   left: 0;
   width: 1px;
@@ -126,7 +128,7 @@
 
 /* thin grid: the message column's edges, hairlines in --line (none inside the scene) — on the screen, not the page */
 .landing-grid {
-  position: fixed;
+  position: absolute;
   inset: var(--landing-gnb) 0 0;
   width: var(--landing-w);
   margin: 0 auto;
@@ -143,10 +145,10 @@
   border-right: 1px solid var(--line);
 }
 
-/* ── the penguin: one canvas over the scene column, fixed to the screen; it walks to the spot of
-   the section nearest the middle, which moves with the page ── */
+/* ── the penguin: one canvas over the scene column of the pinned stage; it walks to the spot of
+   the section that is up, inside the same frame ── */
 .landing-stage {
-  position: fixed;
+  position: absolute;
   z-index: 3;
   inset: var(--landing-gnb) 0 0;
   width: var(--landing-w);
@@ -245,48 +247,71 @@
   min-width: 0;
 }
 
-/* a section: one screen high (at least), in the flow — it scrolls by like the rest of the page */
+/* a section: every slide in the same place in the pinned stage, one on top of the other — only the
+   one up takes clicks. The slide itself never moves (the penguin's spot is read from its content) */
 .landing-flow .landing-slide {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
   box-sizing: border-box;
   width: var(--landing-w);
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0 auto;
-  padding-top: var(--landing-gnb);
-}
-
-/* every scene stays on the screen through its block */
-.landing-steps > .landing-slide {
-  position: sticky;
-  top: 0;
   height: 100vh;
   height: 100svh;
+  margin: 0 auto;
+  padding-top: var(--landing-gnb);
+  pointer-events: none;
 }
 
-/* the message rises in as its section comes onto the screen — by scroll position, not time (it
-   rewinds); browsers without scroll-driven animations simply show it */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .landing-flow .landing-copy {
-      animation: landing-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-  }
+.landing-flow .landing-slide.is-on {
+  pointer-events: auto;
 }
 
-@keyframes landing-rise {
-  from {
-    opacity: 0.2;
-    translate: 0 40px;
-  }
+/* the swap (scene.ts SWAP): the message of the stop that is up rises in from below, a line at a time
+   (power3-out, staggered); the one left goes up and out (power2-in, quick). Behind = above: scrolling
+   back, the message comes down from above and the one left drops below. Time, not scroll position */
+.landing-pin .landing-copy > * {
+  opacity: 0;
+  translate: 0 56px;
+  transition:
+    opacity 0.28s cubic-bezier(0.55, 0.085, 0.68, 0.53),
+    translate 0.28s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
 
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
+.landing-pin .landing-slide.is-passed .landing-copy > * {
+  translate: 0 -40px;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > * {
+  opacity: 1;
+  translate: 0 0;
+  transition-property: opacity, translate;
+  transition-duration: 0.5s, 0.7s;
+  transition-timing-function: ease-out, cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-delay: 0.18s;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(2) {
+  transition-delay: 0.25s;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(3) {
+  transition-delay: 0.32s;
+}
+
+.landing-pin .landing-slide.is-on .landing-copy > :nth-child(n + 4) {
+  transition-delay: 0.39s;
+}
+
+/* the picture fades out, the next one fades in once the old has gone (it never moves — the penguin
+   stands by it) */
+.landing-pin .landing-scene {
+  opacity: 0;
+  transition: opacity 0.26s ease-in;
+}
+
+.landing-pin .landing-slide.is-on .landing-scene {
+  opacity: 1;
+  transition: opacity 0.5s ease-out 0.15s;
 }
 
 .landing-copy {
@@ -1559,6 +1584,12 @@
 /* ── phone and narrow ─────────────────────────────────────────────────── */
 /* a low screen: the org chart's rows close up so the paper still fits */
 @media (max-height: 820px) {
+  /* the penguin stands behind the workflow card's top edge: on a short screen the tall card goes a
+     little below the middle so its head stays under the top bar */
+  .landing-flow .landing-act.is-flow {
+    margin-top: calc(2 * var(--space-12));
+  }
+
   .landing-flow .landing-scroll-sheet {
     padding-top: var(--space-6);
     padding-bottom: var(--space-3);
@@ -1635,12 +1666,14 @@
     flex-direction: column;
   }
 
+  /* (room above the content for the penguin's head — it stands behind the card's top edge — so
+     the top bar never cuts it) */
   .landing-flow .landing-scene {
     order: -1;
     flex: 1 1 auto;
     min-height: 0;
     height: auto;
-    padding: var(--space-4) 0;
+    padding: calc(var(--space-16) + var(--space-2)) 0 var(--space-4);
   }
 
   .landing-flow .landing-act.is-relay {

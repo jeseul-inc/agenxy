@@ -3,7 +3,7 @@
 // now → the AI team → the workflows (the old 맡기기 folded in) → pricing → contact). A section is
 // one slide; most hold one stop, the workflows hold three (재무 관리 → 상품 소싱 → SNS 마케팅 — the same card, its content changes, the penguin stays).
 // What the penguin does in each is its `act` (acting.ts · staging.ts · arms.ts); how a gesture moves
-// between the stops is the page's own scroll (smooth.ts only eases the wheel — 2026-11-24).
+// between the stops is the pinned stage's swap (scene.ts — 2026-11-30).
 import type { MessageKey } from '../i18n';
 
 export type SectionId = 'hero' | 'problem' | 'now' | 'org' | 'workflows' | 'pricing' | 'contact';
@@ -60,17 +60,3 @@ export const STOPS: Stop[] = SECTIONS.flatMap((s) =>
 export const firstStop = (id: SectionId) => STOPS.findIndex((s) => s.section === id);
 
 export const actOf = (id: SectionId): ActId => SECTIONS.find((s) => s.id === id)!.act;
-
-/**
- * The stop for a scroll position: the stop marker (`stops` = their offsets from the top of the
- * page, ascending) nearest to `scrollY`. Halfway between two markers is the later one, so a slide
- * changes at the middle of its step — never before the scroll has gone half a step.
- */
-export function stepAt(scrollY: number, stops: number[]): number {
-  if (!stops.length) return 0;
-  let best = 0;
-  for (let i = 1; i < stops.length; i++) {
-    if (Math.abs(stops[i] - scrollY) <= Math.abs(stops[best] - scrollY)) best = i;
-  }
-  return best;
-}

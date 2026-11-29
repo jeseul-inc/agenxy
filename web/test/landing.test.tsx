@@ -49,7 +49,7 @@ import { makeStamp } from '../src/landing/props';
 import { paletteFor } from '../src/office/palette';
 import { BODY, centreOffset, faceX, easeInOutCubic, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, standSpot, STROKE_DEPTH, STROKE_LIFT, STROKE_LIMITS, STROKE_RATE, strokeAt } from '../src/landing/staging';
 import { AGENT_COUNT, TEAMS } from '../src/landing/catalog';
-import { GAP_DRAW_MS, progressOf, sceneAt, SCENE_LEN, SCENE_MS, workflowAt } from '../src/landing/scene';
+import { GAP_DRAW_MS, SCENE_MS, STEP_LEN, STEP_SETTLE_MS, STEP_STARTS, stepFor, TRACK_LEN } from '../src/landing/scene';
 import { ACT_LEAD_MS, actMsOf, clock, resetClock, startAct } from '../src/landing/clock';
 import { gazeTurn, GAZE_TURN } from '../src/landing/gaze';
 import { follow as followScroll, FOLLOW_RATE, SmoothScroll, wheelPixels, type SmoothEnv } from '../src/landing/smooth';
@@ -60,7 +60,7 @@ import { makeMorph } from '../src/landing/morph';
 import { useHolder } from '../src/landing/holder';
 import { InquiryProvider } from '../src/marketing/Inquiry';
 import { Landing } from '../src/landing/Landing';
-import { MOVED_ANCHORS, SECTIONS, stepAt, STOPS, type ActId } from '../src/landing/sections';
+import { MOVED_ANCHORS, SECTIONS, STOPS, type ActId } from '../src/landing/sections';
 import { DOMAINS, TIER, WORKFLOW_EXAMPLES } from '../src/landing/workflows';
 import { APPROVED_AFTER_MS, ASSIGN_FIRST_MS, ASSIGN_STEP_MS, charMs, flowAt, flowLength, flowStill, HOLD_TYPED_MS, STAMP_MS, TEAM_MS, TYPE_MAX_MS, TYPE_MS } from '../src/landing/flow';
 
@@ -112,30 +112,18 @@ function stubWebGL() {
 }
 
 /**
- * jsdom lays nothing out: the page as the CSS lays it (2026-11-25) — a screen of 900px, each section a
- * block SCENE_LEN screens tall one after another, the workflows' later stops at the thirds of its hold.
+ * jsdom lays nothing out: the page as the CSS lays it (2026-11-30 — the pinned stage) — a screen of
+ * 900px, the track from the top of the page, each stop's anchor where its share of the scroll starts.
  */
 const SCREEN = 900;
-const BLOCK_TOP: Record<string, number> = {};
-{
-  let y = 0;
-  for (const sec of SECTIONS) {
-    BLOCK_TOP[sec.id] = y;
-    y += SCENE_LEN[sec.id] * SCREEN;
-  }
-}
 /** Where a stop is on the page (px from the top). */
-const Y = (anchor: string) => {
-  const st = STOPS.find((x) => x.anchor === anchor)!;
-  const n = SECTIONS.find((x) => x.id === st.section)!.stops?.length ?? 1;
-  return BLOCK_TOP[st.section] + (st.sub / n) * (SCENE_LEN[st.section] - 1) * SCREEN;
-};
+const Y = (anchor: string) => STEP_STARTS[STOPS.findIndex((x) => x.anchor === anchor)] * SCREEN;
 function stubLayout() {
   Object.defineProperty(window, 'innerHeight', { value: SCREEN, configurable: true });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     const st = STOPS.find((x) => x.anchor === this.id);
     const top = st ? Y(st.anchor) - window.scrollY : 0;
-    const height = st && this.classList.contains('landing-steps') ? SCENE_LEN[st.section] * SCREEN : SCREEN;
+    const height = st ? 1 : SCREEN;
     return { top, bottom: top + height, left: 0, right: 0, width: 0, height, x: 0, y: top, toJSON() {} } as DOMRect;
   });
 }
@@ -150,7 +138,11 @@ function stubScroll() {
   }) as never);
 }
 
+/** A scroll a while after the last one (the stage changes at most once per STEP_SETTLE_MS). */
+let later = 0;
 function scrollTo(y: number) {
+  later += 10 * STEP_SETTLE_MS;
+  vi.spyOn(performance, 'now').mockReturnValue(later);
   Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
   act(() => {
     window.dispatchEvent(new Event('scroll'));
@@ -215,24 +207,22 @@ afterEach(() => {
 });
 
 describe('stepping the slides', () => {
-  it('picks the stop nearest the scroll position, changing halfway between two', () => {
-    const stops = [0, 900, 1800, 2700, 3600];
-    expect(stepAt(0, stops)).toBe(0);
-    expect(stepAt(449, stops)).toBe(0);
-    expect(stepAt(450, stops)).toBe(1);
-    expect(stepAt(1800, stops)).toBe(2);
-    expect(stepAt(9999, stops)).toBe(4);
-    expect(stepAt(-50, stops)).toBe(0);
-    expect(stepAt(10, [])).toBe(0);
+  it('the stop is the last one whose anchor the page has reached', () => {
+    expect(stepFor([0, 900, 1800])).toBe(0);
+    expect(stepFor([-899, 1, 901])).toBe(1); // (a pixel of rounding)
+    expect(stepFor([-1800, -900, 0])).toBe(2);
+    expect(stepFor([-5000, -4000, -3000])).toBe(2);
+    expect(stepFor([300, 1200])).toBe(0); // above the first: the first
+    expect(stepFor([])).toBe(0);
   });
 
-  it('live (2026-11-24): six sections in the page flow, one stop each and three for the workflows, the canvas fixed, the section from the native scroll position', () => {
+  it('live (2026-11-30): one pinned stage — the slides one on top of the other, a stop anchor per share of the scroll, the stage from the native scroll position', () => {
     live();
     const { container } = landing();
     const main = container.querySelector('.landing')!;
     expect(main.getAttribute('data-mode')).toBe('live');
     expect(SECTIONS.map((s) => s.id)).toEqual(['hero', 'problem', 'now', 'org', 'workflows', 'pricing', 'contact']);
-    // every stop is a real place on the page: the sections, the workflows' block and its later thirds
+    // every stop is a real place on the page: an anchor in the track where its share of the scroll starts
     const stops = STOPS.map((s) => document.getElementById(s.anchor)!);
     expect(stops.map((s) => s.id)).toEqual([
       'landing-hero',
@@ -245,23 +235,31 @@ describe('stepping the slides', () => {
       'landing-pricing',
       'landing-contact',
     ]);
-    // every section is a block with its scene sticky inside (2026-11-25); the workflows' thirds are spans
-    expect(stops.map((s) => s.tagName)).toEqual(['DIV', 'DIV', 'DIV', 'DIV', 'DIV', 'SPAN', 'SPAN', 'DIV', 'DIV']);
-    for (const sec of SECTIONS) {
-      const block = document.getElementById(`landing-${sec.id}`)!;
-      expect(block.classList.contains('landing-steps'), sec.id).toBe(true);
-      expect(block.style.getPropertyValue('--len')).toBe(String(SCENE_LEN[sec.id]));
-      expect(block.querySelector(`[data-slide="${sec.id}"]`)!.getAttribute('data-act')).toBe(sec.act);
+    for (const [i, el] of stops.entries()) {
+      expect(el.tagName).toBe('SPAN');
+      expect(el.className).toBe('landing-stop');
+      expect(el.style.top).toMatch(/svh$/);
+      expect(parseFloat(el.style.top)).toBeCloseTo(STEP_STARTS[i] * 100, 1);
     }
-    expect(document.getElementById('landing-workflows')!.querySelector('[data-slide="workflows"]')).toBeTruthy();
-    expect(container.querySelector('.landing-flow .landing-stage')).toBeTruthy();
+    // the slides all live in the one pinned stage, in page order (a screen reader reads them all)
+    const track = screen.getByTestId('landing-track');
+    expect(track.style.getPropertyValue('--track')).toBe(String(TRACK_LEN));
+    const pin = track.querySelector('.landing-pin')!;
+    expect([...pin.querySelectorAll('[data-slide]')].map((s) => s.getAttribute('data-slide'))).toEqual(SECTIONS.map((s) => s.id));
+    for (const sec of SECTIONS) expect(pin.querySelector(`[data-slide="${sec.id}"]`)!.getAttribute('data-act')).toBe(sec.act);
+    expect(pin.querySelector('.landing-stage')).toBeTruthy();
     const on = () => container.querySelector('.landing-slide.is-on')!.getAttribute('data-slide');
     const workflow = () => screen.getByTestId('landing-workflow').getAttribute('data-workflow');
+    expect(container.querySelectorAll('.landing-slide.is-on')).toHaveLength(1);
+    expect(on()).toBe('hero');
+    // just short of the next stop: still this one
+    scrollTo(Y('landing-problem') - 10);
     expect(on()).toBe('hero');
     scrollTo(Y('landing-org'));
     expect(on()).toBe('org');
     expect(main.getAttribute('data-section')).toBe('org');
     expect(container.querySelector('.landing-slide.is-hero')!.classList.contains('is-passed')).toBe(true);
+    expect(container.querySelector('.landing-slide.is-pricing')!.classList.contains('is-passed')).toBe(false);
     scrollTo(Y('landing-workflows') + 100);
     expect(on()).toBe('workflows');
     expect(workflow()).toBe('finance');
@@ -276,13 +274,51 @@ describe('stepping the slides', () => {
     expect(on()).toBe('pricing');
     scrollTo(Y('landing-contact'));
     expect(on()).toBe('contact');
-    // nothing pinned but the workflows' slide inside its three screens; the canvas stays on the screen
-    expect(rule('.landing-flow .landing-slide')).toMatch(/position: relative;[\s\S]*min-height: 100svh;/);
-    expect(rule('.landing-steps > .landing-slide')).toMatch(/position: sticky;/);
-    expect(rule('.landing-steps')).toMatch(/height: calc\(var\(--len\) \* 100svh\);/);
-    expect(rule('.landing-stage')).toMatch(/position: fixed;/);
+    // past the track: the stage stays on the last one while the footer comes up
+    scrollTo((TRACK_LEN + 0.5) * SCREEN);
+    expect(on()).toBe('contact');
+    // back up: the earlier one again
+    scrollTo(Y('landing-now'));
+    expect(on()).toBe('now');
+    // the stage holds the screen: sticky in a track one screen longer than its scroll
+    expect(rule('.landing-flow')).toMatch(/height: calc\(\(var\(--track\) \+ 1\) \* 100svh\);/);
+    expect(rule('.landing-pin')).toMatch(/position: sticky;[\s\S]*top: 0;[\s\S]*height: 100svh;/);
+    expect(rule('.landing-flow .landing-slide')).toMatch(/position: absolute;[\s\S]*inset: 0;[\s\S]*pointer-events: none;/);
+    expect(rule('.landing-flow .landing-slide.is-on')).toMatch(/pointer-events: auto;/);
+    expect(rule('.landing-stage')).toMatch(/position: absolute;/);
     expect(css).not.toMatch(/scroll-snap-type: y/);
-    expect(css).not.toMatch(/\.landing-track|\.landing-stop\b/);
+    expect(css).not.toMatch(/\.landing-steps|\.landing-substop/);
+  });
+
+  it('a fast flick lands on where it stops: the stage changes at most once per STEP_SETTLE_MS, the last change always coming through', () => {
+    live();
+    const { container } = landing();
+    const on = () => container.querySelector('.landing-slide.is-on')!.getAttribute('data-slide');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const flick = (y: number) => {
+      Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+      act(() => void window.dispatchEvent(new Event('scroll')));
+    };
+    vi.spyOn(performance, 'now').mockReturnValue(1_000_000);
+    flick(Y('landing-problem'));
+    expect(on()).toBe('problem'); // the first change at once
+    flick(Y('landing-now'));
+    flick(Y('landing-org'));
+    flick(Y('landing-workflows'));
+    expect(on()).toBe('problem'); // the ones flicked past never show
+    act(() => void vi.advanceTimersByTime(STEP_SETTLE_MS));
+    expect(on()).toBe('workflows');
+    expect(STEP_SETTLE_MS).toBeGreaterThanOrEqual(100);
+    expect(STEP_SETTLE_MS).toBeLessThanOrEqual(250);
+  });
+
+  it('tabbing into a slide that is not up scrolls the track to it', () => {
+    live();
+    const spy = stubScroll();
+    landing('en');
+    const pricing = screen.getByRole('button', { name: 'Book a call' });
+    act(() => pricing.focus());
+    expect(spy).toHaveBeenCalledWith({ top: Y('landing-pricing'), left: 0, behavior: 'instant' });
   });
 
   it('the progress nav points at the stops and marks the slide that is up', () => {
@@ -444,7 +480,8 @@ describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서
     for (let i = 1; i < ys.length; i++) expect(ys[i] - ys[i - 1]).toBeGreaterThan(400);
     act(() => void vi.advanceTimersByTime(2000));
     expect(window.scrollY).toBe(450 * 8);
-    expect(on()).toBe('now');
+    expect(on()).toBe(STOPS[stepFor(STEP_STARTS.map((y) => y * SCREEN - 450 * 8))].section);
+    expect(on()).toBe('org');
     // a pinch-zoom or a modal keeps its wheel
     const zoom = new WheelEvent('wheel', { deltaY: 100, ctrlKey: true, cancelable: true });
     window.dispatchEvent(zoom);
@@ -480,9 +517,16 @@ describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서
     expect(e.defaultPrevented).toBe(false);
   });
 
-  it('the message rises in with its section by scroll position (it rewinds), not by a timer', () => {
-    expect(css).toMatch(/@supports \(animation-timeline: view\(\)\)/);
-    expect(css).toMatch(/\.landing-flow \.landing-copy \{[^}]*animation: landing-rise linear both;[^}]*animation-timeline: view\(\);/);
+  it('the swap (2026-11-30): on time, not by scroll — the message rises in from below a line at a time, the one left goes up and out; the picture fades over', () => {
+    expect(css).not.toMatch(/animation-timeline: view\(\)/);
+    // waiting below (ahead) · gone above (passed) · in place (up)
+    expect(rule('.landing-pin .landing-copy > *')).toMatch(/opacity: 0;[\s\S]*translate: 0 56px;[\s\S]*cubic-bezier\(0\.55, 0\.085, 0\.68, 0\.53\)/);
+    expect(rule('.landing-pin .landing-slide.is-passed .landing-copy > *')).toMatch(/translate: 0 -40px;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > *')).toMatch(/opacity: 1;[\s\S]*translate: 0 0;[\s\S]*transition-duration: 0\.5s, 0\.7s;[\s\S]*cubic-bezier\(0\.215, 0\.61, 0\.355, 1\);[\s\S]*transition-delay: 0\.18s;/);
+    // a line at a time
+    expect(rule('.landing-pin .landing-slide.is-on .landing-copy > :nth-child(2)')).toMatch(/transition-delay: 0\.25s;/);
+    expect(rule('.landing-pin .landing-scene')).toMatch(/opacity: 0;[\s\S]*transition: opacity 0\.26s ease-in;/);
+    expect(rule('.landing-pin .landing-slide.is-on .landing-scene')).toMatch(/opacity: 1;[\s\S]*transition: opacity 0\.5s ease-out 0\.15s;/);
   });
 });
 
@@ -954,29 +998,15 @@ describe('the acting', () => {
     resetClock();
   });
 
-  it('a scene holds the screen while the page scrolls through its block; the penguin walks over by how far the next has come in', () => {
-    // progress through a block: 0 when its top reaches the top of the screen, 1 when it is about to leave
-    expect(progressOf({ top: 0, height: 2 * SCREEN }, SCREEN)).toBe(0);
-    expect(progressOf({ top: -SCREEN / 2, height: 2 * SCREEN }, SCREEN)).toBe(0.5);
-    expect(progressOf({ top: -SCREEN, height: 2 * SCREEN }, SCREEN)).toBe(1);
-    expect(progressOf({ top: 300, height: 2 * SCREEN }, SCREEN)).toBe(0);
-    // the workflows: a third each
-    expect(workflowAt(0.1, 3).at).toBe(0);
-    expect(workflowAt(0.5, 3).at).toBe(1);
-    expect(workflowAt(0.9, 3).at).toBe(2);
-    // the walk: how far the next block has come up the screen — none while it is below, all at the top
-    const blocks = [
-      { top: -1000, height: 1800 }, // its bottom at 800: the next one is 100px into the screen
-      { top: 800, height: 1800 },
-    ];
-    expect(sceneAt(blocks, SCREEN)).toEqual({ i: 0, handover: 100 / SCREEN });
-    expect(sceneAt([{ top: -100, height: 1800 }, { top: 1700, height: 1800 }], SCREEN)).toEqual({ i: 0, handover: 0 });
-    expect(sceneAt([{ top: -1800, height: 1800 }, { top: 0, height: 1800 }], SCREEN)).toEqual({ i: 1, handover: 0 });
-    // every block is a few screens: long enough for its act (the workflows three examples)
-    for (const sec of SECTIONS) expect(SCENE_LEN[sec.id], sec.id).toBeGreaterThanOrEqual(1.4);
-    expect(SCENE_LEN.workflows).toBeGreaterThan(4);
-    expect(SCENE_LEN.hero).toBeLessThanOrEqual(2); // 2026-11-26: the acts no longer need scroll distance
-    expect(rule('.landing-steps > .landing-slide')).toMatch(/position: sticky;[\s\S]*top: 0;/);
+  it('every stop holds the stage for about a screen of scroll; the track is their sum', () => {
+    for (const sec of SECTIONS) {
+      expect(STEP_LEN[sec.id], sec.id).toBeGreaterThanOrEqual(1);
+      expect(STEP_LEN[sec.id], sec.id).toBeLessThanOrEqual(1.5);
+    }
+    expect(STEP_STARTS).toHaveLength(STOPS.length);
+    expect(STEP_STARTS[0]).toBe(0);
+    for (let i = 1; i < STOPS.length; i++) expect(STEP_STARTS[i] - STEP_STARTS[i - 1]).toBeCloseTo(STEP_LEN[STOPS[i - 1].section]);
+    expect(TRACK_LEN).toBeCloseTo(STEP_STARTS[STOPS.length - 1] + STEP_LEN.contact);
   });
 
   it('every act animation waits for acting — the poster and the stacked page show the finished picture', () => {
@@ -1396,7 +1426,7 @@ describe('the site footer (2026-11-14)', () => {
     expect(footer.previousElementSibling!.classList.contains('landing-flow')).toBe(true);
     expect(footer.closest('.landing-flow')).toBeNull();
     for (const st of STOPS) expect(container.querySelector(`#${st.anchor}`), st.anchor).toBeTruthy();
-    expect(document.getElementById('landing-contact')!.querySelector('[data-slide]')!.getAttribute('data-slide')).toBe('contact');
+    expect(container.querySelector('.landing-pin')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
   });
 
   it('stacked: after the last section; en names the representative in Latin letters', () => {
@@ -1417,7 +1447,7 @@ describe('stacked fallback', () => {
     const { container } = landing();
     expect(container.querySelector('.landing')!.getAttribute('data-mode')).toBe('static');
     expect(container.querySelector('.landing-stage')).toBeNull();
-    expect(container.querySelector('.landing-steps')).toBeNull();
+    expect(container.querySelector('.landing-pin')).toBeNull();
     expect(container.querySelector('.landing-stack')).toBeTruthy();
     for (const s of SECTIONS) expect(document.getElementById(`landing-${s.id}`)!.tagName).toBe('SECTION');
     expect(container.querySelectorAll('.landing-slide.is-on')).toHaveLength(SECTIONS.length);

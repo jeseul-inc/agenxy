@@ -40,7 +40,7 @@ import { makeMorph, type Morph } from './morph';
 import { makeRod, makeStamp, STAMP_LENGTH } from './props';
 import { aim, atDepth, fitEraser, makeEraser, ORDER, rayAt, reach, useFrontPass, type Side } from './rig';
 import type { ActId, SectionId } from './sections';
-import { ASK_MS, GAP_DRAW_MS, sceneAt } from './scene';
+import { ASK_MS, GAP_DRAW_MS } from './scene';
 import { actMsOf } from './clock';
 import { BODY, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, standSpot, STROKE_DEPTH, STROKE_LIFT, strokeAt, type Box, type Spot } from './staging';
 
@@ -204,7 +204,7 @@ function occluderOf(slide: Element, bottom: number): Rect | null {
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const SIDES = ['L', 'R'] as const;
 
-function Mascot({ act: clipAct, acting, theme, mobile, pointer, touch, pin, onReady, onFail, stats }: MascotCanvasProps) {
+function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, pin, onReady, onFail, stats }: MascotCanvasProps) {
   const { penguin, joints, clips } = useSoloPenguin();
   const palette = paletteFor(theme);
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
@@ -331,6 +331,8 @@ function Mascot({ act: clipAct, acting, theme, mobile, pointer, touch, pin, onRe
   });
   const p = useRef({ stamp: 0, rod: 0, acting: 0, typing: 0, yaw: 0 });
   const fps = useRef({ n: 0, at: 0 });
+  /** The walk to the section that is up: from where, since when, and where the penguin was last frame. */
+  const walk = useRef<{ section: SectionId | null; from: Spot | null; at: number; last: Spot | null }>({ section: null, from: null, at: -Infinity, last: null });
   const drawn = useRef<'waiting' | 'drawn' | 'empty'>('waiting');
   const running = useRef(0);
   /** When the entrance began (null = not yet decided, -Infinity = skipped) and whether the acting may start. */
@@ -376,45 +378,33 @@ function Mascot({ act: clipAct, acting, theme, mobile, pointer, touch, pin, onRe
     const pp = p.current;
     pp.acting += ((acting ? 1 : 0) - pp.acting) * k(4);
 
-    // ── where the penguin stands (2026-11-25): by the scroll, every frame, no catch-up ──
-    // The scene holding the screen (A) and the next one coming in (B): the spot is measured from both
-    // scenes' live boxes and the penguin walks from A to B by how far B has come in — so it moves with
-    // the page and is never left behind off the screen (scene.ts `sceneAt`).
+    // ── where the penguin stands (2026-11-30 — the pinned stage): every slide is in the one frame;
+    // the penguin walks, on time, from wherever it is to the spot of the section that is up (read
+    // from its slide's live content box every frame). A new section mid-walk turns it from where it
+    // is — never a jump.
     const rect = gl.domElement.getBoundingClientRect();
     const stage = pin.current;
-    const screenH = window.innerHeight;
-    const blocks = stage ? [...stage.querySelectorAll<HTMLElement>('.landing-steps')] : [];
-    const boxes = blocks.map((b) => b.getBoundingClientRect());
-    const { i: at, handover } = sceneAt(boxes, screenH);
-    const slideOf = (n: number) => blocks[n]?.querySelector<HTMLElement>('[data-slide]') ?? null;
-    const spotOf = (sl: HTMLElement | null): Spot | null => {
-      const c = boxOf(sl?.querySelector('[data-content]'));
-      const sceneBox = boxOf(sl?.querySelector('.landing-scene'));
-      if (!c || !sceneBox) return null;
-      // the first section (2026-11-24): no card — the penguin stands on its own, the box is its size
-      if (sl?.querySelector('[data-content][data-stand]')) return standSpot(c);
-      return spotFor((sl?.dataset.act as ActId) ?? 'wave', c, penguinHeight(sceneBox, mobile), mobile);
-    };
-    const slideA = slideOf(at);
-    const slideB = handover > 0 ? slideOf(at + 1) : null;
-    const spotA = spotOf(slideA);
-    const spotB = slideB ? spotOf(slideB) : null;
-    if (!spotA) return;
-    let cur = spotB ? moveAt(spotA, spotB, handover * MOVE_MS) : spotA;
-    // while it walks, keep it on the screen (the head below the top bar, the feet not far past the bottom)
-    if (spotB) cur = { ...cur, y: Math.max(rect.top + 0.75 * cur.h, Math.min(rect.bottom + 0.1 * cur.h, cur.y)) };
-    const onB = !!slideB && handover >= 0.5;
-    const slide = onB ? slideB : slideA;
-    const section = (slide?.dataset.slide as SectionId) ?? 'hero';
-    const act = (slide?.dataset.act as ActId) ?? 'wave';
+    const slide = stage?.querySelector<HTMLElement>(`[data-slide="${section}"]`) ?? null;
     const content = boxOf(slide?.querySelector('[data-content]'));
+    const sceneBox = boxOf(slide?.querySelector('.landing-scene'));
     const standing = !!slide?.querySelector('[data-content][data-stand]');
-    // the act by the scroll through its block (scene.ts) — rewinds with it; none while walking
+    const act = (slide?.dataset.act as ActId) ?? 'wave';
+    if (!content || !sceneBox) return;
+    const target = standing ? standSpot(content) : spotFor(act, content, penguinHeight(sceneBox, mobile), mobile);
+    const wk = walk.current;
+    if (wk.section !== section) {
+      wk.from = wk.last ?? target;
+      wk.section = section;
+      wk.at = t;
+    }
+    const walkMs = t - wk.at;
+    const cur = wk.from ? moveAt(wk.from, target, walkMs) : target;
+    wk.last = cur;
+    const settled = walkMs >= MOVE_MS;
     // the act on time from the section's arrival (clock.ts — never by the scroll); none while walking
     const ms = section === 'workflows' ? 0 : actMsOf(section, t);
     // the pointing starts after the scene's lead-in (문제: the answer; 지금: the graph drawing)
     const relayMs = section === 'now' ? ms - GAP_DRAW_MS : section === 'problem' ? ms - ASK_MS : ms;
-    const settled = handover === 0;
     const live = acting && settled;
     pp.typing += ((live && act === 'type' && cues.typing ? 1 : 0) - pp.typing) * k(5);
 
@@ -693,27 +683,23 @@ function Mascot({ act: clipAct, acting, theme, mobile, pointer, touch, pin, onRe
       stamp.group.quaternion.setFromEuler(tmp.e.set(stampMs > 0 && stampMs < STAMP_TOTAL_MS ? stampTilt(stampMs) : 0, 0, 0));
     }
 
-    // wipe the body out behind the content of each section on screen (the page scrolls freely since
-    // 2026-11-24 — the next section's card may pass in front of the penguin) — the one up first
+    // wipe the body out behind the content of the slide that is up (and a picture still fading out) —
+    // eased in over the end of the walk, so the penguin is never cut off mid-way across the frame
     let used = 0;
     if (stage) {
-      const onScreen = [...stage.querySelectorAll<HTMLElement>('.landing-slide')].filter((el) => {
-        const r = el.getBoundingClientRect();
-        return r.bottom > rect.top && r.top < rect.bottom;
-      });
-      onScreen.sort((a, b) => (a === slide ? -1 : b === slide ? 1 : 0));
-      // mid-walk between two scenes the penguin is in the open, over both — nothing hides it (it stays seen)
-      const walking = handover > 0.12 && handover < 0.88;
-      for (const el of walking ? [] : onScreen) {
+      const hide = Math.max(0, Math.min(1, (walkMs - 0.55 * MOVE_MS) / (0.45 * MOVE_MS)));
+      const shown = [...stage.querySelectorAll<HTMLElement>('.landing-slide')]
+        .map((el) => ({ el, opacity: parseFloat(getComputedStyle(el.querySelector('.landing-scene') ?? el).opacity || '0') }))
+        .filter((x) => x.opacity >= 0.01)
+        .sort((a, b) => (a.el === slide ? -1 : b.el === slide ? 1 : 0));
+      for (const { el, opacity } of hide > 0 ? shown : []) {
         if (used >= erasers.length) break;
-        const opacity = parseFloat(getComputedStyle(el).opacity || '0');
-        if (opacity < 0.01) continue;
         const box = el === slide && occluder ? occluder : occluderOf(el, rect.bottom);
         if (!box) continue;
         const eraser = erasers[used++];
         fitEraser(eraser, box, 1, rect, camera, tmp.ray);
         // a card that is still fading in already hides the body (no penguin seen through it)
-        eraser.material.opacity = Math.min(1, opacity * ERASE_GAIN);
+        eraser.material.opacity = Math.min(1, opacity * ERASE_GAIN) * hide;
         eraser.visible = true;
       }
     }
