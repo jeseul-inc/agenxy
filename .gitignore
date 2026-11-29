@@ -39,3 +39,7 @@ venv/
 # Claude Code (local only — shared config is committed)
 .claude/settings.local.json
 .claude/worktrees/
+
+# Local-only: product photos for video content, client design docs
+/video-contents/
+/docs/ideation/clients/
