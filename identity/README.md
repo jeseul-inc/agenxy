@@ -26,7 +26,7 @@ identity/
   index.html         갤러리(캐릭터 현황 · 팔레트 · 비율 · 모션 · 알려진 문제)
   character/         펭귄 — 현황 기록(spec.md) · 팔레트 · 렌더 · 턴어라운드 · 2D SVG
   motion/            동작 클립 미리보기 · 키 포즈 · 랜딩 전용 모션
-  logo/              (비어 있음) 로고가 들어올 자리
+  logo/              로고 — agenxy(마케팅 사이트 공개 브랜드, 2026-11-30)
 ```
 
 `_build/`(Blender 원본 PNG) · `_preview/`(페이지 스크린샷)는 다시 만드는 것이라 커밋하지 않는다(`.gitignore`).
