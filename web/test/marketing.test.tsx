@@ -5,7 +5,7 @@
 // number, the demo-usage consent, validation, submission,
 // success and error states), the privacy placeholder, and the marketing build's entry.
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SITE } from '../src/marketing/messages/site';
@@ -589,7 +589,7 @@ describe('the other pages and the build', () => {
 
   it('the public brand is agenxy (2026-11-27): lower case, one BrandMark, the page head of the marketing build — the product inside stays SoloSquad', async () => {
     expect(SITE.brand).toBe('agenxy');
-    const { marketingHtml, MARKETING_HEAD } = await import('../vite.config');
+    const { marketingHtml, MARKETING_HEAD, MARKETING_ICONS } = await import('../vite.config');
     const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
     expect(html).toContain('<title>SoloSquad</title>'); // the customer app's page is unchanged
     const page = marketingHtml(html);
@@ -599,6 +599,14 @@ describe('the other pages and the build', () => {
     expect(page).toContain(`<meta name="description" content="${MARKETING_HEAD.description}" />`);
     expect(page).not.toContain('SoloSquad');
     expect(page).not.toContain('rel="manifest"'); // the installable app's manifest names the product
+    // the logo's icons (2026-11-30) replace the product's, in the marketing head only
+    expect(page).toContain(`<link rel="icon" href="${MARKETING_ICONS.svg}" type="image/svg+xml" />`);
+    expect(page).toContain(`<link rel="icon" href="${MARKETING_ICONS.ico}" sizes="48x48" />`);
+    expect(page).toContain(`<link rel="apple-touch-icon" href="${MARKETING_ICONS.appleTouch}" />`);
+    expect(page).not.toContain('/icon.svg');
+    expect(page).not.toContain('/icon-192.png');
+    expect(html).toContain('<link rel="icon" href="/icon.svg"'); // the customer app keeps the product's icon
+    for (const file of Object.values(MARKETING_ICONS)) expect(existsSync(join(process.cwd(), file)), file).toBe(true);
     expect(page).toContain('/src/marketing/main.tsx');
     // no marketing word, in any language, names the product
     for (const [locale, words] of Object.entries(marketingMessages)) {
@@ -609,6 +617,15 @@ describe('the other pages and the build', () => {
     site('/privacy');
     const marks = await screen.findAllByTestId('brand-mark');
     expect(marks.map((m) => m.textContent)).toEqual(['agenxy', 'agenxy']); // the page's top and its footer
+    // the logo (2026-11-30): an inline SVG named agenxy — letters in the text colour, the open x in --cheek
+    for (const m of marks) {
+      expect(m.tagName.toLowerCase()).toBe('svg');
+      expect(m.getAttribute('role')).toBe('img');
+      expect(m.getAttribute('aria-label')).toBe('agenxy');
+      expect(m.querySelector('path[fill="currentColor"]')).toBeTruthy();
+      expect(m.querySelector('path.brand-mark-point')).toBeTruthy();
+    }
+    expect(screen.getAllByRole('img', { name: 'agenxy' })).toHaveLength(2);
     expect(document.body.textContent).not.toMatch(/SoloSquad/);
   });
 

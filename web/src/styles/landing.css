@@ -80,10 +80,8 @@
 }
 
 .landing-brand {
+  display: flex;
   margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
 }
 
 .landing-top-actions {

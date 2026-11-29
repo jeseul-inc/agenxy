@@ -108,6 +108,11 @@ export const MARKETING_HEAD = {
   title: 'agenxy',
   description: '소규모 비즈니스 AX 솔루션 — 우리 회사를 AI 에이전트 회사로.',
 } as const;
+export const MARKETING_ICONS = {
+  ico: '/src/marketing/brand/favicon.ico',
+  svg: '/src/marketing/brand/favicon.svg',
+  appleTouch: '/src/marketing/brand/apple-touch-icon.png',
+} as const;
 export function marketingHtml(html: string): string {
   const { title, description } = MARKETING_HEAD;
   const meta = [
@@ -117,11 +122,19 @@ export function marketingHtml(html: string): string {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
   ].join('\n    ');
+  // the agenxy logo's icons (2026-11-30, identity/logo/agenxy): Vite hashes them into the marketing build only
+  const icons = [
+    `<link rel="icon" href="${MARKETING_ICONS.ico}" sizes="48x48" />`,
+    `<link rel="icon" href="${MARKETING_ICONS.svg}" type="image/svg+xml" />`,
+    `<link rel="apple-touch-icon" href="${MARKETING_ICONS.appleTouch}" />`,
+  ].join('\n    ');
   return html
     .replace('/src/main.tsx', '/src/marketing/main.tsx')
     // the app's web manifest names the product (SoloSquad, installable office) — not this site
     .replace(/\s*<link rel="manifest"[^>]*>/, '')
-    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>\n    ${meta}`);
+    // the app's icons are the product's; the site has its own
+    .replace(/\s*<link rel="(icon|apple-touch-icon)"[^>]*>/g, '')
+    .replace(/<title>[^<]*<\/title>/, `${icons}\n    <title>${title}</title>\n    ${meta}`);
 }
 
 // The engine serves the build from the same origin (PRD v2.1.0 W5 · I2). In development,

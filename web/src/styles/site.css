@@ -2,6 +2,21 @@
    policy, the site footer and the inquiry modal. Tokens only; no tinted bands, no shadows beyond
    the modal's own, nothing under 12px. */
 
+/* ── the agenxy logo (2026-11-30, identity/logo/agenxy) ───────── */
+/* BrandMark: the small cut, sized by its height (24px in the top bars, 20px in the footer). The letters
+   follow the text colour, the open x is --cheek — the design system's pink, allowed for the logo only. */
+.brand-mark {
+  display: block;
+  height: 24px;
+  width: auto;
+  aspect-ratio: 788 / 162;
+  color: var(--ink);
+}
+
+.brand-mark-point {
+  fill: var(--cheek);
+}
+
 /* ── the site footer (2026-11-14) ──────────────────────────── */
 /* 대표 · email (mailto) · 개인정보처리방침 · © — one row that wraps; compact under the small pages */
 .site-footer {
@@ -21,6 +36,11 @@
   margin: 0;
   color: var(--ink);
   font-weight: 700;
+  align-self: center;
+}
+
+.site-footer-brand .brand-mark {
+  height: 20px;
 }
 
 .site-footer-items {
@@ -144,10 +164,8 @@
 }
 
 .site-policy-brand {
+  display: flex;
   color: var(--ink);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
   text-decoration: none;
 }
 

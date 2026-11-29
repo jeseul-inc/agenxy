@@ -4,7 +4,10 @@
 > engine, the CLI, the demo app under `/demo/app`); the marketing site the public sees — the landing,
 > the login router, the demo login, the request modal, `/privacy`, the page title and Open Graph
 > tags — says **agenxy**, always lower case. One constant: `web/src/marketing/messages/site.ts`
-> `SITE.brand`, drawn by `web/src/marketing/BrandMark.tsx` (a text wordmark until the logo SVG lands).
+> `SITE.brand`, drawn by `web/src/marketing/BrandMark.tsx` — the agenxy logo (2026-11-30, the open x in the
+> design system's pink `--cheek`; kit in `identity/logo/agenxy/`) as an inline SVG named "agenxy". The
+> marketing build's head carries the logo's favicon and apple-touch icon (`web/src/marketing/brand/`)
+> instead of the product's; the customer build keeps SoloSquad's.
 
 The outward-facing site (decision 62, PRD v2.1.0 §3.6): the landing, the login router, the demo
 login, **the demo itself** and the demo account request. Company servers never serve these. A
