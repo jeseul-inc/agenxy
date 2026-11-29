@@ -41,5 +41,5 @@ venv/
 .claude/worktrees/
 
 # Local-only: product photos for video content, client design docs
-/video-contents/
+/prototype/video-contents/
 /docs/ideation/clients/
