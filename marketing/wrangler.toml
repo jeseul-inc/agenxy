@@ -2,9 +2,12 @@
 # login, the demo itself (/demo/app — frontend only, 2026-11-13) and the demo account request. Static pages = the marketing build of web/
 # (`npm --prefix ../web run build:marketing` writes ./public); /api/* = src/index.ts with D1.
 # Deploy steps: README.md.
-name = "solosquad-marketing"
+name = "agenxy-site"
 main = "src/index.ts"
 compatibility_date = "2026-10-01"
+# the public site (2026-12-03). www.agenxy.app is a separate one-line Worker (www/) that sends
+# every request on to this apex with a 301
+routes = [{ pattern = "agenxy.app", custom_domain = true }]
 
 [assets]
 directory = "./public"
@@ -17,10 +20,10 @@ run_worker_first = ["/api/*", "/demo/app", "/demo/app/*", "/policy", "/policy/"]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "solosquad-marketing"
-# `wrangler d1 create solosquad-marketing --location apac` prints the id — paste it here before the
+database_name = "agenxy-site"
+# `wrangler d1 create agenxy-site --location apac` prints the id — paste it here before the
 # first deploy. The privacy policy (/privacy §6) states the APAC location hint: keep them in step
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "9f318409-1354-47dd-8b81-61ea69b08b90"
 migrations_dir = "migrations"
 
 # the retention sweep, every day: inquiries past retain_until (and their log), demo usage events and
