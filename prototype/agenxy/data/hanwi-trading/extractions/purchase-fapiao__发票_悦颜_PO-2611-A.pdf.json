@@ -1,0 +1,259 @@
+{
+  "doc_id": "doc:purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+  "path": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+  "kind": "fapiao",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7640,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5136,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1597
+    }
+  },
+  "ms": 18823,
+  "extracted_at": "2026-11-30T06:58:30.860Z",
+  "result": {
+    "summary": "광저우 悦颜生物科技(广州悦颜生物科技有限公司)가 한웨이 트레이딩(상하이)에 발행한 增值税专用发票(발票号码 261200314468, 2026-11-19, 备注 订单 HW-2611-A). 화장품 5개 품목, 价税合计 ¥131,927.50.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "广州悦颜生物科技有限公司",
+        "aliases": [
+          "广州悦颜生物科技有限公司"
+        ],
+        "attrs": {
+          "aliases": [
+            "广州悦颜生物科技有限公司"
+          ],
+          "currency": "CNY",
+          "payment_terms": "30%预付，发货后15天内付清尾款",
+          "vat_invoice_required": true
+        },
+        "evidence": "销售方 名称：广州悦颜生物科技有限公司 / 收款条件：30%预付，发货后15天内付清尾款",
+        "confidence": 0.95,
+        "note": "销售方 주소는 '广州（可见）'로만 표기되어 상세 주소 불명."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "261200314468",
+        "attrs": {
+          "fapiao_no": "261200314468",
+          "issue_date": "2026-11-19",
+          "net": 116750,
+          "tax_rate": 0.13,
+          "tax": 15177.5,
+          "total": 131927.5,
+          "issuer_name_as_written": "广州悦颜生物科技有限公司"
+        },
+        "evidence": "增值税专用发票 发票号码 261200314468 开票日期 2026-11-19 / 合计 ¥116,750.00 ¥15,177.50 / 价税合计(小写)：¥131,927.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HW-2611-A",
+        "attrs": {
+          "currency": "CNY",
+          "total_incl_tax": 131927.5
+        },
+        "evidence": "备注：订单 HW-2611-A",
+        "confidence": 0.6,
+        "note": "발票 비고란의 주문번호만 근거. 파일명은 PO-2611-A로 표기되어 있으나 발주서 원본은 이 문서에 없음. 주문일·납기 미확인."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "*化妆品*玻尿酸精华液30ml",
+        "attrs": {
+          "name_zh": "玻尿酸精华液30ml",
+          "spec": "30ml",
+          "unit_cost_cny": 18.5
+        },
+        "evidence": "*化妆品*玻尿酸精华液30ml 30ml 件 1,500 18.50 27,750.00 13%",
+        "confidence": 0.9,
+        "note": "수량 1,500件, 금액 27,750.00 CNY"
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "*化妆品*积雪草舒缓面霜50g",
+        "attrs": {
+          "name_zh": "积雪草舒缓面霜50g",
+          "spec": "50g",
+          "unit_cost_cny": 22
+        },
+        "evidence": "*化妆品*积雪草舒缓面霜50g 50g 件 1,200 22.00 26,400.00 13%",
+        "confidence": 0.9,
+        "note": "수량 1,200件, 금액 26,400.00 CNY"
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "*化妆品*烟酰胺安瓶15ml",
+        "attrs": {
+          "name_zh": "烟酰胺安瓶15ml",
+          "spec": "15ml",
+          "unit_cost_cny": 21
+        },
+        "evidence": "*化妆品*烟酰胺安瓶15ml 15ml 件 1,500 21.00 31,500.00 13%",
+        "confidence": 0.9,
+        "note": "수량 1,500件, 금액 31,500.00 CNY"
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "*化妆品*多肽面霜50g",
+        "attrs": {
+          "name_zh": "多肽面霜50g",
+          "spec": "50g",
+          "unit_cost_cny": 31
+        },
+        "evidence": "*化妆品*多肽面霜50g 50g 件 600 31.00 18,600.00 13%",
+        "confidence": 0.9,
+        "note": "수량 600件, 금액 18,600.00 CNY"
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "*化妆品*补水爽肤水150ml",
+        "attrs": {
+          "name_zh": "补水爽肤水150ml",
+          "spec": "150ml",
+          "unit_cost_cny": 12.5
+        },
+        "evidence": "*化妆品*补水爽肤水150ml 150ml 件 1,000 12.50 12,500.00 13%",
+        "confidence": 0.9,
+        "note": "수량 1,000件, 금액 12,500.00 CNY"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "销售方 名称：广州悦颜生物科技有限公司 / 发票专用章：广州悦颜生物科技有限公司"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "备注：订单 HW-2611-A"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "备注：订单 HW-2611-A (销售方 广州悦颜生物科技有限公司)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "*化妆品*玻尿酸精华液30ml 30ml 件 1,500 18.50 27,750.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "*化妆品*积雪草舒缓面霜50g 50g 件 1,200 22.00 26,400.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "*化妆品*烟酰胺安瓶15ml 15ml 件 1,500 21.00 31,500.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "*化妆品*多肽面霜50g 50g 件 600 31.00 18,600.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "*化妆品*补水爽肤水150ml 150ml 件 1,000 12.50 12,500.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "货物或应税劳务名称 *化妆品*玻尿酸精华液30ml (발票 명세, 주문 HW-2611-A 연결은 비고 기준)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "货物或应税劳务名称 *化妆品*积雪草舒缓面霜50g (발票 명세, 주문 HW-2611-A 연결은 비고 기준)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "货物或应税劳务名称 *化妆品*烟酰胺安瓶15ml (발票 명세, 주문 HW-2611-A 연결은 비고 기준)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "货物或应税劳务名称 *化妆品*多肽面霜50g (발票 명세, 주문 HW-2611-A 연결은 비고 기준)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "货物或应税劳务名称 *化妆品*补水爽肤水150ml (발票 명세, 주문 HW-2611-A 연결은 비고 기준)"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "广州悦颜生物科技有限公司와의 결제 조건: 30%预付，发货后15天内付清尾款 (30% 선급, 발송 후 15일 내 잔금 완납)",
+        "scope": "广州悦颜生物科技有限公司",
+        "severity": "warn",
+        "evidence": "收款条件：30%预付，发货后15天内付清尾款"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "발票 261200314468 합계(세전) ¥116,750.00, 세액 ¥15,177.50, 价税合计 ¥131,927.50 (세율 13%). 품목별 금액·세액 합계 모두 문서 합계와 일치.",
+        "evidence": "合计 ¥116,750.00 ¥15,177.50 / 价税合计(小写)：¥131,927.50"
+      },
+      {
+        "kind": "quantity",
+        "text": "품목 수량: 玻尿酸精华液30ml 1,500件; 积雪草舒缓面霜50g 1,200件; 烟酰胺安瓶15ml 1,500件; 多肽面霜50g 600件; 补水爽肤水150ml 1,000件 (총 5,800件)",
+        "evidence": "数量 1,500 / 1,200 / 1,500 / 600 / 1,000"
+      },
+      {
+        "kind": "identity",
+        "text": "구매자 명칭 '上海汉蔚贸易有限公司' (납세자번호 91310000MA0000000X, 주소 上海市浦东新区张江路88号5层 (가상)) — 자사 명의 발票. 납세자번호는 가상 서식 표기.",
+        "evidence": "购买方 名称：上海汉蔚贸易有限公司 / 纳税人识别号：91310000MA0000000X"
+      },
+      {
+        "kind": "note",
+        "text": "발票에 '(가상 시연용 서식)', '시연용 가상 문서' 표기가 있어 실제 세무 문서가 아닌 시연 자료로 보임. 공급사 주소가 '广州（可见）'로 불완전함.",
+        "evidence": "(가상 시연용 서식) 发票号码 ... / 地址：广州（可见）"
+      },
+      {
+        "kind": "match_check",
+        "text": "파일명 PO-2611-A와 비고 订单 HW-2611-A의 번호 체계가 상이(PO- 접두어 vs HW-). 발주서 원본 대조 필요.",
+        "evidence": "파일명: purchase-fapiao/发票_悦颜_PO-2611-A.pdf / 备注：订单 HW-2611-A"
+      }
+    ]
+  }
+}

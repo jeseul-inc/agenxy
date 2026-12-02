@@ -1,0 +1,131 @@
+{
+  "doc_id": "doc:inventory/매출환산표_이서윤.csv",
+  "path": "inventory/매출환산표_이서윤.csv",
+  "kind": "inventory",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 5639,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2269,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 846
+    }
+  },
+  "ms": 9484,
+  "extracted_at": "2026-11-30T06:57:19.910Z",
+  "result": {
+    "summary": "출고별 USD 외화총액을 월말 장부 환율로 위안화(CNY)에 환산한 매출 환산표(담당: 이서윤, 5개 출고 행).",
+    "entities": [
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "SO-2609-A",
+        "aliases": [],
+        "attrs": {
+          "currency": "USD",
+          "foreign_total": 18425,
+          "fx_rate_month_end_book": 7.07,
+          "cny_converted": 130264.75
+        },
+        "evidence": "SO-2609-A,USD,18425,7.07,130264.75",
+        "confidence": 0.8,
+        "note": "출고 식별자만 확인됨. 주문일·ETD 등 SalesOrder 속성은 문서에 없음."
+      },
+      {
+        "ref": "so2",
+        "type": "SalesOrder",
+        "name": "SO-2609-B",
+        "aliases": [],
+        "attrs": {
+          "currency": "USD",
+          "foreign_total": 9357.5,
+          "fx_rate_month_end_book": 7.07,
+          "cny_converted": 66157.53
+        },
+        "evidence": "SO-2609-B,USD,9357.5,7.07,66157.53",
+        "confidence": 0.8,
+        "note": "출고 식별자만 확인됨."
+      },
+      {
+        "ref": "so3",
+        "type": "SalesOrder",
+        "name": "SO-2610-A",
+        "aliases": [],
+        "attrs": {
+          "currency": "USD",
+          "foreign_total": 17835,
+          "fx_rate_month_end_book": 7.14,
+          "cny_converted": 127341.9
+        },
+        "evidence": "SO-2610-A,USD,17835,7.14,127341.9",
+        "confidence": 0.8,
+        "note": "출고 식별자만 확인됨."
+      },
+      {
+        "ref": "so4",
+        "type": "SalesOrder",
+        "name": "SO-2610-B",
+        "aliases": [],
+        "attrs": {
+          "currency": "USD",
+          "foreign_total": 3538.5,
+          "fx_rate_month_end_book": 7.14,
+          "cny_converted": 25264.89
+        },
+        "evidence": "SO-2610-B,USD,3538.5,7.14,25264.89",
+        "confidence": 0.8,
+        "note": "출고 식별자만 확인됨."
+      },
+      {
+        "ref": "so5",
+        "type": "SalesOrder",
+        "name": "SO-2610-C",
+        "aliases": [],
+        "attrs": {
+          "currency": "USD",
+          "foreign_total": 18785,
+          "fx_rate_month_end_book": 7.14,
+          "cny_converted": 134124.9
+        },
+        "evidence": "SO-2610-C,USD,18785,7.14,134124.9",
+        "confidence": 0.8,
+        "note": "출고 식별자만 확인됨."
+      }
+    ],
+    "relations": [],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "fx_basis",
+        "text": "환산 적용환율은 '월말 장부 기준'이며 2609 출고 행은 7.07, 2610 출고 행은 7.14를 사용함. 실제 입금·결제 시점 환율과 다를 수 있음.",
+        "evidence": "출고,통화,외화총액,적용환율(월말 장부 기준),위안화 환산"
+      },
+      {
+        "kind": "fx_check",
+        "text": "행별 환산값(위안화 환산)은 외화총액×적용환율과 일치하는 것으로 확인됨(반올림 소수 둘째 자리 기준). 합계는 문서에 없음.",
+        "evidence": "SO-2609-B,USD,9357.5,7.07,66157.53"
+      },
+      {
+        "kind": "row_total",
+        "text": "외화총액 합계(USD) 계산값: 18425+9357.5+17835+3538.5+18785 = 67941 USD (문서 내 합계 행 없음, 참고용 계산).",
+        "evidence": "SO-2609-A~SO-2610-C 5개 행"
+      },
+      {
+        "kind": "row_total",
+        "text": "위안화 환산 합계(CNY) 계산값: 130264.75+66157.53+127341.9+25264.89+134124.9 = 483153.97 CNY (문서 내 합계 행 없음, 참고용 계산).",
+        "evidence": "위안화 환산 열 5개 행"
+      }
+    ]
+  }
+}

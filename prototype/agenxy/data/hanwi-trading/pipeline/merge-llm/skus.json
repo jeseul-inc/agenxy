@@ -1,0 +1,690 @@
+{
+  "group": "skus",
+  "hash": "78f9ff5a0951a8ab",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 14110,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 6363,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 855
+    }
+  },
+  "at": "2026-11-30T07:07:58.651Z",
+  "ms": 31957,
+  "output": {
+    "skus": [
+      {
+        "code": "Y01",
+        "name_ko": "히알루론산 에센스 30ml",
+        "name_zh": "玻尿酸精华液30ml",
+        "name_en": "Hyaluronic Acid Essence 30ml",
+        "alias_short": "히알에센스",
+        "spec": "30ml"
+      },
+      {
+        "code": "Y02",
+        "name_ko": "병풀 진정 크림 50g",
+        "name_zh": "积雪草舒缓面霜50g",
+        "name_en": "Centella Soothing Cream 50g",
+        "alias_short": "시카크림",
+        "spec": "50g"
+      },
+      {
+        "code": "Y03",
+        "name_ko": "비타민C 세럼 30ml",
+        "name_zh": "维C精华30ml",
+        "name_en": "Vitamin C Serum 30ml",
+        "alias_short": "비씨세럼",
+        "spec": "30ml"
+      },
+      {
+        "code": "Y04",
+        "name_ko": "수분 토너 150ml",
+        "name_zh": "补水爽肤水150ml",
+        "name_en": "Hydrating Toner 150ml",
+        "alias_short": "수분토너",
+        "spec": "150ml"
+      },
+      {
+        "code": "Y05",
+        "name_ko": "아이크림 20g",
+        "name_zh": "眼霜20g",
+        "name_en": "Eye Cream 20g",
+        "alias_short": "아이크림",
+        "spec": "20g"
+      },
+      {
+        "code": "Y06",
+        "name_ko": "클렌징폼 100g",
+        "name_zh": "洁面泡沫100g",
+        "name_en": "Cleansing Foam 100g",
+        "alias_short": "클렌징폼",
+        "spec": "100g"
+      },
+      {
+        "code": "Y07",
+        "name_ko": "나이아신아마이드 앰플 15ml",
+        "name_zh": "烟酰胺安瓶15ml",
+        "name_en": "Niacinamide Ampoule 15ml",
+        "alias_short": "나이아앰플",
+        "spec": "15ml"
+      },
+      {
+        "code": "Y08",
+        "name_ko": "펩타이드 크림 50g",
+        "name_zh": "多肽面霜50g",
+        "name_en": "Peptide Cream 50g",
+        "alias_short": "펩타이드크림",
+        "spec": "50g"
+      },
+      {
+        "code": "H01",
+        "name_ko": "히알루론산 마스크팩 10매",
+        "name_zh": "玻尿酸面膜10片",
+        "name_en": "Hyaluronic Sheet Mask 10pcs",
+        "alias_short": "히알마스크",
+        "spec": "10매"
+      },
+      {
+        "code": "H02",
+        "name_ko": "병풀 마스크팩 10매",
+        "name_zh": "积雪草面膜10片",
+        "name_en": "Centella Sheet Mask 10pcs",
+        "alias_short": "시카마스크",
+        "spec": "10매"
+      },
+      {
+        "code": "H03",
+        "name_ko": "콜라겐 탄력 마스크팩 5매",
+        "name_zh": "胶原紧致面膜5片",
+        "name_en": "Collagen Firming Mask 5pcs",
+        "alias_short": "콜라겐마스크",
+        "spec": "5매"
+      },
+      {
+        "code": "H04",
+        "name_ko": "쌀겨 브라이트닝 마스크팩 5매",
+        "name_zh": "米糠亮肤面膜5片",
+        "name_en": "Rice Bran Brightening Mask 5pcs",
+        "alias_short": "쌀겨마스크",
+        "spec": "5매"
+      },
+      {
+        "code": "H05",
+        "name_ko": "수면팩 100ml",
+        "name_zh": "睡眠面膜100ml",
+        "name_en": "Sleeping Pack 100ml",
+        "alias_short": "수면팩",
+        "spec": "100ml"
+      },
+      {
+        "code": "H06",
+        "name_ko": "코팩 30매",
+        "name_zh": "鼻贴30片",
+        "name_en": "Nose Strips 30pcs",
+        "alias_short": "코팩",
+        "spec": "30매"
+      },
+      {
+        "code": "C01",
+        "name_ko": "벨벳 립틴트 3.5g",
+        "name_zh": "丝绒唇釉3.5g",
+        "name_en": "Velvet Lip Tint 3.5g",
+        "alias_short": "벨벳틴트",
+        "spec": "3.5g"
+      },
+      {
+        "code": "C02",
+        "name_ko": "쿠션 파운데이션 15g",
+        "name_zh": "气垫粉底15g",
+        "name_en": "Cushion Foundation 15g",
+        "alias_short": "쿠션",
+        "spec": "15g"
+      },
+      {
+        "code": "C03",
+        "name_ko": "아이섀도 팔레트 9색",
+        "name_zh": "九色眼影盘",
+        "name_en": "Eyeshadow Palette 9 Colors",
+        "alias_short": "섀도팔레트",
+        "spec": "9색"
+      },
+      {
+        "code": "C05",
+        "name_ko": "틴티드 립밤 3.8g",
+        "name_zh": "润唇膏3.8g",
+        "name_en": "Tinted Lip Balm 3.8g",
+        "alias_short": "립밤",
+        "spec": "3.8g"
+      },
+      {
+        "code": "C06",
+        "name_ko": "파우더 팩트 12g",
+        "name_zh": "粉饼12g",
+        "name_en": "Powder Compact 12g",
+        "alias_short": "팩트",
+        "spec": "12g"
+      },
+      {
+        "code": "F01",
+        "name_ko": "선크림 SPF50+ 50ml",
+        "name_zh": "防晒霜SPF50+50ml",
+        "name_en": "Sunscreen SPF50+ 50ml",
+        "alias_short": "선크림",
+        "spec": "SPF50+ 50ml"
+      },
+      {
+        "code": "F02",
+        "name_ko": "선스틱 18g",
+        "name_zh": "防晒棒18g",
+        "name_en": "Sun Stick 18g",
+        "alias_short": "선스틱",
+        "spec": "18g"
+      },
+      {
+        "code": "F03",
+        "name_ko": "바디로션 250ml",
+        "name_zh": "身体乳250ml",
+        "name_en": "Body Lotion 250ml",
+        "alias_short": "바디로션",
+        "spec": "250ml"
+      },
+      {
+        "code": "F04",
+        "name_ko": "바디워시",
+        "name_zh": "沐浴露",
+        "name_en": "Body Wash",
+        "alias_short": "바디워시",
+        "spec": ""
+      },
+      {
+        "code": "F05",
+        "name_ko": "핸드크림",
+        "name_zh": "护手霜",
+        "name_en": "Hand Cream",
+        "alias_short": "핸드크림",
+        "spec": ""
+      }
+    ],
+    "mappings": [
+      {
+        "vid": "v1",
+        "code": "Y07",
+        "confidence": 0.97,
+        "reason": "나이아신아마이드 앰플=나이아앰플"
+      },
+      {
+        "vid": "v2",
+        "code": "H04",
+        "confidence": 0.97,
+        "reason": "쌀겨 마스크=H04"
+      },
+      {
+        "vid": "v3",
+        "code": "F01",
+        "confidence": 0.95,
+        "reason": "선크림=F01"
+      },
+      {
+        "vid": "v4",
+        "code": null,
+        "confidence": 0.9,
+        "reason": "'에센스'만으로는 히알에센스(Y01)인지 비씨세럼 등인지 특정 불가"
+      },
+      {
+        "vid": "v5",
+        "code": "Y02",
+        "confidence": 0.97,
+        "reason": "시카크림=Y02"
+      },
+      {
+        "vid": "v6",
+        "code": "Y04",
+        "confidence": 0.85,
+        "reason": "토너는 재고표에 수분토너 하나뿐"
+      },
+      {
+        "vid": "v7",
+        "code": "H02",
+        "confidence": 0.97,
+        "reason": "시카마스크=H02"
+      },
+      {
+        "vid": "v8",
+        "code": "C01",
+        "confidence": 0.95,
+        "reason": "唇釉=립틴트(벨벳틴트)"
+      },
+      {
+        "vid": "v9",
+        "code": "C02",
+        "confidence": 0.97,
+        "reason": "气垫=쿠션"
+      },
+      {
+        "vid": "v10",
+        "code": "C03",
+        "confidence": 0.97,
+        "reason": "眼影盘=섀도팔레트"
+      },
+      {
+        "vid": "v11",
+        "code": "C05",
+        "confidence": 0.95,
+        "reason": "润唇膏=립밤"
+      },
+      {
+        "vid": "v12",
+        "code": "C06",
+        "confidence": 0.95,
+        "reason": "粉饼=팩트"
+      },
+      {
+        "vid": "v13",
+        "code": "F01",
+        "confidence": 0.97,
+        "reason": "防晒霜=선크림"
+      },
+      {
+        "vid": "v14",
+        "code": "F02",
+        "confidence": 0.97,
+        "reason": "防晒棒=선스틱"
+      },
+      {
+        "vid": "v15",
+        "code": "F03",
+        "confidence": 0.97,
+        "reason": "身体乳=바디로션"
+      },
+      {
+        "vid": "v16",
+        "code": "F04",
+        "confidence": 0.97,
+        "reason": "沐浴露=바디워시"
+      },
+      {
+        "vid": "v17",
+        "code": "F05",
+        "confidence": 0.97,
+        "reason": "护手霜=핸드크림"
+      },
+      {
+        "vid": "v18",
+        "code": "H01",
+        "confidence": 0.97,
+        "reason": "玻尿酸面膜=히알마스크"
+      },
+      {
+        "vid": "v19",
+        "code": "H02",
+        "confidence": 0.97,
+        "reason": "积雪草面膜=시카마스크"
+      },
+      {
+        "vid": "v20",
+        "code": "H03",
+        "confidence": 0.97,
+        "reason": "胶原面膜=콜라겐마스크"
+      },
+      {
+        "vid": "v21",
+        "code": "H05",
+        "confidence": 0.95,
+        "reason": "睡眠面膜=수면팩"
+      },
+      {
+        "vid": "v22",
+        "code": "H06",
+        "confidence": 0.97,
+        "reason": "鼻贴=코팩"
+      },
+      {
+        "vid": "v23",
+        "code": "H04",
+        "confidence": 0.97,
+        "reason": "米糠亮肤面膜=쌀겨마스크"
+      },
+      {
+        "vid": "v24",
+        "code": null,
+        "confidence": 0.9,
+        "reason": "'두 종류'로 특정 SKU 지칭 아님 (HM2403A LOT에는 H01·H03 두 품목이 있으나 명시되지 않아 단일 코드 불가)"
+      },
+      {
+        "vid": "v25",
+        "code": "Y01",
+        "confidence": 0.98,
+        "reason": "히알에센스=Y01"
+      },
+      {
+        "vid": "v26",
+        "code": "C01",
+        "confidence": 0.98,
+        "reason": "벨벳틴트=C01"
+      },
+      {
+        "vid": "v27",
+        "code": "Y07",
+        "confidence": 0.97,
+        "reason": "烟酰胺安瓶=나이아앰플"
+      },
+      {
+        "vid": "v28",
+        "code": "Y01",
+        "confidence": 0.95,
+        "reason": "玻尿酸精华=히알에센스"
+      },
+      {
+        "vid": "v29",
+        "code": "Y02",
+        "confidence": 0.95,
+        "reason": "积雪草面霜=시카크림"
+      },
+      {
+        "vid": "v30",
+        "code": "Y03",
+        "confidence": 0.95,
+        "reason": "维C精华=비씨세럼"
+      },
+      {
+        "vid": "v31",
+        "code": "Y04",
+        "confidence": 0.95,
+        "reason": "爽肤水=토너"
+      },
+      {
+        "vid": "v32",
+        "code": "Y05",
+        "confidence": 0.97,
+        "reason": "眼霜=아이크림"
+      },
+      {
+        "vid": "v33",
+        "code": "Y06",
+        "confidence": 0.97,
+        "reason": "洁面泡沫=클렌징폼"
+      },
+      {
+        "vid": "v34",
+        "code": "Y08",
+        "confidence": 0.95,
+        "reason": "多肽面霜=펩타이드크림"
+      },
+      {
+        "vid": "v35",
+        "code": null,
+        "confidence": 0.9,
+        "reason": "'精华'만으로는 玻尿酸精华(Y01)/维C精华(Y03) 구분 불가"
+      },
+      {
+        "vid": "v36",
+        "code": "Y01",
+        "confidence": 0.99,
+        "reason": "30ml 히알루론산 에센스"
+      },
+      {
+        "vid": "v37",
+        "code": "Y02",
+        "confidence": 0.99,
+        "reason": "50g 시카크림"
+      },
+      {
+        "vid": "v38",
+        "code": "Y04",
+        "confidence": 0.99,
+        "reason": "150ml 토너"
+      },
+      {
+        "vid": "v39",
+        "code": "H02",
+        "confidence": 0.99,
+        "reason": "积雪草面膜10片=시카마스크"
+      },
+      {
+        "vid": "v40",
+        "code": "H05",
+        "confidence": 0.99,
+        "reason": "睡眠面膜100ml=수면팩"
+      },
+      {
+        "vid": "v41",
+        "code": "Y06",
+        "confidence": 0.99,
+        "reason": "洁面泡沫100g=클렌징폼"
+      },
+      {
+        "vid": "v42",
+        "code": "Y03",
+        "confidence": 0.99,
+        "reason": "维C精华30ml=Vitamin C Serum, LOT YY2607B"
+      },
+      {
+        "vid": "v43",
+        "code": "Y05",
+        "confidence": 0.99,
+        "reason": "眼霜20g=아이크림"
+      },
+      {
+        "vid": "v44",
+        "code": "H06",
+        "confidence": 0.99,
+        "reason": "鼻贴30片=코팩"
+      },
+      {
+        "vid": "v45",
+        "code": "C01",
+        "confidence": 0.99,
+        "reason": "3.5g 립틴트"
+      },
+      {
+        "vid": "v46",
+        "code": "C02",
+        "confidence": 0.99,
+        "reason": "气垫粉底15g=쿠션"
+      },
+      {
+        "vid": "v47",
+        "code": "C06",
+        "confidence": 0.99,
+        "reason": "粉饼12g=팩트"
+      },
+      {
+        "vid": "v48",
+        "code": "H01",
+        "confidence": 0.99,
+        "reason": "玻尿酸面膜10片=히알마스크"
+      },
+      {
+        "vid": "v49",
+        "code": "H03",
+        "confidence": 0.99,
+        "reason": "胶原紧致面膜5片=콜라겐마스크"
+      },
+      {
+        "vid": "v50",
+        "code": "F01",
+        "confidence": 0.98,
+        "reason": "防晒霜 50ml=선크림"
+      },
+      {
+        "vid": "v51",
+        "code": "F02",
+        "confidence": 0.98,
+        "reason": "防晒棒18g=선스틱"
+      },
+      {
+        "vid": "v52",
+        "code": "F03",
+        "confidence": 0.98,
+        "reason": "身体乳250ml=바디로션"
+      },
+      {
+        "vid": "v53",
+        "code": "Y01",
+        "confidence": 0.99,
+        "reason": "LOT YY2607B 일치"
+      },
+      {
+        "vid": "v54",
+        "code": "Y02",
+        "confidence": 0.99,
+        "reason": "LOT 일치"
+      },
+      {
+        "vid": "v55",
+        "code": "Y04",
+        "confidence": 0.99,
+        "reason": "LOT 일치"
+      },
+      {
+        "vid": "v56",
+        "code": "H02",
+        "confidence": 0.99,
+        "reason": "HM2607B 일치"
+      },
+      {
+        "vid": "v57",
+        "code": "H05",
+        "confidence": 0.99,
+        "reason": "HM2608B 일치"
+      },
+      {
+        "vid": "v58",
+        "code": "Y06",
+        "confidence": 0.99,
+        "reason": "LOT 일치"
+      },
+      {
+        "vid": "v59",
+        "code": "Y03",
+        "confidence": 0.99,
+        "reason": "LOT 일치"
+      },
+      {
+        "vid": "v60",
+        "code": "Y05",
+        "confidence": 0.99,
+        "reason": "LOT 일치"
+      },
+      {
+        "vid": "v61",
+        "code": "H06",
+        "confidence": 0.99,
+        "reason": "HM2608B 일치"
+      },
+      {
+        "vid": "v62",
+        "code": "H01",
+        "confidence": 0.99,
+        "reason": "HM2403A 일치"
+      },
+      {
+        "vid": "v63",
+        "code": "H03",
+        "confidence": 0.99,
+        "reason": "HM2403A 일치"
+      },
+      {
+        "vid": "v64",
+        "code": "C01",
+        "confidence": 0.99,
+        "reason": "CY2609B 일치"
+      },
+      {
+        "vid": "v65",
+        "code": "C02",
+        "confidence": 0.99,
+        "reason": "CY2609B 일치"
+      },
+      {
+        "vid": "v66",
+        "code": "C03",
+        "confidence": 0.99,
+        "reason": "CY2609B 일치"
+      },
+      {
+        "vid": "v67",
+        "code": "C05",
+        "confidence": 0.99,
+        "reason": "CY2609B 일치"
+      },
+      {
+        "vid": "v68",
+        "code": "C06",
+        "confidence": 0.99,
+        "reason": "CY2609B 일치"
+      },
+      {
+        "vid": "v69",
+        "code": "F01",
+        "confidence": 0.99,
+        "reason": "선크림"
+      },
+      {
+        "vid": "v70",
+        "code": "F02",
+        "confidence": 0.99,
+        "reason": "선스틱"
+      },
+      {
+        "vid": "v71",
+        "code": "F03",
+        "confidence": 0.99,
+        "reason": "바디로션"
+      },
+      {
+        "vid": "v72",
+        "code": "Y07",
+        "confidence": 0.99,
+        "reason": "Niacinamide Ampoule 15ml=나이아앰플"
+      },
+      {
+        "vid": "v73",
+        "code": "H04",
+        "confidence": 0.99,
+        "reason": "Rice Bran Mask 5pcs=쌀겨마스크"
+      },
+      {
+        "vid": "v74",
+        "code": "C03",
+        "confidence": 0.99,
+        "reason": "九色眼影盘=섀도팔레트"
+      },
+      {
+        "vid": "v75",
+        "code": "C05",
+        "confidence": 0.99,
+        "reason": "润唇膏3.8g=립밤"
+      },
+      {
+        "vid": "v76",
+        "code": "Y07",
+        "confidence": 0.99,
+        "reason": "烟酰胺安瓶15ml=나이아앰플"
+      },
+      {
+        "vid": "v77",
+        "code": "Y08",
+        "confidence": 0.99,
+        "reason": "多肽面霜50g=펩타이드크림"
+      },
+      {
+        "vid": "v78",
+        "code": "H04",
+        "confidence": 0.99,
+        "reason": "米糠亮肤面膜5片=쌀겨마스크"
+      }
+    ]
+  }
+}

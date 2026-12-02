@@ -1,0 +1,230 @@
+{
+  "doc_id": "doc:export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+  "path": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+  "kind": "ci",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7660,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4890,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1604
+    }
+  },
+  "ms": 17592,
+  "extracted_at": "2026-11-30T06:57:14.862Z",
+  "result": {
+    "summary": "한웨이 트레이딩(상하이)이 Allday Beauty Co., Ltd.에 보내는 수출 Commercial Invoice 초안 HW-CI-2611-A(2026-11-29, 총액 USD 14,065.00, FOB Shanghai, DRAFT·선적 보류 표기). Buyer PO는 KR-2611-A.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "aliases": [
+          "Allday Beauty Co., Ltd."
+        ],
+        "attrs": {
+          "license_no": "제0000-0001호",
+          "payment_terms": "선입금 30%, 잔금 B/L일+30일"
+        },
+        "evidence": "Consignee Allday Beauty Co., Ltd. 서울 강남구 (가상) / 책임판매업 등록번호 제0000-0001호 (가상); Payment: 선입금 30%, 잔금 B/L일+30일",
+        "confidence": 0.9,
+        "note": "주소와 등록번호에 (가상) 표기가 있어 시연용 데이터로 보임. 등록번호는 문서 표기 그대로 보존."
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "KR-2611-A",
+        "attrs": {
+          "status": "draft"
+        },
+        "evidence": "Buyer PO: KR-2611-A",
+        "confidence": 0.6,
+        "note": "문서에는 Buyer PO로만 적혀 있음. 파일명은 SO-2611-A로 되어 있어 SO 번호와의 대응은 문서 내에서 확인되지 않음. 병합하지 않음."
+      },
+      {
+        "ref": "si1",
+        "type": "SalesInvoice",
+        "name": "HW-CI-2611-A",
+        "attrs": {
+          "invoice_no": "HW-CI-2611-A",
+          "issue_date": "2026-11-29",
+          "total_usd": 14065,
+          "incoterms": "FOB Shanghai"
+        },
+        "evidence": "COMMERCIAL INVOICE (DRAFT — 선적 보류) Invoice No.: HW-CI-2611-A Date: 2026-11-29 ... TOTAL USD 14,065.00 ... Terms: FOB Shanghai",
+        "confidence": 0.95,
+        "note": "상태는 DRAFT, 선적 보류 표기."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Niacinamide Ampoule 15ml",
+        "attrs": {
+          "name_en": "Niacinamide Ampoule 15ml",
+          "spec": "15ml",
+          "hs_code": "3304.99",
+          "unit_price_usd": 4.35
+        },
+        "evidence": "1 Niacinamide Ampoule 15ml 3304.99 600 USD 4.35 2,610.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Rice Bran Brightening Mask 5pcs",
+        "attrs": {
+          "name_en": "Rice Bran Brightening Mask 5pcs",
+          "spec": "5pcs",
+          "hs_code": "3304.99",
+          "unit_price_usd": 4.95
+        },
+        "evidence": "2 Rice Bran Brightening Mask 5pcs 3304.99 800 USD 4.95 3,960.00",
+        "confidence": 0.9,
+        "note": "미백(Brightening) 명칭이 있으나 claim_flags 판단 근거는 문서에 없음."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Sunscreen SPF50+ 50ml",
+        "attrs": {
+          "name_en": "Sunscreen SPF50+ 50ml",
+          "spec": "50ml",
+          "hs_code": "3304.99",
+          "unit_price_usd": 3.1
+        },
+        "evidence": "3 Sunscreen SPF50+ 50ml 3304.99 1,200 USD 3.10 3,720.00",
+        "confidence": 0.9,
+        "note": "자외선 차단 기능성 표기 관련 claim_flags는 문서에서 확인되지 않음."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Centella Soothing Cream 50g",
+        "attrs": {
+          "name_en": "Centella Soothing Cream 50g",
+          "spec": "50g",
+          "hs_code": "3304.99",
+          "unit_price_usd": 4.55
+        },
+        "evidence": "4 Centella Soothing Cream 50g 3304.99 500 USD 4.55 2,275.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Tinted Lip Balm 3.8g",
+        "attrs": {
+          "name_en": "Tinted Lip Balm 3.8g",
+          "spec": "3.8g",
+          "hs_code": "3304.10",
+          "unit_price_usd": 1.5
+        },
+        "evidence": "5 Tinted Lip Balm 3.8g 3304.10 1,000 USD 1.50 1,500.00",
+        "confidence": 0.9,
+        "note": "HS 코드가 다른 4개 품목(3304.99)과 달리 3304.10으로 적혀 있음."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "si1",
+        "type": "invoiced_as",
+        "to_ref": "so1",
+        "evidence": "Buyer PO: KR-2611-A (인보이스가 Buyer PO KR-2611-A를 참조)"
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Consignee Allday Beauty Co., Ltd."
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Niacinamide Ampoule 15ml 3304.99 600 USD 4.35 2,610.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Rice Bran Brightening Mask 5pcs 3304.99 800 USD 4.95 3,960.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Sunscreen SPF50+ 50ml 3304.99 1,200 USD 3.10 3,720.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Centella Soothing Cream 50g 3304.99 500 USD 4.55 2,275.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Tinted Lip Balm 3.8g 3304.10 1,000 USD 1.50 1,500.00"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "인보이스 결제 조건: 선입금 30%, 잔금은 B/L일+30일에 지급",
+        "scope": "Allday Beauty Co., Ltd.",
+        "severity": "info",
+        "evidence": "Terms: FOB Shanghai Payment: 선입금 30%, 잔금 B/L일+30일 Origin: CHINA Destination: Incheon Port"
+      },
+      {
+        "statement": "본 CI는 DRAFT 상태이며 '선적 보류'로 표기되어 있음. 확정 전 선적 진행 대상이 아님",
+        "scope": "HW-CI-2611-A",
+        "severity": "block",
+        "evidence": "COMMERCIAL INVOICE (DRAFT — 선적 보류)"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "인보이스 합계 USD 14,065.00 (라인 합: 2,610.00 + 3,960.00 + 3,720.00 + 2,275.00 + 1,500.00). 수량 합계 4,100 pcs (600+800+1,200+500+1,000)",
+        "evidence": "TOTAL USD 14,065.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "라인별 수량·단가·금액: Niacinamide Ampoule 15ml 600 × USD 4.35 = 2,610.00; Rice Bran Brightening Mask 5pcs 800 × USD 4.95 = 3,960.00; Sunscreen SPF50+ 50ml 1,200 × USD 3.10 = 3,720.00; Centella Soothing Cream 50g 500 × USD 4.55 = 2,275.00; Tinted Lip Balm 3.8g 1,000 × USD 1.50 = 1,500.00",
+        "evidence": "Qty (pcs) / Unit Price / Amount (USD) 열"
+      },
+      {
+        "kind": "consistency",
+        "text": "파일명은 SO-2611-A인데 문서 내 참조 번호는 Buyer PO KR-2611-A이며 SO 번호는 문서에 없음. 대조 시 번호 대응 확인 필요",
+        "evidence": "파일: export-invoices/HW-CI-2611-A_SO-2611-A.pdf / Buyer PO: KR-2611-A"
+      },
+      {
+        "kind": "data_quality",
+        "text": "바이어 주소·등록번호 및 은행 계좌 정보에 (가상) 표기가 있어 시연용 데이터임이 명시됨",
+        "evidence": "본 문서는 시연용 가상 데이터입니다."
+      },
+      {
+        "kind": "compliance",
+        "text": "한국어 제품명·한글 라벨 정보는 문서에 없음(영문 품명만 기재). kr_label_approved 판단 불가",
+        "evidence": "Description (cosmetics) 열은 영문 품명만 기재"
+      },
+      {
+        "kind": "fx",
+        "text": "통화 USD, 은행 BANK OF CHINA SHANGHAI USD A/C 기재. 환율 정보 없음",
+        "evidence": "Bank: BANK OF CHINA SHANGHAI (가상) USD A/C"
+      }
+    ]
+  }
+}

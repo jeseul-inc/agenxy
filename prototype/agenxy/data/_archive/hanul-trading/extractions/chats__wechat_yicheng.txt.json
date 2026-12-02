@@ -1,0 +1,316 @@
+{
+  "doc_id": "doc:chats/wechat_yicheng.txt",
+  "path": "chats/wechat_yicheng.txt",
+  "kind": "chat",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4740,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2912,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 17149,
+  "extracted_at": "2026-11-30T06:33:50.821Z",
+  "result": {
+    "summary": "박도현과 공급사 易诚家居 담당 陈 간 WeChat 대화: 10월 주문(6개 품목), 총액 3% 할인 합의, 인보이스는 원가로 발행, 10/6 송금, 10/17 인보이스 YC2610-088 발송, 10/19 발송 완료.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "易诚家居",
+        "attrs": {
+          "aliases": [
+            "易诚家居",
+            "易诚家居-陈"
+          ]
+        },
+        "evidence": "[WeChat 대화 내보내기] 易诚家居-陈 ↔ 박도현",
+        "confidence": 0.85,
+        "note": "대화 상대 표기는 '易诚家居-陈'(담당 陈经理). 회사명은 易诚家居로 추정되는 표기."
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "박도현",
+        "attrs": {
+          "title": "대표"
+        },
+        "evidence": "陈经理 ... 好的朴总",
+        "confidence": 0.9
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "10月订单",
+        "attrs": {
+          "order_date": "2026-10-05"
+        },
+        "evidence": "2026-10-05 09:40 박도현: 陈经理，10月订单：毛巾套装、抱枕套、床垫套、浴室地垫、毯子、遮光窗帘",
+        "confidence": 0.7,
+        "note": "주문 번호·금액 미기재"
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "毛巾套装",
+        "attrs": {
+          "name_zh": "毛巾套装"
+        },
+        "evidence": "毛巾套装",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "抱枕套",
+        "attrs": {
+          "name_zh": "抱枕套"
+        },
+        "evidence": "抱枕套",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "床垫套",
+        "attrs": {
+          "name_zh": "床垫套"
+        },
+        "evidence": "床垫套",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "浴室地垫",
+        "attrs": {
+          "name_zh": "浴室地垫"
+        },
+        "evidence": "浴室地垫",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "毯子",
+        "attrs": {
+          "name_zh": "毯子"
+        },
+        "evidence": "毯子",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "遮光窗帘",
+        "attrs": {
+          "name_zh": "遮光窗帘"
+        },
+        "evidence": "遮光窗帘",
+        "confidence": 0.8
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "YC2610-088",
+        "attrs": {
+          "invoice_no": "YC2610-088",
+          "issue_date": "2026-10-17"
+        },
+        "evidence": "2026-10-17 15:00 易诚家居-陈: 发票 YC2610-088 已发邮箱",
+        "confidence": 0.85,
+        "note": "발송일 기준 날짜; 금액 미기재"
+      },
+      {
+        "ref": "pay1",
+        "type": "Payment",
+        "name": "2026-10-06 송금",
+        "attrs": {
+          "date": "2026-10-06",
+          "direction": "out",
+          "memo": "3% 할인 후 금액 일시불 송금 (이미지 첨부, 금액 미기재)"
+        },
+        "evidence": "2026-10-06 09:10 박도현: 已汇款，请查收 [이미지]",
+        "confidence": 0.75
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "10/19 발송",
+        "attrs": {},
+        "evidence": "2026-10-19 12:10 易诚家居-陈: 已发货",
+        "confidence": 0.5,
+        "note": "운송방식·B/L 미기재"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "10月订单 ... 易诚家居-陈"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "毛巾套装"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "抱枕套"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "床垫套"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "浴室地垫"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "毯子"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "遮光窗帘"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "易诚家居-陈: 发票 YC2610-088 已发邮箱"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "10월 주문 후 발票 발송 (문맥상)"
+      },
+      {
+        "from_ref": "pay1",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "已汇款，请查收 / 收到，谢谢"
+      },
+      {
+        "from_ref": "pay1",
+        "type": "settles",
+        "to_ref": "inv1",
+        "evidence": "款项我这边一次付清"
+      },
+      {
+        "from_ref": "po1",
+        "type": "shipped_as",
+        "to_ref": "sh1",
+        "evidence": "已发货"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "毛巾套装"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "抱枕套"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "床垫套"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "浴室地垫"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "毯子"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "遮光窗帘"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "10월 주문은 대량이라 총액에서 3% 할인하기로 합의했다. 나머지 조건은 종전대로.",
+        "scope": "易诚家居",
+        "severity": "info",
+        "evidence": "那就按总额减3%吧，其余照旧",
+        "speaker": "박도현",
+        "date": "2026-10-05"
+      },
+      {
+        "statement": "易诚家居는 할인해도 인보이스는 원가(할인 전 금액)로 발행하고, 송금은 할인 후 금액으로 한다. 따라서 인보이스 금액과 송금액이 3% 차이 나는 것은 정상(amount_mismatch 오탐 주의).",
+        "scope": "易诚家居",
+        "severity": "warn",
+        "evidence": "3%折扣，我们发票还是按原价开，您按优惠后的金额汇款",
+        "speaker": "易诚家居-陈",
+        "date": "2026-10-05"
+      },
+      {
+        "statement": "이번 10월 주문 대금은 일시불(한 번에 전액)로 지급한다.",
+        "scope": "易诚家居",
+        "severity": "info",
+        "evidence": "款项我这边一次付清",
+        "speaker": "박도현",
+        "date": "2026-10-05"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "timeline",
+        "text": "2026-10-06 박도현 송금 완료, 같은 날 11:30 공급사 수령 확인 (인보이스 수신 10/17보다 먼저 송금됨)",
+        "evidence": "2026-10-06 09:10 已汇款 / 11:30 收到，谢谢"
+      },
+      {
+        "kind": "timeline",
+        "text": "인보이스 YC2610-088 이메일 발송 2026-10-17",
+        "evidence": "发票 YC2610-088 已发邮箱"
+      },
+      {
+        "kind": "timeline",
+        "text": "출고(已发货) 2026-10-19",
+        "evidence": "2026-10-19 12:10 已发货"
+      },
+      {
+        "kind": "fact",
+        "text": "할인율 3%, 인보이스는 원가 기준이므로 송금액 = 인보이스 총액 × 0.97 예상(금액은 문서에 없음)",
+        "evidence": "按总额减3%; 发票还是按原价开"
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "doc_id": "doc:tax/进项发票清单_2026-09_11.csv",
+  "path": "tax/进项发票清单_2026-09_11.csv",
+  "kind": "tax",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 5750,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4061,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 958
+    }
+  },
+  "ms": 14875,
+  "extracted_at": "2026-11-30T06:58:45.736Z",
+  "result": {
+    "summary": "2026-09~11 매입 增值税 进项发票清单(CSV, 5건). 공급사 3곳(广州悦颜·杭州花沐·深圳彩韵)의 발票 5장 목록과 세액·합계, 전건 '已勾选认证' 상태를 담은 재무 대조용 표.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "广州悦颜生物科技有限公司",
+        "aliases": [
+          "广州悦颜生物科技有限公司"
+        ],
+        "attrs": {
+          "currency": "CNY",
+          "vat_invoice_required": true
+        },
+        "evidence": "2026-09-13,261200310000,广州悦颜生物科技有限公司,141590,18406.7,159996.7,已勾选认证",
+        "confidence": 0.9,
+        "note": "销售方名称으로 발票에 기재된 표기. 공급사 명칭 중복 여부는 병합 판단하지 않음."
+      },
+      {
+        "ref": "sup2",
+        "type": "Supplier",
+        "name": "杭州花沐化妆品有限公司",
+        "aliases": [
+          "杭州花沐化妆品有限公司"
+        ],
+        "attrs": {
+          "currency": "CNY",
+          "vat_invoice_required": true
+        },
+        "evidence": "2026-09-21,261200311117,杭州花沐化妆品有限公司,208400,27092,235492,已勾选认证",
+        "confidence": 0.9,
+        "note": "销售方名称으로 발票에 기재된 표기."
+      },
+      {
+        "ref": "sup3",
+        "type": "Supplier",
+        "name": "深圳彩韵美妆科技有限公司",
+        "aliases": [
+          "深圳彩韵美妆科技有限公司"
+        ],
+        "attrs": {
+          "currency": "CNY",
+          "vat_invoice_required": true
+        },
+        "evidence": "2026-10-09,261200312234,深圳彩韵美妆科技有限公司,141080,18340.4,159420.4,已勾选认证",
+        "confidence": 0.9,
+        "note": "销售方名称으로 발票에 기재된 표기."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "261200310000",
+        "aliases": [],
+        "attrs": {
+          "fapiao_no": "261200310000",
+          "issue_date": "2026-09-13",
+          "net": 141590,
+          "tax_rate": 0.13,
+          "tax": 18406.7,
+          "total": 159996.7,
+          "issuer_name_as_written": "广州悦颜生物科技有限公司"
+        },
+        "evidence": "2026-09-13,261200310000,广州悦颜生物科技有限公司,141590,18406.7,159996.7,已勾选认证",
+        "confidence": 0.9,
+        "note": "tax_rate 0.13는 문서에 명시되지 않음. 税额/金额 계산값(141590×0.13=18406.7 일치)으로 추정."
+      },
+      {
+        "ref": "inv2",
+        "type": "Invoice",
+        "name": "261200311117",
+        "aliases": [],
+        "attrs": {
+          "fapiao_no": "261200311117",
+          "issue_date": "2026-09-21",
+          "net": 208400,
+          "tax_rate": 0.13,
+          "tax": 27092,
+          "total": 235492,
+          "issuer_name_as_written": "杭州花沐化妆品有限公司"
+        },
+        "evidence": "2026-09-21,261200311117,杭州花沐化妆品有限公司,208400,27092,235492,已勾选认证",
+        "confidence": 0.9,
+        "note": "tax_rate 0.13은 税额/金额 계산값(일치)으로 추정, 문서 명시 아님."
+      },
+      {
+        "ref": "inv3",
+        "type": "Invoice",
+        "name": "261200312234",
+        "aliases": [],
+        "attrs": {
+          "fapiao_no": "261200312234",
+          "issue_date": "2026-10-09",
+          "net": 141080,
+          "tax_rate": 0.13,
+          "tax": 18340.4,
+          "total": 159420.4,
+          "issuer_name_as_written": "深圳彩韵美妆科技有限公司"
+        },
+        "evidence": "2026-10-09,261200312234,深圳彩韵美妆科技有限公司,141080,18340.4,159420.4,已勾选认证",
+        "confidence": 0.9,
+        "note": "tax_rate 0.13은 税额/金额 계산값(일치)으로 추정, 문서 명시 아님."
+      },
+      {
+        "ref": "inv4",
+        "type": "Invoice",
+        "name": "261200314468",
+        "aliases": [],
+        "attrs": {
+          "fapiao_no": "261200314468",
+          "issue_date": "2026-11-19",
+          "net": 116750,
+          "tax_rate": 0.13,
+          "tax": 15177.5,
+          "total": 131927.5,
+          "issuer_name_as_written": "广州悦颜生物科技有限公司"
+        },
+        "evidence": "2026-11-19,261200314468,广州悦颜生物科技有限公司,116750,15177.5,131927.5,已勾选认证",
+        "confidence": 0.9,
+        "note": "tax_rate 0.13은 税额/金额 계산값(일치)으로 추정, 문서 명시 아님."
+      },
+      {
+        "ref": "inv5",
+        "type": "Invoice",
+        "name": "261200315585",
+        "aliases": [],
+        "attrs": {
+          "fapiao_no": "261200315585",
+          "issue_date": "2026-11-23",
+          "net": 186400,
+          "tax_rate": 0.13,
+          "tax": 24232,
+          "total": 210632,
+          "issuer_name_as_written": "杭州花沐化妆品有限公司"
+        },
+        "evidence": "2026-11-23,261200315585,杭州花沐化妆品有限公司,186400,24232,210632,已勾선认证",
+        "confidence": 0.9,
+        "note": "tax_rate 0.13은 税额/金额 계산값(일치)으로 추정, 문서 명시 아님. evidence 원문은 '已勾选认证'."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "2026-09-13,261200310000,广州悦颜生物科技有限公司,141590,18406.7,159996.7,已勾选认证"
+      },
+      {
+        "from_ref": "inv2",
+        "type": "invoiced_by",
+        "to_ref": "sup2",
+        "evidence": "2026-09-21,261200311117,杭州花沐化妆品有限公司,208400,27092,235492,已勾选认证"
+      },
+      {
+        "from_ref": "inv3",
+        "type": "invoiced_by",
+        "to_ref": "sup3",
+        "evidence": "2026-10-09,261200312234,深圳彩韵美妆科技有限公司,141080,18340.4,159420.4,已勾选认证"
+      },
+      {
+        "from_ref": "inv4",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "2026-11-19,261200314468,广州悦颜生物科技有限公司,116750,15177.5,131927.5,已勾选认证"
+      },
+      {
+        "from_ref": "inv5",
+        "type": "invoiced_by",
+        "to_ref": "sup2",
+        "evidence": "2026-11-23,261200315585,杭州花沐化妆品有限公司,186400,24232,210632,已勾选认证"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "invoice_list_summary",
+        "text": "발票 5건 합계: 금액(净额) 794220, 税额 103248.6, 价税合计 897468.6 (문서 수치 기준 단순 합산, 통화 표기 없음; 발票 통화는 CNY로 보는 것이 맥락상 자연스러우나 문서에 명시되지 않음).",
+        "evidence": "전체 5개 행 합산"
+      },
+      {
+        "kind": "invoice_list_summary",
+        "text": "공급사별 금액 합계: 广州悦颜生物科技有限公司 2건 net 258340 (261200310000 141590 + 261200314468 116750); 杭州花沐化妆品有限公司 2건 net 394800 (261200311117 208400 + 261200315585 186400); 深圳彩韵美妆科技有限公司 1건 net 141080.",
+        "evidence": "개별 행 합산"
+      },
+      {
+        "kind": "certification_status",
+        "text": "5건 모두 认证状态 '已勾选认证'(진입세액 공제 체크 완료 상태로 보임). 미수취·미인증 발票는 이 목록에 없음.",
+        "evidence": "각 행 마지막 컬럼 '已勾选认证'"
+      },
+      {
+        "kind": "file_name_mismatch",
+        "text": "파일명은 2026-09_11이지만 개票日期 범위는 2026-09-13 ~ 2026-11-23으로 실제 날짜와 일치함(10월 발票 1건 포함). 파일명 기간과 내용 기간이 같은 범위인지 확인 필요 없음 — 참고용 기록.",
+        "evidence": "파일명 tax/进项发票清单_2026-09_11.csv; 개票日期 2026-09-13 ~ 2026-11-23"
+      },
+      {
+        "kind": "data_note",
+        "text": "표 헤더는 开票日期,发票号码,销售方名称,金额,税额,价税合计,认证状态 — '金额'은 税前 净额로 해석(税额/金额 = 0.13 일치 확인), '价税合计'은 金额+税额과 일치 확인.",
+        "evidence": "헤더 행 및 각 행 검산"
+      }
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "group": "records",
+  "hash": "b04e09251ad74cad",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 17378,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4020,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1524
+    }
+  },
+  "at": "2026-11-30T07:07:58.651Z",
+  "ms": 23706,
+  "output": {
+    "links": [
+      {
+        "rid": "r1",
+        "target": "so:SO-2609-A",
+        "confidence": 0.95,
+        "reason": "올데이뷰티 9월 첫 발주, 선적 9/22 = SO-2609-A (CD 9/22)"
+      },
+      {
+        "rid": "r2",
+        "target": "so:SO-2610-C",
+        "confidence": 0.93,
+        "reason": "올데이뷰티 10월 2차, 선적 10/28 = SO-2610-C"
+      },
+      {
+        "rid": "r3",
+        "target": "so:SO-2611-A",
+        "confidence": 0.85,
+        "reason": "올데이뷰티 선적 보류(hold) 12월 건 = draft SO-2611-A"
+      },
+      {
+        "rid": "r4",
+        "target": "shp:EGLV6104938268",
+        "confidence": 0.95,
+        "reason": "etd 10/28 = SO-2610-C 선적 EGLV6104938268"
+      },
+      {
+        "rid": "r5",
+        "target": "so:SO-2609-B",
+        "confidence": 0.95,
+        "reason": "글로우랩 9/29 선적 건 = SO-2609-B"
+      },
+      {
+        "rid": "r6",
+        "target": "shp:MSCU6101234567",
+        "confidence": 0.95,
+        "reason": "글로우랩 9/29 선적, SO-2609-B 선적 MSCU"
+      },
+      {
+        "rid": "r7",
+        "target": "so:SO-2610-A",
+        "confidence": 0.95,
+        "reason": "해피코스 10월 발주, 10/10 선적 = SO-2610-A"
+      },
+      {
+        "rid": "r8",
+        "target": null,
+        "new_id": "shp:DHL-SAMPLE-2610-Y01",
+        "new_name": "샘플 Y01 120개 DHL 발송 (해피코스, 2026-10-13)",
+        "confidence": 0.8,
+        "reason": "기준 선적에 없는 실제 샘플 DHL 발송(10/13 DHL 样品快递费 860 지급 확인). 정식 오더 선적과 별개."
+      },
+      {
+        "rid": "r9",
+        "target": "po:PO-2610-A",
+        "confidence": 0.96,
+        "reason": "彩韵 10월 주문, 총액 159420.4 일치"
+      },
+      {
+        "rid": "r10",
+        "target": "pay:CNY:2026-10-04:out:154458.00",
+        "confidence": 0.95,
+        "reason": "10/4 彩韵 선지급(총액 97%) 송금"
+      },
+      {
+        "rid": "r11",
+        "target": "po:PO-2610-B",
+        "confidence": 0.9,
+        "reason": "芳泽 10월 주문, 11/29 월결 PO-2610-B"
+      },
+      {
+        "rid": "r12",
+        "target": "pay:CNY:2026-11-29:out:127916.00",
+        "confidence": 0.93,
+        "reason": "11/29 芳泽 송금 일치"
+      },
+      {
+        "rid": "r13",
+        "target": "po:PO-2609-B",
+        "confidence": 0.93,
+        "reason": "花沐 9월 주문 = PO-2609-B"
+      },
+      {
+        "rid": "r14",
+        "target": "po:PO-2611-B",
+        "confidence": 0.93,
+        "reason": "花沐 11월 주문 = PO-2611-B (积雪草面膜)"
+      },
+      {
+        "rid": "r15",
+        "target": "pay:CNY:2026-10-25:out:235492.00",
+        "confidence": 0.98,
+        "reason": "날짜·금액 일치"
+      },
+      {
+        "rid": "r16",
+        "target": "po:PO-2609-A",
+        "confidence": 0.93,
+        "reason": "9/2 悦颜 발주 = PO-2609-A"
+      },
+      {
+        "rid": "r17",
+        "target": "pay:CNY:2026-10-05:out:111997.69",
+        "confidence": 0.96,
+        "reason": "10/5 悦颜 尾款70%"
+      },
+      {
+        "rid": "r18",
+        "target": "pay:CNY:2026-10-04:out:154458.00",
+        "confidence": 0.95,
+        "reason": "159420.4-154458=4962.4 차이 일치"
+      },
+      {
+        "rid": "r19",
+        "target": "pay:USD:2026-10-16:in:3503.50",
+        "confidence": 0.92,
+        "reason": "뷰티온 SO-2610-B 3538.5 대비 35 부족(3503.5) 입금"
+      },
+      {
+        "rid": "r20",
+        "target": null,
+        "confidence": 0.95,
+        "reason": "미입금 언급 — 거래 부재라 연결할 레코드 없음"
+      },
+      {
+        "rid": "r21",
+        "target": "cd:222220261010115838",
+        "confidence": 0.93,
+        "reason": "해피코스 SO-2610-A 报关单(10/10)"
+      },
+      {
+        "rid": "r22",
+        "target": "ci:HW-CI-2610-A",
+        "confidence": 0.93,
+        "reason": "해피코스 CI = HW-CI-2610-A"
+      },
+      {
+        "rid": "r23",
+        "target": null,
+        "new_id": "refund:SO-2610-A",
+        "new_name": "出口退税 SO-2610-A (10/10 건, 미수령)",
+        "confidence": 0.88,
+        "reason": "기준에 SO-2610-A 환급 레코드 없음, pending 상태의 실제 환급"
+      },
+      {
+        "rid": "r24",
+        "target": "po:PO-2609-A",
+        "confidence": 0.97,
+        "reason": "9월 悦颜 주문, 합계 159996.70 = 선지급+잔금"
+      },
+      {
+        "rid": "r25",
+        "target": "po:PO-2611-A",
+        "confidence": 0.95,
+        "reason": "11월 悦颜 주문 = PO-2611-A"
+      },
+      {
+        "rid": "r26",
+        "target": "pay:CNY:2026-09-03:out:47999.01",
+        "confidence": 0.96,
+        "reason": "9/3 선지급"
+      },
+      {
+        "rid": "r27",
+        "target": "pay:CNY:2026-10-05:out:111997.69",
+        "confidence": 0.96,
+        "reason": "10/5 잔금"
+      },
+      {
+        "rid": "r28",
+        "target": "pay:CNY:2026-11-05:out:39578.25",
+        "confidence": 0.96,
+        "reason": "11/5 선지급"
+      },
+      {
+        "rid": "r29",
+        "target": "so:SO-2609-A",
+        "confidence": 0.97,
+        "reason": "Buyer PO KR-2609-A, CI HW-CI-2609-A"
+      },
+      {
+        "rid": "r30",
+        "target": "so:SO-2610-A",
+        "confidence": 0.97,
+        "reason": "Buyer PO KR-2610-A"
+      },
+      {
+        "rid": "r31",
+        "target": "so:SO-2610-B",
+        "confidence": 0.97,
+        "reason": "Buyer PO KR-2610-B"
+      },
+      {
+        "rid": "r32",
+        "target": "so:SO-2610-C",
+        "confidence": 0.97,
+        "reason": "Buyer PO KR-2610-C"
+      },
+      {
+        "rid": "r33",
+        "target": "so:SO-2611-A",
+        "confidence": 0.97,
+        "reason": "Buyer PO KR-2611-A"
+      },
+      {
+        "rid": "r34",
+        "target": "so:SO-2611-A",
+        "confidence": 0.8,
+        "reason": "대표 메모의 12월 건(한글라벨, 항공) = 올데이뷰티 보류 건 SO-2611-A로 추정"
+      },
+      {
+        "rid": "r35",
+        "target": "cd:222220261010115838",
+        "confidence": 0.88,
+        "reason": "해피코스 报关单 수량정정(1440 vs 1500) = SO-2610-A 报关单"
+      },
+      {
+        "rid": "r36",
+        "target": "shp:COSU6100000000",
+        "confidence": 0.95,
+        "reason": "SO-2609-A 해상 선적"
+      },
+      {
+        "rid": "r37",
+        "target": "shp:180-46422526",
+        "confidence": 0.95,
+        "reason": "SO-2610-B 항공 AWB"
+      }
+    ]
+  }
+}

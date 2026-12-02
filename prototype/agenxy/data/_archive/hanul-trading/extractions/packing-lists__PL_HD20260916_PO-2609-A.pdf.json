@@ -1,0 +1,272 @@
+{
+  "doc_id": "doc:packing-lists/PL_HD20260916_PO-2609-A.pdf",
+  "path": "packing-lists/PL_HD20260916_PO-2609-A.pdf",
+  "kind": "packing",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6241,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3999,
+    "output_tokens_details": {
+      "thinking_tokens": 1135
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 14253,
+  "extracted_at": "2026-11-30T06:34:53.628Z",
+  "result": {
+    "summary": "Yiwu Hongda Daily Necessities Co., Ltd.가 발행한 SEA 운송 패킹리스트(Ref Invoice HD20260916, 2026-09-16, Marks PO-2609-A). 6개 품목의 수량·카톤·총중량을 기재.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "aliases": [
+          "Yiwu Hongda Daily Necessities Co., Ltd."
+        ],
+        "attrs": {
+          "aliases": [
+            "Yiwu Hongda Daily Necessities Co., Ltd."
+          ]
+        },
+        "evidence": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "confidence": 0.95,
+        "note": "패킹리스트 발행사 표기. 국가·통화·결제조건은 문서에 없음."
+      },
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "PL HD20260916",
+        "attrs": {
+          "ref_invoice_no": "HD20260916",
+          "lines": [
+            {
+              "no": 1,
+              "description": "Silicone Baking Mat",
+              "qty_pcs": 700,
+              "cartons": 30,
+              "gw_kg": 218.75
+            },
+            {
+              "no": 2,
+              "description": "Silicone Cooking Utensil Set",
+              "qty_pcs": 840,
+              "cartons": 35,
+              "gw_kg": 262.5
+            },
+            {
+              "no": 3,
+              "description": "Stainless Steel Measuring Spoons",
+              "qty_pcs": 830,
+              "cartons": 35,
+              "gw_kg": 259.38
+            },
+            {
+              "no": 4,
+              "description": "Kitchen Storage Basket",
+              "qty_pcs": 780,
+              "cartons": 33,
+              "gw_kg": 243.75
+            },
+            {
+              "no": 5,
+              "description": "Airtight Food Container Set",
+              "qty_pcs": 350,
+              "cartons": 15,
+              "gw_kg": 109.38
+            },
+            {
+              "no": 6,
+              "description": "Antibacterial Cutting Board",
+              "qty_pcs": 880,
+              "cartons": 37,
+              "gw_kg": 275
+            }
+          ]
+        },
+        "evidence": "PACKING LIST 裝箱單 / Ref Invoice: HD20260916 Date: 2026-09-16 Mode: SEA",
+        "confidence": 0.95
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "HD20260916",
+        "attrs": {
+          "invoice_no": "HD20260916",
+          "issue_date": "2026-09-16",
+          "issuer_name_as_written": "Yiwu Hongda Daily Necessities Co., Ltd."
+        },
+        "evidence": "Ref Invoice: HD20260916",
+        "confidence": 0.5,
+        "note": "인보이스 본문은 이 문서에 없고, 패킹리스트의 Ref Invoice 번호만 기재됨. 발행일은 패킹리스트 날짜이며 인보이스 날짜가 아님에 주의."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "PO-2609-A",
+        "attrs": {
+          "order_date": null
+        },
+        "evidence": "Marks: HANUL / INCHEON / PO-2609-A",
+        "confidence": 0.6,
+        "note": "Marks 항목에 표기된 값이라 PO 번호로 보이나 문서에 'PO'라고 명시된 것은 아님."
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "SEA shipment (HD20260916)",
+        "attrs": {
+          "mode": "SEA"
+        },
+        "evidence": "Mode: SEA",
+        "confidence": 0.7,
+        "note": "B/L 번호, ETD/ETA는 이 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Silicone Baking Mat",
+        "attrs": {
+          "name_en": "Silicone Baking Mat"
+        },
+        "evidence": "1 Silicone Baking Mat 700 30 218.75",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Silicone Cooking Utensil Set",
+        "attrs": {
+          "name_en": "Silicone Cooking Utensil Set"
+        },
+        "evidence": "2 Silicone Cooking Utensil Set 840 35 262.50",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Stainless Steel Measuring Spoons",
+        "attrs": {
+          "name_en": "Stainless Steel Measuring Spoons"
+        },
+        "evidence": "3 Stainless Steel Measuring Spoons 830 35 259.38",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Kitchen Storage Basket",
+        "attrs": {
+          "name_en": "Kitchen Storage Basket"
+        },
+        "evidence": "4 Kitchen Storage Basket 780 33 243.75",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Airtight Food Container Set",
+        "attrs": {
+          "name_en": "Airtight Food Container Set"
+        },
+        "evidence": "5 Airtight Food Container Set 350 15 109.38",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Antibacterial Cutting Board",
+        "attrs": {
+          "name_en": "Antibacterial Cutting Board"
+        },
+        "evidence": "6 Antibacterial Cutting Board 880 37 275.00",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "sh1",
+        "evidence": "Mode: SEA / Ref Invoice: HD20260916"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "1 Silicone Baking Mat 700 30 218.75"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "2 Silicone Cooking Utensil Set 840 35 262.50"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "3 Stainless Steel Measuring Spoons 830 35 259.38"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "4 Kitchen Storage Basket 780 33 243.75"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "5 Airtight Food Container Set 350 15 109.38"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "6 Antibacterial Cutting Board 880 37 275.00"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "quantity",
+        "text": "패킹리스트 HD20260916 품목별 수량(pcs): Silicone Baking Mat 700, Silicone Cooking Utensil Set 840, Stainless Steel Measuring Spoons 830, Kitchen Storage Basket 780, Airtight Food Container Set 350, Antibacterial Cutting Board 880",
+        "evidence": "Qty (pcs) 열 1~6행"
+      },
+      {
+        "kind": "quantity",
+        "text": "패킹리스트 HD20260916 품목별 카톤: 30 / 35 / 35 / 33 / 15 / 37 (합계 185, 문서 행 값을 합산한 파생값)",
+        "evidence": "Cartons 열 1~6행"
+      },
+      {
+        "kind": "quantity",
+        "text": "패킹리스트 HD20260916 품목별 G.W.(kg): 218.75 / 262.50 / 259.38 / 243.75 / 109.38 / 275.00 (합계 1368.76 kg, 문서 행 값을 합산한 파생값)",
+        "evidence": "G.W. (kg) 열 1~6행"
+      },
+      {
+        "kind": "quantity",
+        "text": "패킹리스트 수량 합계 4,380 pcs (행 값 합산한 파생값, 문서에 총계 행 없음)",
+        "evidence": "Qty (pcs) 열 합계 계산"
+      },
+      {
+        "kind": "identifier",
+        "text": "Marks: HANUL / INCHEON / PO-2609-A (목적지 INCHEON 표기)",
+        "evidence": "Marks: HANUL / INCHEON / PO-2609-A"
+      },
+      {
+        "kind": "note",
+        "text": "패킹리스트에는 단가·금액·HS코드·KC 인증 정보가 없음",
+        "evidence": "문서 전체"
+      }
+    ]
+  }
+}

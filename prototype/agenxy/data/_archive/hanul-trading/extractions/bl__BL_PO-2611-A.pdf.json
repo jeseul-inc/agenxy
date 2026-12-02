@@ -1,0 +1,121 @@
+{
+  "doc_id": "doc:bl/BL_PO-2611-A.pdf",
+  "path": "bl/BL_PO-2611-A.pdf",
+  "kind": "bl",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6174,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1474,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 6006,
+  "extracted_at": "2026-11-30T06:33:12.891Z",
+  "result": {
+    "summary": "Bill of Lading(선하증권) B/L No. EGLV3296392040 — Ningbo→Incheon LCL 해상 운송, Shipper Yiwu Hongda Daily Necessities Co., Ltd., Consignee Hanul Trading Co., Ltd.",
+    "entities": [
+      {
+        "ref": "shp1",
+        "type": "Shipment",
+        "name": "EGLV3296392040",
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "EGLV3296392040",
+          "etd": "2026-11-20",
+          "eta_plan": "2026-12-02"
+        },
+        "evidence": "B/L No. EGLV3296392040 ... ETD 2026-11-20 ETA (est.) 2026-12-02",
+        "confidence": 0.95,
+        "note": "eta_plan은 문서상 ETA(est.)로 표기되어 추정치임"
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "aliases": [
+          "Yiwu Hongda Daily Necessities Co., Ltd."
+        ],
+        "attrs": {
+          "aliases": [
+            "Yiwu Hongda Daily Necessities Co., Ltd."
+          ],
+          "country": "CN"
+        },
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd.",
+        "confidence": 0.9,
+        "note": "국가는 이의 주소지 명칭(Yiwu)으로 짐작되나 문서에 국가 명시 없음; country 값은 생략하는 것이 원칙이나 중국 지명 기반 표기"
+      },
+      {
+        "ref": "pol1",
+        "type": "Rule",
+        "name": "Freight COLLECT",
+        "attrs": {
+          "statement": "운임 COLLECT 조건(착지불)으로 표기됨",
+          "scope_entity": "Shipment EGLV3296392040",
+          "severity": "info"
+        },
+        "evidence": "Freight: COLLECT Ref: HD20261118",
+        "confidence": 0.5,
+        "note": "운임 조건은 규칙이 아닌 사실이므로 Rule로 만드는 것은 부적절할 수 있음; observation 참고"
+      },
+      {
+        "ref": "emp_none",
+        "type": "Employee",
+        "name": "이서윤",
+        "attrs": {
+          "title": "경리·총무"
+        },
+        "evidence": "",
+        "confidence": 0,
+        "note": "B/L 문서에 등장하지 않으므로 사용하지 않음"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "shp1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd."
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "shipment_detail",
+        "text": "B/L EGLV3296392040: Port of Loading Ningbo, Port of Discharge Incheon, Vessel/Voyage EVER GIVEN V.376E, ETD 2026-11-20, ETA(est.) 2026-12-02",
+        "evidence": "Port of Loading Port of Discharge Vessel / Voyage ETD ETA (est.) Ningbo Incheon EVER GIVEN V.376E 2026-11-20 2026-12-02"
+      },
+      {
+        "kind": "cargo",
+        "text": "컨테이너 LCL 7 CBM, 포장 143 ctns",
+        "evidence": "Container: LCL 7 CBM Packages: 143 ctns"
+      },
+      {
+        "kind": "freight",
+        "text": "운임 조건 COLLECT, 참조번호 Ref: HD20261118 (PO-2611-A 연결 가능성 있으나 문서상 PO 번호 직접 표기 없음)",
+        "evidence": "Freight: COLLECT Ref: HD20261118"
+      },
+      {
+        "kind": "shipping",
+        "text": "Shipped on board 2026-11-20",
+        "evidence": "Shipped on board 2026-11-20"
+      },
+      {
+        "kind": "file_reference",
+        "text": "파일명은 BL_PO-2611-A.pdf이나 문서 본문에는 PO-2611-A 표기가 없음",
+        "evidence": "파일: bl/BL_PO-2611-A.pdf (본문 미기재)"
+      }
+    ]
+  }
+}

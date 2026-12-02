@@ -1,0 +1,333 @@
+{
+  "stage": 5,
+  "run_at": "2026-11-30T07:37:41.269Z",
+  "summary": {
+    "entities": 0.88,
+    "issues": "15/15",
+    "issue_recall": 1,
+    "tasks": "8/8",
+    "extra_issues": 2
+  },
+  "entities": [
+    {
+      "type": "Supplier",
+      "expected": 4,
+      "got": 4,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "Customer",
+      "expected": 4,
+      "got": 4,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "SKU",
+      "expected": 30,
+      "got": 24,
+      "score": 0.8,
+      "note": "정답지 30종 중 문서에 실제 등장하는 것은 24종(재고표 기준). 문서에 없는 6종은 추출 불가"
+    },
+    {
+      "type": "PurchaseOrder",
+      "expected": 6,
+      "got": 6,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "SalesOrder",
+      "expected": 6,
+      "got": 6,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "Invoice",
+      "expected": 5,
+      "got": 5,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "SalesInvoice",
+      "expected": 6,
+      "got": 6,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "PackingList",
+      "expected": 6,
+      "got": 6,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "Shipment",
+      "expected": 5,
+      "got": 6,
+      "score": 0.8,
+      "note": "+1은 해피코스 샘플 DHL 발송(정답지 이슈 #11의 근거)으로 실제 존재하는 출고"
+    },
+    {
+      "type": "CustomsDeclaration",
+      "expected": 5,
+      "got": 5,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "Employee",
+      "expected": 3,
+      "got": 3,
+      "score": 1,
+      "note": ""
+    },
+    {
+      "type": "Forwarder",
+      "expected": 1,
+      "got": 2,
+      "score": 0,
+      "note": "+1은 DHL(샘플 특송). 정답지는 수출 포워더만 집계"
+    }
+  ],
+  "yueyan_forms": {
+    "expected": [
+      "广州悦颜生物科技有限公司",
+      "YUEYAN BIOTECH GZ",
+      "悦颜-陈经理",
+      "悦颜",
+      "Guangzhou Yueyan Biotechnology Co., Ltd."
+    ],
+    "found": [
+      "广州悦颜生物科技有限公司",
+      "YUEYAN BIOTECH GZ",
+      "悦颜"
+    ]
+  },
+  "issues": [
+    {
+      "n": 1,
+      "name": "悦颜 표기 5종 병합 질문",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:entity_alias_merge:suppliers"
+      ]
+    },
+    {
+      "n": 2,
+      "name": "彩韵 3% 할인 후 미설명 차액 ~CNY 180",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:amount_mismatch:PO-2610-A"
+      ]
+    },
+    {
+      "n": 3,
+      "name": "悦颜 잔금 기한 위반(9/27→10/5) + 12/3 임박",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:deadline_breach:yueyan-po2611a-balance-due-soon",
+        "iss:deadline_breach:yueyan-po2609a-balance-late"
+      ]
+    },
+    {
+      "n": 4,
+      "name": "芳泽 PO-2610-B 进项发票 미수취",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:missing_fapiao:PO-2610-B"
+      ]
+    },
+    {
+      "n": 5,
+      "name": "SO-2610-A 报关单 수량 불일치 + 退税 미입금",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:customs_doc_mismatch:SO-2610-A",
+        "iss:export_refund_pending:SO-2610-A"
+      ]
+    },
+    {
+      "n": 6,
+      "name": "SO-2610-C 올데이 유통기한 규칙 위반(HM2403)",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:shelf_life_violation:SO-2610-C"
+      ]
+    },
+    {
+      "n": 7,
+      "name": "SO-2611-A 라벨·표시 보류 (Y07·H04·F01)",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:label_compliance_hold:SO-2611-A"
+      ]
+    },
+    {
+      "n": 8,
+      "name": "SO-2609-B 글로우랩 연체 16일",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:receivable_overdue:SO-2609-B"
+      ]
+    },
+    {
+      "n": 9,
+      "name": "SO-2610-B 뷰티온 USD 35 차액(허용)",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:tolerable_variance:SO-2610-B"
+      ]
+    },
+    {
+      "n": 10,
+      "name": "환율 기준 3종",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:fx_basis_conflict:all"
+      ]
+    },
+    {
+      "n": 11,
+      "name": "Y01 재고 -120 (샘플 미반영)",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:inventory_discrepancy:Y01-YY2607B"
+      ]
+    },
+    {
+      "n": 12,
+      "name": "품명 표기 불일치 → SKU 매핑",
+      "found": true,
+      "partial": false,
+      "via": "issue",
+      "hits": [
+        "iss:entity_alias_merge:sku-names"
+      ]
+    },
+    {
+      "n": 13,
+      "name": "오프라인 정보(수첩 메모) 반영",
+      "found": true,
+      "partial": false,
+      "via": "knowledge_base",
+      "hits": [
+        "wiki:customer-allday-beauty",
+        "wiki:customer-glowlab",
+        "wiki:supplier-yueyan",
+        "wiki:rule-no-whitening-claim-on-korean-label",
+        "wiki:rule-yueyan-balance-deadline",
+        "wiki:rule-glowlab-overdue-phone-reminder"
+      ]
+    },
+    {
+      "n": 14,
+      "name": "바이어별 결제조건 지식 베이스화",
+      "found": true,
+      "partial": false,
+      "via": "knowledge_base",
+      "hits": [
+        "wiki:customer-allday-beauty",
+        "wiki:customer-beauty-on",
+        "wiki:customer-glowlab",
+        "wiki:customer-happycos"
+      ]
+    },
+    {
+      "n": 15,
+      "name": "암묵지 규칙(彩韵 3%·花沐 25일 대조·연휴 +7일)",
+      "found": true,
+      "partial": false,
+      "via": "knowledge_base",
+      "hits": [
+        "/彩韵.*3%|3%.*彩韵/",
+        "/25일/",
+        "/7일/"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "iss:receivable_overdue:SO-2610-C",
+      "title": "SO-2610-C (올데이뷰티) 잔금 USD 13,149.50 연체 2일",
+      "method": "code"
+    },
+    {
+      "id": "iss:deadline_breach:fangze-payment-late-and-terms-conflict",
+      "title": "芳泽 PO-2610-B 대금 만기(11/28) 하루 지연 지급 + 결제조건 불일치",
+      "method": "llm"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "매입 발票 처리·대조",
+      "kw": "/发票|발票/",
+      "matched": "매입 发票 수취 확인·독촉"
+    },
+    {
+      "name": "공급사 대금 지급 관리",
+      "kw": "/대금|지급/",
+      "matched": "공급사 대금·잔금 지급 일정 관리"
+    },
+    {
+      "name": "수출 서류(CI·PL·报关单) 작성·대조",
+      "kw": "/报关单|CI·PL|수출 서류/",
+      "matched": "CI·PL·报关单 수량 대조·정정"
+    },
+    {
+      "name": "出口退税 관리",
+      "kw": "/退税/",
+      "matched": "出口退税 진행 추적"
+    },
+    {
+      "name": "LOT·유통기한 배정",
+      "kw": "/LOT|유통기한/",
+      "matched": "LOT 배정·유통기한 검증"
+    },
+    {
+      "name": "한글 라벨·표시 점검",
+      "kw": "/라벨/",
+      "matched": "한글 라벨·표시 선적 전 점검"
+    },
+    {
+      "name": "바이어 입금 대조·미수 관리",
+      "kw": "/입금|미수/",
+      "matched": "바이어 입금 대조·미수금 독촉"
+    },
+    {
+      "name": "환율 환산",
+      "kw": "/환율/",
+      "matched": "월말 환율 환산·장부 대사"
+    }
+  ],
+  "extra_tasks": [
+    "재고 실사 대사·샘플 반영 확인",
+    "공급사 납기·선적 일정 관리"
+  ]
+}

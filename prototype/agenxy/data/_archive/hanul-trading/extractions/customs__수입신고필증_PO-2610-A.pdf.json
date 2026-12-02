@@ -1,0 +1,230 @@
+{
+  "doc_id": "doc:customs/수입신고필증_PO-2610-A.pdf",
+  "path": "customs/수입신고필증_PO-2610-A.pdf",
+  "kind": "customs",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6469,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4307,
+    "output_tokens_details": {
+      "thinking_tokens": 1182
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 16263,
+  "extracted_at": "2026-11-30T06:34:07.085Z",
+  "result": {
+    "summary": "한울트레이딩이 Ningbo Yicheng Home Textile Co., Ltd.로부터 들여온 6개 품목의 수입신고필증(신고번호 32996-26-864134M, 신고일 2026-10-30, B/L(AWB) ONEY2179845623). 적용환율 192.27, CIF 18,926,463원, 관세 2,460,440원, 부가세 2,138,690원, 신고수리 상태.",
+    "entities": [
+      {
+        "ref": "decl1",
+        "type": "CustomsDeclaration",
+        "name": "32996-26-864134M",
+        "attrs": {
+          "decl_no": "32996-26-864134M",
+          "decl_date": "2026-10-30",
+          "fx_rate": 192.27,
+          "cif_krw": 18926463,
+          "duty_krw": 2460440,
+          "vat_krw": 2138690,
+          "tax_rate": "13%",
+          "customs_broker": "서울관세사사무소 (가상)",
+          "status": "신고수리"
+        },
+        "evidence": "신고번호 32996-26-864134M 신고일 2026-10-30 ... 적용환율(관세청 고시, CNY) 과세가격(CIF, KRW) 관세율 관세 부가가치세 / 192.27 18,926,463 13% 2,460,440 2,138,690",
+        "confidence": 0.95
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "ONEY2179845623",
+        "attrs": {
+          "bl_no": "ONEY2179845623"
+        },
+        "note": "문서에 'B/L(AWB)'로만 표기되어 해상(B/L)·항공(AWB) 구분 불명. mode 생략.",
+        "evidence": "B/L(AWB) ONEY2179845623",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Ningbo Yicheng Home Textile Co., Ltd.",
+        "aliases": [
+          "Ningbo Yicheng Home Textile Co., Ltd."
+        ],
+        "attrs": {
+          "aliases": [
+            "Ningbo Yicheng Home Textile Co., Ltd."
+          ]
+        },
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd.",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "极细纤维 수건 세트 (Microfiber Towel Set)",
+        "attrs": {
+          "name_ko": "극세사 수건 세트",
+          "name_en": "Microfiber Towel Set",
+          "hs_code": "6302.60"
+        },
+        "evidence": "1 극세사 수건 세트 (Microfiber Towel Set) 6302.60 860 CNY 20,640.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Cushion Cover",
+        "attrs": {
+          "name_ko": "쿠션 커버",
+          "name_en": "Cushion Cover",
+          "hs_code": "6304.93"
+        },
+        "evidence": "2 쿠션 커버 (Cushion Cover) 6304.93 380 CNY 3,610.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Mattress Protector",
+        "attrs": {
+          "name_ko": "침대 매트커버",
+          "name_en": "Mattress Protector",
+          "hs_code": "6304.91"
+        },
+        "evidence": "3 침대 매트커버 (Mattress Protector) 6304.91 300 CNY 11,400.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Bath Mat",
+        "attrs": {
+          "name_ko": "욕실 매트",
+          "name_en": "Bath Mat",
+          "hs_code": "5703.30"
+        },
+        "evidence": "4 욕실 매트 (Bath Mat) 5703.30 650 CNY 9,425.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Microfiber Blanket",
+        "attrs": {
+          "name_ko": "극세사 담요",
+          "name_en": "Microfiber Blanket",
+          "hs_code": "6301.40"
+        },
+        "evidence": "5 극세사 담요 (Microfiber Blanket) 6301.40 740 CNY 24,420.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Blackout Curtain",
+        "attrs": {
+          "name_ko": "암막 커튼",
+          "name_en": "Blackout Curtain",
+          "hs_code": "6303.92"
+        },
+        "evidence": "6 암막 커튼 (Blackout Curtain) 6303.92 570 CNY 23,370.00",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "ship1",
+        "type": "cleared_by",
+        "to_ref": "decl1",
+        "evidence": "수입신고필증 신고번호 32996-26-864134M / B/L(AWB) ONEY2179845623 (동일 문서 내 신고 건)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 1 극세사 수건 세트 (Microfiber Towel Set)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 2 쿠션 커버 (Cushion Cover)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 3 침대 매트커버 (Mattress Protector)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 4 욕실 매트 (Bath Mat)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 5 극세사 담요 (Microfiber Blanket)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "공급자: Ningbo Yicheng Home Textile Co., Ltd. / 6 암막 커튼 (Blackout Curtain)"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "전자제품(Q 계열)은 KC 인증 대상이며, 수입신고필증과 별개로 KC 인증을 확인해야 한다.",
+        "scope": "전자제품(Q 계열)",
+        "severity": "warn",
+        "evidence": "※ 전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "신고금액(CNY) 행별 합계 = CNY 92,865.00 (20,640 + 3,610 + 11,400 + 9,425 + 24,420 + 23,370)",
+        "evidence": "각 행 신고금액 CNY 20,640.00 / 3,610.00 / 11,400.00 / 9,425.00 / 24,420.00 / 23,370.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "신고 수량 합계 3,500 (수건 세트 860, 쿠션 커버 380, 매트커버 300, 욕실 매트 650, 담요 740, 암막 커튼 570) — 단위는 문서에 명시 없음",
+        "evidence": "수량 열: 860 / 380 / 300 / 650 / 740 / 570"
+      },
+      {
+        "kind": "tax_check",
+        "text": "관세 검산: CIF 18,926,463 × 13% ≈ 2,460,440 (문서 관세와 일치)",
+        "evidence": "과세가격(CIF, KRW) 18,926,463 / 관세율 13% / 관세 2,460,440"
+      },
+      {
+        "kind": "tax_check",
+        "text": "부가세 검산: (CIF 18,926,463 + 관세 2,460,440) × 10% ≈ 2,138,690 (문서 부가세와 일치, 세율 10%는 문서에 명시되지 않고 계산에 의한 추정)",
+        "evidence": "과세가격(CIF, KRW) 18,926,463 / 관세 2,460,440 / 부가가치세 2,138,690"
+      },
+      {
+        "kind": "fx_note",
+        "text": "적용환율 192.27 (관세청 고시, CNY 기준)이며 CNY 합계 92,865.00과 CIF KRW 18,926,463의 차이(운임·보험 등 구성)는 문서에 설명 없음",
+        "evidence": "적용환율(관세청 고시, CNY) 192.27 / 과세가격(CIF, KRW) 18,926,463"
+      },
+      {
+        "kind": "compliance",
+        "text": "문서 내 품목 중 Q 계열(전자제품) 항목은 보이지 않으나 KC 확인 안내 문구가 있음",
+        "evidence": "※ 전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요"
+      }
+    ]
+  }
+}

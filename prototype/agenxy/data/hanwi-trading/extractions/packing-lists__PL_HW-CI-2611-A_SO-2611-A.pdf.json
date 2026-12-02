@@ -1,0 +1,408 @@
+{
+  "doc_id": "doc:packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+  "path": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+  "kind": "packing",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7453,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 6199,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1147
+    }
+  },
+  "ms": 21548,
+  "extracted_at": "2026-11-30T06:58:12.036Z",
+  "result": {
+    "summary": "한웨이 트레이딩(상하이)의 SEA 포장명세서(PACKING LIST, DRAFT — 선적 보류). 인보이스 HW-CI-2611-A 참조, 수하인 Allday Beauty Co., Ltd., 마크 SO-2611-A, 품목 5종(LOT 5개), 한글 라벨 일부 미승인.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "aliases": [
+          "Allday Beauty Co., Ltd."
+        ],
+        "attrs": {},
+        "evidence": "Consignee: Allday Beauty Co., Ltd.",
+        "confidence": 0.9,
+        "note": "수하인(Consignee)으로 표기된 한국 바이어. 등록번호 등 기타 속성은 문서에 없음."
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "SO-2611-A",
+        "attrs": {
+          "status": "draft"
+        },
+        "evidence": "Marks: HANWI / INCHEON / SO-2611-A.",
+        "confidence": 0.7,
+        "note": "마크(Marks)에 기재된 번호를 수출 주문 식별자로 추정. 문서상 명시적 'Sales Order' 표기는 없음. status는 문서가 DRAFT/선적 보류이므로 draft로 기입하되 확정 아님."
+      },
+      {
+        "ref": "si1",
+        "type": "SalesInvoice",
+        "name": "HW-CI-2611-A",
+        "attrs": {
+          "invoice_no": "HW-CI-2611-A",
+          "incoterms": ""
+        },
+        "evidence": "Ref Invoice: HW-CI-2611-A Mode: SEA",
+        "confidence": 0.8,
+        "note": "패킹리스트가 참조하는 Commercial Invoice 번호. 금액은 이 문서에 없음."
+      },
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "PACKING LIST (DRAFT — 선적 보류) / HW-CI-2611-A",
+        "attrs": {
+          "ref_invoice_no": "HW-CI-2611-A",
+          "lines": [
+            {
+              "no": 1,
+              "description": "Niacinamide Ampoule 15ml",
+              "batch_lot": "YY2610B",
+              "expiry": "2029-09-30",
+              "qty": 600,
+              "cartons": 13,
+              "gw_kg": 118.75
+            },
+            {
+              "no": 2,
+              "description": "Rice Bran Brightening Mask 5pcs",
+              "batch_lot": "HM2610B",
+              "expiry": "2029-09-30",
+              "qty": 800,
+              "cartons": 17,
+              "gw_kg": 158.33
+            },
+            {
+              "no": 3,
+              "description": "Sunscreen SPF50+ 50ml",
+              "batch_lot": "FZ2609B",
+              "expiry": "2029-09-09",
+              "qty": 1200,
+              "cartons": 25,
+              "gw_kg": 237.5
+            },
+            {
+              "no": 4,
+              "description": "Centella Soothing Cream 50g",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-28",
+              "qty": 500,
+              "cartons": 11,
+              "gw_kg": 98.96
+            },
+            {
+              "no": 5,
+              "description": "Tinted Lip Balm 3.8g",
+              "batch_lot": "CY2609B",
+              "expiry": "2029-09-05",
+              "qty": 1000,
+              "cartons": 21,
+              "gw_kg": 197.92
+            }
+          ]
+        },
+        "evidence": "PACKING LIST (DRAFT — 선적 보류) / Ref Invoice: HW-CI-2611-A Mode: SEA",
+        "confidence": 0.9,
+        "note": "G.W.는 kg 단위. 수량 단위는 문서상 pcs 표기 없이 Qty 열."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Niacinamide Ampoule 15ml",
+        "aliases": [
+          "Niacinamide Ampoule 15ml"
+        ],
+        "attrs": {
+          "name_en": "Niacinamide Ampoule 15ml"
+        },
+        "evidence": "1 Niacinamide Ampoule 15ml YY2610B 2029-09-30 600 13 118.75",
+        "confidence": 0.8,
+        "note": "패킹리스트 품명(영문). 한글명·HS코드·kr_label_approved 여부는 문서에 없음."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Rice Bran Brightening Mask 5pcs",
+        "aliases": [
+          "Rice Bran Brightening Mask 5pcs"
+        ],
+        "attrs": {
+          "name_en": "Rice Bran Brightening Mask 5pcs"
+        },
+        "evidence": "2 Rice Bran Brightening Mask 5pcs HM2610B 2029-09-30 800 17 158.33",
+        "confidence": 0.8,
+        "note": "'Brightening'은 미백 관련 표기일 수 있으나 문서상 claim 판단 근거 없음. claim_flags 미기입."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Sunscreen SPF50+ 50ml",
+        "aliases": [
+          "Sunscreen SPF50+ 50ml"
+        ],
+        "attrs": {
+          "name_en": "Sunscreen SPF50+ 50ml"
+        },
+        "evidence": "3 Sunscreen SPF50+ 50ml FZ2609B 2029-09-09 1,200 25 237.50",
+        "confidence": 0.8,
+        "note": "자외선 차단 제품. 기능성 문구 관련 claim_flags는 문서에 명시되지 않아 미기입."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Centella Soothing Cream 50g",
+        "aliases": [
+          "Centella Soothing Cream 50g"
+        ],
+        "attrs": {
+          "name_en": "Centella Soothing Cream 50g"
+        },
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96",
+        "confidence": 0.8,
+        "note": "패킹리스트 품명(영문)."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Tinted Lip Balm 3.8g",
+        "aliases": [
+          "Tinted Lip Balm 3.8g"
+        ],
+        "attrs": {
+          "name_en": "Tinted Lip Balm 3.8g"
+        },
+        "evidence": "5 Tinted Lip Balm 3.8g CY2609B 2029-09-05 1,000 21 197.92",
+        "confidence": 0.8,
+        "note": "패킹리스트 품명(영문)."
+      },
+      {
+        "ref": "b1",
+        "type": "Batch",
+        "name": "YY2610B",
+        "attrs": {
+          "lot_no": "YY2610B",
+          "expiry_date": "2029-09-30",
+          "qty": 600
+        },
+        "evidence": "1 Niacinamide Ampoule 15ml YY2610B 2029-09-30 600 13 118.75",
+        "confidence": 0.85,
+        "note": "제조일(mfg_date)은 문서에 없음."
+      },
+      {
+        "ref": "b2",
+        "type": "Batch",
+        "name": "HM2610B",
+        "attrs": {
+          "lot_no": "HM2610B",
+          "expiry_date": "2029-09-30",
+          "qty": 800
+        },
+        "evidence": "2 Rice Bran Brightening Mask 5pcs HM2610B 2029-09-30 800 17 158.33",
+        "confidence": 0.85,
+        "note": "제조일 미기재."
+      },
+      {
+        "ref": "b3",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-09",
+          "qty": 1200
+        },
+        "evidence": "3 Sunscreen SPF50+ 50ml FZ2609B 2029-09-09 1,200 25 237.50",
+        "confidence": 0.85,
+        "note": "제조일 미기재."
+      },
+      {
+        "ref": "b4",
+        "type": "Batch",
+        "name": "YY2607B",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-28",
+          "qty": 500
+        },
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96",
+        "confidence": 0.85,
+        "note": "제조일 미기재. 다른 LOT보다 유통기한이 빠름(2029-07-28)."
+      },
+      {
+        "ref": "b5",
+        "type": "Batch",
+        "name": "CY2609B",
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-05",
+          "qty": 1000
+        },
+        "evidence": "5 Tinted Lip Balm 3.8g CY2609B 2029-09-05 1,000 21 197.92",
+        "confidence": 0.85,
+        "note": "제조일 미기재."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "so1",
+        "evidence": "Ref Invoice: HW-CI-2611-A Mode: SEA Consignee: Allday Beauty Co., Ltd. / Marks: HANWI / INCHEON / SO-2611-A."
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Consignee: Allday Beauty Co., Ltd."
+      },
+      {
+        "from_ref": "si1",
+        "type": "invoiced_as",
+        "to_ref": "so1",
+        "evidence": "Marks: HANWI / INCHEON / SO-2611-A. / Ref Invoice: HW-CI-2611-A"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Niacinamide Ampoule 15ml YY2610B 2029-09-30 600 13 118.75"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Rice Bran Brightening Mask 5pcs HM2610B 2029-09-30 800 17 158.33"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Sunscreen SPF50+ 50ml FZ2609B 2029-09-09 1,200 25 237.50"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Tinted Lip Balm 3.8g CY2609B 2029-09-05 1,000 21 197.92"
+      },
+      {
+        "from_ref": "b1",
+        "type": "produced_in",
+        "to_ref": "sku1",
+        "evidence": "1 Niacinamide Ampoule 15ml YY2610B 2029-09-30 600 13 118.75"
+      },
+      {
+        "from_ref": "b2",
+        "type": "produced_in",
+        "to_ref": "sku2",
+        "evidence": "2 Rice Bran Brightening Mask 5pcs HM2610B 2029-09-30 800 17 158.33"
+      },
+      {
+        "from_ref": "b3",
+        "type": "produced_in",
+        "to_ref": "sku3",
+        "evidence": "3 Sunscreen SPF50+ 50ml FZ2609B 2029-09-09 1,200 25 237.50"
+      },
+      {
+        "from_ref": "b4",
+        "type": "produced_in",
+        "to_ref": "sku4",
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96"
+      },
+      {
+        "from_ref": "b5",
+        "type": "produced_in",
+        "to_ref": "sku5",
+        "evidence": "5 Tinted Lip Balm 3.8g CY2609B 2029-09-05 1,000 21 197.92"
+      },
+      {
+        "from_ref": "b1",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "1 Niacinamide Ampoule 15ml YY2610B 2029-09-30 600 13 118.75 (패킹리스트 LOT 배정 행)"
+      },
+      {
+        "from_ref": "b2",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "2 Rice Bran Brightening Mask 5pcs HM2610B 2029-09-30 800 17 158.33 (패킹리스트 LOT 배정 행)"
+      },
+      {
+        "from_ref": "b3",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "3 Sunscreen SPF50+ 50ml FZ2609B 2029-09-09 1,200 25 237.50 (패킹리스트 LOT 배정 행)"
+      },
+      {
+        "from_ref": "b4",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96 (패킹리스트 LOT 배정 행)"
+      },
+      {
+        "from_ref": "b5",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "5 Tinted Lip Balm 3.8g CY2609B 2029-09-05 1,000 21 197.92 (패킹리스트 LOT 배정 행)"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "shipment_status",
+        "text": "패킹리스트 상태: DRAFT — 선적 보류 (SEA, 참조 인보이스 HW-CI-2611-A).",
+        "evidence": "PACKING LIST (DRAFT — 선적 보류)"
+      },
+      {
+        "kind": "label_compliance",
+        "text": "한글 라벨 부착 상태: 일부 미승인. 어느 SKU/LOT인지 문서에 명시되지 않음 → label_compliance_hold 대조 필요.",
+        "evidence": "Marks: HANWI / INCHEON / SO-2611-A. 한글 라벨 부착 상태: 일부 미승인"
+      },
+      {
+        "kind": "expiry_check",
+        "text": "LOT별 유통기한: YY2610B 2029-09-30, HM2610B 2029-09-30, FZ2609B 2029-09-09, YY2607B 2029-07-28, CY2609B 2029-09-05. 가장 빠른 만료는 YY2607B(Centella Soothing Cream 50g, 2029-07-28).",
+        "evidence": "4 Centella Soothing Cream 50g YY2607B 2029-07-28 500 11 98.96"
+      },
+      {
+        "kind": "quantity_total",
+        "text": "패킹리스트 수량 합계(계산값): Qty 600+800+1,200+500+1,000 = 4,100 (단위 표기 없음, pcs 추정 불가).",
+        "evidence": "Qty 열 전체 5행"
+      },
+      {
+        "kind": "carton_total",
+        "text": "패킹리스트 카튼 합계(계산값): 13+17+25+11+21 = 87 cartons.",
+        "evidence": "Cartons 열 전체 5행"
+      },
+      {
+        "kind": "gross_weight_total",
+        "text": "패킹리스트 G.W. 합계(계산값): 118.75+158.33+237.50+98.96+197.92 = 811.46 kg.",
+        "evidence": "G.W.(kg) 열 전체 5행"
+      },
+      {
+        "kind": "marks",
+        "text": "화물 마크: HANWI / INCHEON / SO-2611-A.",
+        "evidence": "Marks: HANWI / INCHEON / SO-2611-A."
+      }
+    ]
+  }
+}

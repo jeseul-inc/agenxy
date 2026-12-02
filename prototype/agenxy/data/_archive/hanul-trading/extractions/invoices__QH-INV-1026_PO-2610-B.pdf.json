@@ -1,0 +1,277 @@
+{
+  "doc_id": "doc:invoices/QH-INV-1026_PO-2610-B.pdf",
+  "path": "invoices/QH-INV-1026_PO-2610-B.pdf",
+  "kind": "invoice",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6443,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4237,
+    "output_tokens_details": {
+      "thinking_tokens": 874
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 14881,
+  "extracted_at": "2026-11-30T06:34:41.996Z",
+  "result": {
+    "summary": "Shenzhen Qihang Electronic Technology Co., Ltd.가 한울트레이딩에 발행한 상업송장 QH-INV-1026(2026-10-24, PO Ref HT-2610-B, 총액 USD 6,147.70, 6개 품목, 50% 선금 T/T + 50% 선적 전 조건).",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Shenzhen Qihang Electronic Technology Co., Ltd.",
+        "aliases": [
+          "Shenzhen Qihang Electronic Technology Co., Ltd.",
+          "SHENZHEN QIHANG ELEC"
+        ],
+        "attrs": {
+          "aliases": [
+            "Shenzhen Qihang Electronic Technology Co., Ltd.",
+            "SHENZHEN QIHANG ELEC"
+          ],
+          "country": "CHINA",
+          "currency": "USD",
+          "payment_terms": "50% T/T in advance, 50% before shipment"
+        },
+        "evidence": "Shipper / Shenzhen Qihang Electronic Technology Co., Ltd. / Bank: (가상 계좌) SHENZHEN QIHANG ELEC",
+        "confidence": 0.95,
+        "note": "Bank 표기 SHENZHEN QIHANG ELEC은 문서에 '가상 계좌'로 표시됨. 국가는 Origin: CHINA 및 Shenzhen 주소 기준."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "QH-INV-1026",
+        "attrs": {
+          "invoice_no": "QH-INV-1026",
+          "issue_date": "2026-10-24",
+          "currency": "USD",
+          "total": 6147.7,
+          "issuer_name_as_written": "Shenzhen Qihang Electronic Technology Co., Ltd."
+        },
+        "evidence": "Invoice No.: QH-INV-1026 Date: 2026-10-24 PO Ref: HT-2610-B / TOTAL USD 6,147.70",
+        "confidence": 0.95
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HT-2610-B",
+        "attrs": {
+          "order_date": null,
+          "currency": "USD",
+          "total": 6147.7
+        },
+        "evidence": "PO Ref: HT-2610-B",
+        "confidence": 0.6,
+        "note": "PO 본문은 없고 인보이스의 PO Ref 표기만 존재. 발주일·상태는 문서에 없음. 파일명은 PO-2610-B로 표기가 다름(HT-2610-B와 동일 번호로 보이나 문서상 확정 아님)."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "20W USB Charger",
+        "attrs": {
+          "name_en": "20W USB Charger",
+          "unit_cost": 2.85,
+          "currency": "USD"
+        },
+        "evidence": "1 20W USB Charger 370 USD 2.85 1,054.50",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Type-C Cable",
+        "attrs": {
+          "name_en": "Type-C Cable",
+          "unit_cost": 0.62,
+          "currency": "USD"
+        },
+        "evidence": "2 Type-C Cable 510 USD 0.62 316.20",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "LED Night Light",
+        "attrs": {
+          "name_en": "LED Night Light",
+          "unit_cost": 1.95,
+          "currency": "USD"
+        },
+        "evidence": "3 LED Night Light 700 USD 1.95 1,365.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Mini Handheld Fan",
+        "attrs": {
+          "name_en": "Mini Handheld Fan",
+          "unit_cost": 2.4,
+          "currency": "USD"
+        },
+        "evidence": "4 Mini Handheld Fan 830 USD 2.40 1,992.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Car Phone Holder",
+        "attrs": {
+          "name_en": "Car Phone Holder",
+          "unit_cost": 1.55,
+          "currency": "USD"
+        },
+        "evidence": "5 Car Phone Holder 540 USD 1.55 837.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Phone Stand",
+        "attrs": {
+          "name_en": "Phone Stand",
+          "unit_cost": 1.1,
+          "currency": "USD"
+        },
+        "evidence": "6 Phone Stand 530 USD 1.10 583.00",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "Shipper Shenzhen Qihang Electronic Technology Co., Ltd. / Invoice No.: QH-INV-1026"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "PO Ref: HT-2610-B"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "PO Ref: HT-2610-B (인보이스 Shipper: Shenzhen Qihang Electronic Technology Co., Ltd.)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "1 20W USB Charger 370 USD 2.85 1,054.50"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "2 Type-C Cable 510 USD 0.62 316.20"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "3 LED Night Light 700 USD 1.95 1,365.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "4 Mini Handheld Fan 830 USD 2.40 1,992.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "5 Car Phone Holder 540 USD 1.55 837.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "6 Phone Stand 530 USD 1.10 583.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 20W USB Charger 370 USD 2.85 1,054.50"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Type-C Cable 510 USD 0.62 316.20"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 LED Night Light 700 USD 1.95 1,365.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Mini Handheld Fan 830 USD 2.40 1,992.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Car Phone Holder 540 USD 1.55 837.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "6 Phone Stand 530 USD 1.10 583.00"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "공급사 Shenzhen Qihang Electronic Technology Co., Ltd.의 결제 조건은 50% T/T 선금, 50% 선적 전 지급이다.",
+        "scope": "Shenzhen Qihang Electronic Technology Co., Ltd.",
+        "severity": "info",
+        "evidence": "Terms: 50% T/T in advance, 50% before shipment"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "invoice_total",
+        "text": "인보이스 QH-INV-1026 합계 USD 6,147.70 (6개 품목 금액 합: 1,054.50 + 316.20 + 1,365.00 + 1,992.00 + 837.00 + 583.00)",
+        "evidence": "TOTAL USD 6,147.70"
+      },
+      {
+        "kind": "quantity",
+        "text": "인보이스 QH-INV-1026 수량: 20W USB Charger 370, Type-C Cable 510, LED Night Light 700, Mini Handheld Fan 830, Car Phone Holder 540, Phone Stand 530 (합계 3,480 pcs)",
+        "evidence": "Qty (pcs) 컬럼 전체"
+      },
+      {
+        "kind": "trade_terms",
+        "text": "Incoterms FOB Shenzhen Airport, Origin CHINA. 운송 모드(SEA/AIR)는 문서에 명시되지 않음.",
+        "evidence": "Origin: CHINA Incoterms: FOB Shenzhen Airport"
+      },
+      {
+        "kind": "document_note",
+        "text": "문서 하단에 '본 문서는 시연용 가상 데이터입니다', 은행 계좌도 '(가상 계좌)'로 표기됨. PO Ref는 인보이스상 HT-2610-B, 파일명은 PO-2610-B.",
+        "evidence": "Bank: (가상 계좌) SHENZHEN QIHANG ELEC — 본 문서는 시연용 가상 데이터입니다. / 파일: invoices/QH-INV-1026_PO-2610-B.pdf"
+      },
+      {
+        "kind": "consignee",
+        "text": "Consignee는 Hanul Trading Co., Ltd. (경기도 김포시 양촌읍 (가상 주소) 12, 3동, Biz Reg. 000-00-00000). 자사이므로 엔티티화하지 않음.",
+        "evidence": "Consignee Hanul Trading Co., Ltd. 경기도 김포시 양촌읍 (가상 주소) 12, 3동 Biz Reg. 000-00-00000"
+      }
+    ]
+  }
+}

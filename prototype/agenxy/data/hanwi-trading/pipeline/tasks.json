@@ -1,0 +1,641 @@
+{
+  "stage": 4,
+  "run_at": "2026-11-30T07:36:07.505Z",
+  "llm": [
+    {
+      "group": "tasks",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 49416,
+      "usage": {
+        "input_tokens": 4457,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 7816,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1382
+        }
+      }
+    }
+  ],
+  "roles": [
+    {
+      "role": "finance",
+      "label": "재무 AI",
+      "title": "재무 AI · 수출입 정산 담당",
+      "pitch": "매입 发票·대금 지급·바이어 입금·出口退税를 한 장의 대조표로 매일 맞춰 두겠습니다. 이번에 발견된 芳泽 发票 누락, 悦颜 잔금 기한, 글로우랩 연체처럼 놓치기 쉬운 건을 기한 전에 먼저 올려 드립니다.",
+      "first_week": [
+        "芳泽 PO-2610-B 발票 미수취(CNY 127,916) 독촉 초안 작성 및 월말 통합 발행 일정 확인",
+        "悦颜 PO-2611-A 잔금 12/3 기한 전 지급 일정·송금 초안을 이서윤·대표에게 상신",
+        "글로우랩 SO-2609-B 연체(USD 9,357.50) 및 올데이뷰티 SO-2610-C 잔금 연체 현황을 정리하고 대표 전화 독촉 보고"
+      ],
+      "guardrails": [
+        "송금·이체는 직접 실행하지 않고 지급 초안만 만들며, 모든 지급은 대표/이서윤 승인 후 사람이 실행한다",
+        "바이어·공급사에 나가는 독촉 메시지는 승인 없이 발송하지 않는다",
+        "환율·할인 차액·샘플 미반영 등 규칙으로 설명되지 않는 차이는 임의로 장부 조정하지 않고 차이로 표시해 확인을 요청한다"
+      ],
+      "tasks": 6,
+      "ready": 6,
+      "coverage": 0.84,
+      "rules": 8,
+      "rules_approved": 0,
+      "open_issues": 14,
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "권한 대기: 전자세무국 (进项发票 조회·인증)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)",
+        "권한 대기: 업무 메일 (중국 기업 메일)",
+        "사람이 업로드: 카카오톡 (한국 바이어 3방)",
+        "사람이 업로드: 포워더 (上海远航, 报关·B/L)"
+      ]
+    },
+    {
+      "role": "sourcing",
+      "label": "소싱·물류 AI",
+      "title": "소싱·물류 AI · 선적·품질 서류 담당",
+      "pitch": "LOT 유통기한, 한글 라벨, CI·PL·报关单 수량을 선적 전에 먼저 점검해 문제 있는 건이 배에 실리지 않게 하겠습니다. 공급사 납기와 포워더 일정도 연휴 버퍼를 반영해 관리합니다.",
+      "first_week": [
+        "SO-2610-C 올데이뷰티 HM2403A(H01·H03) 유통기한 미달 LOT 재배정안 작성 및 대표 승인 요청",
+        "SO-2611-A 라벨 미확정 SKU 3종(Y07, H04, F01)의 '미백' 문구·선크림 표시 점검표 작성",
+        "SO-2610-A 报关单(C01 1440) vs CI·PL(1500) 수량 불일치 정정 신청 서류 초안 준비"
+      ],
+      "guardrails": [
+        "12개월 미만 LOT는 올데이뷰티에 배정하지 않으며, 예외 LOT는 대표 승인 후 해피코스 같은 수령 바이어에게만 배정한다",
+        "한글 라벨 시안 승인 전·'미백' 문구 미수정 상태의 선적 확정이나 포워더 지시를 하지 않는다",
+        "세관 정정 신청, 포워더·공급사·바이어에게 나가는 서류와 메시지는 승인 후에만 발송한다"
+      ],
+      "tasks": 4,
+      "ready": 4,
+      "coverage": 0.81,
+      "rules": 8,
+      "rules_approved": 0,
+      "open_issues": 8,
+      "gaps": [
+        "사람이 업로드: 포워더 (上海远航, 报关·B/L)",
+        "권한 대기: 업무 메일 (중국 기업 메일)",
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "사람이 업로드: 카카오톡 (한국 바이어 3방)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "slug": "purchase-fapiao-chase",
+      "name": "매입 发票 수취 확인·독촉",
+      "role": "finance",
+      "trigger": "매주 월요일 및 공급사 대금 지급 직후",
+      "inputs": [
+        "PurchaseOrder",
+        "Invoice",
+        "Supplier",
+        "Payment"
+      ],
+      "systems": [
+        "conn:tax_platform",
+        "conn:accounting_sw",
+        "conn:mail",
+        "conn:wechat"
+      ],
+      "steps": [
+        "지급 완료된 PO와 전자세무국 进项发票 조회 결과를 대조해 미수취 건을 찾는다",
+        "공급사별 발행 관행(예: 芳泽 월말 통합 발행)을 반영해 예상 수취일을 계산한다",
+        "미수취 건의 독촉 메시지(위챗/메일) 초안을 중문으로 작성한다",
+        "은행 수취인명과 发票 법인명이 다른 공급사를 표시해 지급 대상 확인을 요청한다",
+        "수취·인증 완료 시 회계 SW 매입 내역과 연결하고 미수취 현황표를 갱신한다"
+      ],
+      "output": "매입 发票 미수취 현황표 + 공급사 독촉 메시지 초안",
+      "approval_required": true,
+      "frequency": "주 1회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:chase-missing-purchase-fapiao"
+      ],
+      "issue_kinds": [
+        "missing_fapiao",
+        "entity_alias_merge"
+      ],
+      "rationale": "芳泽 PO-2610-B는 CNY 127,916 지급 완료 후에도 发票가 없어 매입세액 공제·出口退税에 영향이 있고, 공급사 표기 불일치도 3곳 발견됨.",
+      "coverage": 0.81,
+      "components": {
+        "data": 1,
+        "access": 0.43,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "권한 대기: 전자세무국 (进项发票 조회·인증)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)",
+        "권한 대기: 업무 메일 (중국 기업 메일)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:missing_fapiao:PO-2610-B",
+        "iss:entity_alias_merge:suppliers",
+        "iss:entity_alias_merge:sku-names"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "supplier-payment-scheduling",
+      "name": "공급사 대금·잔금 지급 일정 관리",
+      "role": "finance",
+      "trigger": "PO 확정·발송·发票 수령 시 및 매주 지급 일정 점검",
+      "inputs": [
+        "PurchaseOrder",
+        "Invoice",
+        "Supplier",
+        "Payment",
+        "Shipment"
+      ],
+      "systems": [
+        "conn:accounting_sw",
+        "conn:bank_cn",
+        "conn:local_files",
+        "conn:wechat"
+      ],
+      "steps": [
+        "PO별 대금 만기·잔금 기한(悦颜 발송 후 15일 등)을 계산해 지급 캘린더를 만든다",
+        "发票 금액과 실제 송금 예정액을 대조하고 彩韵 할인 규칙(97%)을 적용해 차액을 설명한다",
+        "규칙으로 설명되지 않는 차액(예: CNY 179.79)은 미설명 차이로 표시한다",
+        "기한 3~5일 전 지급 초안(수취인명·계좌·금액)을 만들어 승인을 요청한다",
+        "승인된 지급 후 은행 내역과 대조해 완료 처리하고 지연 건은 보고한다"
+      ],
+      "output": "지급 일정표 + 송금 승인 요청 초안 + 지연·차액 알림",
+      "approval_required": true,
+      "frequency": "주 2회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:yueyan-balance-deadline",
+        "rule:caiyun-discount-invoice-gap",
+        "rule:chase-missing-purchase-fapiao"
+      ],
+      "issue_kinds": [
+        "deadline_breach",
+        "amount_mismatch",
+        "entity_alias_merge"
+      ],
+      "rationale": "悦颜 PO-2611-A 잔금 기한 임박, 이전 건 8일 지연과 芳泽 하루 지연, 彩韵 CNY 179.79 미설명 차액이 반복 발생함.",
+      "coverage": 0.85,
+      "components": {
+        "data": 1,
+        "access": 0.55,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:deadline_breach:yueyan-po2611a-balance-due-soon",
+        "iss:amount_mismatch:PO-2610-A",
+        "iss:entity_alias_merge:suppliers",
+        "iss:deadline_breach:yueyan-po2609a-balance-late",
+        "iss:deadline_breach:fangze-payment-late-and-terms-conflict",
+        "iss:entity_alias_merge:sku-names"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "buyer-receivable-followup",
+      "name": "바이어 입금 대조·미수금 독촉",
+      "role": "finance",
+      "trigger": "매주 입금 내역 확인 및 연체 발생 시",
+      "inputs": [
+        "SalesInvoice",
+        "SalesOrder",
+        "Customer",
+        "Payment"
+      ],
+      "systems": [
+        "conn:bank_cn",
+        "conn:accounting_sw",
+        "conn:kakaotalk",
+        "conn:local_files"
+      ],
+      "steps": [
+        "中国银行 USD 입금 내역을 SalesInvoice와 대조해 입금·미수를 계산한다",
+        "청구액 대비 USD 50 이하 부족분은 은행 수수료로 분류하고 미수에서 제외한다",
+        "연체 일수를 계산해 연체 15일 초과 건은 대표 전화 독촉 대상으로 보고한다",
+        "연체 바이어별 독촉 메시지(카카오톡) 초안을 작성한다",
+        "입금 확인 시 미수 현황표와 회계 SW를 갱신한다"
+      ],
+      "output": "미수금 현황표 + 대표 전화 독촉 보고 + 바이어 독촉 메시지 초안",
+      "approval_required": true,
+      "frequency": "주 1회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:glowlab-overdue-phone-reminder",
+        "rule:buyer-shortfall-bank-fee-tolerance"
+      ],
+      "issue_kinds": [
+        "receivable_overdue",
+        "tolerable_variance"
+      ],
+      "rationale": "글로우랩 USD 9,357.50이 16일 연체, 올데이뷰티 USD 13,149.50 연체, 뷰티온 USD 35 부족은 수수료로 처리해야 함.",
+      "coverage": 0.85,
+      "components": {
+        "data": 1,
+        "access": 0.55,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 카카오톡 (한국 바이어 3방)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:receivable_overdue:SO-2609-B",
+        "iss:receivable_overdue:SO-2610-C",
+        "iss:tolerable_variance:SO-2610-B"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "month-end-fx-reconciliation",
+      "name": "월말 환율 환산·장부 대사",
+      "role": "finance",
+      "trigger": "매월 말 결산 직전",
+      "inputs": [
+        "Payment",
+        "Invoice",
+        "SalesInvoice",
+        "CustomsDeclaration"
+      ],
+      "systems": [
+        "conn:accounting_sw",
+        "conn:bank_cn",
+        "conn:local_files"
+      ],
+      "steps": [
+        "월말 환율 기준으로 CNY·USD 거래를 장부 환산한다",
+        "은행 结汇(결제일 환율)·세관 월초 고시환율 기준 금액과 비교한다",
+        "건별 환율 차이를 계산해 차이 목록으로 표시한다",
+        "규칙 범위를 벗어난 큰 차이만 이서윤에게 확인을 요청한다",
+        "환산·차이 내역을 결산 자료로 정리한다"
+      ],
+      "output": "환율 기준별 차이 대조표 + 월말 환산 결산 초안",
+      "approval_required": false,
+      "frequency": "월 1회",
+      "automation_level": "automatable",
+      "governed_by": [
+        "rule:fx-rate-basis"
+      ],
+      "issue_kinds": [
+        "fx_basis_conflict"
+      ],
+      "rationale": "장부(월말)와 은행 结汇(결제일) 환율 기준이 달라 4건에서 CNY 980.34 차이가 발생함.",
+      "coverage": 0.88,
+      "components": {
+        "data": 1,
+        "access": 0.63,
+        "rules": 1
+      },
+      "gaps": [
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:fx_basis_conflict:all"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "export-tax-refund-tracking",
+      "name": "出口退税 진행 추적",
+      "role": "finance",
+      "trigger": "수출 통관 후 매주, 입금 지연 시",
+      "inputs": [
+        "TaxRefund",
+        "CustomsDeclaration",
+        "SalesInvoice",
+        "Invoice",
+        "PurchaseOrder"
+      ],
+      "systems": [
+        "conn:tax_platform",
+        "conn:accounting_sw",
+        "conn:forwarder",
+        "conn:mail"
+      ],
+      "steps": [
+        "수출 건별로 报关单·매출 발票·매입 进项发票가 갖춰졌는지 확인한다",
+        "수출일 기준 경과일을 계산해 退税 미입금 건을 찾는다",
+        "미입금 원인(报关单 수량 불일치·매입 发票 누락)을 연결해 표시한다",
+        "소싱 AI의 정정 진행 상황과 발票 독촉 상태를 확인한다",
+        "退税 예상액·예상 시기 현황을 대표 보고용으로 정리한다"
+      ],
+      "output": "出口退税 진행 현황표 + 지연 원인 보고",
+      "approval_required": false,
+      "frequency": "주 1회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:ci-declaration-qty-mismatch-correction",
+        "rule:chase-missing-purchase-fapiao"
+      ],
+      "issue_kinds": [
+        "export_refund_pending",
+        "missing_fapiao",
+        "customs_doc_mismatch"
+      ],
+      "rationale": "SO-2610-A 出口退税가 수출 후 50일 경과에도 미입금이며 报关单 수량 불일치와 연관된 것으로 추정됨.",
+      "coverage": 0.81,
+      "components": {
+        "data": 1,
+        "access": 0.43,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 포워더 (上海远航, 报关·B/L)",
+        "권한 대기: 전자세무국 (进项发票 조회·인증)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)",
+        "권한 대기: 업무 메일 (중국 기업 메일)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:missing_fapiao:PO-2610-B",
+        "iss:customs_doc_mismatch:SO-2610-A",
+        "iss:export_refund_pending:SO-2610-A"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "inventory-sample-reconciliation",
+      "name": "재고 실사 대사·샘플 반영 확인",
+      "role": "finance",
+      "trigger": "월 재고 실사 후 및 샘플 발송 시",
+      "inputs": [
+        "SKU",
+        "Batch",
+        "PurchaseOrder",
+        "SalesOrder",
+        "Shipment"
+      ],
+      "systems": [
+        "conn:local_files",
+        "conn:accounting_sw",
+        "conn:wechat"
+      ],
+      "steps": [
+        "재고표·장부 수량과 실사 수량을 SKU·LOT별로 비교한다",
+        "입출고·선적 내역과 대조해 차이 원인 후보를 찾는다",
+        "DHL 샘플 발송 중 장부·재고표에 미반영된 건을 표시한다",
+        "미반영 샘플·원인 불명 차이를 대표 확인 질문으로 정리한다",
+        "확인된 내용으로 조정 분개 초안을 작성한다"
+      ],
+      "output": "재고 차이 대조표 + 샘플 미반영 목록 + 대표 확인 요청",
+      "approval_required": true,
+      "frequency": "월 1회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:sample-shipment-not-booked"
+      ],
+      "issue_kinds": [
+        "inventory_discrepancy"
+      ],
+      "rationale": "Y01 히알에센스 LOT YY2607B가 장부 850 vs 실사 730으로 120개 차이이며 샘플 미반영 관행이 원인일 수 있음.",
+      "coverage": 0.82,
+      "components": {
+        "data": 1,
+        "access": 0.47,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:inventory_discrepancy:Y01-YY2607B"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "export-doc-consistency-check",
+      "name": "CI·PL·报关单 수량 대조·정정",
+      "role": "sourcing",
+      "trigger": "선적 서류 작성 후 및 报关 완료 후 건별",
+      "inputs": [
+        "PackingList",
+        "CustomsDeclaration",
+        "SalesInvoice",
+        "Shipment",
+        "SKU",
+        "Forwarder"
+      ],
+      "systems": [
+        "conn:forwarder",
+        "conn:local_files",
+        "conn:mail"
+      ],
+      "steps": [
+        "CI·PL·报关单의 SKU별 수량·금액을 대조한다",
+        "중문 发票·영문 CI·한글 약칭 품명을 SKU 마스터에 매핑한다",
+        "수량 불일치가 있으면 정정 신청 서류 초안을 작성한다",
+        "포워더에게 보낼 정정 요청 메시지 초안을 만들고 승인을 요청한다",
+        "出口退税 심사 영향을 재무 AI에 공유하고 정정 완료를 확인한다"
+      ],
+      "output": "서류 수량 대조표 + 세관 정정 신청 초안",
+      "approval_required": true,
+      "frequency": "선적 건별",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:ci-declaration-qty-mismatch-correction"
+      ],
+      "issue_kinds": [
+        "customs_doc_mismatch",
+        "entity_alias_merge"
+      ],
+      "rationale": "SO-2610-A에서 报关单 C01 1440 vs CI·PL 1500 불일치가 발견됐고 품명 표기도 서류마다 달라 매핑이 필요함.",
+      "coverage": 0.82,
+      "components": {
+        "data": 1,
+        "access": 0.47,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 포워더 (上海远航, 报关·B/L)",
+        "권한 대기: 업무 메일 (중국 기업 메일)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:customs_doc_mismatch:SO-2610-A",
+        "iss:entity_alias_merge:suppliers",
+        "iss:entity_alias_merge:sku-names"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "lot-allocation-shelf-life-check",
+      "name": "LOT 배정·유통기한 검증",
+      "role": "sourcing",
+      "trigger": "SalesOrder 확정 및 LOT 배정 시",
+      "inputs": [
+        "SalesOrder",
+        "Batch",
+        "SKU",
+        "Customer"
+      ],
+      "systems": [
+        "conn:local_files",
+        "conn:accounting_sw",
+        "conn:wechat",
+        "conn:kakaotalk"
+      ],
+      "steps": [
+        "주문별 배정 LOT의 입고 시점 잔여 유통기한을 계산한다",
+        "올데이뷰티 12개월 미만 LOT는 차단하고 대체 LOT를 찾는다",
+        "기존 재고·단기 LOT 사용 시 대표 승인 요청과 해피코스 같은 수령 바이어 배정안을 만든다",
+        "마스크 주문·선적 안내문에 LOT 번호와 유통기한을 함께 넣어 초안을 작성한다",
+        "확정 LOT 배정표를 선적 서류 담당과 공유한다"
+      ],
+      "output": "LOT 배정표 + 유통기한 검증 결과 + 예외 승인 요청",
+      "approval_required": true,
+      "frequency": "주문 건별",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:allday-min-shelf-life",
+        "rule:allday-mask-lot-expiry-on-order",
+        "rule:lot-exception-approval-and-short-lot-buyers"
+      ],
+      "issue_kinds": [
+        "shelf_life_violation"
+      ],
+      "rationale": "SO-2610-C 올데이뷰티에 잔여 유통기한 미달 LOT HM2403A(H01·H03)가 배정됨.",
+      "coverage": 0.81,
+      "components": {
+        "data": 1,
+        "access": 0.43,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "사람이 업로드: 카카오톡 (한국 바이어 3방)",
+        "권한 대기: 회계 소프트웨어 (중국 회계 SW)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:shelf_life_violation:SO-2610-C"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "korean-label-compliance-check",
+      "name": "한글 라벨·표시 선적 전 점검",
+      "role": "sourcing",
+      "trigger": "한국행 선적 확정 전 건별",
+      "inputs": [
+        "SKU",
+        "SalesOrder",
+        "Shipment",
+        "Customer"
+      ],
+      "systems": [
+        "conn:local_files",
+        "conn:kakaotalk",
+        "conn:wechat"
+      ],
+      "steps": [
+        "선적 SKU별 한글 라벨 시안과 표시 문구를 수집한다",
+        "'미백' 문구를 찾아 '브라이트닝' 등 대체 문구를 제안한다",
+        "선크림은 자외선 차단 표시와 책임판매업 번호 유무를 확인한다",
+        "올데이뷰티 라벨 시안 승인 여부를 확인하고 미승인 건은 선적 보류로 표시한다",
+        "미확정 SKU 체크리스트와 바이어·공급사 수정 요청 초안을 작성한다"
+      ],
+      "output": "SKU별 라벨 점검표 + 선적 가능/보류 판정 + 수정 요청 초안",
+      "approval_required": true,
+      "frequency": "선적 건별",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:allday-label-approval-before-shipment",
+        "rule:no-whitening-claim-on-korean-label",
+        "rule:sunscreen-label-check"
+      ],
+      "issue_kinds": [
+        "label_compliance_hold"
+      ],
+      "rationale": "SO-2611-A는 한글 라벨·표시 미확정 SKU 3종(Y07, H04, F01) 때문에 선적이 보류됨.",
+      "coverage": 0.8,
+      "components": {
+        "data": 1,
+        "access": 0.4,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 카카오톡 (한국 바이어 3방)",
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:label_compliance_hold:SO-2611-A"
+      ],
+      "ready": true
+    },
+    {
+      "slug": "shipment-schedule-leadtime",
+      "name": "공급사 납기·선적 일정 관리",
+      "role": "sourcing",
+      "trigger": "발주 시 및 매주 납기 점검",
+      "inputs": [
+        "PurchaseOrder",
+        "Supplier",
+        "SalesOrder",
+        "Shipment",
+        "Forwarder"
+      ],
+      "systems": [
+        "conn:wechat",
+        "conn:mail",
+        "conn:forwarder",
+        "conn:local_files"
+      ],
+      "steps": [
+        "PO별 공급사 약속 납기와 진행 상태를 확인한다",
+        "국경절·춘절 전후 건은 리드타임에 7일을 더해 납기·선적일을 다시 계산한다",
+        "납기·라벨·LOT 검증 상태를 반영해 선적 가능일과 포워더 예약 일정을 제안한다",
+        "지연 위험 건은 공급사 확인 메시지를 중문으로 초안 작성한다",
+        "悦颜 등 잔금 기한이 걸린 발송일을 재무 AI와 공유한다"
+      ],
+      "output": "납기·선적 일정표 + 지연 위험 알림 + 공급사·포워더 확인 메시지 초안",
+      "approval_required": true,
+      "frequency": "주 1회",
+      "automation_level": "assisted",
+      "governed_by": [
+        "rule:holiday-lead-time-buffer",
+        "rule:allday-mask-lot-expiry-on-order"
+      ],
+      "issue_kinds": [
+        "deadline_breach",
+        "label_compliance_hold"
+      ],
+      "rationale": "悦颜 잔금은 발송일 기준 15일 기한이고 연휴 버퍼가 없으면 납기·선적 일정이 어긋나 단가 인상과 지연으로 이어질 수 있음.",
+      "coverage": 0.81,
+      "components": {
+        "data": 1,
+        "access": 0.43,
+        "rules": 1
+      },
+      "gaps": [
+        "사람이 업로드: 위챗 (공급사 4방 + 사내방)",
+        "사람이 업로드: 포워더 (上海远航, 报关·B/L)",
+        "권한 대기: 업무 메일 (중국 기업 메일)"
+      ],
+      "rules_approved": 0,
+      "open_issues": [
+        "iss:label_compliance_hold:SO-2611-A",
+        "iss:deadline_breach:yueyan-po2611a-balance-due-soon",
+        "iss:deadline_breach:yueyan-po2609a-balance-late",
+        "iss:deadline_breach:fangze-payment-late-and-terms-conflict"
+      ],
+      "ready": true
+    }
+  ]
+}

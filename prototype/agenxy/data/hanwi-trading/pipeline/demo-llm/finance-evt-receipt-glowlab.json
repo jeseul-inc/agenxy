@@ -1,0 +1,171 @@
+{
+  "group": "finance-evt-receipt-glowlab",
+  "hash": "08f1d8a901134673",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 8306,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4772,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1550
+    }
+  },
+  "at": "2026-11-30T07:40:30.057Z",
+  "ms": 32964,
+  "output": {
+    "title": "글로우랩 SO-2609-B 입금 USD 9,322.50 대조 — USD 35.00 부족, 연체 18일 후 입금",
+    "summary": "GlowLab Inc.가 12/1에 T/T SO-2609-B로 USD 9,322.50을 입금했습니다. 청구액 USD 9,357.50보다 USD 35.00 적고, 만기일 11/13보다 18일 늦었습니다. 차액 35.00은 USD 50 이하이지만, 이 허용 규칙은 뷰티온 기준이라 글로우랩에 적용할 수 있는지 확인되지 않았습니다. 그래서 수수료 처리로 확정하지 않고 대표 판단을 요청합니다. 입금 환산 CNY는 입금일 환율을 알 수 없어 장부환율 7.07로 잠정 계상했습니다.",
+    "checks": [
+      {
+        "item": "거래처 일치",
+        "result": "ok",
+        "detail": "입금자 'GlowLab Inc.'는 cus:glowlab의 alias와 일치합니다. 적요 'T/T SO-2609-B'는 so:SO-2609-B와 일치합니다.",
+        "wiki": "wiki:customer-glowlab"
+      },
+      {
+        "item": "입금액 vs 청구액",
+        "result": "warn",
+        "detail": "청구(CI HW-CI-2609-B) USD 9,357.50 − 입금 USD 9,322.50 = 부족 USD 35.00 (0.37%)."
+      },
+      {
+        "item": "차액 허용 한도(USD 50)",
+        "result": "warn",
+        "detail": "35.00은 50 이하입니다. 다만 해당 규칙은 뷰티온(100% 선입금) 기준입니다. 규칙 예외란에 다른 바이어에 적용할지는 확인되지 않았다고 되어 있습니다. 글로우랩은 O/A 후불 바이어라 자동 적용하지 않습니다.",
+        "wiki": "wiki:rule-buyer-shortfall-bank-fee-tolerance"
+      },
+      {
+        "item": "만기일 계산",
+        "result": "ok",
+        "detail": "B/L 2026-09-29 + 45일 = 2026-11-13. 결제조건 'B/L일+45일 후불(O/A)'은 카톡, CI, 결제조건 메모 세 곳에서 일치합니다.",
+        "wiki": "wiki:customer-glowlab"
+      },
+      {
+        "item": "연체 일수",
+        "result": "warn",
+        "detail": "입금일 12/1 − 만기일 11/13 = 18일 연체. 15일 기준일 11/28은 이미 지났습니다. 11/14와 11/24에 한 약속은 모두 지켜지지 않았습니다.",
+        "wiki": "wiki:rule-glowlab-overdue-phone-reminder"
+      },
+      {
+        "item": "기존 입금 레코드 구분",
+        "result": "ok",
+        "detail": "10/02 출금 CNY 6,500(货代费)과 11/08 입금 CNY 5,876(出口退税)은 바이어 대금이 아닙니다. 이번 대조에서 제외했습니다. 바이어 대금 입금은 이번 USD 9,322.50이 처음입니다."
+      },
+      {
+        "item": "장부 환산(채권)",
+        "result": "ok",
+        "detail": "USD 9,357.50 × 7.07 = CNY 66,157.53으로 SO 기재 금액과 일치합니다. 입금분 9,322.50 × 7.07 = 65,910.08, 부족분 35.00 × 7.07 = 247.45입니다."
+      },
+      {
+        "item": "입금일 환율/CNY 실수령액",
+        "result": "warn",
+        "detail": "조회 데이터에 입금일 환율과 CNY 환산액이 없습니다. 汇兑损益은 확정할 수 없습니다. 환율 기준 규칙은 승인 전 지식이라 적용하지 않았습니다."
+      }
+    ],
+    "entries": [
+      {
+        "side": "借",
+        "account": "银行存款-美元 (은행예금-외화 USD)",
+        "amount": 65910.08,
+        "memo": "USD 9,322.50 × 장부환율 7.07 잠정. 입금일 환율 확인 후 差额은 财务费用-汇兑损益으로 조정"
+      },
+      {
+        "side": "贷",
+        "account": "应收账款-GlowLab (매출채권-글로우랩)",
+        "amount": 65910.08,
+        "memo": "SO-2609-B / HW-CI-2609-B 부분 회수"
+      },
+      {
+        "side": "借",
+        "account": "财务费用-手续费 (재무비용-수수료)",
+        "amount": 247.45,
+        "memo": "[조건부] 대표가 USD 35.00 차액을 수수료로 승인할 때만 전기. 미승인 시 미수금 USD 35.00(CNY 247.45) 유지"
+      },
+      {
+        "side": "贷",
+        "account": "应收账款-GlowLab (매출채권-글로우랩)",
+        "amount": 247.45,
+        "memo": "[조건부] 위 차액 정리분"
+      }
+    ],
+    "warnings": [
+      {
+        "level": "warn",
+        "text": "USD 35.00(CNY 247.45) 부족 상태입니다. 수수료로 볼지, 바이어에 잔액을 청구할지 대표 판단이 필요합니다. 승인 전까지 미수 USD 35.00으로 둡니다.",
+        "due": "2026-12-01"
+      },
+      {
+        "level": "info",
+        "text": "15일 경과 후 대표 직접 전화 독촉 규칙의 기준 시작일(만기일 기준인지)은 메모에 없어 확인이 필요합니다. 입금이 확인되어 독촉 전화의 목적은 '잔액 35.00 안내'로 바뀝니다. 전화 여부는 대표가 결정합니다."
+      },
+      {
+        "level": "warn",
+        "text": "첫 거래에 O/A 후불을 준 건이 18일 연체 후 입금됐습니다. 신규 선적 보류는 계속 검토 사항입니다. 다음 거래는 선입금 또는 한도 조건 검토를 권합니다. 현 문서에는 선입금 비율과 허용 차액 기준이 없습니다."
+      },
+      {
+        "level": "info",
+        "text": "입금일 환율이 없어 汇兑损益을 확정하지 못했습니다. 은행 입금 CNY 환산액을 확인해 주세요."
+      },
+      {
+        "level": "high",
+        "text": "D-3 (12/3)에 悦颜 尾款 지급 기한이 있습니다. 이번 건과 별개로 지급 승인을 대표에게 올려야 합니다.",
+        "due": "2026-12-03"
+      }
+    ],
+    "proposals": [
+      {
+        "action": "위 입금 전표(借 银行存款 / 贷 应收账款 CNY 65,910.08, 잠정 환율 7.07) 장부 확정",
+        "requires_approval": true,
+        "approver": "이서윤"
+      },
+      {
+        "action": "USD 35.00 부족분 처리 결정: (A) 은행 수수료로 처리하고 CNY 247.45를 财务费用-手续费로 전기, (B) 글로우랩에 잔액 USD 35.00 청구. 글로우랩에 USD 50 한도를 적용할지도 함께 결정",
+        "requires_approval": true,
+        "approver": "박 대표"
+      },
+      {
+        "action": "글로우랩 김대표에게 입금 확인 및 (B) 선택 시 잔액 USD 35.00 안내 연락. 독촉 전화는 대표가 직접 진행",
+        "requires_approval": true,
+        "approver": "박 대표"
+      },
+      {
+        "action": "입금 CNY 실수령액 또는 입금일 환율을 확인해 汇兑损益 조정 전표 작성",
+        "requires_approval": true,
+        "approver": "이서윤"
+      },
+      {
+        "action": "연체 이슈 iss:receivable_overdue:SO-2609-B는 부족분 USD 35.00 처리가 확정되면 종결. 신규 선적 보류 해제 여부와 향후 결제조건도 함께 결정",
+        "requires_approval": true,
+        "approver": "박 대표"
+      }
+    ],
+    "citations": [
+      "wiki:customer-glowlab",
+      "wiki:rule-glowlab-overdue-phone-reminder",
+      "wiki:rule-buyer-shortfall-bank-fee-tolerance"
+    ],
+    "not_used": [
+      {
+        "wiki": "wiki:customer-beauty-on",
+        "reason": "승인 전이라 자동 적용하지 않음. 뷰티온의 USD 50 허용을 글로우랩에 확장하는 것은 사람 판단이 필요합니다."
+      },
+      {
+        "wiki": "wiki:rule-fx-rate-basis",
+        "reason": "승인 전이라 자동 적용하지 않음. 장부환율 7.07은 SO 기재값이며, 입금일 환율 차이는 사람 확인이 필요합니다."
+      },
+      {
+        "wiki": "wiki:glossary-party-names",
+        "reason": "승인 전 지식이라 쓰지 않았습니다. 거래처 매칭은 승인된 customer-glowlab의 표기로 했습니다."
+      }
+    ],
+    "resolves": []
+  }
+}

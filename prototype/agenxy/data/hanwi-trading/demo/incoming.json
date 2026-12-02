@@ -1,0 +1,33 @@
+{
+  "_note": "재무 AI 데모용 가상 신규 사건 (기준일 2026-11-29 이후). 시연용 데이터이며 FDE 구축 단계에는 투입하지 않는다.",
+  "events": [
+    {
+      "id": "evt-fapiao-fangze",
+      "at": "2026-12-01T09:10:00+08:00",
+      "channel": "업무 메일 첨부 (scan PDF)",
+      "type": "purchase_fapiao_received",
+      "title": "芳泽 增值税专用发票 수신",
+      "payload": {
+        "fapiao_no": "261200317702", "issue_date": "2026-11-30", "seller": "上海芳泽日化有限公司",
+        "buyer": "上海汉蔚贸易有限公司", "net": 113200.00, "tax_rate": 0.13, "tax": 14716.00, "total": 127916.00,
+        "remark": "10月订单 PO-2610-B", "lines": ["*化妆品*防晒霜SPF50+50ml 3000", "*化妆品*防晒棒18g 1500", "*化妆品*身体乳250ml 1800", "*化妆品*沐浴露 1200", "*化妆品*护手霜 2000"]
+      }
+    },
+    {
+      "id": "evt-receipt-glowlab",
+      "at": "2026-12-01T10:30:00+08:00",
+      "channel": "中国银行 외화계좌 (브라우저 조회)",
+      "type": "buyer_receipt",
+      "title": "외화계좌 입금 — GlowLab Inc.",
+      "payload": { "date": "2026-12-01", "account": "USD", "amount": 9322.50, "currency": "USD", "counterparty": "GlowLab Inc.", "memo": "T/T SO-2609-B" }
+    },
+    {
+      "id": "evt-deadline-yueyan",
+      "at": "2026-12-01T08:00:00+08:00",
+      "channel": "일일 점검 (스케줄)",
+      "type": "daily_deadline_check",
+      "title": "일일 점검 — 공급사 지급 기한",
+      "payload": { "today": "2026-12-01" }
+    }
+  ]
+}

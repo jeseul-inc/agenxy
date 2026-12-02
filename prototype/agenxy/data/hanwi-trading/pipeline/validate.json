@@ -1,0 +1,167 @@
+{
+  "stage": 3,
+  "run_at": "2026-11-30T07:34:47.224Z",
+  "today": "2026-11-29",
+  "llm": [
+    {
+      "group": "review",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 20755,
+      "usage": {
+        "input_tokens": 7810,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2841,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1226
+        }
+      }
+    }
+  ],
+  "total": 16,
+  "by_kind": {
+    "missing_fapiao": 1,
+    "receivable_overdue": 2,
+    "customs_doc_mismatch": 1,
+    "export_refund_pending": 1,
+    "shelf_life_violation": 1,
+    "label_compliance_hold": 1,
+    "deadline_breach": 3,
+    "amount_mismatch": 1,
+    "inventory_discrepancy": 1,
+    "fx_basis_conflict": 1,
+    "entity_alias_merge": 2,
+    "tolerable_variance": 1
+  },
+  "by_severity": {
+    "high": 7,
+    "warn": 7,
+    "info": 2
+  },
+  "by_method": {
+    "code": 13,
+    "llm": 3
+  },
+  "issues": [
+    {
+      "id": "iss:missing_fapiao:PO-2610-B",
+      "kind": "missing_fapiao",
+      "severity": "high",
+      "method": "code",
+      "title": "PO-2610-B (芳泽) 매입 发票 미수취 — 대금 CNY 127,916.00 지급 완료"
+    },
+    {
+      "id": "iss:receivable_overdue:SO-2609-B",
+      "kind": "receivable_overdue",
+      "severity": "high",
+      "method": "code",
+      "title": "SO-2609-B (글로우랩) 대금 USD 9,357.50 연체 16일"
+    },
+    {
+      "id": "iss:customs_doc_mismatch:SO-2610-A",
+      "kind": "customs_doc_mismatch",
+      "severity": "high",
+      "method": "code",
+      "title": "SO-2610-A 出口报关单 수량 불일치 — C01 1440 vs CI·PL 1500"
+    },
+    {
+      "id": "iss:export_refund_pending:SO-2610-A",
+      "kind": "export_refund_pending",
+      "severity": "high",
+      "method": "code",
+      "title": "SO-2610-A 出口退税 미입금 — 수출 2026-10-10, 50일 경과 (报关单 수량 불일치와 연관 추정)"
+    },
+    {
+      "id": "iss:shelf_life_violation:SO-2610-C",
+      "kind": "shelf_life_violation",
+      "severity": "high",
+      "method": "code",
+      "title": "SO-2610-C (올데이뷰티) 잔여 유통기한 미달 LOT 배정 — HM2403A (H01·H03)"
+    },
+    {
+      "id": "iss:label_compliance_hold:SO-2611-A",
+      "kind": "label_compliance_hold",
+      "severity": "high",
+      "method": "code",
+      "title": "SO-2611-A 선적 보류 — 한글 라벨·표시 미확정 SKU 3종 (Y07, H04, F01)"
+    },
+    {
+      "id": "iss:deadline_breach:yueyan-po2611a-balance-due-soon",
+      "kind": "deadline_breach",
+      "severity": "high",
+      "method": "llm",
+      "title": "悦颜 PO-2611-A 잔금 기한 12/3 임박 (기준일 +4일), 잔금 미지급"
+    },
+    {
+      "id": "iss:amount_mismatch:PO-2610-A",
+      "kind": "amount_mismatch",
+      "severity": "warn",
+      "method": "code",
+      "title": "PO-2610-A (彩韵) 할인 규칙 적용 후에도 CNY 179.79 미설명 차액"
+    },
+    {
+      "id": "iss:receivable_overdue:SO-2610-C",
+      "kind": "receivable_overdue",
+      "severity": "warn",
+      "method": "code",
+      "title": "SO-2610-C (올데이뷰티) 잔금 USD 13,149.50 연체 2일"
+    },
+    {
+      "id": "iss:inventory_discrepancy:Y01-YY2607B",
+      "kind": "inventory_discrepancy",
+      "severity": "warn",
+      "method": "code",
+      "title": "Y01 히알에센스 (LOT YY2607B) 장부 850 vs 실사 730 — -120개"
+    },
+    {
+      "id": "iss:fx_basis_conflict:all",
+      "kind": "fx_basis_conflict",
+      "severity": "warn",
+      "method": "code",
+      "title": "환율 기준 불일치 — 장부(월말) vs 은행 结汇(결제일), 4건 CNY 980.34 차이"
+    },
+    {
+      "id": "iss:entity_alias_merge:suppliers",
+      "kind": "entity_alias_merge",
+      "severity": "warn",
+      "method": "code",
+      "title": "공급사 표기 불일치 3곳 — 은행 수취인명이 발票 법인명과 다름 (지급 대상 확인)"
+    },
+    {
+      "id": "iss:deadline_breach:yueyan-po2609a-balance-late",
+      "kind": "deadline_breach",
+      "severity": "warn",
+      "method": "llm",
+      "title": "悦颜 PO-2609-A 잔금 8일 지연 지급 — 단가 인상 위험"
+    },
+    {
+      "id": "iss:deadline_breach:fangze-payment-late-and-terms-conflict",
+      "kind": "deadline_breach",
+      "severity": "warn",
+      "method": "llm",
+      "title": "芳泽 PO-2610-B 대금 만기(11/28) 하루 지연 지급 + 결제조건 불일치"
+    },
+    {
+      "id": "iss:tolerable_variance:SO-2610-B",
+      "kind": "tolerable_variance",
+      "severity": "info",
+      "method": "code",
+      "title": "SO-2610-B (뷰티온) 입금 USD 35.00 부족 — 허용 한도(USD 50) 내, 수수료로 처리"
+    },
+    {
+      "id": "iss:entity_alias_merge:sku-names",
+      "kind": "entity_alias_merge",
+      "severity": "info",
+      "method": "code",
+      "title": "품명 표기 불일치 — 중문 발票·영문 CI·한글 약칭이 서로 달라 SKU 매핑 필요"
+    }
+  ]
+}

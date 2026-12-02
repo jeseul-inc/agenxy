@@ -1,0 +1,1274 @@
+{
+  "doc_id": "doc:bank/통장거래내역_2026-09_11.csv",
+  "path": "bank/통장거래내역_2026-09_11.csv",
+  "kind": "bank",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6431,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 22836,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 5966
+    }
+  },
+  "ms": 73936,
+  "extracted_at": "2026-11-30T06:37:35.639Z",
+  "result": {
+    "summary": "한울트레이딩 통장 거래내역(2026-09-01 ~ 2026-11-28, 49행): 해외 공급사 송금(HONGDA, GZ MEIJIA, NINGBO YICHENG, SHENZHEN QIHANG), 고객사 입금(하나상사, 리빙온(쿠팡셀러), 마켓가온, 대성유통), 관세 대납·통관수수료, 급여, 임대료, 택배비 지출을 기록한 원장.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "HONGDA DAILY NECESSITIES",
+        "aliases": [
+          "HONGDA DAILY NECESSITIES"
+        ],
+        "attrs": {
+          "aliases": [
+            "HONGDA DAILY NECESSITIES"
+          ],
+          "currency": "USD"
+        },
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%)",
+        "confidence": 0.9,
+        "note": "통장 적요상 표기. 국가·결제조건은 이 문서에 없음"
+      },
+      {
+        "ref": "sup2",
+        "type": "Supplier",
+        "name": "GZ MEIJIA PLASTIC",
+        "aliases": [
+          "GZ MEIJIA PLASTIC"
+        ],
+        "attrs": {
+          "aliases": [
+            "GZ MEIJIA PLASTIC"
+          ],
+          "currency": "CNY"
+        },
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)",
+        "confidence": 0.9,
+        "note": "메이지아 표기 가능성은 문서에 명시되지 않음(영문 표기만 확인)"
+      },
+      {
+        "ref": "sup3",
+        "type": "Supplier",
+        "name": "NINGBO YICHENG HOME",
+        "aliases": [
+          "NINGBO YICHENG HOME"
+        ],
+        "attrs": {
+          "aliases": [
+            "NINGBO YICHENG HOME"
+          ],
+          "currency": "CNY"
+        },
+        "evidence": "해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sup4",
+        "type": "Supplier",
+        "name": "SHENZHEN QIHANG ELEC",
+        "aliases": [
+          "SHENZHEN QIHANG ELEC"
+        ],
+        "attrs": {
+          "aliases": [
+            "SHENZHEN QIHANG ELEC"
+          ],
+          "currency": "USD"
+        },
+        "evidence": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "cus1",
+        "type": "Customer",
+        "name": "하나상사",
+        "aliases": [
+          "하나상사"
+        ],
+        "attrs": {},
+        "evidence": "입금 하나상사 (HT-S-002)",
+        "confidence": 0.85,
+        "note": "입금 적요상 고객명. kind(wholesale/seller) 불명"
+      },
+      {
+        "ref": "cus2",
+        "type": "Customer",
+        "name": "리빙온(쿠팡셀러)",
+        "aliases": [
+          "리빙온(쿠팡셀러)",
+          "리빙온"
+        ],
+        "attrs": {},
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-003)",
+        "confidence": 0.85,
+        "note": "'쿠팡셀러' 표기는 원문 그대로. kind 판단은 문서에 없음"
+      },
+      {
+        "ref": "cus3",
+        "type": "Customer",
+        "name": "마켓가온",
+        "aliases": [
+          "마켓가온"
+        ],
+        "attrs": {},
+        "evidence": "입금 마켓가온 (HT-S-004)",
+        "confidence": 0.85
+      },
+      {
+        "ref": "cus4",
+        "type": "Customer",
+        "name": "대성유통",
+        "aliases": [
+          "대성유통"
+        ],
+        "attrs": {},
+        "evidence": "입금 대성유통 (HT-S-001)",
+        "confidence": 0.85,
+        "note": "rules/Rule 문서의 '대성유통'과 동일 여부는 판단하지 않음"
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "이서윤",
+        "aliases": [
+          "이서윤"
+        ],
+        "attrs": {
+          "title": "경리·총무"
+        },
+        "evidence": "급여 이서윤 (2026-09-25, 2026-10-25, 2026-11-25)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "emp2",
+        "type": "Employee",
+        "name": "정민재",
+        "aliases": [
+          "정민재"
+        ],
+        "attrs": {
+          "title": "물류·통관"
+        },
+        "evidence": "급여 정민재 (2026-09-25, 2026-10-25, 2026-11-25)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "PO-2609-A",
+        "attrs": {
+          "currency": "USD"
+        },
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%) / 잔금70% USD 8,905.75 @1390.14",
+        "confidence": 0.85,
+        "note": "PO 번호는 통장 적요에서만 확인. 총액 미기재"
+      },
+      {
+        "ref": "po2",
+        "type": "PurchaseOrder",
+        "name": "PO-2609-B",
+        "attrs": {
+          "currency": "CNY"
+        },
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)",
+        "confidence": 0.85,
+        "note": "PO 번호는 통장 적요에서만 확인. 총액 미기재"
+      },
+      {
+        "ref": "po3",
+        "type": "PurchaseOrder",
+        "name": "PO-2610-A",
+        "attrs": {
+          "currency": "CNY"
+        },
+        "evidence": "해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)",
+        "confidence": 0.85
+      },
+      {
+        "ref": "po4",
+        "type": "PurchaseOrder",
+        "name": "PO-2610-B",
+        "attrs": {
+          "currency": "USD"
+        },
+        "evidence": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)",
+        "confidence": 0.85
+      },
+      {
+        "ref": "po5",
+        "type": "PurchaseOrder",
+        "name": "PO-2611-A",
+        "attrs": {
+          "currency": "USD"
+        },
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)",
+        "confidence": 0.85,
+        "note": "잔금 송금은 이 문서 기간 내 없음"
+      },
+      {
+        "ref": "po6",
+        "type": "PurchaseOrder",
+        "name": "PO-2611-B",
+        "attrs": {
+          "currency": "CNY"
+        },
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 19,654.80 @194.56 (PO-2611-B 선금30%)",
+        "confidence": 0.85
+      },
+      {
+        "ref": "p01",
+        "type": "Payment",
+        "name": "창고 임대료 (김포 3동) 2026-09-01",
+        "attrs": {
+          "date": "2026-09-01",
+          "direction": "out",
+          "amount": 1320000,
+          "currency": "KRW",
+          "memo": "창고 임대료 (김포 3동)"
+        },
+        "evidence": "2026-09-01,창고 임대료 (김포 3동),1320000,,84680000",
+        "confidence": 0.95,
+        "note": "잔액 84,680,000"
+      },
+      {
+        "ref": "p02",
+        "type": "Payment",
+        "name": "HONGDA 선금30% 2026-09-03",
+        "attrs": {
+          "date": "2026-09-03",
+          "direction": "out",
+          "amount": 5320244,
+          "currency": "KRW",
+          "fx_rate": 1387.37,
+          "memo": "해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%)"
+        },
+        "evidence": "2026-09-03,\"해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%)\",5320244,,79359756",
+        "confidence": 0.95,
+        "note": "잔액 79,359,756"
+      },
+      {
+        "ref": "p03",
+        "type": "Payment",
+        "name": "MEIJIA 선금30% 2026-09-09",
+        "attrs": {
+          "date": "2026-09-09",
+          "direction": "out",
+          "amount": 5289183,
+          "currency": "KRW",
+          "fx_rate": 194.15,
+          "memo": "해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)"
+        },
+        "evidence": "2026-09-09,\"해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)\",5289183,,74070573",
+        "confidence": 0.95,
+        "note": "잔액 74,070,573. fx_rate 194.15는 CNY 기준 환율로 해석(단위 원/CNY 추정)"
+      },
+      {
+        "ref": "p04",
+        "type": "Payment",
+        "name": "하나상사 입금 HT-S-002 2026-09-10",
+        "attrs": {
+          "date": "2026-09-10",
+          "direction": "in",
+          "amount": 2263800,
+          "currency": "KRW",
+          "memo": "입금 하나상사 (HT-S-002)"
+        },
+        "evidence": "2026-09-10,입금 하나상사 (HT-S-002),,2263800,76334373",
+        "confidence": 0.95,
+        "note": "잔액 76,334,373"
+      },
+      {
+        "ref": "p05",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-003 2026-09-14",
+        "attrs": {
+          "date": "2026-09-14",
+          "direction": "in",
+          "amount": 8360000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-003)"
+        },
+        "evidence": "2026-09-14,입금 리빙온(쿠팡셀러) (HT-S-003),,8360000,84694373",
+        "confidence": 0.95,
+        "note": "잔액 84,694,373"
+      },
+      {
+        "ref": "p06",
+        "type": "Payment",
+        "name": "MEIJIA 잔금70% 2026-09-23",
+        "attrs": {
+          "date": "2026-09-23",
+          "direction": "out",
+          "amount": 12287849,
+          "currency": "KRW",
+          "fx_rate": 193.83,
+          "memo": "해외송금 GZ MEIJIA PLASTIC CNY 63,266.00 @193.83 (PO-2609-B 잔금70%)"
+        },
+        "evidence": "2026-09-23,\"해외송금 GZ MEIJIA PLASTIC CNY 63,266.00 @193.83 (PO-2609-B 잔금70%)\",12287849,,72406524",
+        "confidence": 0.95,
+        "note": "잔액 72,406,524"
+      },
+      {
+        "ref": "p07",
+        "type": "Payment",
+        "name": "마켓가온 입금 HT-S-004 2026-09-23",
+        "attrs": {
+          "date": "2026-09-23",
+          "direction": "in",
+          "amount": 5390000,
+          "currency": "KRW",
+          "memo": "입금 마켓가온 (HT-S-004)"
+        },
+        "evidence": "2026-09-23,입금 마켓가온 (HT-S-004),,5390000,77796524",
+        "confidence": 0.95,
+        "note": "잔액 77,796,524"
+      },
+      {
+        "ref": "p08",
+        "type": "Payment",
+        "name": "HONGDA 잔금70% 2026-09-25",
+        "attrs": {
+          "date": "2026-09-25",
+          "direction": "out",
+          "amount": 12405239,
+          "currency": "KRW",
+          "fx_rate": 1390.14,
+          "memo": "해외송금 HONGDA DAILY NECESSITIES USD 8,905.75 @1390.14 (PO-2609-A 잔금70%)"
+        },
+        "evidence": "2026-09-25,\"해외송금 HONGDA DAILY NECESSITIES USD 8,905.75 @1390.14 (PO-2609-A 잔금70%)\",12405239,,65391285",
+        "confidence": 0.95,
+        "note": "잔액 65,391,285"
+      },
+      {
+        "ref": "p09",
+        "type": "Payment",
+        "name": "급여 이서윤 2026-09-25",
+        "attrs": {
+          "date": "2026-09-25",
+          "direction": "out",
+          "amount": 2800000,
+          "currency": "KRW",
+          "memo": "급여 이서윤"
+        },
+        "evidence": "2026-09-25,급여 이서윤,2800000,,62591285",
+        "confidence": 0.95,
+        "note": "잔액 62,591,285"
+      },
+      {
+        "ref": "p10",
+        "type": "Payment",
+        "name": "급여 정민재 2026-09-25",
+        "attrs": {
+          "date": "2026-09-25",
+          "direction": "out",
+          "amount": 3000000,
+          "currency": "KRW",
+          "memo": "급여 정민재"
+        },
+        "evidence": "2026-09-25,급여 정민재,3000000,,59591285",
+        "confidence": 0.95,
+        "note": "잔액 59,591,285"
+      },
+      {
+        "ref": "p11",
+        "type": "Payment",
+        "name": "국내 택배/운송비 2026-09-28",
+        "attrs": {
+          "date": "2026-09-28",
+          "direction": "out",
+          "amount": 426000,
+          "currency": "KRW",
+          "memo": "국내 택배/운송비 정산"
+        },
+        "evidence": "2026-09-28,국내 택배/운송비 정산,426000,,59165285",
+        "confidence": 0.95,
+        "note": "잔액 59,165,285. 거래처 미기재"
+      },
+      {
+        "ref": "p12",
+        "type": "Payment",
+        "name": "마켓가온 입금 HT-S-005 2026-09-29",
+        "attrs": {
+          "date": "2026-09-29",
+          "direction": "in",
+          "amount": 4840000,
+          "currency": "KRW",
+          "memo": "입금 마켓가온 (HT-S-005)"
+        },
+        "evidence": "2026-09-29,입금 마켓가온 (HT-S-005),,4840000,64005285",
+        "confidence": 0.95,
+        "note": "잔액 64,005,285"
+      },
+      {
+        "ref": "p13",
+        "type": "Payment",
+        "name": "하나상사 입금 HT-S-007 2026-09-29",
+        "attrs": {
+          "date": "2026-09-29",
+          "direction": "in",
+          "amount": 5605600,
+          "currency": "KRW",
+          "memo": "입금 하나상사 (HT-S-007)"
+        },
+        "evidence": "2026-09-29,입금 하나상사 (HT-S-007),,5605600,69610885",
+        "confidence": 0.95,
+        "note": "잔액 69,610,885"
+      },
+      {
+        "ref": "p14",
+        "type": "Payment",
+        "name": "관세사 대납금 상환 PO-2609-A 2026-09-30",
+        "attrs": {
+          "date": "2026-09-30",
+          "direction": "out",
+          "amount": 3496550,
+          "currency": "KRW",
+          "memo": "관세 1,487,890 + 부가세 2,008,660 / PO-2609-A"
+        },
+        "evidence": "2026-09-30,\"관세사 대납금 상환 (관세 1,487,890 + 부가세 2,008,660) PO-2609-A\",3496550,,66114335",
+        "confidence": 0.95,
+        "note": "잔액 66,114,335. 관세 1,487,890 / 부가세 2,008,660 (KRW 추정)"
+      },
+      {
+        "ref": "p15",
+        "type": "Payment",
+        "name": "서울관세사 통관수수료 PO-2609-A 2026-09-30",
+        "attrs": {
+          "date": "2026-09-30",
+          "direction": "out",
+          "amount": 165000,
+          "currency": "KRW",
+          "memo": "서울관세사 통관수수료 PO-2609-A"
+        },
+        "evidence": "2026-09-30,서울관세사 통관수수료 PO-2609-A,165000,,65949335",
+        "confidence": 0.95,
+        "note": "잔액 65,949,335"
+      },
+      {
+        "ref": "p16",
+        "type": "Payment",
+        "name": "창고 임대료 (김포 3동) 2026-10-01",
+        "attrs": {
+          "date": "2026-10-01",
+          "direction": "out",
+          "amount": 1320000,
+          "currency": "KRW",
+          "memo": "창고 임대료 (김포 3동)"
+        },
+        "evidence": "2026-10-01,창고 임대료 (김포 3동),1320000,,64629335",
+        "confidence": 0.95,
+        "note": "잔액 64,629,335"
+      },
+      {
+        "ref": "p17",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-008 2026-10-03",
+        "attrs": {
+          "date": "2026-10-03",
+          "direction": "in",
+          "amount": 5390000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-008)"
+        },
+        "evidence": "2026-10-03,입금 리빙온(쿠팡셀러) (HT-S-008),,5390000,70019335",
+        "confidence": 0.95,
+        "note": "잔액 70,019,335"
+      },
+      {
+        "ref": "p18",
+        "type": "Payment",
+        "name": "NINGBO YICHENG 전액 2026-10-06",
+        "attrs": {
+          "date": "2026-10-06",
+          "direction": "out",
+          "amount": 17184774,
+          "currency": "KRW",
+          "fx_rate": 191.24,
+          "memo": "해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)"
+        },
+        "evidence": "2026-10-06,\"해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)\",17184774,,52834561",
+        "confidence": 0.95,
+        "note": "잔액 52,834,561"
+      },
+      {
+        "ref": "p19",
+        "type": "Payment",
+        "name": "관세사 대납금 상환 PO-2609-B 2026-10-07",
+        "attrs": {
+          "date": "2026-10-07",
+          "direction": "out",
+          "amount": 3127310,
+          "currency": "KRW",
+          "memo": "관세 1,185,280 + 부가세 1,942,030 / PO-2609-B"
+        },
+        "evidence": "2026-10-07,\"관세사 대납금 상환 (관세 1,185,280 + 부가세 1,942,030) PO-2609-B\",3127310,,49707251",
+        "confidence": 0.95,
+        "note": "잔액 49,707,251"
+      },
+      {
+        "ref": "p20",
+        "type": "Payment",
+        "name": "서울관세사 통관수수료 PO-2609-B 2026-10-07",
+        "attrs": {
+          "date": "2026-10-07",
+          "direction": "out",
+          "amount": 165000,
+          "currency": "KRW",
+          "memo": "서울관세사 통관수수료 PO-2609-B"
+        },
+        "evidence": "2026-10-07,서울관세사 통관수수료 PO-2609-B,165000,,49542251",
+        "confidence": 0.95,
+        "note": "잔액 49,542,251"
+      },
+      {
+        "ref": "p21",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-010 2026-10-08",
+        "attrs": {
+          "date": "2026-10-08",
+          "direction": "in",
+          "amount": 7810000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-010)"
+        },
+        "evidence": "2026-10-08,입금 리빙온(쿠팡셀러) (HT-S-010),,7810000,57352251",
+        "confidence": 0.95,
+        "note": "잔액 57,352,251"
+      },
+      {
+        "ref": "p22",
+        "type": "Payment",
+        "name": "대성유통 입금 HT-S-001 2026-10-09",
+        "attrs": {
+          "date": "2026-10-09",
+          "direction": "in",
+          "amount": 3300000,
+          "currency": "KRW",
+          "memo": "입금 대성유통 (HT-S-001)"
+        },
+        "evidence": "2026-10-09,입금 대성유통 (HT-S-001),,3300000,60652251",
+        "confidence": 0.95,
+        "note": "잔액 60,652,251"
+      },
+      {
+        "ref": "p23",
+        "type": "Payment",
+        "name": "SHENZHEN 선금50% 2026-10-13",
+        "attrs": {
+          "date": "2026-10-13",
+          "direction": "out",
+          "amount": 4236175,
+          "currency": "KRW",
+          "fx_rate": 1370,
+          "memo": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)"
+        },
+        "evidence": "2026-10-13,\"해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)\",4236175,,56416076",
+        "confidence": 0.95,
+        "note": "잔액 56,416,076"
+      },
+      {
+        "ref": "p24",
+        "type": "Payment",
+        "name": "마켓가온 입금 HT-S-009 2026-10-13",
+        "attrs": {
+          "date": "2026-10-13",
+          "direction": "in",
+          "amount": 7920000,
+          "currency": "KRW",
+          "memo": "입금 마켓가온 (HT-S-009)"
+        },
+        "evidence": "2026-10-13,입금 마켓가온 (HT-S-009),,7920000,64336076",
+        "confidence": 0.95,
+        "note": "잔액 64,336,076"
+      },
+      {
+        "ref": "p25",
+        "type": "Payment",
+        "name": "하나상사 입금 HT-S-012 2026-10-15",
+        "attrs": {
+          "date": "2026-10-15",
+          "direction": "in",
+          "amount": 2802800,
+          "currency": "KRW",
+          "memo": "입금 하나상사 (HT-S-012)"
+        },
+        "evidence": "2026-10-15,입금 하나상사 (HT-S-012),,2802800,67138876",
+        "confidence": 0.95,
+        "note": "잔액 67,138,876"
+      },
+      {
+        "ref": "p26",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-013 2026-10-20",
+        "attrs": {
+          "date": "2026-10-20",
+          "direction": "in",
+          "amount": 3190000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-013)"
+        },
+        "evidence": "2026-10-20,입금 리빙온(쿠팡셀러) (HT-S-013),,3190000,70328876",
+        "confidence": 0.95,
+        "note": "잔액 70,328,876"
+      },
+      {
+        "ref": "p27",
+        "type": "Payment",
+        "name": "SHENZHEN 잔금50% 2026-10-23",
+        "attrs": {
+          "date": "2026-10-23",
+          "direction": "out",
+          "amount": 4259167,
+          "currency": "KRW",
+          "fx_rate": 1377.48,
+          "memo": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1377.48 (PO-2610-B 잔금50%)"
+        },
+        "evidence": "2026-10-23,\"해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1377.48 (PO-2610-B 잔금50%)\",4259167,,66069709",
+        "confidence": 0.95,
+        "note": "잔액 66,069,709. 선금(10-13)과 적용환율 상이(1370 vs 1377.48)"
+      },
+      {
+        "ref": "p28",
+        "type": "Payment",
+        "name": "급여 이서윤 2026-10-25",
+        "attrs": {
+          "date": "2026-10-25",
+          "direction": "out",
+          "amount": 2800000,
+          "currency": "KRW",
+          "memo": "급여 이서윤"
+        },
+        "evidence": "2026-10-25,급여 이서윤,2800000,,63269709",
+        "confidence": 0.95,
+        "note": "잔액 63,269,709"
+      },
+      {
+        "ref": "p29",
+        "type": "Payment",
+        "name": "급여 정민재 2026-10-25",
+        "attrs": {
+          "date": "2026-10-25",
+          "direction": "out",
+          "amount": 3000000,
+          "currency": "KRW",
+          "memo": "급여 정민재"
+        },
+        "evidence": "2026-10-25,급여 정민재,3000000,,60269709",
+        "confidence": 0.95,
+        "note": "잔액 60,269,709"
+      },
+      {
+        "ref": "p30",
+        "type": "Payment",
+        "name": "대성유통 입금 HT-S-006 2026-10-26",
+        "attrs": {
+          "date": "2026-10-26",
+          "direction": "in",
+          "amount": 4290000,
+          "currency": "KRW",
+          "memo": "입금 대성유통 (HT-S-006)"
+        },
+        "evidence": "2026-10-26,입금 대성유통 (HT-S-006),,4290000,64559709",
+        "confidence": 0.95,
+        "note": "잔액 64,559,709"
+      },
+      {
+        "ref": "p31",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-015 2026-10-26",
+        "attrs": {
+          "date": "2026-10-26",
+          "direction": "in",
+          "amount": 1100000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-015)"
+        },
+        "evidence": "2026-10-26,입금 리빙온(쿠팡셀러) (HT-S-015),,1100000,65659709",
+        "confidence": 0.95,
+        "note": "잔액 65,659,709"
+      },
+      {
+        "ref": "p32",
+        "type": "Payment",
+        "name": "국내 택배/운송비 2026-10-28",
+        "attrs": {
+          "date": "2026-10-28",
+          "direction": "out",
+          "amount": 384000,
+          "currency": "KRW",
+          "memo": "국내 택배/운송비 정산"
+        },
+        "evidence": "2026-10-28,국내 택배/운송비 정산,384000,,65275709",
+        "confidence": 0.95,
+        "note": "잔액 65,275,709"
+      },
+      {
+        "ref": "p33",
+        "type": "Payment",
+        "name": "관세사 대납금 상환 PO-2610-A 2026-10-31",
+        "attrs": {
+          "date": "2026-10-31",
+          "direction": "out",
+          "amount": 4599130,
+          "currency": "KRW",
+          "memo": "관세 2,460,440 + 부가세 2,138,690 / PO-2610-A"
+        },
+        "evidence": "2026-10-31,\"관세사 대납금 상환 (관세 2,460,440 + 부가세 2,138,690) PO-2610-A\",4599130,,60676579",
+        "confidence": 0.95,
+        "note": "잔액 60,676,579"
+      },
+      {
+        "ref": "p34",
+        "type": "Payment",
+        "name": "서울관세사 통관수수료 PO-2610-A 2026-10-31",
+        "attrs": {
+          "date": "2026-10-31",
+          "direction": "out",
+          "amount": 165000,
+          "currency": "KRW",
+          "memo": "서울관세사 통관수수료 PO-2610-A"
+        },
+        "evidence": "2026-10-31,서울관세사 통관수수료 PO-2610-A,165000,,60511579",
+        "confidence": 0.95,
+        "note": "잔액 60,511,579"
+      },
+      {
+        "ref": "p35",
+        "type": "Payment",
+        "name": "관세사 대납금 상환 PO-2610-B 2026-11-01",
+        "attrs": {
+          "date": "2026-11-01",
+          "direction": "out",
+          "amount": 876680,
+          "currency": "KRW",
+          "memo": "관세 0 + 부가세 876,680 / PO-2610-B"
+        },
+        "evidence": "2026-11-01,\"관세사 대납금 상환 (관세 0 + 부가세 876,680) PO-2610-B\",876680,,59634899",
+        "confidence": 0.95,
+        "note": "잔액 59,634,899. 관세 0원으로 표기됨"
+      },
+      {
+        "ref": "p36",
+        "type": "Payment",
+        "name": "서울관세사 통관수수료 PO-2610-B 2026-11-01",
+        "attrs": {
+          "date": "2026-11-01",
+          "direction": "out",
+          "amount": 165000,
+          "currency": "KRW",
+          "memo": "서울관세사 통관수수료 PO-2610-B"
+        },
+        "evidence": "2026-11-01,서울관세사 통관수수료 PO-2610-B,165000,,59469899",
+        "confidence": 0.95,
+        "note": "잔액 59,469,899"
+      },
+      {
+        "ref": "p37",
+        "type": "Payment",
+        "name": "창고 임대료 (김포 3동) 2026-11-01",
+        "attrs": {
+          "date": "2026-11-01",
+          "direction": "out",
+          "amount": 1320000,
+          "currency": "KRW",
+          "memo": "창고 임대료 (김포 3동)"
+        },
+        "evidence": "2026-11-01,창고 임대료 (김포 3동),1320000,,58149899",
+        "confidence": 0.95,
+        "note": "잔액 58,149,899"
+      },
+      {
+        "ref": "p38",
+        "type": "Payment",
+        "name": "하나상사 입금 HT-S-017 2026-11-02",
+        "attrs": {
+          "date": "2026-11-02",
+          "direction": "in",
+          "amount": 4312000,
+          "currency": "KRW",
+          "memo": "입금 하나상사 (HT-S-017)"
+        },
+        "evidence": "2026-11-02,입금 하나상사 (HT-S-017),,4312000,62461899",
+        "confidence": 0.95,
+        "note": "잔액 62,461,899"
+      },
+      {
+        "ref": "p39",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-018 2026-11-04",
+        "attrs": {
+          "date": "2026-11-04",
+          "direction": "in",
+          "amount": 3850000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-018)"
+        },
+        "evidence": "2026-11-04,입금 리빙온(쿠팡셀러) (HT-S-018),,3850000,66311899",
+        "confidence": 0.95,
+        "note": "잔액 66,311,899"
+      },
+      {
+        "ref": "p40",
+        "type": "Payment",
+        "name": "HONGDA 선금30% 2026-11-05",
+        "attrs": {
+          "date": "2026-11-05",
+          "direction": "out",
+          "amount": 4383471,
+          "currency": "KRW",
+          "fx_rate": 1395.47,
+          "memo": "해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)"
+        },
+        "evidence": "2026-11-05,\"해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)\",4383471,,61928428",
+        "confidence": 0.95,
+        "note": "잔액 61,928,428"
+      },
+      {
+        "ref": "p41",
+        "type": "Payment",
+        "name": "MEIJIA 선금30% 2026-11-11",
+        "attrs": {
+          "date": "2026-11-11",
+          "direction": "out",
+          "amount": 3849038,
+          "currency": "KRW",
+          "fx_rate": 194.56,
+          "memo": "해외송금 GZ MEIJIA PLASTIC CNY 19,654.80 @194.56 (PO-2611-B 선금30%)"
+        },
+        "evidence": "2026-11-11,\"해외송금 GZ MEIJIA PLASTIC CNY 19,654.80 @194.56 (PO-2611-B 선금30%)\",3849038,,58079390",
+        "confidence": 0.95,
+        "note": "잔액 58,079,390"
+      },
+      {
+        "ref": "p42",
+        "type": "Payment",
+        "name": "대성유통 입금 HT-S-011 2026-11-12",
+        "attrs": {
+          "date": "2026-11-12",
+          "direction": "in",
+          "amount": 990000,
+          "currency": "KRW",
+          "memo": "입금 대성유통 (HT-S-011)"
+        },
+        "evidence": "2026-11-12,입금 대성유통 (HT-S-011),,990000,59069390",
+        "confidence": 0.95,
+        "note": "잔액 59,069,390"
+      },
+      {
+        "ref": "p43",
+        "type": "Payment",
+        "name": "마켓가온 입금 HT-S-019 2026-11-19",
+        "attrs": {
+          "date": "2026-11-19",
+          "direction": "in",
+          "amount": 8250000,
+          "currency": "KRW",
+          "memo": "입금 마켓가온 (HT-S-019)"
+        },
+        "evidence": "2026-11-19,입금 마켓가온 (HT-S-019),,8250000,67319390",
+        "confidence": 0.95,
+        "note": "잔액 67,319,390"
+      },
+      {
+        "ref": "p44",
+        "type": "Payment",
+        "name": "하나상사 입금 HT-S-022 2026-11-19",
+        "attrs": {
+          "date": "2026-11-19",
+          "direction": "in",
+          "amount": 7869400,
+          "currency": "KRW",
+          "memo": "입금 하나상사 (HT-S-022)"
+        },
+        "evidence": "2026-11-19,입금 하나상사 (HT-S-022),,7869400,75188790",
+        "confidence": 0.95,
+        "note": "잔액 75,188,790"
+      },
+      {
+        "ref": "p45",
+        "type": "Payment",
+        "name": "MEIJIA 잔금70% 2026-11-24",
+        "attrs": {
+          "date": "2026-11-24",
+          "direction": "out",
+          "amount": 8864288,
+          "currency": "KRW",
+          "fx_rate": 192.74,
+          "memo": "해외송금 GZ MEIJIA PLASTIC CNY 45,861.20 @192.74 (PO-2611-B 잔금70%)"
+        },
+        "evidence": "2026-11-24,\"해외송금 GZ MEIJIA PLASTIC CNY 45,861.20 @192.74 (PO-2611-B 잔금70%)\",8864288,,66324502",
+        "confidence": 0.95,
+        "note": "잔액 66,324,502"
+      },
+      {
+        "ref": "p46",
+        "type": "Payment",
+        "name": "리빙온 입금 HT-S-023 2026-11-24",
+        "attrs": {
+          "date": "2026-11-24",
+          "direction": "in",
+          "amount": 7700000,
+          "currency": "KRW",
+          "memo": "입금 리빙온(쿠팡셀러) (HT-S-023)"
+        },
+        "evidence": "2026-11-24,입금 리빙온(쿠팡셀러) (HT-S-023),,7700000,74024502",
+        "confidence": 0.95,
+        "note": "잔액 74,024,502"
+      },
+      {
+        "ref": "p47",
+        "type": "Payment",
+        "name": "급여 이서윤 2026-11-25",
+        "attrs": {
+          "date": "2026-11-25",
+          "direction": "out",
+          "amount": 2800000,
+          "currency": "KRW",
+          "memo": "급여 이서윤"
+        },
+        "evidence": "2026-11-25,급여 이서윤,2800000,,71224502",
+        "confidence": 0.95,
+        "note": "잔액 71,224,502"
+      },
+      {
+        "ref": "p48",
+        "type": "Payment",
+        "name": "급여 정민재 2026-11-25",
+        "attrs": {
+          "date": "2026-11-25",
+          "direction": "out",
+          "amount": 3000000,
+          "currency": "KRW",
+          "memo": "급여 정민재"
+        },
+        "evidence": "2026-11-25,급여 정민재,3000000,,68224502",
+        "confidence": 0.95,
+        "note": "잔액 68,224,502"
+      },
+      {
+        "ref": "p49",
+        "type": "Payment",
+        "name": "국내 택배/운송비 2026-11-28",
+        "attrs": {
+          "date": "2026-11-28",
+          "direction": "out",
+          "amount": 448000,
+          "currency": "KRW",
+          "memo": "국내 택배/운송비 정산"
+        },
+        "evidence": "2026-11-28,국내 택배/운송비 정산,448000,,67776502",
+        "confidence": 0.95,
+        "note": "잔액 67,776,502 (문서 마지막 잔액)"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "p02",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%)"
+      },
+      {
+        "from_ref": "p08",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 8,905.75 @1390.14 (PO-2609-A 잔금70%)"
+      },
+      {
+        "from_ref": "p40",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)"
+      },
+      {
+        "from_ref": "p03",
+        "type": "paid_to",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)"
+      },
+      {
+        "from_ref": "p06",
+        "type": "paid_to",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 63,266.00 @193.83 (PO-2609-B 잔금70%)"
+      },
+      {
+        "from_ref": "p41",
+        "type": "paid_to",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 19,654.80 @194.56 (PO-2611-B 선금30%)"
+      },
+      {
+        "from_ref": "p45",
+        "type": "paid_to",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 45,861.20 @192.74 (PO-2611-B 잔금70%)"
+      },
+      {
+        "from_ref": "p18",
+        "type": "paid_to",
+        "to_ref": "sup3",
+        "evidence": "해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)"
+      },
+      {
+        "from_ref": "p23",
+        "type": "paid_to",
+        "to_ref": "sup4",
+        "evidence": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)"
+      },
+      {
+        "from_ref": "p27",
+        "type": "paid_to",
+        "to_ref": "sup4",
+        "evidence": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1377.48 (PO-2610-B 잔금50%)"
+      },
+      {
+        "from_ref": "p04",
+        "type": "paid_to",
+        "to_ref": "cus1",
+        "evidence": "입금 하나상사 (HT-S-002) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p13",
+        "type": "paid_to",
+        "to_ref": "cus1",
+        "evidence": "입금 하나상사 (HT-S-007) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p25",
+        "type": "paid_to",
+        "to_ref": "cus1",
+        "evidence": "입금 하나상사 (HT-S-012) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p38",
+        "type": "paid_to",
+        "to_ref": "cus1",
+        "evidence": "입금 하나상사 (HT-S-017) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p44",
+        "type": "paid_to",
+        "to_ref": "cus1",
+        "evidence": "입금 하나상사 (HT-S-022) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p05",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-003) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p17",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-008) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p21",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-010) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p26",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-013) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p31",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-015) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p39",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-018) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p46",
+        "type": "paid_to",
+        "to_ref": "cus2",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-023) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p07",
+        "type": "paid_to",
+        "to_ref": "cus3",
+        "evidence": "입금 마켓가온 (HT-S-004) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p12",
+        "type": "paid_to",
+        "to_ref": "cus3",
+        "evidence": "입금 마켓가온 (HT-S-005) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p24",
+        "type": "paid_to",
+        "to_ref": "cus3",
+        "evidence": "입금 마켓가온 (HT-S-009) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p43",
+        "type": "paid_to",
+        "to_ref": "cus3",
+        "evidence": "입금 마켓가온 (HT-S-019) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p22",
+        "type": "paid_to",
+        "to_ref": "cus4",
+        "evidence": "입금 대성유통 (HT-S-001) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p30",
+        "type": "paid_to",
+        "to_ref": "cus4",
+        "evidence": "입금 대성유통 (HT-S-006) — 입금(direction in)"
+      },
+      {
+        "from_ref": "p42",
+        "type": "paid_to",
+        "to_ref": "cus4",
+        "evidence": "입금 대성유통 (HT-S-011) — 입금(direction in)"
+      },
+      {
+        "from_ref": "po2",
+        "type": "placed_with",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 27,114.00 @194.15 (PO-2609-B 선금30%)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,816.75 @1387.37 (PO-2609-A 선금30%)"
+      },
+      {
+        "from_ref": "po3",
+        "type": "placed_with",
+        "to_ref": "sup3",
+        "evidence": "해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액)"
+      },
+      {
+        "from_ref": "po4",
+        "type": "placed_with",
+        "to_ref": "sup4",
+        "evidence": "해외송금 SHENZHEN QIHANG ELEC USD 3,073.85 @1370 (PO-2610-B 선금50%)"
+      },
+      {
+        "from_ref": "po5",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)"
+      },
+      {
+        "from_ref": "po6",
+        "type": "placed_with",
+        "to_ref": "sup2",
+        "evidence": "해외송금 GZ MEIJIA PLASTIC CNY 19,654.80 @194.56 (PO-2611-B 선금30%)"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "balance",
+        "text": "문서 첫 행(2026-09-01) 잔액 84,680,000 (임대료 1,320,000 차감 후). 시작 잔액은 문서에 없음. 마지막 잔액 2026-11-28 67,776,502.",
+        "evidence": "2026-09-01,창고 임대료 (김포 3동),1320000,,84680000 / 2026-11-28 ...,67776502"
+      },
+      {
+        "kind": "fx_basis_conflict",
+        "text": "SHENZHEN QIHANG ELEC 동일 PO-2610-B의 USD 3,073.85 송금이 선금(10-13)은 @1370, 잔금(10-23)은 @1377.48로 적용환율이 다름.",
+        "evidence": "2026-10-13 ...@1370 (PO-2610-B 선금50%) / 2026-10-23 ...@1377.48 (PO-2610-B 잔금50%)"
+      },
+      {
+        "kind": "amount_mismatch",
+        "text": "해외송금 원화 출금액이 외화×적용환율보다 약 25,000원 큼(예: 10-13 USD 3,073.85×1370=4,211,175 vs 출금 4,236,175 → 차 25,000; 10-23 차 약 25,000). 수수료 등 추정이나 문서에 명시되지 않음. 09-03 HONGDA는 차 약 25,000 수준.",
+        "evidence": "2026-10-13 해외송금 SHENZHEN ... 4236175 / 2026-10-23 해외송금 ... 4259167"
+      },
+      {
+        "kind": "fx_basis_conflict",
+        "text": "PO-2609-A(HONGDA) 선금 USD 3,816.75 + 잔금 USD 8,905.75 = USD 12,722.50, 선금 비율 3,816.75/12,722.50 ≈ 30%.",
+        "evidence": "2026-09-03 USD 3,816.75 (선금30%) / 2026-09-25 USD 8,905.75 (잔금70%)"
+      },
+      {
+        "kind": "observation",
+        "text": "PO-2609-B(MEIJIA) 선금 CNY 27,114.00 + 잔금 CNY 63,266.00 = CNY 90,380.00 (선금 30%). PO-2611-B(MEIJIA) 선금 CNY 19,654.80 + 잔금 CNY 45,861.20 = CNY 65,516.00 (선금 30%). 두 PO 모두 선금30/잔금70 패턴.",
+        "evidence": "2026-09-09 CNY 27,114.00 / 2026-09-23 CNY 63,266.00 / 2026-11-11 CNY 19,654.80 / 2026-11-24 CNY 45,861.20"
+      },
+      {
+        "kind": "observation",
+        "text": "PO-2610-A(NINGBO YICHENG HOME)는 CNY 89,729.00 전액을 2026-10-06 한 번에 송금(선금/잔금 분할 없음), 출금 17,184,774원 @191.24.",
+        "evidence": "2026-10-06,해외송금 NINGBO YICHENG HOME CNY 89,729.00 @191.24 (PO-2610-A 전액),17184774"
+      },
+      {
+        "kind": "observation",
+        "text": "PO-2610-B(SHENZHEN QIHANG ELEC) 선금 USD 3,073.85(10-13), 잔금 USD 3,073.85(10-23) 동일 금액 2회 송금(50/50). 총 USD 6,147.70.",
+        "evidence": "2026-10-13 USD 3,073.85 @1370 (선금50%) / 2026-10-23 USD 3,073.85 @1377.48 (잔금50%)"
+      },
+      {
+        "kind": "observation",
+        "text": "PO-2611-A(HONGDA) 선금 USD 3,123.30 (2026-11-05, 4,383,471원). 잔금 송금은 이 문서 기간(~11/28)에 없음.",
+        "evidence": "2026-11-05,해외송금 HONGDA DAILY NECESSITIES USD 3,123.30 @1395.47 (PO-2611-A 선금30%)"
+      },
+      {
+        "kind": "observation",
+        "text": "관세사 대납금 상환 내역: PO-2609-A 관세 1,487,890 + 부가세 2,008,660 = 3,496,550 (09-30); PO-2609-B 관세 1,185,280 + 부가세 1,942,030 = 3,127,310 (10-07); PO-2610-A 관세 2,460,440 + 부가세 2,138,690 = 4,599,130 (10-31); PO-2610-B 관세 0 + 부가세 876,680 = 876,680 (11-01). 금액 단위는 원(KRW)으로 추정.",
+        "evidence": "2026-09-30 관세사 대납금 상환 ... 3496550 / 2026-10-07 ... 3127310 / 2026-10-31 ... 4599130 / 2026-11-01 ... 876680"
+      },
+      {
+        "kind": "observation",
+        "text": "PO-2610-B 통관 대납금에서 관세 0원, 부가세만 876,680원으로 표기됨(다른 PO는 관세 발생).",
+        "evidence": "2026-11-01,관세사 대납금 상환 (관세 0 + 부가세 876,680) PO-2610-B,876680"
+      },
+      {
+        "kind": "observation",
+        "text": "서울관세사 통관수수료 165,000원이 PO-2609-A(09-30), PO-2609-B(10-07), PO-2610-A(10-31), PO-2610-B(11-01)에 각 1회씩 지급됨.",
+        "evidence": "서울관세사 통관수수료 PO-2609-A 165000 / PO-2609-B 165000 / PO-2610-A 165000 / PO-2610-B 165000"
+      },
+      {
+        "kind": "observation",
+        "text": "고객 입금 HT-S 번호 중 HT-S-014, HT-S-016, HT-S-020, HT-S-021은 이 통장 내역에서 확인되지 않음(001~013, 015, 017~019, 022~023은 확인됨). 미입금 또는 다른 계좌 입금 여부는 판단 불가.",
+        "evidence": "입금 적요의 HT-S-001 ~ HT-S-023 목록"
+      },
+      {
+        "kind": "observation",
+        "text": "고객별 입금 적요 표기: 하나상사(HT-S-002,007,012,017,022), 리빙온(쿠팡셀러)(HT-S-003,008,010,013,015,018,023), 마켓가온(HT-S-004,005,009,019), 대성유통(HT-S-001,006,011).",
+        "evidence": "입금 행 적요 전체"
+      },
+      {
+        "kind": "observation",
+        "text": "월 고정 지출: 창고 임대료 (김포 3동) 1,320,000원 매월 1일(09-01, 10-01, 11-01). 국내 택배/운송비 정산 매월 28일 전후(09-28 426,000; 10-28 384,000; 11-28 448,000). 급여 매월 25일(이서윤 2,800,000원, 정민재 3,000,000원; 09-25, 10-25, 11-25).",
+        "evidence": "창고 임대료 행 / 국내 택배/운송비 정산 행 / 급여 이서윤·정민재 행"
+      },
+      {
+        "kind": "observation",
+        "text": "HONGDA 선금/잔금 및 MEIJIA 등 해외송금 적요에는 PO 번호와 선금/잔금 비율이 함께 기재됨. 통장 원장만으로는 PO별 총액은 확인 불가.",
+        "evidence": "해외송금 적요 전체"
+      },
+      {
+        "kind": "observation",
+        "text": "입금 행 중 '리빙온(쿠팡셀러)' 표기는 원문 그대로 보존함. 고객 kind(wholesale/seller)는 문서에서 판단하지 않음. 대성유통·마켓가온 등 다른 문서 표기와의 동일성 판단은 하지 않음.",
+        "evidence": "입금 리빙온(쿠팡셀러) (HT-S-003) 등"
+      }
+    ]
+  }
+}

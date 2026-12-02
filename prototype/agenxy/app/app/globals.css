@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* 다크 고정 테마 — 레퍼런스: docs/references/ (Palantir Foundry·Apollo 계열의 남회색 톤, 고밀도 레이아웃) */
+:root {
+  color-scheme: dark;
+  --bg: #1c2127;        /* 앱 배경 */
+  --chrome: #161a1f;    /* 상단바·사이드바 */
+  --panel: #252a31;     /* 카드 */
+  --panel-2: #2f343c;   /* 카드 헤더·표 헤더 */
+  --line: #383e47;
+  --line-soft: #2d323a;
+  --hover: #323840;
+  --fg: #f6f7f9;
+  --fg-2: #d3d8de;
+  --muted: #8f99a8;
+  --accent: #4c90f0;
+  --accent-soft: rgba(76, 144, 240, 0.16);
+  --green: #32a467; --amber: #ec9a3c; --red: #e76a6e; --violet: #9881f3; --teal: #13c9ba;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-soft); }
+* { scrollbar-color: #4a525d transparent; scrollbar-width: thin; }
+table { border-collapse: collapse; }
+.mono { font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 12px; }
+
+/* 위키 본문 */
+.wiki-body { font-size: 13.5px; line-height: 1.75; color: var(--fg-2); }
+.wiki-body h2 { margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line-soft); font-size: 14px; font-weight: 600; color: var(--fg); }
+.wiki-body h2:first-child { margin-top: 0; }
+.wiki-body h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.wiki-body p { margin: 6px 0; }
+.wiki-body ul, .wiki-body ol { margin: 4px 0 8px; padding-left: 18px; }
+.wiki-body ul { list-style: disc; } .wiki-body ol { list-style: decimal; }
+.wiki-body li { margin: 2px 0; } .wiki-body li::marker { color: #5f6b7c; }
+.wiki-body a { color: #8abbff; } .wiki-body a:hover { text-decoration: underline; }
+.wiki-body strong { color: var(--fg); }
+.wiki-body code { font-family: "SF Mono", Menlo, monospace; font-size: 12px; background: #1a1e24; border: 1px solid var(--line-soft); border-radius: 2px; padding: 0 4px; }
+.wiki-body table { width: 100%; margin: 8px 0; font-size: 12px; }
+.wiki-body th { text-align: left; background: var(--panel-2); color: var(--muted); font-weight: 600; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.wiki-body td { padding: 4px 8px; border-bottom: 1px solid var(--line-soft); }
+.wiki-body sup.fn { margin-left: 1px; font-size: 10px; }
+.wiki-body sup.fn a { display: inline-block; min-width: 14px; padding: 0 3px; border-radius: 2px; background: var(--accent-soft); color: #8abbff; text-align: center; line-height: 14px; text-decoration: none; }
