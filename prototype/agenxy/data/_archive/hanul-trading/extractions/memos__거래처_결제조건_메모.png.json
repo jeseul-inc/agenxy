@@ -1,0 +1,144 @@
+{
+  "doc_id": "doc:memos/거래처_결제조건_메모.png",
+  "path": "memos/거래처_결제조건_메모.png",
+  "kind": "memo",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4951,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1337,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 7420,
+  "extracted_at": "2026-11-30T06:34:36.789Z",
+  "result": {
+    "summary": "거래처별 결제조건을 적은 손글씨 메모(대성, 하나, 리빙온, 가온/정우, 메이지아, 홍다)",
+    "entities": [
+      {
+        "ref": "c1",
+        "type": "Customer",
+        "name": "대성",
+        "attrs": {
+          "payment_terms": "말일마감 +30일"
+        },
+        "evidence": "대성 — 말일마감 +30일",
+        "confidence": 0.6,
+        "note": "메모에 매입/매출 구분이 없어 Customer/Supplier 여부 불확실. 결제조건 메모의 '거래처'로 기재됨."
+      },
+      {
+        "ref": "s1",
+        "type": "Supplier",
+        "name": "하나",
+        "attrs": {
+          "payment_terms": "선입금 2%DC"
+        },
+        "evidence": "하나 — 선입금 2%DC",
+        "confidence": 0.4,
+        "note": "유형 불확실(선입금 할인 조건이라 공급사로 추정되나 문서에 명시 없음)"
+      },
+      {
+        "ref": "c2",
+        "type": "Customer",
+        "name": "리빙온",
+        "attrs": {
+          "payment_terms": "현금 (계산서는 요청시)"
+        },
+        "evidence": "리빙온 — 현금 (계산서는 요청시)",
+        "confidence": 0.5,
+        "note": "유형 불확실"
+      },
+      {
+        "ref": "s2",
+        "type": "Supplier",
+        "name": "가온/정우",
+        "attrs": {
+          "payment_terms": "출고후 7일"
+        },
+        "aliases": [
+          "가온",
+          "정우"
+        ],
+        "evidence": "가온/정우 — 출고후 7일",
+        "confidence": 0.4,
+        "note": "'가온/정우'가 한 거래처의 표기인지 두 곳인지 불명확. 유형 불확실"
+      },
+      {
+        "ref": "s3",
+        "type": "Supplier",
+        "name": "메이지아",
+        "attrs": {
+          "lead_time_adjust_days": 3
+        },
+        "evidence": "※ 메이지아 납기 +3일 잡기",
+        "confidence": 0.7
+      },
+      {
+        "ref": "s4",
+        "type": "Supplier",
+        "name": "홍다",
+        "attrs": {
+          "payment_terms": "잔금 B/L+7일 엄수"
+        },
+        "evidence": "※ 홍다 잔금 B/L+7일 엄수",
+        "confidence": 0.7
+      }
+    ],
+    "relations": [],
+    "rules": [
+      {
+        "statement": "대성은 말일마감 후 +30일 결제",
+        "scope": "대성",
+        "severity": "info",
+        "evidence": "대성 — 말일마감 +30일"
+      },
+      {
+        "statement": "하나는 선입금 시 2% 할인(DC)",
+        "scope": "하나",
+        "severity": "info",
+        "evidence": "하나 — 선입금 2%DC"
+      },
+      {
+        "statement": "리빙온은 현금 결제이며 계산서는 요청 시에만 발행",
+        "scope": "리빙온",
+        "severity": "info",
+        "evidence": "리빙온 — 현금 (계산서는 요청시)"
+      },
+      {
+        "statement": "가온/정우는 출고 후 7일 결제",
+        "scope": "가온/정우",
+        "severity": "info",
+        "evidence": "가온/정우 — 출고후 7일"
+      },
+      {
+        "statement": "메이지아는 납기를 약속일 +3일로 잡는다",
+        "scope": "메이지아",
+        "severity": "warn",
+        "evidence": "※ 메이지아 납기 +3일 잡기"
+      },
+      {
+        "statement": "홍다 잔금은 B/L +7일 기한을 엄수한다",
+        "scope": "홍다",
+        "severity": "warn",
+        "evidence": "※ 홍다 잔금 B/L+7일 엄수"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "fact",
+        "text": "메모 제목 '거래처 결제 메모', 6개 거래처 조건 기재(대성, 하나, 리빙온, 가온/정우, 메이지아, 홍다)",
+        "evidence": "거래처 결제 메모"
+      }
+    ]
+  }
+}

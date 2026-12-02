@@ -1,0 +1,138 @@
+# Agenxy 온톨로지 v0.2 — 중국 법인의 화장품 소싱·한국 수출 (소규모 비즈니스)
+# 이 파일이 FDE agent의 "추출 목표"이자 DB 검증 기준이다.
+# entities.type / relations.type 값은 아래 정의만 허용한다.
+
+version: 0.2
+domain: cn-cosmetics-sourcing-export-to-kr
+
+entity_types:
+  Supplier:
+    description: 중국 내 공급사(제조·도매). 표기가 여러 개일 수 있으므로 aliases에 모두 보관.
+    attrs:
+      aliases: { type: "string[]", note: 발票·위챗·은행 등에서 관측된 모든 표기(간체·번체·영문·닉네임) }
+      currency: { enum: [CNY, USD] }
+      payment_terms: { type: string, note: 예) 30%预付 + 발송 후 15일, 月结30天 }
+      vat_invoice_required: boolean
+  Customer:
+    description: 한국 바이어.
+    attrs:
+      payment_terms: string
+      min_remaining_shelf_life_days: { type: number, note: 입고 시 요구 잔여 유통기한 }
+      license_no: { type: string, note: 화장품책임판매업 등록번호 }
+      fee_tolerance_usd: { type: number, note: 은행 수수료 차액 허용 한도 }
+  SKU:
+    attrs:
+      name_ko: string
+      name_zh: string
+      name_en: string
+      alias_short: string
+      spec: string
+      hs_code: string
+      unit_cost_cny: number
+      unit_price_usd: number
+      kr_label_approved: boolean
+      claim_flags: { type: "string[]", note: 예) 미백 문구, 자외선 차단 기능성 }
+  Batch:
+    description: 생산 LOT. 유통기한 관리 단위.
+    attrs: { lot_no: string, mfg_date: date, expiry_date: date, qty: number }
+  PurchaseOrder:
+    description: 중국 공급사 매입 발주.
+    attrs: { order_date: date, delivery_date: date, currency: string, total_incl_tax: number }
+  Invoice:
+    description: 매입 增值税专用发票(fapiao).
+    attrs: { fapiao_no: string, issue_date: date, net: number, tax_rate: number, tax: number, total: number, issuer_name_as_written: string }
+  SalesOrder:
+    description: 한국 바이어 수출 주문.
+    attrs: { order_date: date, etd: date, mode: { enum: [SEA, AIR] }, status: { enum: [draft, hold, shipped, closed] } }
+  SalesInvoice:
+    description: 수출 Commercial Invoice (USD).
+    attrs: { invoice_no: string, issue_date: date, total_usd: number, incoterms: string }
+  PackingList:
+    attrs: { ref_invoice_no: string, lines: json }
+  Shipment:
+    attrs: { mode: { enum: [SEA, AIR] }, bl_no: string, etd: date, eta: date }
+  CustomsDeclaration:
+    description: 出口报关单(중국 수출신고). 出口退税의 근거.
+    attrs: { decl_no: string, export_date: date, total_usd: number, lines: json }
+  Payment:
+    attrs: { date: date, direction: { enum: [out, in] }, amount: number, currency: string, fx_rate: number, account: { enum: [CNY, USD] }, memo: string }
+  TaxRefund:
+    description: 出口退税 환급.
+    attrs: { date: date, amount_cny: number, status: { enum: [received, pending, withheld] } }
+  Forwarder:
+    attrs: { contact: string }
+  Employee:
+    attrs: { title: string, nationality: string }
+  Role:
+    description: AI 직원 후보 역할. Task를 묶는 단위.
+    attrs: { name: string }
+  Task:
+    description: 회사에서 반복되는 업무. AI 직원의 직무 정의가 된다.
+    attrs:
+      trigger: string
+      inputs: { type: "string[]", note: 필요한 엔티티 타입 }
+      steps: string[]
+      output: string
+      approval_required: boolean
+      frequency: string
+      automation_level: { enum: [manual, assisted, automatable] }
+  Rule:
+    description: 위키에 근거를 둔 업무 규칙(암묵지 포함). 상세 서술은 위키 페이지에 두고 여기엔 요약만.
+    attrs: { statement: string, scope_entity: string, severity: { enum: [info, warn, block] } }
+
+relation_types:
+  supplies:        { from: Supplier,   to: SKU }
+  placed_with:     { from: PurchaseOrder, to: Supplier }
+  contains:        { from: [PurchaseOrder, SalesOrder], to: SKU }
+  invoiced_by:     { from: Invoice,    to: Supplier }
+  covers:          { from: Invoice,    to: PurchaseOrder }
+  produced_in:     { from: Batch,      to: SKU }
+  received_via:    { from: Batch,      to: PurchaseOrder }
+  allocated_to:    { from: Batch,      to: SalesOrder, note: LOT 배정 }
+  sold_to:         { from: SalesOrder, to: Customer }
+  invoiced_as:     { from: SalesInvoice, to: SalesOrder }
+  packed_in:       { from: PackingList, to: SalesOrder }
+  shipped_as:      { from: SalesOrder, to: Shipment }
+  declared_in:     { from: Shipment,   to: CustomsDeclaration }
+  refund_for:      { from: TaxRefund,  to: CustomsDeclaration }
+  settles:         { from: Payment,    to: [Invoice, SalesOrder, PurchaseOrder] }
+  paid_to:         { from: Payment,    to: [Supplier, Forwarder] }
+  paid_by:         { from: Payment,    to: Customer }
+  handled_by:      { from: [Task, PurchaseOrder, SalesOrder], to: Employee }
+  forwarded_by:    { from: Shipment,   to: Forwarder }
+  performed_by:    { from: Task,       to: Role }
+  requires:        { from: Task,       to: [Rule, Invoice, PurchaseOrder, SalesOrder, Supplier, Customer, Shipment, Payment, SKU, Batch, CustomsDeclaration] }
+  governed_by:     { from: Task,       to: Rule, note: Rule은 wiki_page_id를 attrs에 가진다 }
+  applies_to:      { from: Rule,       to: [Supplier, Customer, SKU, Batch] }
+  same_as:         { from: Supplier,   to: Supplier, note: 병합 제안 시 candidate 관계로 기록 }
+
+wiki_page_types:
+  Supplier:  { owner_roles: [finance, sourcing], required_sections: [개요, 결제조건, 특이사항] }
+  Customer:  { owner_roles: [finance, sourcing], required_sections: [개요, 결제조건, 품질 요구] }
+  SOP:       { owner_roles: [finance, sourcing], required_sections: [목적, 절차, 예외] }
+  Rule:      { owner_roles: [finance, sourcing], required_sections: [규칙, 근거, 예외] }
+  Glossary:  { owner_roles: [finance, sourcing], required_sections: [정의] }
+
+# frontmatter 필수 필드 (위키 페이지 공통)
+wiki_frontmatter:
+  required: [id, type, title, entities, owner_role, sources, confidence, status, updated_at]
+  status_enum: [draft, needs_review, approved]
+  policy: "status가 approved가 아닌 페이지의 규칙은 AI 직원 업무에 사용하지 않는다"
+
+roles:
+  finance:  { label: 재무 AI, scope: [매입 발票 처리·대조, 공급사 대금 지급 관리, 出口退税 관리, 바이어 입금 대조·미수 관리, 환율 환산] }
+  sourcing: { label: 소싱·물류 AI, scope: [수출 서류(CI·PL·报关单) 작성·대조, LOT·유통기한 배정, 한글 라벨·표시 점검] }
+
+issue_kinds:
+  - entity_alias_merge        # 표기 불일치로 인한 병합 제안
+  - amount_mismatch           # 인보이스 vs 입금
+  - tolerable_variance        # 규칙상 허용 범위 내 차액(수수료 등)
+  - customs_doc_mismatch      # CI vs 报关单 수량·금액
+  - export_refund_pending     # 出口退税 미입금
+  - missing_fapiao            # 매입 발票 미수취
+  - receivable_overdue
+  - deadline_breach           # 잔금 기한 등
+  - shelf_life_violation      # 바이어 요구 유통기한 위반
+  - label_compliance_hold     # 한글 라벨·표시 문구
+  - inventory_discrepancy     # 장부 vs 실사
+  - fx_basis_conflict

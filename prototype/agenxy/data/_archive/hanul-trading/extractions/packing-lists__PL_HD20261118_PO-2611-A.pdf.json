@@ -1,0 +1,340 @@
+{
+  "doc_id": "doc:packing-lists/PL_HD20261118_PO-2611-A.pdf",
+  "path": "packing-lists/PL_HD20261118_PO-2611-A.pdf",
+  "kind": "packing",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6336,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4696,
+    "output_tokens_details": {
+      "thinking_tokens": 773
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 15962,
+  "extracted_at": "2026-11-30T06:36:16.402Z",
+  "result": {
+    "summary": "Yiwu Hongda Daily Necessities Co., Ltd.가 발행한 패킹리스트(Ref Invoice HD20261118, 2026-11-18, SEA). 7개 품목, 총 3,360 pcs / 143 cartons / G.W. 1,050.01kg(합계는 행 값을 더한 계산값), 마크 HANUL / INCHEON / PO-2611-A.",
+    "entities": [
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "PACKING LIST 裝箱單 (Ref Invoice HD20261118)",
+        "attrs": {
+          "ref_invoice_no": "HD20261118",
+          "lines": [
+            {
+              "no": 1,
+              "description": "Silicone Baking Mat / 矽膠烘焙墊",
+              "qty_pcs": 450,
+              "cartons": 19,
+              "gw_kg": 140.63
+            },
+            {
+              "no": 2,
+              "description": "Silicone Cooking Utensil Set / 矽膠廚具套裝",
+              "qty_pcs": 300,
+              "cartons": 13,
+              "gw_kg": 93.75
+            },
+            {
+              "no": 3,
+              "description": "Foldable Washing Basin / 折疊洗碗盆",
+              "qty_pcs": 650,
+              "cartons": 28,
+              "gw_kg": 203.13
+            },
+            {
+              "no": 4,
+              "description": "Kitchen Storage Basket / 廚房收納籃",
+              "qty_pcs": 560,
+              "cartons": 24,
+              "gw_kg": 175
+            },
+            {
+              "no": 5,
+              "description": "Salad Spinner (S) / 蔬菜脫⽔器",
+              "qty_pcs": 480,
+              "cartons": 20,
+              "gw_kg": 150
+            },
+            {
+              "no": 6,
+              "description": "Airtight Food Container Set / 密封保鮮盒套裝",
+              "qty_pcs": 280,
+              "cartons": 12,
+              "gw_kg": 87.5
+            },
+            {
+              "no": 7,
+              "description": "Antibacterial Cutting Board / 抗菌砧板",
+              "qty_pcs": 640,
+              "cartons": 27,
+              "gw_kg": 200
+            }
+          ]
+        },
+        "evidence": "Ref Invoice: HD20261118 Date: 2026-11-18 Mode: SEA",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "aliases": [
+          "Yiwu Hongda Daily Necessities Co., Ltd."
+        ],
+        "attrs": {},
+        "evidence": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "confidence": 0.9,
+        "note": "패킹리스트 상단 발행사 표기. 국가·통화·결제조건은 문서에 없음."
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "SEA shipment (HD20261118)",
+        "attrs": {
+          "mode": "SEA"
+        },
+        "evidence": "Mode: SEA",
+        "confidence": 0.7,
+        "note": "B/L 번호, ETD, ETA는 이 문서에 없음. 모드만 확인."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "PO-2611-A",
+        "attrs": {},
+        "evidence": "Marks: HANUL / INCHEON / PO-2611-A",
+        "confidence": 0.6,
+        "note": "쉬핑 마크(Marks)에 적힌 번호. 발주서 자체는 이 문서에 없어 PO 번호로만 추정 가능."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Silicone Baking Mat / 矽膠烘焙墊",
+        "attrs": {
+          "name_en": "Silicone Baking Mat",
+          "name_zh": "矽膠烘焙墊"
+        },
+        "evidence": "1 Silicone Baking Mat / 矽膠烘焙墊 450 19 140.63",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Silicone Cooking Utensil Set / 矽膠廚具套裝",
+        "attrs": {
+          "name_en": "Silicone Cooking Utensil Set",
+          "name_zh": "矽膠廚具套裝"
+        },
+        "evidence": "2 Silicone Cooking Utensil Set / 矽膠廚具套裝 300 13 93.75",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Foldable Washing Basin / 折疊洗碗盆",
+        "attrs": {
+          "name_en": "Foldable Washing Basin",
+          "name_zh": "折疊洗碗盆"
+        },
+        "evidence": "3 Foldable Washing Basin / 折疊洗碗盆 650 28 203.13",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Kitchen Storage Basket / 廚房收納籃",
+        "attrs": {
+          "name_en": "Kitchen Storage Basket",
+          "name_zh": "廚房收納籃"
+        },
+        "evidence": "4 Kitchen Storage Basket / 廚房收納籃 560 24 175.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Salad Spinner (S) / 蔬菜脫⽔器",
+        "attrs": {
+          "name_en": "Salad Spinner (S)",
+          "name_zh": "蔬菜脫水器",
+          "alias_short": "Salad Spinner (S)"
+        },
+        "evidence": "5 Salad Spinner (S) / 蔬菜脫⽔器 480 20 150.00",
+        "confidence": 0.85,
+        "note": "원문 중국어 '脫⽔器'의 '⽔'는 康熙部首 자형으로 보임. 원문 그대로 보존."
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Airtight Food Container Set / 密封保鮮盒套裝",
+        "attrs": {
+          "name_en": "Airtight Food Container Set",
+          "name_zh": "密封保鮮盒套裝"
+        },
+        "evidence": "6 Airtight Food Container Set / 密封保鮮盒套裝 280 12 87.50",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "Antibacterial Cutting Board / 抗菌砧板",
+        "attrs": {
+          "name_en": "Antibacterial Cutting Board",
+          "name_zh": "抗菌砧板"
+        },
+        "evidence": "7 Antibacterial Cutting Board / 抗菌砧板 640 27 200.00",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "Silicone Baking Mat / 矽膠烘焙墊 (Yiwu Hongda 패킹리스트 품목)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "Silicone Cooking Utensil Set / 矽膠廚具套裝"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "Foldable Washing Basin / 折疊洗碗盆"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "Kitchen Storage Basket / 廚房收納籃"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "Salad Spinner (S) / 蔬菜脫⽔器"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "Airtight Food Container Set / 密封保鮮盒套裝"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku7",
+        "evidence": "Antibacterial Cutting Board / 抗菌砧板"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "Marks: PO-2611-A / Silicone Baking Mat 450 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "Marks: PO-2611-A / Silicone Cooking Utensil Set 300 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "Marks: PO-2611-A / Foldable Washing Basin 650 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "Marks: PO-2611-A / Kitchen Storage Basket 560 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "Marks: PO-2611-A / Salad Spinner (S) 480 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "Marks: PO-2611-A / Airtight Food Container Set 280 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku7",
+        "evidence": "Marks: PO-2611-A / Antibacterial Cutting Board 640 pcs"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "Marks: PO-2611-A와 패킹리스트 발행사 Yiwu Hongda 연결은 문서상 직접 명시되지 않음(Ref Invoice HD20261118 기준)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "shipped_as",
+        "to_ref": "sh1",
+        "evidence": "Marks: HANUL / INCHEON / PO-2611-A, Mode: SEA"
+      },
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "sh1",
+        "evidence": "Mode: SEA / Marks: HANUL / INCHEON / PO-2611-A"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "quantity",
+        "text": "패킹리스트 Ref Invoice HD20261118 품목 수량 합계 3,360 pcs (행 값 합산 계산값, 원문 합계 행 없음)",
+        "evidence": "Qty (pcs) 450/300/650/560/480/280/640"
+      },
+      {
+        "kind": "quantity",
+        "text": "카톤 합계 143 (행 값 합산 계산값)",
+        "evidence": "Cartons 19/13/28/24/20/12/27"
+      },
+      {
+        "kind": "quantity",
+        "text": "G.W. 합계 1,050.01 kg (행 값 합산 계산값, 원문 합계 행 없음)",
+        "evidence": "G.W. (kg) 140.63/93.75/203.13/175.00/150.00/87.50/200.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "품목별 수량: 矽膠烘焙墊 450 pcs / 矽膠廚具套裝 300 pcs / 折疊洗碗盆 650 pcs / 廚房收納籃 560 pcs / 蔬菜脫水器 480 pcs / 密封保鮮盒套裝 280 pcs / 抗菌砧板 640 pcs",
+        "evidence": "패킹리스트 7개 행"
+      },
+      {
+        "kind": "identifier",
+        "text": "쉬핑 마크: HANUL / INCHEON / PO-2611-A (B/L 번호 없음)",
+        "evidence": "Marks: HANUL / INCHEON / PO-2611-A"
+      },
+      {
+        "kind": "missing_info",
+        "text": "패킹리스트에 B/L 번호, ETD/ETA, 통화, 금액(인보이스 금액) 정보는 없음. 인보이스 HD20261118과 대조 필요.",
+        "evidence": "문서 전체"
+      }
+    ]
+  }
+}

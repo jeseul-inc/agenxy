@@ -1,0 +1,403 @@
+{
+  "stage": 4,
+  "name": "조직 지식 베이스(위키)",
+  "run_at": "2026-11-30T07:16:36.024Z",
+  "provider": "claude",
+  "llm": [
+    {
+      "group": "rules",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 74799,
+      "usage": {
+        "input_tokens": 11563,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 12115,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 2551
+        }
+      }
+    },
+    {
+      "group": "parties",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 63030,
+      "usage": {
+        "input_tokens": 15137,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 10799,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 2676
+        }
+      }
+    }
+  ],
+  "rule_candidates": 55,
+  "rules": 15,
+  "dropped": [
+    {
+      "rid": "r1",
+      "reason": "바이어 입금 摘要에 적힌 결제조건 표기로, 바이어(거래처) 페이지에 들어갈 단순 사실이다.",
+      "statement": "바이어 입금 摘要에 표기된 결제 조건: SO-2609-A·SO-2610-A·SO-2610-C는 T/T 30% 선입금(잔금 70%), SO-2610-B는 T/T 100% 선입금(수수료 공제)로 기재됨.",
+      "doc": "bank/外币账户流水_USD_2026-09_11.csv"
+    },
+    {
+      "rid": "r3",
+      "reason": "올데이뷰티 결제조건(30% 선입금, 잔금 B/L+30일)은 거래처 페이지에 들어갈 단순 사실이다.",
+      "statement": "결제조건: 30% 선입금, 잔금은 B/L 일자 기준 30일.",
+      "doc": "chats/kakao_allday_beauty.txt"
+    },
+    {
+      "rid": "r8",
+      "reason": "글로우랩 결제조건(B/L+45일 후불)과 첫 거래 예외 수락은 거래처 사실이다. 연체 독촉 규칙의 근거로만 참고했다.",
+      "statement": "글로우랩의 결제 조건은 B/L 후 45일 후불이다. 첫 거래에 후불을 주는 것은 이례적인 예외로 박도현이 수락했다.",
+      "doc": "chats/kakao_glowlab.txt"
+    },
+    {
+      "rid": "r9",
+      "reason": "해피코스 결제조건(잔금 B/L+14일)은 거래처 페이지에 들어갈 단순 사실이다.",
+      "statement": "해피코스의 잔금은 B/L 발행일 + 14일 기준으로 지급 처리한다.",
+      "doc": "chats/kakao_happycos.txt"
+    },
+    {
+      "rid": "r11",
+      "reason": "彩韵 100% 선결제는 거래처 결제조건 사실이다.",
+      "statement": "彩韵의 기본 결제조건은 100% 선결제이다.",
+      "doc": "chats/wechat_caiyun.txt"
+    },
+    {
+      "rid": "r14",
+      "reason": "芳泽 月结45天은 거래처 결제조건 사실이다.",
+      "statement": "芳泽 결제조건은 月结45天(월 마감 후 45일)이다.",
+      "doc": "chats/wechat_fangze.txt"
+    },
+    {
+      "rid": "r16",
+      "reason": "花沐 월결 30일·25일 대사는 거래처 결제조건 사실이다.",
+      "statement": "花沐面膜 결제조건은 월결 30일(月结30天), 매월 25일 대사",
+      "doc": "chats/wechat_huamu.txt"
+    },
+    {
+      "rid": "r31",
+      "reason": "悦颜 9월 주문 가격이 지난번과 같다는 일회성 가격 사실이며 판단을 바꾸는 규칙이 아니다.",
+      "statement": "9월 주문 가격은 지난번과 동일",
+      "doc": "chats/wechat_yueyan.txt"
+    },
+    {
+      "rid": "r32",
+      "reason": "특정 报关单 한 건(SO-2610-A)의 신고 상태로, 규칙이 아닌 서류 사실이다.",
+      "statement": "수출 신고 품목의 征免은 '照章征税（出口退税）'로 신고되어 있어 출口退税 대상 신고로 표시됨",
+      "doc": "export-declarations/出口报关单_SO-2610-A.pdf"
+    },
+    {
+      "rid": "r33",
+      "reason": "올데이뷰티 CI 한 건의 결제조건 표기이며 거래처 페이지 사실이다.",
+      "statement": "결제조건: 선입금 30%, 잔금 B/L일+30일 (FOB Shanghai 조건)",
+      "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf"
+    },
+    {
+      "rid": "r34",
+      "reason": "글로우랩 CI 한 건의 결제조건 표기로, 거래처 페이지 사실이다.",
+      "statement": "GlowLab Inc. 건 결제 조건은 B/L일+45일 후불(O/A)이다.",
+      "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf"
+    },
+    {
+      "rid": "r35",
+      "reason": "FOB Shanghai·원산지·목적지는 특정 CI의 기재 사항이며 판단을 바꾸는 규칙이 아니다.",
+      "statement": "수출 조건은 FOB Shanghai, 원산지 CHINA, 목적지 Incheon Port이다.",
+      "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf"
+    },
+    {
+      "rid": "r36",
+      "reason": "해피코스 CI 한 건의 결제조건 표기로, 거래처 페이지 사실이다.",
+      "statement": "Happycos Co., Ltd. 거래의 결제 조건은 선입금 30%, 잔금은 B/L일+14일이다.",
+      "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf"
+    },
+    {
+      "rid": "r37",
+      "reason": "뷰티온 CI 한 건의 결제조건 표기로, 거래처 페이지 사실이다.",
+      "statement": "결제 조건은 100% 선입금이다 (Payment: 100% 선입금).",
+      "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf"
+    },
+    {
+      "rid": "r38",
+      "reason": "올데이뷰티 CI 한 건의 결제조건 표기로, 거래처 페이지 사실이다.",
+      "statement": "결제 조건: 선입금 30%, 잔금은 B/L일+30일에 지급(Allday Beauty 대상 수출 건)",
+      "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf"
+    },
+    {
+      "rid": "r39",
+      "reason": "올데이뷰티 CI 한 건의 결제조건 표기로, 거래처 페이지 사실이다.",
+      "statement": "인보이스 결제 조건: 선입금 30%, 잔금은 B/L일+30일에 지급",
+      "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf"
+    },
+    {
+      "rid": "r40",
+      "reason": "특정 서류 한 건(HW-CI-2611-A)의 DRAFT·선적 보류 상태이며 일반 규칙이 아니다.",
+      "statement": "본 CI는 DRAFT 상태이며 '선적 보류'로 표기되어 있음. 확정 전 선적 진행 대상이 아님",
+      "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf"
+    },
+    {
+      "rid": "r44",
+      "reason": "올데이 결제조건(30% 선, 잔금 B/L+30일)은 거래처 사실이다. 유통기한 항목(r45)은 별도 규칙에 반영했다.",
+      "statement": "올데이: 30% 선입금, 잔금은 B/L+30일",
+      "doc": "memos/바이어_결제조건_메모.png"
+    },
+    {
+      "rid": "r46",
+      "reason": "해피코스 결제조건은 거래처 페이지 사실이다.",
+      "statement": "해피: 30% 선입금, 잔금은 B/L+14일",
+      "doc": "memos/바이어_결제조건_메모.png"
+    },
+    {
+      "rid": "r48",
+      "reason": "글로우랩 결제조건 메모이며 문구가 미완결이다. 거래처 사실로 처리한다.",
+      "statement": "글로우: B/L+45일 후불(첫거래 관련 메모, 문구 미완결)",
+      "doc": "memos/바이어_결제조건_메모.png"
+    },
+    {
+      "rid": "r50",
+      "reason": "花沐 25일 대조는 거래처 결제조건 사실이다.",
+      "statement": "花沐는 25일 대조",
+      "doc": "memos/바이어_결제조건_메모.png"
+    },
+    {
+      "rid": "r51",
+      "reason": "彩韵 发票의 100% 선급 조건은 거래처 결제조건 사실이다.",
+      "statement": "매입 대금 수금조건은 100%预付款(전액 선급)이다.",
+      "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf"
+    },
+    {
+      "rid": "r54",
+      "reason": "花沐 PO-2609-B 发票의 결제조건은 거래처 사실이다.",
+      "statement": "수금·지급 조건: 월결 30일, 매월 25일 대조(月结30天，每月25日对账)",
+      "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf"
+    },
+    {
+      "rid": "r55",
+      "reason": "花沐 PO-2611-B 发票의 결제조건은 거래처 사실이다.",
+      "statement": "杭州花沐化妆品有限公司 발票 기준 수금(대금) 조건: 月结30天，每月25日对账 (월결 30일, 매월 25일 대조)",
+      "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf"
+    }
+  ],
+  "unused_candidates": [],
+  "pages": [
+    {
+      "id": "wiki:customer-allday-beauty",
+      "type": "Customer",
+      "title": "올데이뷰티 (Allday Beauty Co., Ltd.)",
+      "confidence": 0.85,
+      "sources": 8,
+      "entities": 7
+    },
+    {
+      "id": "wiki:customer-beauty-on",
+      "type": "Customer",
+      "title": "뷰티온 (Beauty On Co., Ltd.)",
+      "confidence": 0.85,
+      "sources": 4,
+      "entities": 2
+    },
+    {
+      "id": "wiki:customer-glowlab",
+      "type": "Customer",
+      "title": "글로우랩 (GlowLab Inc.)",
+      "confidence": 0.85,
+      "sources": 4,
+      "entities": 2
+    },
+    {
+      "id": "wiki:customer-happycos",
+      "type": "Customer",
+      "title": "해피코스 (Happycos Co., Ltd.)",
+      "confidence": 0.85,
+      "sources": 5,
+      "entities": 4
+    },
+    {
+      "id": "wiki:supplier-caiyun",
+      "type": "Supplier",
+      "title": "彩韵 (深圳彩韵美妆科技有限公司)",
+      "confidence": 0.85,
+      "sources": 5,
+      "entities": 4
+    },
+    {
+      "id": "wiki:supplier-fangze",
+      "type": "Supplier",
+      "title": "芳泽 (SH FANGZE DAILYCHEM)",
+      "confidence": 0.8,
+      "sources": 3,
+      "entities": 4
+    },
+    {
+      "id": "wiki:supplier-huamu",
+      "type": "Supplier",
+      "title": "花沐 (杭州花沐化妆品有限公司)",
+      "confidence": 0.85,
+      "sources": 7,
+      "entities": 5
+    },
+    {
+      "id": "wiki:supplier-yueyan",
+      "type": "Supplier",
+      "title": "悦颜 (广州悦颜生物科技有限公司)",
+      "confidence": 0.85,
+      "sources": 6,
+      "entities": 5
+    },
+    {
+      "id": "wiki:rule-allday-min-shelf-life",
+      "type": "Rule",
+      "title": "올데이뷰티 잔여 유통기한 12개월 이상",
+      "confidence": 0.96,
+      "sources": 3,
+      "entities": 2
+    },
+    {
+      "id": "wiki:rule-allday-label-approval-before-shipment",
+      "type": "Rule",
+      "title": "올데이뷰티 한글 라벨 승인 전 선적 금지",
+      "confidence": 0.8,
+      "sources": 1,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-no-whitening-claim-on-korean-label",
+      "type": "Rule",
+      "title": "'미백' 문구 금지, '브라이트닝'으로 대체",
+      "confidence": 0.9,
+      "sources": 3,
+      "entities": 3
+    },
+    {
+      "id": "wiki:rule-sunscreen-label-check",
+      "type": "Rule",
+      "title": "선크림 자외선 차단 표시·책임판매업 번호 확인",
+      "confidence": 0.75,
+      "sources": 1,
+      "entities": 2
+    },
+    {
+      "id": "wiki:rule-allday-mask-lot-expiry-on-order",
+      "type": "Rule",
+      "title": "올데이뷰티 마스크 발주 시 LOT·유통기한 전달",
+      "confidence": 0.75,
+      "sources": 1,
+      "entities": 7
+    },
+    {
+      "id": "wiki:rule-caiyun-discount-invoice-gap",
+      "type": "Rule",
+      "title": "彩韵 3% 할인: 发票 원가, 송금은 할인 후 금액",
+      "confidence": 0.9,
+      "sources": 3,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-fx-rate-basis",
+      "type": "Rule",
+      "title": "환율 기준: 장부는 월말 환율",
+      "confidence": 0.7,
+      "sources": 1,
+      "entities": 0
+    },
+    {
+      "id": "wiki:rule-yueyan-balance-deadline",
+      "type": "Rule",
+      "title": "悦颜 잔금 발송 후 15일 엄수 (지연 시 단가 인상)",
+      "confidence": 0.95,
+      "sources": 5,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-sample-shipment-not-booked",
+      "type": "Rule",
+      "title": "샘플 출고 장부·재고 미반영 관행 (재고 불일치 주의)",
+      "confidence": 0.8,
+      "sources": 2,
+      "entities": 2
+    },
+    {
+      "id": "wiki:rule-buyer-shortfall-bank-fee-tolerance",
+      "type": "Rule",
+      "title": "바이어 입금 차액 USD 50 이하는 수수료로 처리",
+      "confidence": 0.9,
+      "sources": 2,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-ci-declaration-qty-mismatch-correction",
+      "type": "Rule",
+      "title": "CI·报关单 수량 불일치 시 세관 정정",
+      "confidence": 0.8,
+      "sources": 1,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-chase-missing-purchase-fapiao",
+      "type": "Rule",
+      "title": "매입 发票 미수취 시 공급사 지속 독촉",
+      "confidence": 0.85,
+      "sources": 2,
+      "entities": 1
+    },
+    {
+      "id": "wiki:rule-holiday-lead-time-buffer",
+      "type": "Rule",
+      "title": "국경절·춘절 전후 리드타임 7일 가산",
+      "confidence": 0.8,
+      "sources": 1,
+      "entities": 0
+    },
+    {
+      "id": "wiki:rule-lot-exception-approval-and-short-lot-buyers",
+      "type": "Rule",
+      "title": "비표준·유통기한 짧은 LOT는 대표 승인 후 수령·배정",
+      "confidence": 0.8,
+      "sources": 2,
+      "entities": 4
+    },
+    {
+      "id": "wiki:rule-glowlab-overdue-phone-reminder",
+      "type": "Rule",
+      "title": "글로우랩 연체 15일 경과 시 대표 직접 전화 독촉",
+      "confidence": 0.7,
+      "sources": 2,
+      "entities": 1
+    },
+    {
+      "id": "wiki:glossary-sku-names",
+      "type": "Glossary",
+      "title": "품목 표기 대조표 (SKU)",
+      "confidence": 0.85,
+      "sources": 30,
+      "entities": 24
+    },
+    {
+      "id": "wiki:glossary-party-names",
+      "type": "Glossary",
+      "title": "거래처 표기 대조표",
+      "confidence": 0.85,
+      "sources": 35,
+      "entities": 8
+    }
+  ]
+}

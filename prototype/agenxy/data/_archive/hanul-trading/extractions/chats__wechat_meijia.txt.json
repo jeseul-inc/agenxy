@@ -1,0 +1,279 @@
+{
+  "doc_id": "doc:chats/wechat_meijia.txt",
+  "path": "chats/wechat_meijia.txt",
+  "kind": "chat",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4884,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3111,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 17824,
+  "extracted_at": "2026-11-30T06:33:30.876Z",
+  "result": {
+    "summary": "정민재와 美嘉 王经理 간 위챗 대화: 9월·11월 발주, 발송 일정 지연, 인보이스 MJ-0923-17 및 MJ-1124-09 전달, 선금 30%와 잔금 지급 관련 내용.",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "美嘉",
+        "attrs": {
+          "aliases": [
+            "美嘉",
+            "美嘉-王经理"
+          ],
+          "country": "China"
+        },
+        "evidence": "[WeChat 대화 내보내기] 美嘉-王经理 ↔ 정민재",
+        "confidence": 0.8,
+        "note": "국가는 명시되지 않음(중국어 대화로 추정 가능하나 attrs country는 불확실). 공급사 표기는 위챗 이름 기준."
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "정민재",
+        "attrs": {},
+        "evidence": "정민재: 王经理，9月订单",
+        "confidence": 0.95
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "9月订单",
+        "attrs": {
+          "order_date": "2026-09-08",
+          "status": "shipped"
+        },
+        "evidence": "2026-09-08 11:00 정민재: 王经理，9月订单：收纳箱小/中/大、三层抽屉柜、鞋架、透明收纳盒。",
+        "confidence": 0.7,
+        "note": "주문번호 없음. 2026-09-25 已装船."
+      },
+      {
+        "ref": "po2",
+        "type": "PurchaseOrder",
+        "name": "11月订单",
+        "attrs": {
+          "order_date": "2026-11-10",
+          "status": "shipped"
+        },
+        "evidence": "2026-11-10 10:30 정민재: 11月订单，收纳箱小中大、浴室置物架、鞋架、折叠洗衣篮",
+        "confidence": 0.7,
+        "note": "2026-11-26 已装船."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "MJ-0923-17",
+        "attrs": {
+          "invoice_no": "MJ-0923-17",
+          "issue_date": "2026-09-23",
+          "issuer_name_as_written": "美嘉-王经理"
+        },
+        "evidence": "发票 MJ-0923-17，装箱单见附件",
+        "confidence": 0.85,
+        "note": "발행일은 대화 전달일 기준"
+      },
+      {
+        "ref": "inv2",
+        "type": "Invoice",
+        "name": "MJ-1124-09",
+        "attrs": {
+          "invoice_no": "MJ-1124-09",
+          "issue_date": "2026-11-24",
+          "issuer_name_as_written": "美嘉-王经理"
+        },
+        "evidence": "发票 MJ-1124-09 发您邮箱",
+        "confidence": 0.85,
+        "note": "발행일은 대화 전달일 기준"
+      },
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "装箱单(MJ-0923-17 첨부)",
+        "attrs": {
+          "ref_invoice_no": "MJ-0923-17"
+        },
+        "evidence": "发票 MJ-0923-17，装箱单见附件",
+        "confidence": 0.6
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "9월 선적",
+        "attrs": {
+          "etd": "2026-09-25"
+        },
+        "evidence": "9月25日发货 / 已装船",
+        "confidence": 0.6,
+        "note": "B/L 없음; 2026-10-02 시점 미도착"
+      },
+      {
+        "ref": "sh2",
+        "type": "Shipment",
+        "name": "11월 선적",
+        "attrs": {
+          "etd": "2026-11-26",
+          "eta_plan": "2026-12-05",
+          "mode": "SEA"
+        },
+        "evidence": "2026-11-26 18:00 已装船，预计12月5日到港",
+        "confidence": 0.6,
+        "note": "mode SEA는 装船/到港 표현에서 추정"
+      },
+      {
+        "ref": "pay1",
+        "type": "Payment",
+        "name": "9월 선금 30%",
+        "attrs": {
+          "date": "2026-09-09",
+          "direction": "out",
+          "memo": "定金30%已汇"
+        },
+        "evidence": "2026-09-09 10:10 정민재: 定金30%已汇",
+        "confidence": 0.8,
+        "note": "금액·통화 미기재"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "정민재: 王经理，9月订单"
+      },
+      {
+        "from_ref": "po2",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "정민재: 11月订单"
+      },
+      {
+        "from_ref": "po1",
+        "type": "handled_by",
+        "to_ref": "emp1",
+        "evidence": "정민재: 王经理，9月订单"
+      },
+      {
+        "from_ref": "po2",
+        "type": "handled_by",
+        "to_ref": "emp1",
+        "evidence": "정민재: 11月订单"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "美嘉-王经理: 发票 MJ-0923-17"
+      },
+      {
+        "from_ref": "inv2",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "美嘉-王经理: 发票 MJ-1124-09"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "9월 주문 후 2026-09-23 인보이스 전달"
+      },
+      {
+        "from_ref": "inv2",
+        "type": "covers",
+        "to_ref": "po2",
+        "evidence": "11월 주문 후 2026-11-24 인보이스 전달"
+      },
+      {
+        "from_ref": "po1",
+        "type": "shipped_as",
+        "to_ref": "sh1",
+        "evidence": "9月25日发货 / 已装船"
+      },
+      {
+        "from_ref": "po2",
+        "type": "shipped_as",
+        "to_ref": "sh2",
+        "evidence": "已装船，预计12月5日到港"
+      },
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "sh1",
+        "evidence": "发票 MJ-0923-17，装箱单见附件"
+      },
+      {
+        "from_ref": "pay1",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "定金30%已汇"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "美嘉는 선금(定金) 30%를 주문 후 송금받고, 잔금은 발송(선적) 전에 지급하기로 정민재가 말함.",
+        "scope": "美嘉",
+        "severity": "warn",
+        "evidence": "定金30%已汇 / 好的，发货前我们付尾款",
+        "speaker": "정민재",
+        "date": "2026-09-23"
+      },
+      {
+        "statement": "美嘉는 약속한 발송일을 지연하는 경향이 있다(9/22 예정→9/25 발송, 선박도 지연 안내).",
+        "scope": "美嘉",
+        "severity": "info",
+        "evidence": "预计9月22日发货 → 货柜排期晚了，9月25日发货",
+        "speaker": "美嘉-王经理",
+        "date": "2026-09-22"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "schedule",
+        "text": "9월 주문: 2026-09-08 발송 예정 9/22 안내, 2026-09-22 컨테이너 일정 지연으로 9/25 발송으로 변경, 9/25 선적 완료",
+        "evidence": "预计9月22日发货 / 货柜排期晚了，9月25日发货 / 已装船"
+      },
+      {
+        "kind": "schedule",
+        "text": "2026-10-02 정민재가 선박 미도착 문의, 선사가 며칠 지연된다고 답변",
+        "evidence": "船还没到港？ / 船公司说晚几天，抱歉"
+      },
+      {
+        "kind": "order_items",
+        "text": "9월 주문 품목: 수납함 소/중/대, 3단 서랍장, 신발장, 투명 수납함",
+        "evidence": "收纳箱小/中/大、三层抽屉柜、鞋架、透明收纳盒"
+      },
+      {
+        "kind": "order_items",
+        "text": "11월 주문 품목: 수납함 소/중/대, 욕실 선반, 신발장, 접이식 빨래바구니",
+        "evidence": "收纳箱小中大、浴室置物架、鞋架、折叠洗衣篮"
+      },
+      {
+        "kind": "payment_timing",
+        "text": "9월 선금 30% 2026-09-09 송금; 잔금은 2026-09-23 시점 '발송 전 지급' 약속, 그러나 9/25 선적 이전 잔금 지급 여부는 문서에 없음",
+        "evidence": "定金30%已汇 / 发货前我们付尾款"
+      },
+      {
+        "kind": "schedule",
+        "text": "11월 주문: 2026-11-10 발송 예정 11/26 안내, 11/24 인보이스 MJ-1124-09 이메일 발송, 11/26 선적 완료 및 12/5 도착 예정",
+        "evidence": "预计11月26日发货 / 发票 MJ-1124-09 发您邮箱 / 已装船，预计12月5日到港"
+      },
+      {
+        "kind": "gap",
+        "text": "대화에 인보이스 금액·통화·합계는 기재되지 않음",
+        "evidence": "发票 MJ-0923-17，装箱单见附件"
+      }
+    ]
+  }
+}

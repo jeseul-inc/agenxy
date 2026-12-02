@@ -1,0 +1,653 @@
+{
+  "doc_id": "doc:inventory/재고표_2026-11-28.csv",
+  "path": "inventory/재고표_2026-11-28.csv",
+  "kind": "inventory",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 5083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 7533,
+    "output_tokens_details": {
+      "thinking_tokens": 1391
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 25036,
+  "extracted_at": "2026-11-30T06:34:28.206Z",
+  "result": {
+    "summary": "2026-11-28 기준 재고표(CSV). SKU 31건(H01~H08, M01~M08, Y01~Y07, Q01~Q07)의 누적입고·누적출고·현재고·위치와 일부 SKU의 'KC확인전 보류?' 메모를 담고 있음.",
+    "entities": [
+      {
+        "ref": "sku_H01",
+        "type": "SKU",
+        "name": "H01",
+        "aliases": [
+          "실리콘매트"
+        ],
+        "attrs": {
+          "name_ko": "실리콘매트",
+          "alias_short": "실리콘매트",
+          "누적입고": 700,
+          "누적출고": 291,
+          "현재고": 409,
+          "위치": "A-2"
+        },
+        "evidence": "H01,실리콘매트,700,291,409,A-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_H02",
+        "type": "SKU",
+        "name": "H02",
+        "aliases": [
+          "조리도구세트"
+        ],
+        "attrs": {
+          "name_ko": "조리도구세트",
+          "alias_short": "조리도구세트",
+          "누적입고": 840,
+          "누적출고": 514,
+          "현재고": 326,
+          "위치": "A-1"
+        },
+        "evidence": "H02,조리도구세트,840,514,326,A-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_H03",
+        "type": "SKU",
+        "name": "H03",
+        "aliases": [
+          "계량스푼"
+        ],
+        "attrs": {
+          "name_ko": "계량스푼",
+          "alias_short": "계량스푼",
+          "누적입고": 830,
+          "누적출고": 587,
+          "현재고": 243,
+          "위치": "C-2"
+        },
+        "evidence": "H03,계량스푼,830,587,243,C-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_H04",
+        "type": "SKU",
+        "name": "H04",
+        "aliases": [
+          "접이식볼"
+        ],
+        "attrs": {
+          "name_ko": "접이식볼",
+          "alias_short": "접이식볼",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": ""
+        },
+        "evidence": "H04,접이식볼,0,0,0,,",
+        "confidence": 0.9,
+        "note": "입고·출고·재고 모두 0, 위치 공란"
+      },
+      {
+        "ref": "sku_H05",
+        "type": "SKU",
+        "name": "H05",
+        "aliases": [
+          "주방바구니"
+        ],
+        "attrs": {
+          "name_ko": "주방바구니",
+          "alias_short": "주방바구니",
+          "누적입고": 780,
+          "누적출고": 524,
+          "현재고": 256,
+          "위치": "C-2"
+        },
+        "evidence": "H05,주방바구니,780,524,256,C-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_H06",
+        "type": "SKU",
+        "name": "H06",
+        "aliases": [
+          "탈수기"
+        ],
+        "attrs": {
+          "name_ko": "탈수기",
+          "alias_short": "탈수기",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": ""
+        },
+        "evidence": "H06,탈수기,0,0,0,,",
+        "confidence": 0.9,
+        "note": "입고·출고·재고 모두 0, 위치 공란"
+      },
+      {
+        "ref": "sku_H07",
+        "type": "SKU",
+        "name": "H07",
+        "aliases": [
+          "밀폐용기"
+        ],
+        "attrs": {
+          "name_ko": "밀폐용기",
+          "alias_short": "밀폐용기",
+          "누적입고": 350,
+          "누적출고": 186,
+          "현재고": 164,
+          "위치": "A-2"
+        },
+        "evidence": "H07,밀폐용기,350,186,164,A-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_H08",
+        "type": "SKU",
+        "name": "H08",
+        "aliases": [
+          "항균도마"
+        ],
+        "attrs": {
+          "name_ko": "항균도마",
+          "alias_short": "항균도마",
+          "누적입고": 880,
+          "누적출고": 625,
+          "현재고": 255,
+          "위치": "C-2"
+        },
+        "evidence": "H08,항균도마,880,625,255,C-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M01",
+        "type": "SKU",
+        "name": "M01",
+        "aliases": [
+          "리빙박스(소)"
+        ],
+        "attrs": {
+          "name_ko": "리빙박스(소)",
+          "alias_short": "리빙박스(소)",
+          "누적입고": 830,
+          "누적출고": 416,
+          "현재고": 414,
+          "위치": "B-1"
+        },
+        "evidence": "M01,리빙박스(소),830,416,414,B-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M02",
+        "type": "SKU",
+        "name": "M02",
+        "aliases": [
+          "리빙박스(중)"
+        ],
+        "attrs": {
+          "name_ko": "리빙박스(중)",
+          "alias_short": "리빙박스(중)",
+          "누적입고": 310,
+          "누적출고": 205,
+          "현재고": 105,
+          "위치": "B-1"
+        },
+        "evidence": "M02,리빙박스(중),310,205,105,B-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M03",
+        "type": "SKU",
+        "name": "M03",
+        "aliases": [
+          "리빙박스(대)"
+        ],
+        "attrs": {
+          "name_ko": "리빙박스(대)",
+          "alias_short": "리빙박스(대)",
+          "누적입고": 410,
+          "누적출고": 250,
+          "현재고": 160,
+          "위치": "A-2"
+        },
+        "evidence": "M03,리빙박스(대),410,250,160,A-2,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M04",
+        "type": "SKU",
+        "name": "M04",
+        "aliases": [
+          "3단서랍"
+        ],
+        "attrs": {
+          "name_ko": "3단서랍",
+          "alias_short": "3단서랍",
+          "누적입고": 770,
+          "누적출고": 387,
+          "현재고": 383,
+          "위치": "A-1"
+        },
+        "evidence": "M04,3단서랍,770,387,383,A-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M05",
+        "type": "SKU",
+        "name": "M05",
+        "aliases": [
+          "욕실선반"
+        ],
+        "attrs": {
+          "name_ko": "욕실선반",
+          "alias_short": "욕실선반",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": ""
+        },
+        "evidence": "M05,욕실선반,0,0,0,,",
+        "confidence": 0.9,
+        "note": "입고·출고·재고 모두 0, 위치 공란"
+      },
+      {
+        "ref": "sku_M06",
+        "type": "SKU",
+        "name": "M06",
+        "aliases": [
+          "신발정리대"
+        ],
+        "attrs": {
+          "name_ko": "신발정리대",
+          "alias_short": "신발정리대",
+          "누적입고": 700,
+          "누적출고": 299,
+          "현재고": 401,
+          "위치": "B-1"
+        },
+        "evidence": "M06,신발정리대,700,299,401,B-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M07",
+        "type": "SKU",
+        "name": "M07",
+        "aliases": [
+          "투명수납함"
+        ],
+        "attrs": {
+          "name_ko": "투명수납함",
+          "alias_short": "투명수납함",
+          "누적입고": 750,
+          "누적출고": 450,
+          "현재고": 300,
+          "위치": "B-3"
+        },
+        "evidence": "M07,투명수납함,750,450,300,B-3,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_M08",
+        "type": "SKU",
+        "name": "M08",
+        "aliases": [
+          "빨래바구니"
+        ],
+        "attrs": {
+          "name_ko": "빨래바구니",
+          "alias_short": "빨래바구니",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": ""
+        },
+        "evidence": "M08,빨래바구니,0,0,0,,",
+        "confidence": 0.9,
+        "note": "입고·출고·재고 모두 0, 위치 공란"
+      },
+      {
+        "ref": "sku_Y01",
+        "type": "SKU",
+        "name": "Y01",
+        "aliases": [
+          "극세사수건"
+        ],
+        "attrs": {
+          "name_ko": "극세사수건",
+          "alias_short": "극세사수건",
+          "누적입고": 860,
+          "누적출고": 584,
+          "현재고": 276,
+          "위치": "B-1"
+        },
+        "evidence": "Y01,극세사수건,860,584,276,B-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Y02",
+        "type": "SKU",
+        "name": "Y02",
+        "aliases": [
+          "쿠션커버"
+        ],
+        "attrs": {
+          "name_ko": "쿠션커버",
+          "alias_short": "쿠션커버",
+          "누적입고": 380,
+          "누적출고": 278,
+          "현재고": 102,
+          "위치": "A-1"
+        },
+        "evidence": "Y02,쿠션커버,380,278,102,A-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Y03",
+        "type": "SKU",
+        "name": "Y03",
+        "aliases": [
+          "매트커버"
+        ],
+        "attrs": {
+          "name_ko": "매트커버",
+          "alias_short": "매트커버",
+          "누적입고": 300,
+          "누적출고": 215,
+          "현재고": 85,
+          "위치": "B-3"
+        },
+        "evidence": "Y03,매트커버,300,215,85,B-3,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Y04",
+        "type": "SKU",
+        "name": "Y04",
+        "aliases": [
+          "러그(소)"
+        ],
+        "attrs": {
+          "name_ko": "러그(소)",
+          "alias_short": "러그(소)",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": ""
+        },
+        "evidence": "Y04,러그(소),0,0,0,,",
+        "confidence": 0.9,
+        "note": "입고·출고·재고 모두 0, 위치 공란"
+      },
+      {
+        "ref": "sku_Y05",
+        "type": "SKU",
+        "name": "Y05",
+        "aliases": [
+          "욕실매트"
+        ],
+        "attrs": {
+          "name_ko": "욕실매트",
+          "alias_short": "욕실매트",
+          "누적입고": 650,
+          "누적출고": 239,
+          "현재고": 411,
+          "위치": "A-1"
+        },
+        "evidence": "Y05,욕실매트,650,239,411,A-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Y06",
+        "type": "SKU",
+        "name": "Y06",
+        "aliases": [
+          "극세사담요"
+        ],
+        "attrs": {
+          "name_ko": "극세사담요",
+          "alias_short": "극세사담요",
+          "누적입고": 740,
+          "누적출고": 413,
+          "현재고": 327,
+          "위치": "B-3"
+        },
+        "evidence": "Y06,극세사담요,740,413,327,B-3,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Y07",
+        "type": "SKU",
+        "name": "Y07",
+        "aliases": [
+          "암막커튼"
+        ],
+        "attrs": {
+          "name_ko": "암막커튼",
+          "alias_short": "암막커튼",
+          "누적입고": 570,
+          "누적출고": 205,
+          "현재고": 365,
+          "위치": "A-1"
+        },
+        "evidence": "Y07,암막커튼,570,205,365,A-1,",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku_Q01",
+        "type": "SKU",
+        "name": "Q01",
+        "aliases": [
+          "USB충전기"
+        ],
+        "attrs": {
+          "name_ko": "USB충전기",
+          "alias_short": "USB충전기",
+          "누적입고": 370,
+          "누적출고": 183,
+          "현재고": 187,
+          "위치": "B-1",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q01,USB충전기,370,183,187,B-1,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      },
+      {
+        "ref": "sku_Q02",
+        "type": "SKU",
+        "name": "Q02",
+        "aliases": [
+          "C케이블"
+        ],
+        "attrs": {
+          "name_ko": "C케이블",
+          "alias_short": "C케이블",
+          "누적입고": 510,
+          "누적출고": 350,
+          "현재고": 160,
+          "위치": "C-2",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q02,C케이블,510,350,160,C-2,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      },
+      {
+        "ref": "sku_Q03",
+        "type": "SKU",
+        "name": "Q03",
+        "aliases": [
+          "무드등"
+        ],
+        "attrs": {
+          "name_ko": "무드등",
+          "alias_short": "무드등",
+          "누적입고": 700,
+          "누적출고": 335,
+          "현재고": 365,
+          "위치": "B-1",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q03,무드등,700,335,365,B-1,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      },
+      {
+        "ref": "sku_Q04",
+        "type": "SKU",
+        "name": "Q04",
+        "aliases": [
+          "미니선풍기"
+        ],
+        "attrs": {
+          "name_ko": "미니선풍기",
+          "alias_short": "미니선풍기",
+          "누적입고": 830,
+          "누적출고": 352,
+          "현재고": 478,
+          "위치": "B-3",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q04,미니선풍기,830,352,478,B-3,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      },
+      {
+        "ref": "sku_Q05",
+        "type": "SKU",
+        "name": "Q05",
+        "aliases": [
+          "충전마우스패드"
+        ],
+        "attrs": {
+          "name_ko": "충전마우스패드",
+          "alias_short": "충전마우스패드",
+          "누적입고": 0,
+          "누적출고": 0,
+          "현재고": 0,
+          "위치": "",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q05,충전마우스패드,0,0,0,,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "입고·출고·재고 0, 위치 공란. 메모 'KC확인전 보류?' — 물음표 포함"
+      },
+      {
+        "ref": "sku_Q06",
+        "type": "SKU",
+        "name": "Q06",
+        "aliases": [
+          "차량거치대"
+        ],
+        "attrs": {
+          "name_ko": "차량거치대",
+          "alias_short": "차량거치대",
+          "누적입고": 540,
+          "누적출고": 288,
+          "현재고": 252,
+          "위치": "B-3",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q06,차량거치대,540,288,252,B-3,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      },
+      {
+        "ref": "sku_Q07",
+        "type": "SKU",
+        "name": "Q07",
+        "aliases": [
+          "폰거치대"
+        ],
+        "attrs": {
+          "name_ko": "폰거치대",
+          "alias_short": "폰거치대",
+          "누적입고": 530,
+          "누적출고": 356,
+          "현재고": 174,
+          "위치": "C-2",
+          "compliance": [
+            "KC확인전 보류? (메모)"
+          ]
+        },
+        "evidence": "Q07,폰거치대,530,356,174,C-2,KC확인전 보류?",
+        "confidence": 0.8,
+        "note": "메모 'KC확인전 보류?' — 물음표 포함, 확정 여부 불명"
+      }
+    ],
+    "relations": [],
+    "rules": [
+      {
+        "statement": "Q01~Q07(USB충전기, C케이블, 무드등, 미니선풍기, 충전마우스패드, 차량거치대, 폰거치대)은 메모상 'KC확인전 보류?' 대상이다(KC 확인 전 보류 가능성).",
+        "scope": "Q01, Q02, Q03, Q04, Q05, Q06, Q07 (Q 계열 SKU)",
+        "severity": "warn",
+        "speaker": "불명(재고표 메모)",
+        "date": "2026-11-28",
+        "evidence": "Q01,USB충전기,370,183,187,B-1,KC확인전 보류? ... Q07,폰거치대,530,356,174,C-2,KC확인전 보류?",
+        "confidence": 0.4,
+        "note": "물음표가 붙어 있어 보류 확정인지 불명확. 발화자·근거 없음. 규칙으로 확정하지 말고 검토 필요."
+      }
+    ],
+    "observations": [
+      {
+        "kind": "inventory_snapshot",
+        "text": "재고표 파일명 기준 기준일 2026-11-28. 표 내부에는 별도 기준일 표기 없음.",
+        "evidence": "inventory/재고표_2026-11-28.csv"
+      },
+      {
+        "kind": "inventory_count",
+        "text": "SKU 총 31건 기재: H 계열 8건(H01~H08), M 계열 8건(M01~M08), Y 계열 7건(Y01~Y07), Q 계열 7건(Q01~Q07).",
+        "evidence": "SKU 열 전체"
+      },
+      {
+        "kind": "zero_stock",
+        "text": "입고·출고·현재고가 모두 0이고 위치가 공란인 SKU 6건: H04 접이식볼, H06 탈수기, M05 욕실선반, M08 빨래바구니, Y04 러그(소), Q05 충전마우스패드.",
+        "evidence": "H04,접이식볼,0,0,0,, / H06,탈수기,0,0,0,, / M05,욕실선반,0,0,0,, / M08,빨래바구니,0,0,0,, / Y04,러그(소),0,0,0,, / Q05,충전마우스패드,0,0,0,,KC확인전 보류?"
+      },
+      {
+        "kind": "arithmetic_check",
+        "text": "31개 행 모두 누적입고 − 누적출고 = 현재고가 성립함(검산 확인). 수치 불일치 없음.",
+        "evidence": "전 행 검산"
+      },
+      {
+        "kind": "quantity_note",
+        "text": "현재고가 낮은 SKU: M02 리빙박스(중) 105, Y02 쿠션커버 102, Y03 매트커버 85.",
+        "evidence": "M02,리빙박스(중),310,205,105,B-1, / Y02,쿠션커버,380,278,102,A-1, / Y03,매트커버,300,215,85,B-3,"
+      },
+      {
+        "kind": "compliance_memo",
+        "text": "'KC확인전 보류?' 메모가 붙은 SKU는 Q01~Q07 7건 전체이며, 같은 Q 계열임. 위치가 있는 SKU 중 Q 계열 현재고 합은 187+160+365+478+252+174=1,616 (Q05 제외 시 0 재고 아님 — Q05는 0).",
+        "evidence": "Q01~Q07 행 메모 열"
+      },
+      {
+        "kind": "location_note",
+        "text": "위치 코드는 A-1, A-2, B-1, B-3, C-2가 사용됨. C-1·B-2·A-3 등은 표에 없음.",
+        "evidence": "위치 열 전체"
+      }
+    ]
+  }
+}

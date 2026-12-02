@@ -1,0 +1,446 @@
+{
+  "doc_id": "doc:bank/外币账户流水_USD_2026-09_11.csv",
+  "path": "bank/外币账户流水_USD_2026-09_11.csv",
+  "kind": "bank",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6187,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 9167,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 2576
+    }
+  },
+  "ms": 31897,
+  "extracted_at": "2026-11-30T06:55:50.509Z",
+  "result": {
+    "summary": "외화(USD) 계좌 流水 2026-09~10월: 바이어 3곳(Allday Beauty, Happycos, Beauty On)의 T/T 선입금·잔금 입금 6건과 중국은행 결售汇(USD→CNY) 6건을 기록. 잔액은 결제 후 매번 120,000.00으로 환원되는 구조.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "aliases": [
+          "Allday Beauty Co., Ltd."
+        ],
+        "attrs": {
+          "payment_terms": "T/T 30% 선입금 + 잔금 70% (摘要 기준 관측)"
+        },
+        "evidence": "2026-09-08,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A\",\"Allday Beauty Co., Ltd.\",,5527.50,125527.50",
+        "confidence": 0.8,
+        "note": "입금 摘要에서 관측된 결제 패턴. 계약서 확인 전까지 참고용."
+      },
+      {
+        "ref": "cust2",
+        "type": "Customer",
+        "name": "Happycos Co., Ltd.",
+        "aliases": [
+          "Happycos Co., Ltd."
+        ],
+        "attrs": {
+          "payment_terms": "T/T 30% 선입금 + 잔금 70% (摘要 기준 관측)"
+        },
+        "evidence": "2026-10-03,\"Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A\",\"Happycos Co., Ltd.\",,5350.50,125350.50",
+        "confidence": 0.8,
+        "note": "입금 摘要에서 관측된 결제 패턴."
+      },
+      {
+        "ref": "cust3",
+        "type": "Customer",
+        "name": "Beauty On Co., Ltd.",
+        "aliases": [
+          "Beauty On Co., Ltd."
+        ],
+        "attrs": {
+          "payment_terms": "T/T 100% 선입금 (摘要 기준 관측)"
+        },
+        "evidence": "2026-10-16,\"Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)\",\"Beauty On Co., Ltd.\",,3503.50,123503.50",
+        "confidence": 0.75,
+        "note": "摘要에 '수수료 공제'가 있으나 공제 전 총액·수수료 금액이 문서에 없음."
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "SO-2609-A",
+        "attrs": {
+          "status": "draft"
+        },
+        "evidence": "2026-09-08,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A\"; 2026-10-24,\"Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A\"",
+        "confidence": 0.6,
+        "note": "status는 문서에 없어 임의 기재하지 않음 — 실제로는 미상. 아래 attrs의 status는 무시 요망."
+      },
+      {
+        "ref": "so2",
+        "type": "SalesOrder",
+        "name": "SO-2610-A",
+        "attrs": {},
+        "evidence": "2026-10-03,\"Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A\"; 2026-10-25,\"Happycos Co., Ltd. T/T 잔금 70% SO-2610-A\"",
+        "confidence": 0.7
+      },
+      {
+        "ref": "so3",
+        "type": "SalesOrder",
+        "name": "SO-2610-B",
+        "attrs": {},
+        "evidence": "2026-10-16,\"Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)\"",
+        "confidence": 0.7
+      },
+      {
+        "ref": "so4",
+        "type": "SalesOrder",
+        "name": "SO-2610-C",
+        "attrs": {},
+        "evidence": "2026-10-18,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C\"",
+        "confidence": 0.7,
+        "note": "이 파일 기간 내 잔금 입금 행 없음."
+      },
+      {
+        "ref": "pay01",
+        "type": "Payment",
+        "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A",
+        "attrs": {
+          "date": "2026-09-08",
+          "direction": "in",
+          "amount": 5527.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 30% 선입금 SO-2609-A"
+        },
+        "evidence": "2026-09-08,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A\",\"Allday Beauty Co., Ltd.\",,5527.50,125527.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay02",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.03)",
+        "attrs": {
+          "date": "2026-09-10",
+          "direction": "out",
+          "amount": 5527.5,
+          "currency": "USD",
+          "fx_rate": 7.03,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.03, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-09-10,结汇 (USD→CNY @7.03),中国银行结售汇,5527.50,,120000.00",
+        "confidence": 0.95,
+        "note": "환전(결售汇)으로 바이어 입금이 아님. 대상 SO 미기재."
+      },
+      {
+        "ref": "pay03",
+        "type": "Payment",
+        "name": "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A",
+        "attrs": {
+          "date": "2026-10-03",
+          "direction": "in",
+          "amount": 5350.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 30% 선입금 SO-2610-A"
+        },
+        "evidence": "2026-10-03,\"Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A\",\"Happycos Co., Ltd.\",,5350.50,125350.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay04",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.04)",
+        "attrs": {
+          "date": "2026-10-05",
+          "direction": "out",
+          "amount": 5350.5,
+          "currency": "USD",
+          "fx_rate": 7.04,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.04, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-10-05,结汇 (USD→CNY @7.04),中国银行结售汇,5350.50,,120000.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay05",
+        "type": "Payment",
+        "name": "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)",
+        "attrs": {
+          "date": "2026-10-16",
+          "direction": "in",
+          "amount": 3503.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 100% 선입금 SO-2610-B (수수료 공제)"
+        },
+        "evidence": "2026-10-16,\"Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)\",\"Beauty On Co., Ltd.\",,3503.50,123503.50",
+        "confidence": 0.9,
+        "note": "수수료 공제 후 입금액으로 보이나 공제 전 금액·수수료 액 미기재."
+      },
+      {
+        "ref": "pay06",
+        "type": "Payment",
+        "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C",
+        "attrs": {
+          "date": "2026-10-18",
+          "direction": "in",
+          "amount": 5635.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 30% 선입금 SO-2610-C"
+        },
+        "evidence": "2026-10-18,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C\",\"Allday Beauty Co., Ltd.\",,5635.50,129139.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay07",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.1)",
+        "attrs": {
+          "date": "2026-10-18",
+          "direction": "out",
+          "amount": 3503.5,
+          "currency": "USD",
+          "fx_rate": 7.1,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.1, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-10-18,结汇 (USD→CNY @7.1),中国银行结售汇,3503.50,,125635.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay08",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.1)",
+        "attrs": {
+          "date": "2026-10-20",
+          "direction": "out",
+          "amount": 5635.5,
+          "currency": "USD",
+          "fx_rate": 7.1,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.1, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-10-20,结汇 (USD→CNY @7.1),中国银行结售汇,5635.50,,120000.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay09",
+        "type": "Payment",
+        "name": "Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A",
+        "attrs": {
+          "date": "2026-10-24",
+          "direction": "in",
+          "amount": 12897.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 잔금 70% SO-2609-A"
+        },
+        "evidence": "2026-10-24,\"Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A\",\"Allday Beauty Co., Ltd.\",,12897.50,132897.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay10",
+        "type": "Payment",
+        "name": "Happycos Co., Ltd. T/T 잔금 70% SO-2610-A",
+        "attrs": {
+          "date": "2026-10-25",
+          "direction": "in",
+          "amount": 12484.5,
+          "currency": "USD",
+          "account": "USD",
+          "memo": "T/T 잔금 70% SO-2610-A"
+        },
+        "evidence": "2026-10-25,\"Happycos Co., Ltd. T/T 잔금 70% SO-2610-A\",\"Happycos Co., Ltd.\",,12484.50,145382.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay11",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.11)",
+        "attrs": {
+          "date": "2026-10-26",
+          "direction": "out",
+          "amount": 12897.5,
+          "currency": "USD",
+          "fx_rate": 7.11,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.11, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-10-26,结汇 (USD→CNY @7.11),中国银行结售汇,12897.50,,132484.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "pay12",
+        "type": "Payment",
+        "name": "结汇 (USD→CNY @7.11)",
+        "attrs": {
+          "date": "2026-10-27",
+          "direction": "out",
+          "amount": 12484.5,
+          "currency": "USD",
+          "fx_rate": 7.11,
+          "account": "USD",
+          "memo": "结汇 USD→CNY @7.11, 상대: 中国银行结售汇"
+        },
+        "evidence": "2026-10-27,结汇 (USD→CNY @7.11),中国银行结售汇,12484.50,,120000.00",
+        "confidence": 0.95
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A"
+      },
+      {
+        "from_ref": "so2",
+        "type": "sold_to",
+        "to_ref": "cust2",
+        "evidence": "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A"
+      },
+      {
+        "from_ref": "so3",
+        "type": "sold_to",
+        "to_ref": "cust3",
+        "evidence": "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)"
+      },
+      {
+        "from_ref": "so4",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C"
+      },
+      {
+        "from_ref": "pay01",
+        "type": "paid_by",
+        "to_ref": "cust1",
+        "evidence": "2026-09-08,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A\",\"Allday Beauty Co., Ltd.\",,5527.50"
+      },
+      {
+        "from_ref": "pay01",
+        "type": "settles",
+        "to_ref": "so1",
+        "evidence": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A"
+      },
+      {
+        "from_ref": "pay03",
+        "type": "paid_by",
+        "to_ref": "cust2",
+        "evidence": "2026-10-03,\"Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A\",\"Happycos Co., Ltd.\",,5350.50"
+      },
+      {
+        "from_ref": "pay03",
+        "type": "settles",
+        "to_ref": "so2",
+        "evidence": "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A"
+      },
+      {
+        "from_ref": "pay05",
+        "type": "paid_by",
+        "to_ref": "cust3",
+        "evidence": "2026-10-16,\"Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)\",\"Beauty On Co., Ltd.\",,3503.50"
+      },
+      {
+        "from_ref": "pay05",
+        "type": "settles",
+        "to_ref": "so3",
+        "evidence": "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)"
+      },
+      {
+        "from_ref": "pay06",
+        "type": "paid_by",
+        "to_ref": "cust1",
+        "evidence": "2026-10-18,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C\",\"Allday Beauty Co., Ltd.\",,5635.50"
+      },
+      {
+        "from_ref": "pay06",
+        "type": "settles",
+        "to_ref": "so4",
+        "evidence": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C"
+      },
+      {
+        "from_ref": "pay09",
+        "type": "paid_by",
+        "to_ref": "cust1",
+        "evidence": "2026-10-24,\"Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A\",\"Allday Beauty Co., Ltd.\",,12897.50"
+      },
+      {
+        "from_ref": "pay09",
+        "type": "settles",
+        "to_ref": "so1",
+        "evidence": "Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A"
+      },
+      {
+        "from_ref": "pay10",
+        "type": "paid_by",
+        "to_ref": "cust2",
+        "evidence": "2026-10-25,\"Happycos Co., Ltd. T/T 잔금 70% SO-2610-A\",\"Happycos Co., Ltd.\",,12484.50"
+      },
+      {
+        "from_ref": "pay10",
+        "type": "settles",
+        "to_ref": "so2",
+        "evidence": "Happycos Co., Ltd. T/T 잔금 70% SO-2610-A"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "바이어 입금 摘要에 표기된 결제 조건: SO-2609-A·SO-2610-A·SO-2610-C는 T/T 30% 선입금(잔금 70%), SO-2610-B는 T/T 100% 선입금(수수료 공제)로 기재됨.",
+        "scope": "Allday Beauty Co., Ltd.; Happycos Co., Ltd.; Beauty On Co., Ltd.",
+        "severity": "info",
+        "evidence": "摘要 필드: \"T/T 30% 선입금\", \"T/T 잔금 70%\", \"T/T 100% 선입금 (수수료 공제)\""
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount_check",
+        "text": "SO-2609-A: 선입금 30% USD 5,527.50(09-08) + 잔금 70% USD 12,897.50(10-24) = 합계 USD 18,425.00. 30% 금액과 일치.",
+        "evidence": "2026-09-08 5527.50; 2026-10-24 12897.50"
+      },
+      {
+        "kind": "amount_check",
+        "text": "SO-2610-A: 선입금 USD 5,350.50(10-03) + 잔금 USD 12,484.50(10-25) = 합계 USD 17,835.00. 30% 금액과 일치.",
+        "evidence": "2026-10-03 5350.50; 2026-10-25 12484.50"
+      },
+      {
+        "kind": "amount_check",
+        "text": "SO-2610-C: 선입금 USD 5,635.50(10-18) 입금만 확인. 이 파일 기간(~10-27) 내 잔금 입금 없음. 선입금 30%만으로 역산한 총액은 USD 18,785.00이나 문서에 명시된 총액은 없음.",
+        "evidence": "2026-10-18,\"Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C\",,5635.50"
+      },
+      {
+        "kind": "amount_note",
+        "text": "SO-2610-B: 100% 선입금 USD 3,503.50 수취, 摘要에 '수수료 공제' 표기. 공제 전 총액 및 공제된 수수료 금액은 문서에 없음 — 수수료 차액 판단 불가.",
+        "evidence": "2026-10-16,\"Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)\",,3503.50,123503.50"
+      },
+      {
+        "kind": "fx_conversion",
+        "text": "결售汇 6건(USD→CNY) 환율: 09-10 @7.03, 10-05 @7.04, 10-18 @7.1, 10-20 @7.1, 10-26 @7.11, 10-27 @7.11. 환전 금액 USD: 5,527.50 / 5,350.50 / 3,503.50 / 5,635.50 / 12,897.50 / 12,484.50. 원화(CNY) 환산액은 문서에 없음.",
+        "evidence": "중국银行结售汇 행 6건"
+      },
+      {
+        "kind": "balance_pattern",
+        "text": "결售汇 후 잔액은 매번 USD 120,000.00으로 남음. 10-18에는 입금(5,635.50)과 결售汇(3,503.50)이 같은 날 발생.",
+        "evidence": "2026-10-18 행 2건; 2026-09-10, 10-05, 10-20, 10-27 잔액 120000.00"
+      },
+      {
+        "kind": "balance_check",
+        "text": "전 행의 잔액 연산(전잔액 ± 거래금액)이 모두 일치함. 최종 잔액 2026-10-27 USD 120,000.00.",
+        "evidence": "잔액 열 전체"
+      },
+      {
+        "kind": "fx_basis_note",
+        "text": "결售汇 환율은 1 USD당 CNY 값(7.03~7.11)으로 기재됨. 계산·환산은 하지 않음.",
+        "evidence": "结汇 (USD→CNY @7.xx)"
+      }
+    ]
+  }
+}

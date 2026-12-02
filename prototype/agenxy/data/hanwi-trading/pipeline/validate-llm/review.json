@@ -1,0 +1,109 @@
+{
+  "group": "review",
+  "hash": "a36dac486c24a821",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 7810,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2841,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1226
+    }
+  },
+  "at": "2026-11-30T07:35:08.013Z",
+  "ms": 20754,
+  "output": {
+    "issues": [
+      {
+        "key": "yueyan-po2611a-balance-due-soon",
+        "kind": "deadline_breach",
+        "severity": "high",
+        "role": "finance",
+        "title": "悦颜 PO-2611-A 잔금 기한 12/3 임박 (기준일 +4일), 잔금 미지급",
+        "detail": "PO-2611-A 합계 CNY 131,927.50 중 선지급은 39,578.25뿐이다. 잔금 약 CNY 92,349.25는 아직 지급 기록이 없다. 기한은 11/18 입고 후 15일인 12/3이다. 9월 건에서 8일 지연된 이력이 있고, 규칙상 또 늦으면 다음 단가가 오른다. 기한 전에 지급 일정을 확정해야 한다.",
+        "entity_ids": [
+          "po:PO-2611-A",
+          "sup:悦颜",
+          "rule:yueyan-balance-deadline"
+        ],
+        "evidence": [
+          "o45",
+          "o47",
+          "o48",
+          "o42"
+        ],
+        "suggested_action": "12/3 이전(가능하면 12/1~12/2)에 잔금 CNY 92,349.25를 지급하도록 일정을 잡고 대표에게 확인한다."
+      },
+      {
+        "key": "yueyan-po2609a-balance-late",
+        "kind": "deadline_breach",
+        "severity": "warn",
+        "role": "finance",
+        "title": "悦颜 PO-2609-A 잔금 8일 지연 지급 — 단가 인상 위험",
+        "detail": "잔금 CNY 111,997.69의 기한은 2026-09-27이었다. 실제 지급은 2026-10-05로 8일 늦었다. 규칙상 지연 시 다음 단가가 오르므로, 11월 주문 단가에 반영됐는지 확인이 필요하다. 구조화 이슈에는 아직 올라와 있지 않다.",
+        "entity_ids": [
+          "po:PO-2609-A",
+          "po:PO-2611-A",
+          "sup:悦颜",
+          "rule:yueyan-balance-deadline"
+        ],
+        "evidence": [
+          "o31",
+          "o42",
+          "o48"
+        ],
+        "suggested_action": "悦颜에 지연으로 인한 단가 인상 통보가 있었는지 확인한다. PO-2611-A 단가를 9월 단가와 비교한다."
+      },
+      {
+        "key": "fangze-payment-late-and-terms-conflict",
+        "kind": "deadline_breach",
+        "severity": "warn",
+        "role": "finance",
+        "title": "芳泽 PO-2610-B 대금 만기(11/28) 하루 지연 지급 + 결제조건 불일치",
+        "detail": "공급사는 11/28을 만기 당일이라며 지급을 요청했다. 실제 송금은 11/29로 1일 늦었다. 대화에서는 月结45天(10/15 입고 → 11/28)이고, 장부 摘要는 单纯 '月结货款'이다. 조건이 서로 다르다. 발票가 없어 합계도 '?'로 남아 있고, 지급액 CNY 127,916을 검증할 기준이 없다. 지급 후에는 발票를 받을 협상력이 줄어든다.",
+        "entity_ids": [
+          "po:PO-2610-B",
+          "sup:芳泽",
+          "rule:chase-missing-purchase-fapiao"
+        ],
+        "evidence": [
+          "o22",
+          "o23",
+          "o24",
+          "o37"
+        ],
+        "suggested_action": "결제조건(月结45天)을 발주 기록에 확정한다. 발票 수령 전까지 후속 발주 대금 지급을 보류하는 방안을 검토한다."
+      },
+      {
+        "key": "glowlab-phone-reminder-first-deal-risk",
+        "kind": "receivable_overdue",
+        "severity": "warn",
+        "role": "finance",
+        "title": "글로우랩 연체 15일 초과 — 대표 전화 독촉 필요, 약속 2회 불이행·첫거래 후불 리스크",
+        "detail": "기한 11/13 이후 입금이 없다. 11/14에 '다음주 초'로, 11/24에 '이번 주 안'으로 두 번 약속했지만 지켜지지 않았다. 연체 15일을 넘겼으므로 규칙상 대표가 직접 전화로 독촉해야 한다. 글로우랩은 첫거래 바이어로 보이는데 후불 조건을 줬다. 신규 선적 보류 여부도 검토할 사항이다.",
+        "entity_ids": [
+          "so:SO-2609-B",
+          "rule:glowlab-overdue-phone-reminder"
+        ],
+        "evidence": [
+          "o5",
+          "o6",
+          "o7",
+          "o34",
+          "o50",
+          "o56"
+        ],
+        "suggested_action": "대표가 이번 주 안에 전화 독촉하고 확정 입금일을 서면으로 받는다. 입금 전에는 추가 출고를 보류한다."
+      }
+    ]
+  }
+}

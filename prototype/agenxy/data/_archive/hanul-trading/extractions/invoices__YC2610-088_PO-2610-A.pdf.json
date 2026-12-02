@@ -1,0 +1,245 @@
+{
+  "doc_id": "doc:invoices/YC2610-088_PO-2610-A.pdf",
+  "path": "invoices/YC2610-088_PO-2610-A.pdf",
+  "kind": "invoice",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6426,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3939,
+    "output_tokens_details": {
+      "thinking_tokens": 915
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 14372,
+  "extracted_at": "2026-11-30T06:34:42.580Z",
+  "result": {
+    "summary": "寧波易誠家居有限公司(Ningbo Yicheng Home)가 한울트레이딩에 보낸 상업발송장(인보이스 YC2610-088, 2026-10-17, PO Ref HT-2610-A), 6개 품목 합계 CNY 92,865.00, 100% T/T 선결제 조건(시연용 가상 데이터).",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "寧波易誠家居有限公司",
+        "aliases": [
+          "寧波易誠家居有限公司",
+          "Ningbo, Zhejiang(발송자 주소 표기)",
+          "NINGBO YICHENG HOME(은행 계좌 표기)"
+        ],
+        "attrs": {
+          "aliases": [
+            "寧波易誠家居有限公司",
+            "NINGBO YICHENG HOME"
+          ],
+          "country": "CHINA",
+          "currency": "CNY",
+          "payment_terms": "100% T/T 下單即付"
+        },
+        "evidence": "發貨方 寧波易誠家居有限公司 / 付款條件: 100% T/T 下單即付 / Bank: (가상 계좌) NINGBO YICHENG HOME",
+        "confidence": 0.95,
+        "note": "발송자(공급사) 표기. 은행 계좌명은 영문 약칭으로 aliases에 보관. 공급사 국가는 Origin: CHINA 기준."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "YC2610-088",
+        "attrs": {
+          "invoice_no": "YC2610-088",
+          "issue_date": "2026-10-17",
+          "currency": "CNY",
+          "total": 92865,
+          "issuer_name_as_written": "寧波易誠家居有限公司"
+        },
+        "evidence": "單號: YC2610-088 ⽇期: 2026-10-17 PO Ref: HT-2610-A / 合計 CNY 92,865.00",
+        "confidence": 0.95,
+        "note": "상업발송장(商業發票 / 銷售單)."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HT-2610-A",
+        "attrs": {
+          "currency": "CNY",
+          "total": 92865
+        },
+        "evidence": "PO Ref: HT-2610-A",
+        "confidence": 0.7,
+        "note": "인보이스에 적힌 PO Ref 번호만 확인됨. 실제 발주서 문서는 이 문서에 없음. 주문일·상태는 미확인."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "超細纖維毛巾套裝",
+        "attrs": {
+          "name_zh": "超細纖維毛巾套裝",
+          "currency": "CNY",
+          "unit_cost": 24
+        },
+        "evidence": "1 超細纖維⽑⼱套裝 860 CNY 24.00 20,640.00",
+        "confidence": 0.8,
+        "note": "수량 860, 단가 CNY 24.00, 금액 CNY 20,640.00. 한국어 품명·HS코드 미기재."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "抱枕套",
+        "attrs": {
+          "name_zh": "抱枕套",
+          "currency": "CNY",
+          "unit_cost": 9.5
+        },
+        "evidence": "2 抱枕套 380 CNY 9.50 3,610.00",
+        "confidence": 0.8,
+        "note": "수량 380, 단가 CNY 9.50, 금액 CNY 3,610.00."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "床墊保護套",
+        "attrs": {
+          "name_zh": "床墊保護套",
+          "currency": "CNY",
+          "unit_cost": 38
+        },
+        "evidence": "3 床墊保護套 300 CNY 38.00 11,400.00",
+        "confidence": 0.8,
+        "note": "수량 300, 단가 CNY 38.00, 금액 CNY 11,400.00."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "浴室地墊",
+        "attrs": {
+          "name_zh": "浴室地墊",
+          "currency": "CNY",
+          "unit_cost": 14.5
+        },
+        "evidence": "4 浴室地墊 650 CNY 14.50 9,425.00",
+        "confidence": 0.8,
+        "note": "수량 650, 단가 CNY 14.50, 금액 CNY 9,425.00."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "超細纖維毯",
+        "attrs": {
+          "name_zh": "超細纖維毯",
+          "currency": "CNY",
+          "unit_cost": 33
+        },
+        "evidence": "5 超細纖維毯 740 CNY 33.00 24,420.00",
+        "confidence": 0.8,
+        "note": "수량 740, 단가 CNY 33.00, 금액 CNY 24,420.00."
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "遮光窗簾",
+        "attrs": {
+          "name_zh": "遮光窗簾",
+          "currency": "CNY",
+          "unit_cost": 41
+        },
+        "evidence": "6 遮光窗簾 570 CNY 41.00 23,370.00",
+        "confidence": 0.8,
+        "note": "수량 570, 단가 CNY 41.00, 금액 CNY 23,370.00."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "發貨方 寧波易誠家居有限公司 / 單號: YC2610-088"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "PO Ref: HT-2610-A"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "1 超細纖維⽑⼱套裝 860 CNY 24.00 20,640.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "2 抱枕套 380 CNY 9.50 3,610.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "3 床墊保護套 300 CNY 38.00 11,400.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "4 浴室地墊 650 CNY 14.50 9,425.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "5 超細纖維毯 740 CNY 33.00 24,420.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "6 遮光窗簾 570 CNY 41.00 23,370.00"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "인보이스 YC2610-088 합계 CNY 92,865.00 (6개 품목 금액 합: 20,640 + 3,610 + 11,400 + 9,425 + 24,420 + 23,370 = 92,865.00, 행별 수량×단가도 일치)",
+        "evidence": "合計 CNY 92,865.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "품목별 수량 합계: 超細纖維毛巾套裝 860개, 抱枕套 380개, 床墊保護套 300개, 浴室地墊 650개, 超細纖維毯 740개, 遮光窗簾 570개 (총 3,500개)",
+        "evidence": "1 超細纖維⽑⼱套裝 860 ... 6 遮光窗簾 570 41.00"
+      },
+      {
+        "kind": "payment_terms",
+        "text": "결제조건: 100% T/T 下單即付 (주문 시 전액 선결제로 표기됨)",
+        "evidence": "付款條件: 100% T/T 下單即付"
+      },
+      {
+        "kind": "trade_term",
+        "text": "Incoterms FOB Ningbo, Origin CHINA",
+        "evidence": "Origin: CHINA Incoterms: FOB Ningbo"
+      },
+      {
+        "kind": "document_note",
+        "text": "문서 하단에 '본 문서는 시연용 가상 데이터입니다' 명시 (가상 주소·가상 계좌 표기)",
+        "evidence": "본 문서는 시연용 가상 데이터입니다."
+      },
+      {
+        "kind": "party",
+        "text": "수하인(수입자)은 Hanul Trading Co., Ltd., 주소 경기도 김포시 양촌읍 (가상 주소) 12, 3동, Biz Reg. 000-00-00000",
+        "evidence": "收貨方 Hanul Trading Co., Ltd. 경기도 김포시 양촌읍 (가상 주소) 12, 3동 Biz Reg. 000-00-00000"
+      },
+      {
+        "kind": "note",
+        "text": "인보이스에 SKU 한국어 품명, HS코드, 발송일/ETA, 패킹리스트 연결 정보는 없음",
+        "evidence": "품명 열은 중국어 표기만 있음"
+      }
+    ]
+  }
+}

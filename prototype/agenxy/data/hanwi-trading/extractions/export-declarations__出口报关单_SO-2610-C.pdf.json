@@ -1,0 +1,286 @@
+{
+  "doc_id": "doc:export-declarations/出口报关单_SO-2610-C.pdf",
+  "path": "export-declarations/出口报关单_SO-2610-C.pdf",
+  "kind": "export_decl",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7613,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5523,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1888
+    }
+  },
+  "ms": 22033,
+  "extracted_at": "2026-11-30T06:56:57.268Z",
+  "result": {
+    "summary": "한웨이 트레이딩(상하이)의 2026-10-28 수출 통관 신고서(出口报关单, 海关编号 222220261028131676). 水路运输 기준 USD 18,785.00, 운송지 한국, 7개 품목 화장품(HS 3304 계열) 신고. 가상 시연용 서식.",
+    "entities": [
+      {
+        "ref": "cd1",
+        "type": "CustomsDeclaration",
+        "name": "222220261028131676",
+        "aliases": [],
+        "attrs": {
+          "decl_no": "222220261028131676",
+          "export_date": "2026-10-28",
+          "total_usd": 18785,
+          "lines": [
+            {
+              "no": 1,
+              "hs_code": "3304.990000",
+              "name": "化妆品—玻尿酸面膜10片",
+              "qty": 500,
+              "unit": "件",
+              "unit_price_usd": 5.8,
+              "total_usd": 2900
+            },
+            {
+              "no": 2,
+              "hs_code": "3304.990000",
+              "name": "化妆品—胶原紧致面膜5片",
+              "qty": 300,
+              "unit": "件",
+              "unit_price_usd": 7.45,
+              "total_usd": 2235
+            },
+            {
+              "no": 3,
+              "hs_code": "3304.990000",
+              "name": "化妆品—防晒霜SPF50+50ml",
+              "qty": 1500,
+              "unit": "件",
+              "unit_price_usd": 3.1,
+              "total_usd": 4650
+            },
+            {
+              "no": 4,
+              "hs_code": "3304.990000",
+              "name": "化妆品—防晒棒18g",
+              "qty": 800,
+              "unit": "件",
+              "unit_price_usd": 2.9,
+              "total_usd": 2320
+            },
+            {
+              "no": 5,
+              "hs_code": "3304.990000",
+              "name": "化妆品—身体乳250ml",
+              "qty": 600,
+              "unit": "件",
+              "unit_price_usd": 2.7,
+              "total_usd": 1620
+            },
+            {
+              "no": 6,
+              "hs_code": "3304.100000",
+              "name": "化妆品—丝绒唇釉3.5g",
+              "qty": 800,
+              "unit": "件",
+              "unit_price_usd": 2.4,
+              "total_usd": 1920
+            },
+            {
+              "no": 7,
+              "hs_code": "3304.910000",
+              "name": "化妆品—气垫粉底15g",
+              "qty": 400,
+              "unit": "件",
+              "unit_price_usd": 7.85,
+              "total_usd": 3140
+            }
+          ]
+        },
+        "evidence": "海关编号 222220261028131676 / 合计 18,785.00 / 出口日期：2026-10-28",
+        "confidence": 0.9,
+        "note": "신고서 표기 그대로 기재. 문서 파일명에 SO-2610-C가 있으나 문서 본문에는 SalesOrder 번호가 없어 연결하지 않음. 가격 조건 FOB, 币制 USD, 运抵国 韩国, 征免 照章征税（出口退税）는 observations에 기록."
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "EGLV6104938268",
+        "aliases": [
+          "提运单号 EGLV6104938268"
+        ],
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "EGLV6104938268"
+        },
+        "evidence": "运输方式：水路运输 / 提运单号：EGLV6104938268",
+        "confidence": 0.7,
+        "note": "문서의 '提运单号'를 bl_no로 기록. 원문 필드명은 운송 단위 번호이며 B/L 여부는 문서만으로 확정 불가. 수로 운송을 SEA로 매핑. ETD/ETA는 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "化妆品—玻尿酸面膜10片",
+        "aliases": [
+          "化妆品—玻尿酸⾯膜10⽚"
+        ],
+        "attrs": {
+          "name_zh": "化妆品—玻尿酸面膜10片",
+          "spec": "10片",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 5.8
+        },
+        "evidence": "1 3304.990000 化妆品—玻尿酸⾯膜10⽚ 500 件 5.80 2,900.00",
+        "confidence": 0.8,
+        "note": "신고서 품명 원문은 강희부수 형태(⾯, ⽚)로 되어 있어 표준 한자로 정규화해 name_zh에 기재. 원문 aliases 보존."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "化妆品—胶原紧致面膜5片",
+        "aliases": [
+          "化妆品—胶原紧致⾯膜5⽚"
+        ],
+        "attrs": {
+          "name_zh": "化妆品—胶原紧致面膜5片",
+          "spec": "5片",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 7.45
+        },
+        "evidence": "2 3304.990000 化妆品—胶原紧致⾯膜5⽚ 300 件 7.45 2,235.00",
+        "confidence": 0.8,
+        "note": "강희부수 표기 정규화. 원문 aliases 보존."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "化妆品—防晒霜SPF50+50ml",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—防晒霜SPF50+50ml",
+          "spec": "SPF50+ 50ml",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 3.1
+        },
+        "evidence": "3 3304.990000 化妆品—防晒霜SPF50+50ml 1,500 件 3.10 4,650.00",
+        "confidence": 0.8,
+        "note": "자외선 차단 기능성 표기가 있어 claim_flags 후보이나 문서에 기능성 승인 정보는 없음. claim_flags 미기재."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "化妆品—防晒棒18g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—防晒棒18g",
+          "spec": "18g",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 2.9
+        },
+        "evidence": "4 3304.990000 化妆品—防晒棒18g 800 件 2.90 2,320.00",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "化妆品—身体乳250ml",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—身体乳250ml",
+          "spec": "250ml",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 2.7
+        },
+        "evidence": "5 3304.990000 化妆品—身体乳250ml 600 件 2.70 1,620.00",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "化妆品—丝绒唇釉3.5g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—丝绒唇釉3.5g",
+          "spec": "3.5g",
+          "hs_code": "3304.100000",
+          "unit_price_usd": 2.4
+        },
+        "evidence": "6 3304.100000 化妆品—丝绒唇釉3.5g 800 件 2.40 1,920.00",
+        "confidence": 0.8,
+        "note": "HS 코드가 다른 품목(3304.99)과 달리 3304.10으로 신고됨. 사실만 기록."
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "化妆品—气垫粉底15g",
+        "aliases": [
+          "化妆品—⽓垫粉底15g"
+        ],
+        "attrs": {
+          "name_zh": "化妆品—气垫粉底15g",
+          "spec": "15g",
+          "hs_code": "3304.910000",
+          "unit_price_usd": 7.85
+        },
+        "evidence": "7 3304.910000 化妆品—⽓垫粉底15g 400 件 7.85 3,140.00",
+        "confidence": 0.8,
+        "note": "강희부수 표기 정규화. 원문 aliases 보존."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "ship1",
+        "type": "declared_in",
+        "to_ref": "cd1",
+        "evidence": "运输方式：水路运输 / 提运单号：EGLV6104938268 / 海关编号 222220261028131676 (同一 신고서)"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "报关单 합계 USD 18,785.00. 7개 행 총가(2,900.00 + 2,235.00 + 4,650.00 + 2,320.00 + 1,620.00 + 1,920.00 + 3,140.00)의 합과 일치.",
+        "evidence": "合计 18,785.00"
+      },
+      {
+        "kind": "date",
+        "text": "申报日期 2026-10-27, 出口日期 2026-10-28 (신고일이 출항·출구일보다 하루 앞섬).",
+        "evidence": "申报日期 2026-10-27 · 申报单位：上海汉蔚贸易有限公司 / 出口日期：2026-10-28"
+      },
+      {
+        "kind": "trade_term",
+        "text": "成交方式 FOB, 币制 USD, 运抵国 韩国, 运输方式 水路运输.",
+        "evidence": "成交方式：FOB 币制：USD 运抵国：韩国"
+      },
+      {
+        "kind": "tax",
+        "text": "征免 '照章征税（出口退税）'로 표기됨. 출구 退税 대상 신고서이므로 재무 측 TaxRefund 대조 시 근거가 될 수 있음. 환급 여부·금액은 문서에 없음.",
+        "evidence": "征免：照章征税 ( 出口退税 )"
+      },
+      {
+        "kind": "hs_code",
+        "text": "HS 코드: 3304.990000(1,3,2,4,5행), 3304.100000(6행 丝绒唇釉), 3304.910000(7행 气垫粉底). 품목별 코드가 상이함.",
+        "evidence": "3304.990000 / 3304.100000 / 3304.910000"
+      },
+      {
+        "kind": "quantity",
+        "text": "수량 합계(참고): 500+300+1,500+800+600+800+400 = 4,800件 (문서 합계 행은 금액만 있음).",
+        "evidence": "数量 열 각 행 기재값"
+      },
+      {
+        "kind": "party",
+        "text": "境内发货人 및 申报单位는 '上海汉蔚贸易有限公司' (91310000MA0000000X). 자사 명의이므로 엔티티로 만들지 않음. 수하인(한국 바이어) 명칭은 문서에 없음.",
+        "evidence": "境内发货人：上海汉蔚贸易有限公司 91310000MA0000000X"
+      },
+      {
+        "kind": "document_note",
+        "text": "문서 상단 '(가상 시연용 서식)' 표기가 있어 시연용 문서임. 파일명 '出口报关单_SO-2610-C.pdf'의 SO 번호는 본문에 없어 연결 근거로 사용하지 않음.",
+        "evidence": "(가상 시연용 서식) 海关编号 222220261028131676"
+      }
+    ]
+  }
+}

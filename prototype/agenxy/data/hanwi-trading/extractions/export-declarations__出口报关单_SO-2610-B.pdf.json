@@ -1,0 +1,238 @@
+{
+  "doc_id": "doc:export-declarations/出口报关单_SO-2610-B.pdf",
+  "path": "export-declarations/出口报关单_SO-2610-B.pdf",
+  "kind": "export_decl",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7516,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4198,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1238
+    }
+  },
+  "ms": 16165,
+  "extracted_at": "2026-11-30T06:56:41.153Z",
+  "result": {
+    "summary": "중국 해관 출구화물 報关单(가상 시연용 서식). 上海汉蔚贸易有限公司 명의 航空 수출, 海关编号 222220261020123757, 운송 AWB 180-46422526, 운抵국 한국, USD 3,538.50, 5개 품목(화장품), 放行 표시.",
+    "entities": [
+      {
+        "ref": "decl1",
+        "type": "CustomsDeclaration",
+        "name": "222220261020123757",
+        "aliases": [],
+        "attrs": {
+          "decl_no": "222220261020123757",
+          "export_date": "2026-10-20",
+          "total_usd": 3538.5,
+          "lines": [
+            {
+              "item": 1,
+              "hs_code": "3304.990000",
+              "name_zh": "化妆品—玻尿酸精华液30ml",
+              "qty": 150,
+              "unit": "件",
+              "unit_price_usd": 3.85,
+              "total_usd": 577.5
+            },
+            {
+              "item": 2,
+              "hs_code": "3304.990000",
+              "name_zh": "化妆品—积雪草舒缓面霜50g",
+              "qty": 120,
+              "unit": "件",
+              "unit_price_usd": 4.55,
+              "total_usd": 546
+            },
+            {
+              "item": 3,
+              "hs_code": "3304.100000",
+              "name_zh": "化妆品—丝绒唇釉3.5g",
+              "qty": 300,
+              "unit": "件",
+              "unit_price_usd": 2.4,
+              "total_usd": 720
+            },
+            {
+              "item": 4,
+              "hs_code": "3304.910000",
+              "name_zh": "化妆品—气垫粉底15g",
+              "qty": 100,
+              "unit": "件",
+              "unit_price_usd": 7.85,
+              "total_usd": 785
+            },
+            {
+              "item": 5,
+              "hs_code": "3304.910000",
+              "name_zh": "化妆品—粉饼12g",
+              "qty": 200,
+              "unit": "件",
+              "unit_price_usd": 4.55,
+              "total_usd": 910
+            }
+          ],
+          "trade_term": "FOB",
+          "currency": "USD",
+          "destination_country": "韩国",
+          "tax_treatment": "照章征税（出口退税）",
+          "declared_date": "2026-10-19",
+          "declarant": "上海汉蔚贸易有限公司",
+          "exporter_code": "91310000MA0000000X",
+          "release_stamp": "放行"
+        },
+        "evidence": "海关编号 222220261020123757 / 境内发货人：上海汉蔚贸易有限公司 91310000MA0000000X / 出口日期：2026-10-20 / 合计 3,538.50 / 申报日期 2026-10-19 · 申报单位：上海汉蔚贸易有限公司 / 放行",
+        "confidence": 0.95,
+        "note": "파일명은 出口报关单_SO-2610-B.pdf이지만 문서 본문에는 SO 번호가 적혀 있지 않아 SalesOrder 연결은 하지 않음. 가상 시연용 서식이라는 표기 있음."
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "AWB 180-46422526",
+        "aliases": [
+          "提运单号 AWB 180-46422526"
+        ],
+        "attrs": {
+          "mode": "AIR",
+          "bl_no": "AWB 180-46422526",
+          "note": "항공운송 운송장 번호(문서상 提运单号). B/L이 아닌 AWB로 표기됨"
+        },
+        "evidence": "运输方式：航空运输 / 提运单号：AWB 180-46422526",
+        "confidence": 0.85,
+        "note": "ETD/ETA는 문서에 없음. 출구일 2026-10-20만 있음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "化妆品—玻尿酸精华液30ml",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—玻尿酸精华液30ml",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 3.85,
+          "spec": "30ml"
+        },
+        "evidence": "1 3304.990000 化妆品—玻尿酸精华液30ml 150 件 3.85 577.50",
+        "confidence": 0.85,
+        "note": "报关 품명 기준. 단가는 신고 단가(USD)."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "化妆品—积雪草舒缓面霜50g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—积雪草舒缓面霜50g",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 4.55,
+          "spec": "50g"
+        },
+        "evidence": "2 3304.990000 化妆品—积雪草舒缓面霜50g 120 件 4.55 546.00",
+        "confidence": 0.85,
+        "note": "报关 품명 기준. 단가는 신고 단가(USD)."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "化妆品—丝绒唇釉3.5g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—丝绒唇釉3.5g",
+          "hs_code": "3304.100000",
+          "unit_price_usd": 2.4,
+          "spec": "3.5g"
+        },
+        "evidence": "3 3304.100000 化妆品—丝绒唇釉3.5g 300 件 2.40 720.00",
+        "confidence": 0.85,
+        "note": "报关 품명 기준. 단가는 신고 단가(USD)."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "化妆品—气垫粉底15g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—气垫粉底15g",
+          "hs_code": "3304.910000",
+          "unit_price_usd": 7.85,
+          "spec": "15g"
+        },
+        "evidence": "4 3304.910000 化妆品—气垫粉底15g 100 件 7.85 785.00",
+        "confidence": 0.85,
+        "note": "报关 품명 기준. 단가는 신고 단가(USD)."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "化妆品—粉饼12g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—粉饼12g",
+          "hs_code": "3304.910000",
+          "unit_price_usd": 4.55,
+          "spec": "12g"
+        },
+        "evidence": "5 3304.910000 化妆品—粉饼12g 200 件 4.55 910.00",
+        "confidence": 0.85,
+        "note": "报关 품명 기준. 단가는 신고 단가(USD)."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "ship1",
+        "type": "declared_in",
+        "to_ref": "decl1",
+        "evidence": "提运单号：AWB 180-46422526 / 海关编号 222220261020123757 (同一 报关单 상 항공 운송 건)"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "customs_total",
+        "text": "报关单 합계 USD 3,538.50 (5개 항목 합산 577.50+546.00+720.00+785.00+910.00 = 3,538.50, 수식 일치)",
+        "evidence": "合计 3,538.50"
+      },
+      {
+        "kind": "customs_qty",
+        "text": "报关 수량 합계 870件 (M 기준 항목별: 玻尿酸精华液30ml 150, 积雪草舒缓面霜50g 120, 丝绒唇釉3.5g 300, 气垫粉底15g 100, 粉饼12g 200)",
+        "evidence": "数量 150 / 120 / 300 / 100 / 200 件"
+      },
+      {
+        "kind": "customs_date",
+        "text": "신고일 2026-10-19, 출구일 2026-10-20 (신고일이 출구일보다 하루 앞섬)",
+        "evidence": "申报日期 2026-10-19 / 出口日期：2026-10-20"
+      },
+      {
+        "kind": "tax_refund_basis",
+        "text": "征免 구분이 '照章征税（出口退税）'로 기재됨 — 출구退税 대상 신고 건이라는 표시. 환급 여부·금액은 문서에 없음",
+        "evidence": "征免：照章征税（出口退税）"
+      },
+      {
+        "kind": "trade_term",
+        "text": "成交方式 FOB, 币制 USD, 运抵国 韩国",
+        "evidence": "成交方式：FOB 币制：USD 运抵国：韩国"
+      },
+      {
+        "kind": "doc_nature",
+        "text": "문서 상단 '(가상 시연용 서식)' 표기 — 가상 시연용 서식으로 명시됨",
+        "evidence": "(가상 시연용 서식) 海关编号 222220261020123757"
+      },
+      {
+        "kind": "unclear_link",
+        "text": "파일명에 SO-2610-B가 있으나 본문에는 SalesOrder 번호·바이어명·Invoice 번호가 없어 다른 문서와의 연결은 확인 불가",
+        "evidence": "파일: export-declarations/出口报关单_SO-2610-B.pdf (문서 본문 미기재)"
+      }
+    ]
+  }
+}

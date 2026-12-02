@@ -1,0 +1,422 @@
+{
+  "doc_id": "doc:chats/wechat_hongda.txt",
+  "path": "chats/wechat_hongda.txt",
+  "kind": "chat",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 5076,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3852,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 20778,
+  "extracted_at": "2026-11-30T06:33:33.670Z",
+  "result": {
+    "summary": "박도현과 鸿达(小李) 간 WeChat 대화: 9월·11월 발주, 선금30%/B/L+7일 잔금 조건, 인보이스 HD20260916·HD20261118, 인보이스 발행 명의 변경 안내",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "鸿达",
+        "attrs": {
+          "aliases": [
+            "鸿达",
+            "鸿达-小李",
+            "義烏鴻達日用品有限公司"
+          ],
+          "payment_terms": "30%定金, B/L日期后7天内付尾款"
+        },
+        "evidence": "鸿达-小李 / 付款还是老规矩，30%定金，B/L日期后7天内付尾款 / 抬头这次用繁体全称 義烏鴻達日用品有限公司，之前英文名那个是我们外贸部在用",
+        "confidence": 0.8,
+        "note": "담당자 小李(李经理). 영문명은 대화에 명시되지 않음."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "9월 발주",
+        "attrs": {
+          "order_date": "2026-09-02",
+          "status": "shipped"
+        },
+        "evidence": "2026-09-02 박도현: 9月想下单，硅胶垫、厨具套装、量勺、收纳篮、保鲜盒、砧板",
+        "confidence": 0.7,
+        "note": "발주 번호 없음; 날짜는 대화 기준"
+      },
+      {
+        "ref": "po2",
+        "type": "PurchaseOrder",
+        "name": "11월 발주",
+        "attrs": {
+          "order_date": "2026-11-04",
+          "status": "shipped"
+        },
+        "evidence": "2026-11-04 11月再下一单，加了折叠盆和脱水器",
+        "confidence": 0.7
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "HD20260916",
+        "attrs": {
+          "invoice_no": "HD20260916",
+          "issue_date": "2026-09-16"
+        },
+        "evidence": "发票和装箱单发您邮箱了 HD20260916",
+        "confidence": 0.85
+      },
+      {
+        "ref": "inv2",
+        "type": "Invoice",
+        "name": "HD20261118",
+        "attrs": {
+          "invoice_no": "HD20261118",
+          "issue_date": "2026-11-18",
+          "issuer_name_as_written": "義烏鴻達日用品有限公司"
+        },
+        "evidence": "发票 HD20261118 已发邮箱。抬头这次用繁体全称 義烏鴻達日用品有限公司",
+        "confidence": 0.85
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "9월 선적",
+        "attrs": {
+          "etd": "2026-09-18"
+        },
+        "evidence": "2026-09-18 已装船，提单稍后给您 / BL_scan.pdf",
+        "confidence": 0.6,
+        "note": "B/L 번호 미기재; 선적일은 대화 날짜"
+      },
+      {
+        "ref": "sh2",
+        "type": "Shipment",
+        "name": "11월 선적",
+        "attrs": {
+          "etd": "2026-11-20"
+        },
+        "evidence": "2026-11-20 已装船，提单号稍后",
+        "confidence": 0.6
+      },
+      {
+        "ref": "pay1",
+        "type": "Payment",
+        "name": "9월 선금",
+        "attrs": {
+          "date": "2026-09-03",
+          "direction": "out",
+          "memo": "定金 송금증 이미지"
+        },
+        "evidence": "2026-09-03 [이미지] 汇款水单 / 收到定金",
+        "confidence": 0.6,
+        "note": "금액 미기재"
+      },
+      {
+        "ref": "pay2",
+        "type": "Payment",
+        "name": "9월 잔금",
+        "attrs": {
+          "date": "2026-09-25",
+          "direction": "out",
+          "memo": "我们这边已汇尾款"
+        },
+        "evidence": "2026-09-25 我们这边已汇尾款，请查收",
+        "confidence": 0.6,
+        "note": "금액 미기재"
+      },
+      {
+        "ref": "pay3",
+        "type": "Payment",
+        "name": "11월 선금",
+        "attrs": {
+          "date": "2026-11-05",
+          "direction": "out",
+          "memo": "定金今天汇"
+        },
+        "evidence": "2026-11-05 定金今天汇",
+        "confidence": 0.6,
+        "note": "금액 미기재"
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "脱水器",
+        "attrs": {
+          "name_zh": "脱水器",
+          "unit_cost": 3.7,
+          "currency": "USD"
+        },
+        "evidence": "脱水器 USD 3.70",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "折叠盆",
+        "attrs": {
+          "name_zh": "折叠盆"
+        },
+        "evidence": "加了折叠盆和脱水器",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "硅胶垫",
+        "attrs": {
+          "name_zh": "硅胶垫"
+        },
+        "evidence": "硅胶垫",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "厨具套装",
+        "attrs": {
+          "name_zh": "厨具套装"
+        },
+        "evidence": "厨具套装",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "量勺",
+        "attrs": {
+          "name_zh": "量勺"
+        },
+        "evidence": "量勺",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "收纳篮",
+        "attrs": {
+          "name_zh": "收纳篮"
+        },
+        "evidence": "收纳篮",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "保鲜盒",
+        "attrs": {
+          "name_zh": "保鲜盒"
+        },
+        "evidence": "保鲜盒",
+        "confidence": 0.7
+      },
+      {
+        "ref": "sku8",
+        "type": "SKU",
+        "name": "砧板",
+        "attrs": {
+          "name_zh": "砧板"
+        },
+        "evidence": "砧板",
+        "confidence": 0.7
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "박도현",
+        "attrs": {
+          "title": "대표"
+        },
+        "evidence": "박도현 / 朴总",
+        "confidence": 0.8
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "9月想下单 (鸿达 대화)"
+      },
+      {
+        "from_ref": "po2",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "11月再下一单"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "发票和装箱单发您邮箱了 HD20260916"
+      },
+      {
+        "from_ref": "inv2",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "发票 HD20261118 已发邮箱"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "9월 주문 후 9/16 인보이스"
+      },
+      {
+        "from_ref": "inv2",
+        "type": "covers",
+        "to_ref": "po2",
+        "evidence": "11월 주문 후 11/18 인보이스"
+      },
+      {
+        "from_ref": "po1",
+        "type": "shipped_as",
+        "to_ref": "sh1",
+        "evidence": "2026-09-18 已装船"
+      },
+      {
+        "from_ref": "po2",
+        "type": "shipped_as",
+        "to_ref": "sh2",
+        "evidence": "2026-11-20 已装船"
+      },
+      {
+        "from_ref": "pay1",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "收到定金，开始备货"
+      },
+      {
+        "from_ref": "pay2",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "我们这边已汇尾款"
+      },
+      {
+        "from_ref": "pay3",
+        "type": "paid_to",
+        "to_ref": "sup1",
+        "evidence": "定金今天汇"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "脱水器 USD 3.70"
+      },
+      {
+        "from_ref": "po2",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "加了折叠盆和脱水器"
+      },
+      {
+        "from_ref": "po2",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "加了折叠盆和脱水器"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "硅胶垫"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "厨具套装"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "量勺"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "收纳篮"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku7",
+        "evidence": "保鲜盒"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku8",
+        "evidence": "砧板"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "鸿达 결제조건: 선금 30%, 잔금은 B/L 날짜 후 7일 이내",
+        "scope": "鸿达",
+        "severity": "warn",
+        "evidence": "付款还是老规矩，30%定金，B/L日期后7天内付尾款",
+        "speaker": "鸿达-小李",
+        "date": "2026-09-02"
+      },
+      {
+        "statement": "가격은 지난번과 동일하게 유지(11월 발주도 보고가 동일)",
+        "scope": "鸿达",
+        "severity": "info",
+        "evidence": "上次的价格不变 / 报价同上",
+        "speaker": "鸿达-小李",
+        "date": "2026-09-02"
+      },
+      {
+        "statement": "11월 발주 인보이스부터 발행 명의는 번체 전체 이름 義烏鴻達日用品有限公司를 사용하며, 이전 영문명은 외무(무역)부서가 쓰던 명의임",
+        "scope": "鸿达",
+        "severity": "info",
+        "evidence": "抬头这次用繁体全称 義烏鴻達日用品有限公司，之前英文名那个是我们外贸部在用",
+        "speaker": "鸿达-小李",
+        "date": "2026-11-18"
+      },
+      {
+        "statement": "11월 발주 잔금은 12월 5일까지 송금 요청",
+        "scope": "鸿达",
+        "severity": "warn",
+        "evidence": "尾款请在12月5日前安排",
+        "speaker": "鸿达-小李",
+        "date": "2026-11-28"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "fact",
+        "text": "9/18 선적 완료 통보, B/L 스캔 파일 BL_scan.pdf 전달; 잔금은 9/24 '이번 주 지급' 언급, 9/25 송금 완료 통보",
+        "evidence": "2026-09-18 17:25 BL_scan.pdf / 09-25 已汇尾款"
+      },
+      {
+        "kind": "fact",
+        "text": "11/20 선적 통보, B/L 번호는 추후 제공; 11/28 잔금 기한 12/5 안내",
+        "evidence": "已装船，提单号稍后 / 尾款请在12月5日前安排"
+      },
+      {
+        "kind": "fact",
+        "text": "11/20 선적 시 B/L+7일 규칙 적용하면 12/5는 B/L 날짜 기준과 대조 필요(B/L 날짜 미기재)",
+        "evidence": "2026-11-20 已装船，提单号稍后"
+      },
+      {
+        "kind": "fact",
+        "text": "11월 인보이스 HD20261118 발행 명의가 번체 全称로 변경되어 기존 영문 명의와 표기 불일치(병합 후보)",
+        "evidence": "之前英文名那个是我们外贸部在用"
+      }
+    ]
+  }
+}

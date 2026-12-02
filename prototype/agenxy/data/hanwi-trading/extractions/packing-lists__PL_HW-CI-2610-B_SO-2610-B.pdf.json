@@ -1,0 +1,384 @@
+{
+  "doc_id": "doc:packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+  "path": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+  "kind": "packing",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7419,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 6640,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1910
+    }
+  },
+  "ms": 23976,
+  "extracted_at": "2026-11-30T06:58:07.602Z",
+  "result": {
+    "summary": "Shanghai Hanwi Trading 패킹리스트(AIR, Ref Invoice HW-CI-2610-B, 수하인 Beauty On Co., Ltd.)로 LOT 2종(YY2607B, CY2609B), 품목 5행, 총 수량 870개(계산값), 카톤 22개(계산값)를 담고 한글 라벨 부착 확인 완료로 표기됨.",
+    "entities": [
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "PACKING LIST (Ref Invoice HW-CI-2610-B)",
+        "attrs": {
+          "ref_invoice_no": "HW-CI-2610-B",
+          "lines": [
+            {
+              "no": 1,
+              "description": "Hyaluronic Acid Essence 30ml",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-29",
+              "qty": 150,
+              "cartons": 4,
+              "gw_kg": 29.69
+            },
+            {
+              "no": 2,
+              "description": "Centella Soothing Cream 50g",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-28",
+              "qty": 120,
+              "cartons": 3,
+              "gw_kg": 23.75
+            },
+            {
+              "no": 3,
+              "description": "Velvet Lip Tint 3.5g",
+              "batch_lot": "CY2609B",
+              "expiry": "2029-09-09",
+              "qty": 300,
+              "cartons": 7,
+              "gw_kg": 59.38
+            },
+            {
+              "no": 4,
+              "description": "Cushion Foundation 15g",
+              "batch_lot": "CY2609B",
+              "expiry": "2029-09-08",
+              "qty": 100,
+              "cartons": 3,
+              "gw_kg": 19.79
+            },
+            {
+              "no": 5,
+              "description": "Powder Compact 12g",
+              "batch_lot": "CY2609B",
+              "expiry": "2029-09-04",
+              "qty": 200,
+              "cartons": 5,
+              "gw_kg": 39.58
+            }
+          ],
+          "marks": "HANWI / INCHEON / SO-2610-B"
+        },
+        "evidence": "Ref Invoice: HW-CI-2610-B Mode: AIR Consignee: Beauty On Co., Ltd. / Marks: HANWI / INCHEON / SO-2610-B",
+        "confidence": 0.95
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "SO-2610-B",
+        "attrs": {
+          "mode": "AIR"
+        },
+        "evidence": "Marks: HANWI / INCHEON / SO-2610-B",
+        "confidence": 0.7,
+        "note": "SO 번호는 Marks 줄에만 등장. 주문 날짜·상태 등은 이 문서에 없음."
+      },
+      {
+        "ref": "cu1",
+        "type": "Customer",
+        "name": "Beauty On Co., Ltd.",
+        "attrs": {},
+        "evidence": "Consignee: Beauty On Co., Ltd.",
+        "confidence": 0.9,
+        "note": "수하인(consignee)으로 표기. 한국 바이어로 보이나 문서에 국가 명시는 없음(INCHEON 마크 기준 추정 아님, 원문만 기재)."
+      },
+      {
+        "ref": "sh1",
+        "type": "Shipment",
+        "name": "AIR shipment (HW-CI-2610-B)",
+        "attrs": {
+          "mode": "AIR"
+        },
+        "evidence": "Mode: AIR",
+        "confidence": 0.6,
+        "note": "Mode만 명시. BL 번호·ETD·ETA·포워더는 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Hyaluronic Acid Essence 30ml",
+        "attrs": {
+          "name_en": "Hyaluronic Acid Essence 30ml",
+          "spec": "30ml"
+        },
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Centella Soothing Cream 50g",
+        "attrs": {
+          "name_en": "Centella Soothing Cream 50g",
+          "spec": "50g"
+        },
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Velvet Lip Tint 3.5g",
+        "attrs": {
+          "name_en": "Velvet Lip Tint 3.5g",
+          "spec": "3.5g"
+        },
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 300 7 59.38",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Cushion Foundation 15g",
+        "attrs": {
+          "name_en": "Cushion Foundation 15g",
+          "spec": "15g"
+        },
+        "evidence": "4 Cushion Foundation 15g CY2609B 2029-09-08 100 3 19.79",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Powder Compact 12g",
+        "attrs": {
+          "name_en": "Powder Compact 12g",
+          "spec": "12g"
+        },
+        "evidence": "5 Powder Compact 12g CY2609B 2029-09-04 200 5 39.58",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b1",
+        "type": "Batch",
+        "name": "YY2607B (line 1 Hyaluronic Acid Essence 30ml)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-29",
+          "qty": 150
+        },
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69",
+        "confidence": 0.8,
+        "note": "같은 LOT YY2607B가 라인 2에서 유통기한 2029-07-28로 다르게 표기됨."
+      },
+      {
+        "ref": "b2",
+        "type": "Batch",
+        "name": "YY2607B (line 2 Centella Soothing Cream 50g)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-28",
+          "qty": 120
+        },
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75",
+        "confidence": 0.8,
+        "note": "라인 1과 LOT 번호 동일하나 유통기한이 1일 차이(07-29 vs 07-28)."
+      },
+      {
+        "ref": "b3",
+        "type": "Batch",
+        "name": "CY2609B (line 3 Velvet Lip Tint 3.5g)",
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-09",
+          "qty": 300
+        },
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 300 7 59.38",
+        "confidence": 0.8,
+        "note": "CY2609B LOT 내 유통기한이 라인별로 09-09/09-08/09-04로 다름."
+      },
+      {
+        "ref": "b4",
+        "type": "Batch",
+        "name": "CY2609B (line 4 Cushion Foundation 15g)",
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-08",
+          "qty": 100
+        },
+        "evidence": "4 Cushion Foundation 15g CY2609B 2029-09-08 100 3 19.79",
+        "confidence": 0.8,
+        "note": "CY2609B LOT이 라인 3·5와 다른 유통기한 표기."
+      },
+      {
+        "ref": "b5",
+        "type": "Batch",
+        "name": "CY2609B (line 5 Powder Compact 12g)",
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-04",
+          "qty": 200
+        },
+        "evidence": "5 Powder Compact 12g CY2609B 2029-09-04 200 5 39.58",
+        "confidence": 0.8,
+        "note": "CY2609B LOT이 라인 3·4와 다른 유통기한 표기."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "so1",
+        "evidence": "Ref Invoice: HW-CI-2610-B ... Marks: HANWI / INCHEON / SO-2610-B"
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cu1",
+        "evidence": "Consignee: Beauty On Co., Ltd."
+      },
+      {
+        "from_ref": "so1",
+        "type": "shipped_as",
+        "to_ref": "sh1",
+        "evidence": "Mode: AIR"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 300 7 59.38"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Cushion Foundation 15g CY2609B 2029-09-08 100 3 19.79"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Powder Compact 12g CY2609B 2029-09-04 200 5 39.58"
+      },
+      {
+        "from_ref": "b1",
+        "type": "produced_in",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69"
+      },
+      {
+        "from_ref": "b2",
+        "type": "produced_in",
+        "to_ref": "sku2",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75"
+      },
+      {
+        "from_ref": "b3",
+        "type": "produced_in",
+        "to_ref": "sku3",
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 300 7 59.38"
+      },
+      {
+        "from_ref": "b4",
+        "type": "produced_in",
+        "to_ref": "sku4",
+        "evidence": "4 Cushion Foundation 15g CY2609B 2029-09-08 100 3 19.79"
+      },
+      {
+        "from_ref": "b5",
+        "type": "produced_in",
+        "to_ref": "sku5",
+        "evidence": "5 Powder Compact 12g CY2609B 2029-09-04 200 5 39.58"
+      },
+      {
+        "from_ref": "b1",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69"
+      },
+      {
+        "from_ref": "b2",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75"
+      },
+      {
+        "from_ref": "b3",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 300 7 59.38"
+      },
+      {
+        "from_ref": "b4",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "4 Cushion Foundation 15g CY2609B 2029-09-08 100 3 19.79"
+      },
+      {
+        "from_ref": "b5",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "5 Powder Compact 12g CY2609B 2029-09-04 200 5 39.58"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "label_check",
+        "text": "한글 라벨 부착 상태: 확인 완료 (패킹리스트 하단 메모, 품목별 구분 없음)",
+        "evidence": "Marks: HANWI / INCHEON / SO-2610-B. 한글 라벨 부착 상태: 확인 완료"
+      },
+      {
+        "kind": "batch_expiry_variance",
+        "text": "LOT YY2607B가 라인1(Hyaluronic Acid Essence 30ml)은 유통기한 2029-07-29, 라인2(Centella Soothing Cream 50g)은 2029-07-28로 표기됨 — 동일 LOT 내 유통기한 불일치 여부 확인 필요",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 150 4 29.69 / 2 Centella Soothing Cream 50g YY2607B 2029-07-28 120 3 23.75"
+      },
+      {
+        "kind": "batch_expiry_variance",
+        "text": "LOT CY2609B의 유통기한이 라인3 2029-09-09, 라인4 2029-09-08, 라인5 2029-09-04로 품목마다 다르게 표기됨",
+        "evidence": "3 Velvet Lip Tint 3.5g CY2609B 2029-09-09 / 4 Cushion Foundation 15g CY2609B 2029-09-08 / 5 Powder Compact 12g CY2609B 2029-09-04"
+      },
+      {
+        "kind": "quantity_total",
+        "text": "패킹리스트 Qty 합계 870 (150+120+300+100+200, 계산값), Cartons 합계 22 (4+3+7+3+5, 계산값)",
+        "evidence": "Qty 150/120/300/100/200, Cartons 4/3/7/3/5"
+      },
+      {
+        "kind": "weight_total",
+        "text": "G.W.(kg) 합계 172.19 (29.69+23.75+59.38+19.79+39.58, 계산값)",
+        "evidence": "G.W.(kg) 29.69 / 23.75 / 59.38 / 19.79 / 39.58"
+      },
+      {
+        "kind": "document_gap",
+        "text": "패킹리스트에 Ref Invoice HW-CI-2610-B가 명시되어 있으나 해당 CI 원본 문서는 이 파일에 없음. 수량·금액 대조는 CI 문서 추출 후 진행 필요",
+        "evidence": "Ref Invoice: HW-CI-2610-B"
+      }
+    ]
+  }
+}

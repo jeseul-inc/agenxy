@@ -1,0 +1,210 @@
+{
+  "doc_id": "doc:export-declarations/出口报关单_SO-2609-B.pdf",
+  "path": "export-declarations/出口报关单_SO-2609-B.pdf",
+  "kind": "export_decl",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7483,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3461,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 949
+    }
+  },
+  "ms": 14553,
+  "extracted_at": "2026-11-30T06:56:35.234Z",
+  "result": {
+    "summary": "중국 세관 출口货物报关单(수출신고서, 가상 시연용 서식). 海关编号 222220260929107919, 출구일 2026-09-29, 4개 품목 합계 USD 9,357.50, 水路运输·FOB·운송지 한국, 照章征税(出口退税), 放行 표시.",
+    "entities": [
+      {
+        "ref": "decl1",
+        "type": "CustomsDeclaration",
+        "name": "222220260929107919",
+        "aliases": [],
+        "attrs": {
+          "decl_no": "222220260929107919",
+          "export_date": "2026-09-29",
+          "total_usd": 9357.5,
+          "lines": [
+            {
+              "no": 1,
+              "hs_code": "3304.990000",
+              "name": "化妆品—维C精华30ml",
+              "qty": 300,
+              "unit": "件",
+              "unit_price_usd": 5.4,
+              "total_usd": 1620
+            },
+            {
+              "no": 2,
+              "hs_code": "3304.200000",
+              "name": "化妆品—眼霜20g",
+              "qty": 250,
+              "unit": "件",
+              "unit_price_usd": 4.95,
+              "total_usd": 1237.5
+            },
+            {
+              "no": 3,
+              "hs_code": "3304.990000",
+              "name": "化妆品—积雪草面膜10片",
+              "qty": 600,
+              "unit": "件",
+              "unit_price_usd": 6,
+              "total_usd": 3600
+            },
+            {
+              "no": 4,
+              "hs_code": "3304.990000",
+              "name": "化妆品—鼻贴30片",
+              "qty": 1000,
+              "unit": "件",
+              "unit_price_usd": 2.9,
+              "total_usd": 2900
+            }
+          ],
+          "incoterms": "FOB",
+          "currency": "USD",
+          "destination_country": "韩国",
+          "tax_treatment": "照章征税（出口退税）",
+          "customs_status": "放行",
+          "declared_date": "2026-09-28"
+        },
+        "evidence": "海关编号 222220260929107919 / 出口日期：2026-09-29 / 币制：USD 运抵国：韩国 征免：照章征税（出口退税） / 合计 9,357.50 / 放行",
+        "confidence": 0.95,
+        "note": "문서 상단에 '(가상 시연용 서식)' 표기. 신고 단위(境内发货人)는 上海汉蔚贸易有限公司(자사)."
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "MSCU6101234567",
+        "aliases": [],
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "MSCU6101234567",
+          "etd": null
+        },
+        "evidence": "运输方式：水路运输 / 提运单号：MSCU6101234567",
+        "confidence": 0.7,
+        "note": "원문 라벨은 '提运单号'(운송 단위번호). B/L 번호인지 컨테이너 번호인지 문서만으로는 불분명. 수출일(2026-09-29)은 출구일이며 ETD로 단정하지 않음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "化妆品—维C精华30ml",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—维C精华30ml",
+          "spec": "30ml",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 5.4
+        },
+        "evidence": "1 3304.990000 化妆品—维C精华30ml 300 件 5.40 1,620.00",
+        "confidence": 0.7,
+        "note": "세관 신고상 품명. 자사 SKU 마스터와의 매핑은 문서만으로 확정 불가."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "化妆品—眼霜20g",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—眼霜20g",
+          "spec": "20g",
+          "hs_code": "3304.200000",
+          "unit_price_usd": 4.95
+        },
+        "evidence": "2 3304.200000 化妆品—眼霜20g 250 件 4.95 1,237.50",
+        "confidence": 0.7,
+        "note": "HS 3304.20 코드가 다른 품목과 다름(원문 그대로)."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "化妆品—积雪草面膜10片",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—积雪草面膜10片",
+          "spec": "10片",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 6
+        },
+        "evidence": "3 3304.990000 化妆品—积雪草面膜10片 600 件 6.00 3,600.00",
+        "confidence": 0.7,
+        "note": ""
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "化妆品—鼻贴30片",
+        "aliases": [],
+        "attrs": {
+          "name_zh": "化妆品—鼻贴30片",
+          "spec": "30片",
+          "hs_code": "3304.990000",
+          "unit_price_usd": 2.9
+        },
+        "evidence": "4 3304.990000 化妆品—鼻贴30片 1,000 件 2.90 2,900.00",
+        "confidence": 0.7,
+        "note": ""
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "ship1",
+        "type": "declared_in",
+        "to_ref": "decl1",
+        "evidence": "운송방식 수로운송 / 提运单号 MSCU6101234567 와 동일 신고서 상의 수출 신고 (문서 내 Shipment-Declaration 연결은 같은 서류 내 정보에 근거)"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "amount_check",
+        "text": "품목별 수량×단가 합계 = 1,620.00 + 1,237.50 + 3,600.00 + 2,900.00 = USD 9,357.50, 신고서 합계 9,357.50과 일치",
+        "evidence": "합계 9,357.50"
+      },
+      {
+        "kind": "date",
+        "text": "신고일(申报日期) 2026-09-28, 출구일(出口日期) 2026-09-29 — 신고일이 출구일보다 하루 앞선 상태로 기재됨",
+        "evidence": "申报日期 2026-09-28 / 出口日期：2026-09-29"
+      },
+      {
+        "kind": "trade_term",
+        "text": "成交方式 FOB, 币制 USD, 运抵国 韩国, 征免 照章征税(出口退税)",
+        "evidence": "成交方式：FOB 币制：USD 运抵国：韩国 征免：照章征税（出口退税）"
+      },
+      {
+        "kind": "customs_status",
+        "text": "세관 放行 스탬프 표시 있음",
+        "evidence": "放行"
+      },
+      {
+        "kind": "quantity",
+        "text": "신고 수량: 维C精华30ml 300件, 眼霜20g 250件, 积雪草面膜10片 600件, 鼻贴30片 1,000件 (단위 전부 件)",
+        "evidence": "数量/单位 열"
+      },
+      {
+        "kind": "doc_note",
+        "text": "신고서 제목 아래 '(가상 시연용 서식)' 표기 — 실제 세관 서류가 아닌 시연용 문서로 보임. 또한 SO 번호(SO-2609-B)는 파일명에만 있고 문서 본문에는 없어 SalesOrder 연결은 하지 않음",
+        "evidence": "(가상 시연용 서식) 海关编号 ... / 파일명 export-declarations/出口报关单_SO-2609-B.pdf"
+      },
+      {
+        "kind": "lot_info",
+        "text": "신고서에 LOT(배치)·유통기한 정보 없음",
+        "evidence": "품목 표 전체"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4681 @@
+{
+  "stage": 2,
+  "name": "엔티티 병합",
+  "run_at": "2026-11-30T07:09:00.321Z",
+  "provider": "claude",
+  "provider_label": "Claude (프로토타입 실행)",
+  "llm": [
+    {
+      "group": "parties",
+      "model": "claude-sonnet-5-5",
+      "cached": true,
+      "ms": 0,
+      "usage": {
+        "input_tokens": 8554,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2790,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 964
+        }
+      }
+    },
+    {
+      "group": "skus",
+      "model": "claude-sonnet-5-5",
+      "cached": true,
+      "ms": 0,
+      "usage": {
+        "input_tokens": 14110,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 6363,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 855
+        }
+      }
+    },
+    {
+      "group": "records",
+      "model": "claude-sonnet-5-5",
+      "cached": true,
+      "ms": 0,
+      "usage": {
+        "input_tokens": 17378,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4020,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1524
+        }
+      }
+    }
+  ],
+  "entities": {
+    "before": 488,
+    "after": 135,
+    "by_type": {
+      "Supplier": {
+        "before": 25,
+        "after": 4
+      },
+      "Customer": {
+        "before": 34,
+        "after": 4
+      },
+      "SKU": {
+        "before": 179,
+        "after": 24
+      },
+      "Batch": {
+        "before": 68,
+        "after": 9
+      },
+      "PurchaseOrder": {
+        "before": 17,
+        "after": 6
+      },
+      "Invoice": {
+        "before": 13,
+        "after": 5
+      },
+      "SalesOrder": {
+        "before": 34,
+        "after": 6
+      },
+      "SalesInvoice": {
+        "before": 11,
+        "after": 6
+      },
+      "PackingList": {
+        "before": 6,
+        "after": 6
+      },
+      "Shipment": {
+        "before": 15,
+        "after": 6
+      },
+      "CustomsDeclaration": {
+        "before": 7,
+        "after": 5
+      },
+      "Payment": {
+        "before": 55,
+        "after": 45
+      },
+      "TaxRefund": {
+        "before": 4,
+        "after": 4
+      },
+      "Forwarder": {
+        "before": 5,
+        "after": 2
+      },
+      "Employee": {
+        "before": 15,
+        "after": 3
+      }
+    }
+  },
+  "methods": {
+    "code": 119,
+    "code-prefix": 1,
+    "llm": 15
+  },
+  "status": {
+    "approved": 132,
+    "needs_review": 3
+  },
+  "relations": {
+    "before": 409,
+    "kept_sources": 401,
+    "flipped": 2,
+    "dropped_dangling": 5,
+    "dropped_same_as": 1,
+    "dropped_invalid": 2,
+    "dropped_self": 0,
+    "invalid_samples": [
+      "Shipment -paid_by→ Customer (bl/BL_SO-2609-B.pdf)",
+      "Shipment -forwarded_by→ Customer (bl/BL_SO-2610-A.pdf)"
+    ],
+    "after": 227,
+    "by_type": {
+      "supplies": {
+        "before": 42,
+        "after": 24
+      },
+      "placed_with": {
+        "before": 12,
+        "after": 6
+      },
+      "contains": {
+        "before": 115,
+        "after": 65
+      },
+      "invoiced_by": {
+        "before": 13,
+        "after": 5
+      },
+      "covers": {
+        "before": 8,
+        "after": 5
+      },
+      "produced_in": {
+        "before": 71,
+        "after": 30
+      },
+      "received_via": {
+        "before": 1,
+        "after": 1
+      },
+      "allocated_to": {
+        "before": 34,
+        "after": 19
+      },
+      "sold_to": {
+        "before": 22,
+        "after": 6
+      },
+      "invoiced_as": {
+        "before": 10,
+        "after": 6
+      },
+      "packed_in": {
+        "before": 6,
+        "after": 6
+      },
+      "shipped_as": {
+        "before": 6,
+        "after": 5
+      },
+      "declared_in": {
+        "before": 5,
+        "after": 5
+      },
+      "refund_for": {
+        "before": 1,
+        "after": 1
+      },
+      "settles": {
+        "before": 24,
+        "after": 17
+      },
+      "paid_to": {
+        "before": 20,
+        "after": 12
+      },
+      "paid_by": {
+        "before": 9,
+        "after": 6
+      },
+      "handled_by": {
+        "before": 7,
+        "after": 7
+      },
+      "forwarded_by": {
+        "before": 2,
+        "after": 1
+      },
+      "same_as": {
+        "before": 1,
+        "after": 0
+      }
+    }
+  },
+  "lot_prefix_fixes": [
+    {
+      "doc": "chats/kakao_allday_beauty.txt",
+      "from": "lot:HM2403",
+      "to": "lot:HM2403A"
+    },
+    {
+      "doc": "chats/wechat_huamu.txt",
+      "from": "lot:HM2403",
+      "to": "lot:HM2403A"
+    },
+    {
+      "doc": "chats/wechat_internal_hanwi.txt",
+      "from": "lot:HM2403",
+      "to": "lot:HM2403A"
+    },
+    {
+      "doc": "memos/대표_수첩메모_11-28.png",
+      "from": "lot:HM2403",
+      "to": "lot:HM2403A"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q:merge:sup:yueyan",
+      "kind": "entity_merge",
+      "audience": "이서윤",
+      "prompt": "悦颜 관련 표기가 3가지로 나옵니다(广州悦颜生物科技有限公司 · YUEYAN BIOTECH GZ · 悦颜). 같은 업체로 병합할까요? 특히 은행 수취인명 'YUEYAN BIOTECH GZ'이(가) 발票 발행 법인 广州悦颜生物科技有限公司의 계좌가 맞는지 확인이 필요합니다(지급 대상 검증)."
+    },
+    {
+      "id": "q:merge:sup:huamu",
+      "kind": "entity_merge",
+      "audience": "이서윤",
+      "prompt": "花沐 관련 표기가 4가지로 나옵니다(HZ HUAMU COSMETICS · 花沐面膜-小周 · 花沐 · 杭州花沐化妆品有限公司). 같은 업체로 병합할까요? 특히 은행 수취인명 'HZ HUAMU COSMETICS'이(가) 발票 발행 법인 杭州花沐化妆品有限公司의 계좌가 맞는지 확인이 필요합니다(지급 대상 검증)."
+    },
+    {
+      "id": "q:merge:sup:fangze",
+      "kind": "entity_merge",
+      "audience": "이서윤",
+      "prompt": "芳泽 관련 표기가 4가지로 나옵니다(SH FANGZE DAILYCHEM · 芳泽-王总 · 芳泽 · 王总). 같은 업체로 병합할까요? 특히 은행 수취인명 'SH FANGZE DAILYCHEM'이(가) 이 공급사의 계좌가 맞는지(발票 미수취로 법인명 대조 불가) 확인이 필요합니다(지급 대상 검증)."
+    },
+    {
+      "id": "q:merge:sku-mapping",
+      "kind": "sku_mapping",
+      "audience": "刘洋",
+      "prompt": "품명 표기 107종(중문 발票·영문 CI·한글 약칭)을 SKU 24개로 매핑했습니다. 매핑표를 확인해 주세요."
+    }
+  ],
+  "unresolved": [
+    {
+      "doc": "chats/kakao_allday_beauty.txt",
+      "ref": "emp1",
+      "type": "Employee",
+      "name": "최유진",
+      "reason": "올데이뷰티(바이어) 측 MD로, 직원이 아닌 바이어 담당자를 Employee로 잘못 추출함."
+    },
+    {
+      "doc": "chats/kakao_allday_beauty.txt",
+      "ref": "sku6",
+      "type": "SKU",
+      "name": "에센스",
+      "reason": "'에센스'만으로는 히알에센스(Y01)인지 비씨세럼 등인지 특정 불가"
+    },
+    {
+      "doc": "chats/wechat_internal_hanwi.txt",
+      "ref": "sku1",
+      "type": "SKU",
+      "name": "花沐 마스크 (두 종류)",
+      "reason": "'두 종류'로 특정 SKU 지칭 아님 (HM2403A LOT에는 H01·H03 두 품목이 있으나 명시되지 않아 단일 코드 불가)"
+    },
+    {
+      "doc": "chats/wechat_yueyan.txt",
+      "ref": "sku9",
+      "type": "SKU",
+      "name": "精华",
+      "reason": "'精华'만으로는 玻尿酸精华(Y01)/维C精华(Y03) 구분 불가"
+    },
+    {
+      "doc": "chats/wechat_internal_hanwi.txt",
+      "ref": "pay4",
+      "type": "Payment",
+      "name": "글로우랩 입금(미입금)",
+      "reason": "미입금 언급 — 거래 부재라 연결할 레코드 없음"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "lot:CY2609B",
+      "type": "Batch",
+      "name": "CY2609B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "CY2609B",
+        "CY2609B (Velvet Lip Tint 3.5g)",
+        "CY2609B (Cushion Foundation 15g)",
+        "CY2609B (Eyeshadow Palette 9 Colors)",
+        "CY2609B (Tinted Lip Balm 3.8g)",
+        "CY2609B (line 3 Velvet Lip Tint 3.5g)",
+        "CY2609B (line 4 Cushion Foundation 15g)",
+        "CY2609B (line 5 Powder Compact 12g)",
+        "CY2609B (PL 6행)",
+        "CY2609B (PL 7행)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "b5",
+          "name": "CY2609B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b4",
+          "name": "CY2609B (Velvet Lip Tint 3.5g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b5",
+          "name": "CY2609B (Cushion Foundation 15g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b6",
+          "name": "CY2609B (Eyeshadow Palette 9 Colors)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b7",
+          "name": "CY2609B (Tinted Lip Balm 3.8g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "b3",
+          "name": "CY2609B (line 3 Velvet Lip Tint 3.5g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "b4",
+          "name": "CY2609B (line 4 Cushion Foundation 15g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "b5",
+          "name": "CY2609B (line 5 Powder Compact 12g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b6",
+          "name": "CY2609B (PL 6행)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b7",
+          "name": "CY2609B (PL 7행)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b12",
+          "name": "CY2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b13",
+          "name": "CY2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b14",
+          "name": "CY2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b15",
+          "name": "CY2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b16",
+          "name": "CY2609B"
+        }
+      ]
+    },
+    {
+      "id": "lot:FZ2609B",
+      "type": "Batch",
+      "name": "FZ2609B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "FZ2609B",
+        "FZ2609B (PL 3행)",
+        "FZ2609B (PL 4행)",
+        "FZ2609B (PL 5행)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "b3",
+          "name": "FZ2609B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b3",
+          "name": "FZ2609B (PL 3행)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b4",
+          "name": "FZ2609B (PL 4행)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b5",
+          "name": "FZ2609B (PL 5행)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b17",
+          "name": "FZ2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b18",
+          "name": "FZ2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b19",
+          "name": "FZ2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b20",
+          "name": "FZ2609B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b21",
+          "name": "FZ2609B"
+        }
+      ]
+    },
+    {
+      "id": "lot:HM2403A",
+      "type": "Batch",
+      "name": "HM2403A",
+      "method": "code-prefix",
+      "confidence": 0.9,
+      "status": "approved",
+      "forms": [
+        "HM2403A (PL 1행)",
+        "HM2403A (PL 2행)",
+        "HM2403A (Hyaluronic Sheet Mask 10pcs)",
+        "HM2403A (Collagen Firming Mask 5pcs)",
+        "HM2403A",
+        "HM2403"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b1",
+          "name": "HM2403A (PL 1행)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "b2",
+          "name": "HM2403A (PL 2행)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b1",
+          "name": "HM2403A (Hyaluronic Sheet Mask 10pcs)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b2",
+          "name": "HM2403A (Collagen Firming Mask 5pcs)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b07",
+          "name": "HM2403A"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b09",
+          "name": "HM2403A"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "bat1",
+          "name": "HM2403"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "b1",
+          "name": "HM2403"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "b1",
+          "name": "HM2403"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "bat1",
+          "name": "HM2403"
+        }
+      ]
+    },
+    {
+      "id": "lot:HM2607B",
+      "type": "Batch",
+      "name": "HM2607B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HM2607B (Centella Sheet Mask 10pcs)",
+        "HM2607B"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "b3",
+          "name": "HM2607B (Centella Sheet Mask 10pcs)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b4",
+          "name": "HM2607B (Centella Sheet Mask 10pcs)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b08",
+          "name": "HM2607B"
+        }
+      ]
+    },
+    {
+      "id": "lot:HM2608B",
+      "type": "Batch",
+      "name": "HM2608B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HM2608B (Nose Strips 30pcs)",
+        "HM2608B (Sleeping Pack 100ml)",
+        "HM2608B"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "b4",
+          "name": "HM2608B (Nose Strips 30pcs)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b5",
+          "name": "HM2608B (Sleeping Pack 100ml)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b10",
+          "name": "HM2608B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b11",
+          "name": "HM2608B"
+        }
+      ]
+    },
+    {
+      "id": "lot:HM2610B",
+      "type": "Batch",
+      "name": "HM2610B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HM2610B"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "b2",
+          "name": "HM2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b27",
+          "name": "HM2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b28",
+          "name": "HM2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b29",
+          "name": "HM2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b30",
+          "name": "HM2610B"
+        }
+      ]
+    },
+    {
+      "id": "lot:YY2607B",
+      "type": "Batch",
+      "name": "YY2607B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "YY2607B (Vitamin C Serum 30ml)",
+        "YY2607B (Eye Cream 20g)",
+        "YY2607B",
+        "YY2607B (Hyaluronic Acid Essence 30ml)",
+        "YY2607B (Centella Soothing Cream 50g)",
+        "YY2607B (Hydrating Toner 150ml)",
+        "YY2607B (Cleansing Foam 100g)",
+        "YY2607B (line 1 Hyaluronic Acid Essence 30ml)",
+        "YY2607B (line 2 Centella Soothing Cream 50g)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "b1",
+          "name": "YY2607B (Vitamin C Serum 30ml)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "b2",
+          "name": "YY2607B (Eye Cream 20g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "b4",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b1",
+          "name": "YY2607B (Hyaluronic Acid Essence 30ml)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b2",
+          "name": "YY2607B (Centella Soothing Cream 50g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b3",
+          "name": "YY2607B (Hydrating Toner 150ml)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "b6",
+          "name": "YY2607B (Cleansing Foam 100g)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "b3",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "b1",
+          "name": "YY2607B (line 1 Hyaluronic Acid Essence 30ml)"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "b2",
+          "name": "YY2607B (line 2 Centella Soothing Cream 50g)"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b01",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b02",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b03",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b04",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b05",
+          "name": "YY2607B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b06",
+          "name": "YY2607B"
+        }
+      ]
+    },
+    {
+      "id": "lot:YY2609B",
+      "type": "Batch",
+      "name": "YY2609B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "YY2609B"
+      ],
+      "members": [
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b25",
+          "name": "YY2609B"
+        }
+      ]
+    },
+    {
+      "id": "lot:YY2610B",
+      "type": "Batch",
+      "name": "YY2610B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "YY2610B"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "b1",
+          "name": "YY2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b22",
+          "name": "YY2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b23",
+          "name": "YY2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b24",
+          "name": "YY2610B"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "b26",
+          "name": "YY2610B"
+        }
+      ]
+    },
+    {
+      "id": "cus:allday-beauty",
+      "type": "Customer",
+      "name": "올데이뷰티",
+      "method": "llm",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "Allday Beauty Co., Ltd.",
+        "올데이",
+        "올데이뷰티"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "c1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "bl/BL_SO-2609-A.pdf",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "bl/BL_SO-2610-C.pdf",
+          "ref": "cus1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "cust1",
+          "name": "Allday Beauty Co., Ltd."
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "cus1",
+          "name": "올데이"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "cus2",
+          "name": "올데이"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "cust1",
+          "name": "올데이뷰티"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "cus2",
+          "name": "올데이뷰티"
+        }
+      ]
+    },
+    {
+      "id": "cus:beauty-on",
+      "type": "Customer",
+      "name": "뷰티온",
+      "method": "llm",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "Beauty On Co., Ltd.",
+        "뷰티온"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "cust1",
+          "name": "Beauty On Co., Ltd."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "cu1",
+          "name": "Beauty On Co., Ltd."
+        },
+        {
+          "doc": "bl/BL_SO-2610-B.pdf",
+          "ref": "cust1",
+          "name": "Beauty On Co., Ltd."
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "cust3",
+          "name": "Beauty On Co., Ltd."
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "cus3",
+          "name": "뷰티온"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "cus3",
+          "name": "뷰티온"
+        }
+      ]
+    },
+    {
+      "id": "cus:glowlab",
+      "type": "Customer",
+      "name": "글로우랩",
+      "method": "llm",
+      "confidence": 0.92,
+      "status": "approved",
+      "forms": [
+        "GlowLab Inc.",
+        "글로우랩",
+        "글로우"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "cust1",
+          "name": "GlowLab Inc."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "cust1",
+          "name": "GlowLab Inc."
+        },
+        {
+          "doc": "bl/BL_SO-2609-B.pdf",
+          "ref": "cust1",
+          "name": "GlowLab Inc."
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "cus1",
+          "name": "글로우랩"
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "cus4",
+          "name": "글로우"
+        },
+        {
+          "doc": "chats/kakao_glowlab.txt",
+          "ref": "cust1",
+          "name": "글로우랩"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "cus4",
+          "name": "글로우랩"
+        }
+      ]
+    },
+    {
+      "id": "cus:happycos",
+      "type": "Customer",
+      "name": "해피코스",
+      "method": "llm",
+      "confidence": 0.92,
+      "status": "approved",
+      "forms": [
+        "Happycos Co., Ltd.",
+        "해피",
+        "해피코스"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "cu1",
+          "name": "Happycos Co., Ltd."
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "cust1",
+          "name": "Happycos Co., Ltd."
+        },
+        {
+          "doc": "bl/BL_SO-2610-A.pdf",
+          "ref": "cust1",
+          "name": "Happycos Co., Ltd."
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "cust2",
+          "name": "Happycos Co., Ltd."
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "cus2",
+          "name": "해피"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "cus3",
+          "name": "해피코스"
+        },
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "cust1",
+          "name": "해피코스"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "cus1",
+          "name": "해피코스"
+        }
+      ]
+    },
+    {
+      "id": "cd:222220260922100000",
+      "type": "CustomsDeclaration",
+      "name": "222220260922100000",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "222220260922100000"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "decl1",
+          "name": "222220260922100000"
+        }
+      ]
+    },
+    {
+      "id": "cd:222220260929107919",
+      "type": "CustomsDeclaration",
+      "name": "222220260929107919",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "222220260929107919"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "decl1",
+          "name": "222220260929107919"
+        }
+      ]
+    },
+    {
+      "id": "cd:222220261010115838",
+      "type": "CustomsDeclaration",
+      "name": "222220261010115838",
+      "method": "code",
+      "confidence": 0.88,
+      "status": "approved",
+      "forms": [
+        "222220261010115838",
+        "해피코스 报关单",
+        "해피코스 건 出口报关单"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-A.pdf",
+          "ref": "cd1",
+          "name": "222220261010115838"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "cd1",
+          "name": "해피코스 报关单"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "cd1",
+          "name": "해피코스 건 出口报关单"
+        }
+      ]
+    },
+    {
+      "id": "cd:222220261020123757",
+      "type": "CustomsDeclaration",
+      "name": "222220261020123757",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "222220261020123757"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "decl1",
+          "name": "222220261020123757"
+        }
+      ]
+    },
+    {
+      "id": "cd:222220261028131676",
+      "type": "CustomsDeclaration",
+      "name": "222220261028131676",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "222220261028131676"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "cd1",
+          "name": "222220261028131676"
+        }
+      ]
+    },
+    {
+      "id": "emp:lee-seoyun",
+      "type": "Employee",
+      "name": "이서윤",
+      "method": "llm",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "LEE SEOYUN",
+        "이서윤"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "emp_lee",
+          "name": "LEE SEOYUN"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "emp2",
+          "name": "이서윤"
+        }
+      ]
+    },
+    {
+      "id": "emp:liu-yang",
+      "type": "Employee",
+      "name": "류양",
+      "method": "llm",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "刘洋",
+        "류양"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "emp_liu",
+          "name": "刘洋"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "emp1",
+          "name": "류양"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "emp1",
+          "name": "刘洋"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "emp1",
+          "name": "刘洋"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "emp3",
+          "name": "刘洋"
+        }
+      ]
+    },
+    {
+      "id": "emp:park-dohyun",
+      "type": "Employee",
+      "name": "박도현",
+      "method": "llm",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "박도현",
+        "朴总"
+      ],
+      "members": [
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "emp1",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "emp1",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "emp2",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "emp1",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "emp1",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/kakao_glowlab.txt",
+          "ref": "emp1",
+          "name": "박도현"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "emp2",
+          "name": "朴总"
+        }
+      ]
+    },
+    {
+      "id": "fwd:dhl",
+      "type": "Forwarder",
+      "name": "DHL (DHL EXPRESS SHANGHAI)",
+      "method": "llm",
+      "confidence": 0.92,
+      "status": "approved",
+      "forms": [
+        "DHL EXPRESS SHANGHAI",
+        "DHL"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "fwd_dhl",
+          "name": "DHL EXPRESS SHANGHAI"
+        },
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "fw1",
+          "name": "DHL"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "fw1",
+          "name": "DHL"
+        }
+      ]
+    },
+    {
+      "id": "fwd:yuanhang",
+      "type": "Forwarder",
+      "name": "상하이원항 (上海远航国际货运代理有限公司)",
+      "method": "llm",
+      "confidence": 0.85,
+      "status": "approved",
+      "forms": [
+        "上海远航国际货运代理有限公司",
+        "货代 张经理(상하이원항)"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "fwd_yuanhang",
+          "name": "上海远航国际货运代理有限公司"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "fwd1",
+          "name": "货代 张经理(상하이원항)"
+        }
+      ]
+    },
+    {
+      "id": "fp:261200310000",
+      "type": "Invoice",
+      "name": "261200310000",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "261200310000"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "inv1",
+          "name": "261200310000"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "inv1",
+          "name": "261200310000"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "inv1",
+          "name": "261200310000"
+        }
+      ]
+    },
+    {
+      "id": "fp:261200311117",
+      "type": "Invoice",
+      "name": "261200311117",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "261200311117"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "inv1",
+          "name": "261200311117"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "inv2",
+          "name": "261200311117"
+        }
+      ]
+    },
+    {
+      "id": "fp:261200312234",
+      "type": "Invoice",
+      "name": "261200312234",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "261200312234"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "inv1",
+          "name": "261200312234"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "inv3",
+          "name": "261200312234"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "inv1",
+          "name": "261200312234"
+        }
+      ]
+    },
+    {
+      "id": "fp:261200314468",
+      "type": "Invoice",
+      "name": "261200314468",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "261200314468"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "inv1",
+          "name": "261200314468"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "inv4",
+          "name": "261200314468"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "inv2",
+          "name": "261200314468"
+        }
+      ]
+    },
+    {
+      "id": "fp:261200315585",
+      "type": "Invoice",
+      "name": "261200315585",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "261200315585"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "inv1",
+          "name": "261200315585"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "inv5",
+          "name": "261200315585"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2609-A",
+      "type": "PackingList",
+      "name": "PL HW-CI-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (Ref Invoice HW-CI-2609-A)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (Ref Invoice HW-CI-2609-A)"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2609-B",
+      "type": "PackingList",
+      "name": "PL HW-CI-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (Ref Invoice HW-CI-2609-B)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (Ref Invoice HW-CI-2609-B)"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2610-A",
+      "type": "PackingList",
+      "name": "PL HW-CI-2610-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (Ref Invoice HW-CI-2610-A)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (Ref Invoice HW-CI-2610-A)"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2610-B",
+      "type": "PackingList",
+      "name": "PL HW-CI-2610-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (Ref Invoice HW-CI-2610-B)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (Ref Invoice HW-CI-2610-B)"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2610-C",
+      "type": "PackingList",
+      "name": "PL HW-CI-2610-C",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (Ref Invoice HW-CI-2610-C)"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (Ref Invoice HW-CI-2610-C)"
+        }
+      ]
+    },
+    {
+      "id": "pl:HW-CI-2611-A",
+      "type": "PackingList",
+      "name": "PL HW-CI-2611-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "PACKING LIST (DRAFT — 선적 보류) / HW-CI-2611-A"
+      ],
+      "members": [
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "pl1",
+          "name": "PACKING LIST (DRAFT — 선적 보류) / HW-CI-2611-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-01:out:28000.00",
+      "type": "Payment",
+      "name": "2026-09-01 办公室租金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-01 办公室租金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p01",
+          "name": "2026-09-01 办公室租金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-03:out:47999.01",
+      "type": "Payment",
+      "name": "2026-09-03 货款 预付30% PO-2609-A",
+      "method": "code",
+      "confidence": 0.96,
+      "status": "approved",
+      "forms": [
+        "2026-09-03 货款 预付30% PO-2609-A",
+        "9월 선지급"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p02",
+          "name": "2026-09-03 货款 预付30% PO-2609-A"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "pay1",
+          "name": "9월 선지급"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-10:in:38858.33",
+      "type": "Payment",
+      "name": "2026-09-10 结汇入账 @7.03",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-10 结汇入账 @7.03"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p05",
+          "name": "2026-09-10 结汇入账 @7.03"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-10:out:18000.00",
+      "type": "Payment",
+      "name": "2026-09-10 工资 LEE SEOYUN",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-10 工资 LEE SEOYUN"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p03",
+          "name": "2026-09-10 工资 LEE SEOYUN"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-10:out:9500.00",
+      "type": "Payment",
+      "name": "2026-09-10 工资 刘洋",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-10 工资 刘洋"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p04",
+          "name": "2026-09-10 工资 刘洋"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-15:out:7400.00",
+      "type": "Payment",
+      "name": "2026-09-15 社保公积金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-15 社保公积金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p06",
+          "name": "2026-09-15 社保公积金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-09-25:out:6500.00",
+      "type": "Payment",
+      "name": "2026-09-25 货代费 SO-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-09-25 货代费 SO-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p07",
+          "name": "2026-09-25 货代费 SO-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-01:out:28000.00",
+      "type": "Payment",
+      "name": "2026-10-01 办公室租金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-01 办公室租金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p08",
+          "name": "2026-10-01 办公室租金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-02:out:6500.00",
+      "type": "Payment",
+      "name": "2026-10-02 货代费 SO-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-02 货代费 SO-2609-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p09",
+          "name": "2026-10-02 货代费 SO-2609-B"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-04:out:154458.00",
+      "type": "Payment",
+      "name": "2026-10-04 货款 预付款(优惠后) PO-2610-A",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "2026-10-04 货款 预付款(优惠后) PO-2610-A",
+        "2026-10-04 송금",
+        "彩韵 입금"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p10",
+          "name": "2026-10-04 货款 预付款(优惠后) PO-2610-A"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "pay1",
+          "name": "2026-10-04 송금"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "pay2",
+          "name": "彩韵 입금"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-05:in:37667.52",
+      "type": "Payment",
+      "name": "2026-10-05 结汇入账 @7.04",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-05 结汇入账 @7.04"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p12",
+          "name": "2026-10-05 结汇入账 @7.04"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-05:out:111997.69",
+      "type": "Payment",
+      "name": "2026-10-05 货款 尾款70% PO-2609-A",
+      "method": "code",
+      "confidence": 0.96,
+      "status": "approved",
+      "forms": [
+        "2026-10-05 货款 尾款70% PO-2609-A",
+        "悦颜 尾款",
+        "9월 잔금"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p11",
+          "name": "2026-10-05 货款 尾款70% PO-2609-A"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "pay1",
+          "name": "悦颜 尾款"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "pay2",
+          "name": "9월 잔금"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-10:out:18000.00",
+      "type": "Payment",
+      "name": "2026-10-10 工资 LEE SEOYUN",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-10 工资 LEE SEOYUN"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p13",
+          "name": "2026-10-10 工资 LEE SEOYUN"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-10:out:9500.00",
+      "type": "Payment",
+      "name": "2026-10-10 工资 刘洋",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-10 工资 刘洋"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p14",
+          "name": "2026-10-10 工资 刘洋"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-13:out:6500.00",
+      "type": "Payment",
+      "name": "2026-10-13 货代费 SO-2610-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-13 货代费 SO-2610-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p15",
+          "name": "2026-10-13 货代费 SO-2610-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-13:out:860.00",
+      "type": "Payment",
+      "name": "2026-10-13 样品快递费 DHL (해피코스 샘플)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-13 样品快递费 DHL (해피코스 샘플)"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p16",
+          "name": "2026-10-13 样品快递费 DHL (해피코스 샘플)"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-15:out:7400.00",
+      "type": "Payment",
+      "name": "2026-10-15 社保公积金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-15 社保公积金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p17",
+          "name": "2026-10-15 社保公积金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-18:in:24874.85",
+      "type": "Payment",
+      "name": "2026-10-18 结汇入账 @7.1",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-18 结汇入账 @7.1"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p18",
+          "name": "2026-10-18 结汇入账 @7.1"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-20:in:40012.05",
+      "type": "Payment",
+      "name": "2026-10-20 结汇入账 @7.1",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-20 结汇入账 @7.1"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p19",
+          "name": "2026-10-20 结汇入账 @7.1"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-23:out:14800.00",
+      "type": "Payment",
+      "name": "2026-10-23 货代费 SO-2610-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-23 货代费 SO-2610-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p20",
+          "name": "2026-10-23 货代费 SO-2610-B"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-25:out:235492.00",
+      "type": "Payment",
+      "name": "2026-10-25 货款 月结货款 PO-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-25 货款 月结货款 PO-2609-B",
+        "2026-10-25 대금 송금"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p21",
+          "name": "2026-10-25 货款 月结货款 PO-2609-B"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "pay1",
+          "name": "2026-10-25 대금 송금"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-26:in:91701.23",
+      "type": "Payment",
+      "name": "2026-10-26 结汇入账 @7.11",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-26 结汇入账 @7.11"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p22",
+          "name": "2026-10-26 结汇入账 @7.11"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-27:in:88764.80",
+      "type": "Payment",
+      "name": "2026-10-27 结汇入账 @7.11",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-27 结汇入账 @7.11"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p23",
+          "name": "2026-10-27 结汇入账 @7.11"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-10-31:out:6500.00",
+      "type": "Payment",
+      "name": "2026-10-31 货代费 SO-2610-C",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-10-31 货代费 SO-2610-C"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p24",
+          "name": "2026-10-31 货代费 SO-2610-C"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-01:in:11553.10",
+      "type": "Payment",
+      "name": "2026-11-01 出口退税到账 SO-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-01 出口退税到账 SO-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p26",
+          "name": "2026-11-01 出口退税到账 SO-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-01:out:28000.00",
+      "type": "Payment",
+      "name": "2026-11-01 办公室租金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-01 办公室租金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p25",
+          "name": "2026-11-01 办公室租金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-05:out:39578.25",
+      "type": "Payment",
+      "name": "2026-11-05 货款 预付30% PO-2611-A",
+      "method": "code",
+      "confidence": 0.96,
+      "status": "approved",
+      "forms": [
+        "2026-11-05 货款 预付30% PO-2611-A",
+        "11월 선지급"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p27",
+          "name": "2026-11-05 货款 预付30% PO-2611-A"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "pay3",
+          "name": "11월 선지급"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-08:in:5876.00",
+      "type": "Payment",
+      "name": "2026-11-08 出口退税到账 SO-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-08 出口退税到账 SO-2609-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p28",
+          "name": "2026-11-08 出口退税到账 SO-2609-B"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-10:out:18000.00",
+      "type": "Payment",
+      "name": "2026-11-10 工资 LEE SEOYUN",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-10 工资 LEE SEOYUN"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p29",
+          "name": "2026-11-10 工资 LEE SEOYUN"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-10:out:9500.00",
+      "type": "Payment",
+      "name": "2026-11-10 工资 刘洋",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-10 工资 刘洋"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p30",
+          "name": "2026-11-10 工资 刘洋"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-15:out:7400.00",
+      "type": "Payment",
+      "name": "2026-11-15 社保公积金",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-15 社保公积金"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p31",
+          "name": "2026-11-15 社保公积金"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-29:in:2218.45",
+      "type": "Payment",
+      "name": "2026-11-29 出口退税到账 SO-2610-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "2026-11-29 出口退税到账 SO-2610-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p33",
+          "name": "2026-11-29 出口退税到账 SO-2610-B"
+        }
+      ]
+    },
+    {
+      "id": "pay:CNY:2026-11-29:out:127916.00",
+      "type": "Payment",
+      "name": "2026-11-29 货款 月结货款 PO-2610-B",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "2026-11-29 货款 月结货款 PO-2610-B",
+        "11/29 대금 송금"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "p32",
+          "name": "2026-11-29 货款 月结货款 PO-2610-B"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "pay1",
+          "name": "11/29 대금 송금"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-09-08:in:5527.50",
+      "type": "Payment",
+      "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay01",
+          "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-09-10:out:5527.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.03)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.03)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay02",
+          "name": "结汇 (USD→CNY @7.03)"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-03:in:5350.50",
+      "type": "Payment",
+      "name": "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay03",
+          "name": "Happycos Co., Ltd. T/T 30% 선입금 SO-2610-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-05:out:5350.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.04)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.04)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay04",
+          "name": "结汇 (USD→CNY @7.04)"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-16:in:3503.50",
+      "type": "Payment",
+      "name": "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)",
+      "method": "code",
+      "confidence": 0.92,
+      "status": "approved",
+      "forms": [
+        "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)",
+        "뷰티온 입금"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay05",
+          "name": "Beauty On Co., Ltd. T/T 100% 선입금 SO-2610-B (수수료 공제)"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "pay3",
+          "name": "뷰티온 입금"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-18:in:5635.50",
+      "type": "Payment",
+      "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay06",
+          "name": "Allday Beauty Co., Ltd. T/T 30% 선입금 SO-2610-C"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-18:out:3503.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.1)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.1)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay07",
+          "name": "结汇 (USD→CNY @7.1)"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-20:out:5635.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.1)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.1)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay08",
+          "name": "结汇 (USD→CNY @7.1)"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-24:in:12897.50",
+      "type": "Payment",
+      "name": "Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay09",
+          "name": "Allday Beauty Co., Ltd. T/T 잔금 70% SO-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-25:in:12484.50",
+      "type": "Payment",
+      "name": "Happycos Co., Ltd. T/T 잔금 70% SO-2610-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "Happycos Co., Ltd. T/T 잔금 70% SO-2610-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay10",
+          "name": "Happycos Co., Ltd. T/T 잔금 70% SO-2610-A"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-26:out:12897.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.11)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.11)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay11",
+          "name": "结汇 (USD→CNY @7.11)"
+        }
+      ]
+    },
+    {
+      "id": "pay:USD:2026-10-27:out:12484.50",
+      "type": "Payment",
+      "name": "结汇 (USD→CNY @7.11)",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "结汇 (USD→CNY @7.11)"
+      ],
+      "members": [
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "pay12",
+          "name": "结汇 (USD→CNY @7.11)"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2609-A",
+      "type": "PurchaseOrder",
+      "name": "PO-2609-A",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "HW-2609-A",
+        "PO-2609-A",
+        "悦颜 오더",
+        "9월 주문"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "po1",
+          "name": "HW-2609-A"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "po_2609a",
+          "name": "PO-2609-A"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "po1",
+          "name": "悦颜 오더"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "po1",
+          "name": "9월 주문"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2609-B",
+      "type": "PurchaseOrder",
+      "name": "PO-2609-B",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "HW-2609-B",
+        "PO-2609-B",
+        "9月订单"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "po1",
+          "name": "HW-2609-B"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "po_2609b",
+          "name": "PO-2609-B"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "po1",
+          "name": "9月订单"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2610-A",
+      "type": "PurchaseOrder",
+      "name": "PO-2610-A",
+      "method": "code",
+      "confidence": 0.96,
+      "status": "approved",
+      "forms": [
+        "订单 HW-2610-A",
+        "PO-2610-A",
+        "10月订单"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "po1",
+          "name": "订单 HW-2610-A"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "po_2610a",
+          "name": "PO-2610-A"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "po1",
+          "name": "10月订单"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2610-B",
+      "type": "PurchaseOrder",
+      "name": "PO-2610-B",
+      "method": "code",
+      "confidence": 0.9,
+      "status": "approved",
+      "forms": [
+        "PO-2610-B",
+        "10月订单"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "po_2610b",
+          "name": "PO-2610-B"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "po1",
+          "name": "10月订单"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2611-A",
+      "type": "PurchaseOrder",
+      "name": "PO-2611-A",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "HW-2611-A",
+        "PO-2611-A",
+        "11월 주문"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "po1",
+          "name": "HW-2611-A"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "po_2611a",
+          "name": "PO-2611-A"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "po2",
+          "name": "11월 주문"
+        }
+      ]
+    },
+    {
+      "id": "po:PO-2611-B",
+      "type": "PurchaseOrder",
+      "name": "PO-2611-B",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "HW-2611-B",
+        "11月订单"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "po1",
+          "name": "HW-2611-B"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "po2",
+          "name": "11月订单"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2609-A",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2609-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "inv1",
+          "name": "HW-CI-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2609-B",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2609-B"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2609-B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "inv1",
+          "name": "HW-CI-2609-B"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2610-A",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2610-A",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2610-A",
+        "해피코스 건 CI"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2610-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2610-A"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "si1",
+          "name": "해피코스 건 CI"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2610-B",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2610-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2610-B"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2610-B"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2610-C",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2610-C",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2610-C"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2610-C"
+        }
+      ]
+    },
+    {
+      "id": "ci:HW-CI-2611-A",
+      "type": "SalesInvoice",
+      "name": "HW-CI-2611-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "HW-CI-2611-A"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2611-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "si1",
+          "name": "HW-CI-2611-A"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2609-A",
+      "type": "SalesOrder",
+      "name": "SO-2609-A",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "KR-2609-A",
+        "SO-2609-A",
+        "9월 첫 발주서"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "so1",
+          "name": "KR-2609-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "so1",
+          "name": "SO-2609-A"
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "so1",
+          "name": "SO-2609-A"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "so_2609a",
+          "name": "SO-2609-A"
+        },
+        {
+          "doc": "inventory/매출환산표_이서윤.csv",
+          "ref": "so1",
+          "name": "SO-2609-A"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "so1",
+          "name": "9월 첫 발주서"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2609-B",
+      "type": "SalesOrder",
+      "name": "SO-2609-B",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "KR-2609-B",
+        "SO-2609-B",
+        "글로우랩 첫 거래 오더(9/29 선적 건)"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "so1",
+          "name": "KR-2609-B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "so1",
+          "name": "SO-2609-B"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "so_2609b",
+          "name": "SO-2609-B"
+        },
+        {
+          "doc": "inventory/매출환산표_이서윤.csv",
+          "ref": "so2",
+          "name": "SO-2609-B"
+        },
+        {
+          "doc": "chats/kakao_glowlab.txt",
+          "ref": "so1",
+          "name": "글로우랩 첫 거래 오더(9/29 선적 건)"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2610-A",
+      "type": "SalesOrder",
+      "name": "SO-2610-A",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "KR-2610-A",
+        "SO-2610-A",
+        "HW-CI-2610-A",
+        "10월 발주서"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "so1",
+          "name": "KR-2610-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "so1",
+          "name": "SO-2610-A"
+        },
+        {
+          "doc": "bl/BL_SO-2610-A.pdf",
+          "ref": "ref1",
+          "name": "HW-CI-2610-A"
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "so2",
+          "name": "SO-2610-A"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "so_2610a",
+          "name": "SO-2610-A"
+        },
+        {
+          "doc": "inventory/매출환산표_이서윤.csv",
+          "ref": "so3",
+          "name": "SO-2610-A"
+        },
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "so1",
+          "name": "10월 발주서"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2610-B",
+      "type": "SalesOrder",
+      "name": "SO-2610-B",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "KR-2610-B",
+        "SO-2610-B"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "so1",
+          "name": "KR-2610-B"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "so1",
+          "name": "SO-2610-B"
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "so3",
+          "name": "SO-2610-B"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "so_2610b",
+          "name": "SO-2610-B"
+        },
+        {
+          "doc": "inventory/매출환산표_이서윤.csv",
+          "ref": "so4",
+          "name": "SO-2610-B"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2610-C",
+      "type": "SalesOrder",
+      "name": "SO-2610-C",
+      "method": "code",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "KR-2610-C",
+        "SO-2610-C",
+        "10월 2차 발주서"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "so1",
+          "name": "KR-2610-C"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "so1",
+          "name": "SO-2610-C"
+        },
+        {
+          "doc": "bl/BL_SO-2610-C.pdf",
+          "ref": "ref1",
+          "name": "SO-2610-C"
+        },
+        {
+          "doc": "bank/外币账户流水_USD_2026-09_11.csv",
+          "ref": "so4",
+          "name": "SO-2610-C"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "so_2610c",
+          "name": "SO-2610-C"
+        },
+        {
+          "doc": "inventory/매출환산표_이서윤.csv",
+          "ref": "so5",
+          "name": "SO-2610-C"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "so2",
+          "name": "10월 2차 발주서"
+        }
+      ]
+    },
+    {
+      "id": "so:SO-2611-A",
+      "type": "SalesOrder",
+      "name": "SO-2611-A",
+      "method": "code",
+      "confidence": 0.8,
+      "status": "approved",
+      "forms": [
+        "KR-2611-A",
+        "SO-2611-A",
+        "12월 건"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "so1",
+          "name": "KR-2611-A"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "so1",
+          "name": "SO-2611-A"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "so1",
+          "name": "12월 건"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "so3",
+          "name": "12월 건"
+        }
+      ]
+    },
+    {
+      "id": "shp:180-46422526",
+      "type": "Shipment",
+      "name": "180-46422526",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "AWB 180-46422526",
+        "AIR shipment (HW-CI-2610-B)"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "ship1",
+          "name": "AWB 180-46422526"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sh1",
+          "name": "AIR shipment (HW-CI-2610-B)"
+        },
+        {
+          "doc": "bl/BL_SO-2610-B.pdf",
+          "ref": "ship1",
+          "name": "AWB 180-46422526"
+        }
+      ]
+    },
+    {
+      "id": "shp:COSU6100000000",
+      "type": "Shipment",
+      "name": "COSU6100000000",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "COSU6100000000",
+        "SEA shipment (HW-CI-2609-A / SO-2609-A)"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "ship1",
+          "name": "COSU6100000000"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "ship1",
+          "name": "SEA shipment (HW-CI-2609-A / SO-2609-A)"
+        },
+        {
+          "doc": "bl/BL_SO-2609-A.pdf",
+          "ref": "ship1",
+          "name": "COSU6100000000"
+        }
+      ]
+    },
+    {
+      "id": "shp:DHL-SAMPLE-2610-Y01",
+      "type": "Shipment",
+      "name": "샘플 Y01 120개 DHL 발송 (해피코스, 2026-10-13)",
+      "method": "llm",
+      "confidence": 0.8,
+      "status": "approved",
+      "forms": [
+        "샘플 Y01 120개 DHL 발송"
+      ],
+      "members": [
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "sh1",
+          "name": "샘플 Y01 120개 DHL 발송"
+        }
+      ]
+    },
+    {
+      "id": "shp:EGLV6104938268",
+      "type": "Shipment",
+      "name": "EGLV6104938268",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "EGLV6104938268",
+        "10월 2차 선적"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "ship1",
+          "name": "EGLV6104938268"
+        },
+        {
+          "doc": "bl/BL_SO-2610-C.pdf",
+          "ref": "shp1",
+          "name": "EGLV6104938268"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "ship1",
+          "name": "10월 2차 선적"
+        }
+      ]
+    },
+    {
+      "id": "shp:MSCU6101234567",
+      "type": "Shipment",
+      "name": "MSCU6101234567",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "MSCU6101234567",
+        "9/29 선적"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "ship1",
+          "name": "MSCU6101234567"
+        },
+        {
+          "doc": "bl/BL_SO-2609-B.pdf",
+          "ref": "shp1",
+          "name": "MSCU6101234567"
+        },
+        {
+          "doc": "chats/kakao_glowlab.txt",
+          "ref": "shp1",
+          "name": "9/29 선적"
+        }
+      ]
+    },
+    {
+      "id": "shp:ONEY6102469134",
+      "type": "Shipment",
+      "name": "ONEY6102469134",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "ONEY6102469134"
+      ],
+      "members": [
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-A.pdf",
+          "ref": "sh1",
+          "name": "ONEY6102469134"
+        },
+        {
+          "doc": "bl/BL_SO-2610-A.pdf",
+          "ref": "shp1",
+          "name": "ONEY6102469134"
+        }
+      ]
+    },
+    {
+      "id": "sku:C01",
+      "type": "SKU",
+      "name": "벨벳 립틴트 3.5g",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*丝绒唇釉3.5g",
+        "Velvet Lip Tint 3.5g",
+        "化妆品—丝绒唇釉3.5g",
+        "C01",
+        "唇釉",
+        "벨벳틴트"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sku1",
+          "name": "*化妆品*丝绒唇釉3.5g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku4",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku6",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku3",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "sku3",
+          "name": "化妆品—丝绒唇釉3.5g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku6",
+          "name": "化妆品—丝绒唇釉3.5g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku3",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku6",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku4",
+          "name": "Velvet Lip Tint 3.5g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_C01",
+          "name": "C01"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sku1",
+          "name": "唇釉"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sku3",
+          "name": "벨벳틴트"
+        }
+      ]
+    },
+    {
+      "id": "sku:C02",
+      "type": "SKU",
+      "name": "쿠션 파운데이션 15g",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*气垫粉底15g",
+        "Cushion Foundation 15g",
+        "化妆品—气垫粉底15g",
+        "C02",
+        "气垫"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sku2",
+          "name": "*化妆品*气垫粉底15g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku5",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku7",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku4",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "sku4",
+          "name": "化妆品—气垫粉底15g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku7",
+          "name": "化妆品—气垫粉底15g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku4",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku7",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku5",
+          "name": "Cushion Foundation 15g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_C02",
+          "name": "C02"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sku2",
+          "name": "气垫"
+        }
+      ]
+    },
+    {
+      "id": "sku:C03",
+      "type": "SKU",
+      "name": "아이섀도 팔레트 9색",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*九色眼影盘",
+        "Eyeshadow Palette 9 Colors",
+        "C03",
+        "眼影盘"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sku3",
+          "name": "*化妆品*九色眼影盘"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku6",
+          "name": "Eyeshadow Palette 9 Colors"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku6",
+          "name": "Eyeshadow Palette 9 Colors"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_C03",
+          "name": "C03"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sku3",
+          "name": "眼影盘"
+        }
+      ]
+    },
+    {
+      "id": "sku:C05",
+      "type": "SKU",
+      "name": "틴티드 립밤 3.8g",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*润唇膏3.8g",
+        "Tinted Lip Balm 3.8g",
+        "C05",
+        "润唇膏"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sku4",
+          "name": "*化妆品*润唇膏3.8g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku7",
+          "name": "Tinted Lip Balm 3.8g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku5",
+          "name": "Tinted Lip Balm 3.8g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku7",
+          "name": "Tinted Lip Balm 3.8g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku5",
+          "name": "Tinted Lip Balm 3.8g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_C05",
+          "name": "C05"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sku4",
+          "name": "润唇膏"
+        }
+      ]
+    },
+    {
+      "id": "sku:C06",
+      "type": "SKU",
+      "name": "파우더 팩트 12g",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*粉饼12g",
+        "Powder Compact 12g",
+        "化妆品—粉饼12g",
+        "C06",
+        "粉饼"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sku5",
+          "name": "*化妆品*粉饼12g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku5",
+          "name": "Powder Compact 12g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "sku5",
+          "name": "化妆品—粉饼12g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku5",
+          "name": "Powder Compact 12g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_C06",
+          "name": "C06"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sku5",
+          "name": "粉饼"
+        }
+      ]
+    },
+    {
+      "id": "sku:F01",
+      "type": "SKU",
+      "name": "선크림 SPF50+ 50ml",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "Sunscreen SPF50+ 50ml",
+        "化妆品—防晒霜SPF50+50ml",
+        "F01",
+        "防晒霜",
+        "선크림"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku3",
+          "name": "Sunscreen SPF50+ 50ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku3",
+          "name": "Sunscreen SPF50+ 50ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku3",
+          "name": "化妆品—防晒霜SPF50+50ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku3",
+          "name": "Sunscreen SPF50+ 50ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku3",
+          "name": "Sunscreen SPF50+ 50ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_F01",
+          "name": "F01"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sku1",
+          "name": "防晒霜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku5",
+          "name": "선크림"
+        }
+      ]
+    },
+    {
+      "id": "sku:F02",
+      "type": "SKU",
+      "name": "선스틱 18g",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "Sun Stick 18g",
+        "化妆品—防晒棒18g",
+        "F02",
+        "防晒棒"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku4",
+          "name": "Sun Stick 18g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku4",
+          "name": "化妆品—防晒棒18g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku4",
+          "name": "Sun Stick 18g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_F02",
+          "name": "F02"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sku2",
+          "name": "防晒棒"
+        }
+      ]
+    },
+    {
+      "id": "sku:F03",
+      "type": "SKU",
+      "name": "바디로션 250ml",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "Body Lotion 250ml",
+        "化妆品—身体乳250ml",
+        "F03",
+        "身体乳"
+      ],
+      "members": [
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku5",
+          "name": "Body Lotion 250ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku5",
+          "name": "化妆品—身体乳250ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku5",
+          "name": "Body Lotion 250ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_F03",
+          "name": "F03"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sku3",
+          "name": "身体乳"
+        }
+      ]
+    },
+    {
+      "id": "sku:F04",
+      "type": "SKU",
+      "name": "바디워시",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "F04",
+        "沐浴露"
+      ],
+      "members": [
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_F04",
+          "name": "F04"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sku4",
+          "name": "沐浴露"
+        }
+      ]
+    },
+    {
+      "id": "sku:F05",
+      "type": "SKU",
+      "name": "핸드크림",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "F05",
+        "护手霜"
+      ],
+      "members": [
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_F05",
+          "name": "F05"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sku5",
+          "name": "护手霜"
+        }
+      ]
+    },
+    {
+      "id": "sku:H01",
+      "type": "SKU",
+      "name": "히알루론산 마스크팩 10매",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*玻尿酸面膜10片",
+        "Hyaluronic Sheet Mask 10pcs",
+        "化妆品—玻尿酸面膜10片",
+        "H01",
+        "玻尿酸面膜",
+        "히알마스크(H01)"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sku1",
+          "name": "*化妆品*玻尿酸面膜10片"
+        },
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "sku3",
+          "name": "*化妆品*玻尿酸面膜10片"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Sheet Mask 10pcs"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Sheet Mask 10pcs"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku1",
+          "name": "化妆品—玻尿酸面膜10片"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Sheet Mask 10pcs"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Sheet Mask 10pcs"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H01",
+          "name": "H01"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "sku1",
+          "name": "H01"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku1",
+          "name": "玻尿酸面膜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku1",
+          "name": "히알마스크(H01)"
+        }
+      ]
+    },
+    {
+      "id": "sku:H02",
+      "type": "SKU",
+      "name": "병풀 마스크팩 10매",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*积雪草面膜10片",
+        "Centella Sheet Mask 10pcs",
+        "化妆品—积雪草面膜10片",
+        "H02",
+        "积雪草面膜",
+        "시카마스크"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sku2",
+          "name": "*化妆品*积雪草面膜10片"
+        },
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "sku1",
+          "name": "*化妆品*积雪草面膜10片"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku4",
+          "name": "Centella Sheet Mask 10pcs"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku3",
+          "name": "Centella Sheet Mask 10pcs"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku4",
+          "name": "化妆品—积雪草面膜10片"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "sku3",
+          "name": "化妆品—积雪草面膜10片"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku3",
+          "name": "Centella Sheet Mask 10pcs"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku4",
+          "name": "Centella Sheet Mask 10pcs"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H02",
+          "name": "H02"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku2",
+          "name": "积雪草面膜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku9",
+          "name": "시카마스크"
+        }
+      ]
+    },
+    {
+      "id": "sku:H03",
+      "type": "SKU",
+      "name": "콜라겐 탄력 마스크팩 5매",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*胶原紧致面膜5片",
+        "Collagen Firming Mask 5pcs",
+        "化妆品—胶原紧致面膜5片",
+        "H03",
+        "胶原面膜",
+        "콜라겐마스크(H03)"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sku3",
+          "name": "*化妆品*胶原紧致面膜5片"
+        },
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "sku4",
+          "name": "*化妆品*胶原紧致面膜5片"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku2",
+          "name": "Collagen Firming Mask 5pcs"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku2",
+          "name": "Collagen Firming Mask 5pcs"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-C.pdf",
+          "ref": "sku2",
+          "name": "化妆品—胶原紧致面膜5片"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-C_SO-2610-C.pdf",
+          "ref": "sku2",
+          "name": "Collagen Firming Mask 5pcs"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku2",
+          "name": "Collagen Firming Mask 5pcs"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H03",
+          "name": "H03"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "sku2",
+          "name": "H03"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku3",
+          "name": "胶原面膜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku2",
+          "name": "콜라겐마스크(H03)"
+        }
+      ]
+    },
+    {
+      "id": "sku:H04",
+      "type": "SKU",
+      "name": "쌀겨 브라이트닝 마스크팩 5매",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*米糠亮肤面膜5片",
+        "Rice Bran Brightening Mask 5pcs",
+        "H04",
+        "米糠亮肤面膜",
+        "쌀겨 마스크"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "sku2",
+          "name": "*化妆品*米糠亮肤面膜5片"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku2",
+          "name": "Rice Bran Brightening Mask 5pcs"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku2",
+          "name": "Rice Bran Brightening Mask 5pcs"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H04",
+          "name": "H04"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku6",
+          "name": "米糠亮肤面膜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku4",
+          "name": "쌀겨 마스크"
+        }
+      ]
+    },
+    {
+      "id": "sku:H05",
+      "type": "SKU",
+      "name": "수면팩 100ml",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*睡眠面膜100ml",
+        "Sleeping Pack 100ml",
+        "化妆品—睡眠面膜100ml",
+        "H05",
+        "睡眠面膜"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sku4",
+          "name": "*化妆品*睡眠面膜100ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku5",
+          "name": "Sleeping Pack 100ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku5",
+          "name": "化妆品—睡眠面膜100ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku5",
+          "name": "Sleeping Pack 100ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H05",
+          "name": "H05"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku4",
+          "name": "睡眠面膜"
+        }
+      ]
+    },
+    {
+      "id": "sku:H06",
+      "type": "SKU",
+      "name": "코팩 30매",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*鼻贴30片",
+        "Nose Strips 30pcs",
+        "化妆品—鼻贴30片",
+        "H06",
+        "鼻贴"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sku5",
+          "name": "*化妆品*鼻贴30片"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku4",
+          "name": "Nose Strips 30pcs"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "sku4",
+          "name": "化妆品—鼻贴30片"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku4",
+          "name": "Nose Strips 30pcs"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_H06",
+          "name": "H06"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sku5",
+          "name": "鼻贴"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y01",
+      "type": "SKU",
+      "name": "히알루론산 에센스 30ml",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*玻尿酸精华液30ml",
+        "Hyaluronic Acid Essence 30ml",
+        "化妆品—玻尿酸精华液30ml",
+        "Y01",
+        "히알에센스",
+        "玻尿酸精华"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku1",
+          "name": "*化妆品*玻尿酸精华液30ml"
+        },
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sku1",
+          "name": "*化妆品*玻尿酸精华液30ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku3",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "sku1",
+          "name": "化妆品—玻尿酸精华液30ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku1",
+          "name": "化妆品—玻尿酸精华液30ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku1",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-A_SO-2610-A.pdf",
+          "ref": "sku3",
+          "name": "Hyaluronic Acid Essence 30ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y01",
+          "name": "Y01"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sku2",
+          "name": "히알에센스"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku2",
+          "name": "玻尿酸精华"
+        },
+        {
+          "doc": "chats/kakao_happycos.txt",
+          "ref": "sku1",
+          "name": "히알에센스"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y02",
+      "type": "SKU",
+      "name": "병풀 진정 크림 50g",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*积雪草舒缓面霜50g",
+        "Centella Soothing Cream 50g",
+        "化妆品—积雪草舒缓面霜50g",
+        "Y02",
+        "积雪草面霜",
+        "시카크림"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku2",
+          "name": "*化妆品*积雪草舒缓面霜50g"
+        },
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sku2",
+          "name": "*化妆品*积雪草舒缓面霜50g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku2",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku2",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku4",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2610-B.pdf",
+          "ref": "sku2",
+          "name": "化妆品—积雪草舒缓面霜50g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku2",
+          "name": "化妆品—积雪草舒缓面霜50g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2610-B_SO-2610-B.pdf",
+          "ref": "sku2",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku2",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku4",
+          "name": "Centella Soothing Cream 50g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y02",
+          "name": "Y02"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku3",
+          "name": "积雪草面霜"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku7",
+          "name": "시카크림"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y03",
+      "type": "SKU",
+      "name": "비타민C 세럼 30ml",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*维C精华30ml",
+        "Vitamin C Serum 30ml",
+        "化妆品—维C精华30ml",
+        "Y03",
+        "维C精华"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku3",
+          "name": "*化妆品*维C精华30ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku1",
+          "name": "Vitamin C Serum 30ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "sku1",
+          "name": "化妆品—维C精华30ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku1",
+          "name": "Vitamin C Serum 30ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y03",
+          "name": "Y03"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku4",
+          "name": "维C精华"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y04",
+      "type": "SKU",
+      "name": "수분 토너 150ml",
+      "method": "code",
+      "confidence": 0.85,
+      "status": "approved",
+      "forms": [
+        "*化妆品*补水爽肤水150ml",
+        "Hydrating Toner 150ml",
+        "化妆品—补水爽肤水150ml",
+        "Y04",
+        "爽肤水",
+        "토너"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku4",
+          "name": "*化妆品*补水爽肤水150ml"
+        },
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sku5",
+          "name": "*化妆品*补水爽肤水150ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku3",
+          "name": "Hydrating Toner 150ml"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku3",
+          "name": "化妆品—补水爽肤水150ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku3",
+          "name": "Hydrating Toner 150ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y04",
+          "name": "Y04"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku5",
+          "name": "爽肤水"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku8",
+          "name": "토너"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y05",
+      "type": "SKU",
+      "name": "아이크림 20g",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*眼霜20g",
+        "Eye Cream 20g",
+        "化妆品—眼霜20g",
+        "Y05",
+        "眼霜"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku5",
+          "name": "*化妆品*眼霜20g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku2",
+          "name": "Eye Cream 20g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-B.pdf",
+          "ref": "sku2",
+          "name": "化妆品—眼霜20g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-B_SO-2609-B.pdf",
+          "ref": "sku2",
+          "name": "Eye Cream 20g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y05",
+          "name": "Y05"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku6",
+          "name": "眼霜"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y06",
+      "type": "SKU",
+      "name": "클렌징폼 100g",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*洁面泡沫100g",
+        "Cleansing Foam 100g",
+        "化妆品—洁面泡沫100g",
+        "Y06",
+        "洁面泡沫"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sku6",
+          "name": "*化妆品*洁面泡沫100g"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku6",
+          "name": "Cleansing Foam 100g"
+        },
+        {
+          "doc": "export-declarations/出口报关单_SO-2609-A.pdf",
+          "ref": "sku6",
+          "name": "化妆品—洁面泡沫100g"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+          "ref": "sku6",
+          "name": "Cleansing Foam 100g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y06",
+          "name": "Y06"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku7",
+          "name": "洁面泡沫"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y07",
+      "type": "SKU",
+      "name": "나이아신아마이드 앰플 15ml",
+      "method": "code",
+      "confidence": 0.97,
+      "status": "approved",
+      "forms": [
+        "*化妆品*烟酰胺安瓶15ml",
+        "Niacinamide Ampoule 15ml",
+        "Y07",
+        "나이아신아마이드 앰플",
+        "烟酰胺安瓶"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sku3",
+          "name": "*化妆品*烟酰胺安瓶15ml"
+        },
+        {
+          "doc": "export-invoices/HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku1",
+          "name": "Niacinamide Ampoule 15ml"
+        },
+        {
+          "doc": "packing-lists/PL_HW-CI-2611-A_SO-2611-A.pdf",
+          "ref": "sku1",
+          "name": "Niacinamide Ampoule 15ml"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y07",
+          "name": "Y07"
+        },
+        {
+          "doc": "chats/kakao_allday_beauty.txt",
+          "ref": "sku3",
+          "name": "나이아신아마이드 앰플"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku1",
+          "name": "烟酰胺安瓶"
+        }
+      ]
+    },
+    {
+      "id": "sku:Y08",
+      "type": "SKU",
+      "name": "펩타이드 크림 50g",
+      "method": "code",
+      "confidence": 0.95,
+      "status": "approved",
+      "forms": [
+        "*化妆品*多肽面霜50g",
+        "Y08",
+        "多肽面霜"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sku4",
+          "name": "*化妆品*多肽面霜50g"
+        },
+        {
+          "doc": "inventory/库存表_2026-11-28.csv",
+          "ref": "s_Y08",
+          "name": "Y08"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sku8",
+          "name": "多肽面霜"
+        }
+      ]
+    },
+    {
+      "id": "sup:caiyun",
+      "type": "Supplier",
+      "name": "彩韵 (深圳彩韵美妆科技有限公司)",
+      "method": "llm",
+      "confidence": 0.93,
+      "status": "approved",
+      "forms": [
+        "深圳彩韵美妆科技有限公司",
+        "彩韵"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+          "ref": "sup1",
+          "name": "深圳彩韵美妆科技有限公司"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "sup_caiyun",
+          "name": "深圳彩韵美妆科技有限公司"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "sup3",
+          "name": "深圳彩韵美妆科技有限公司"
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "sup1",
+          "name": "彩韵"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sup3",
+          "name": "彩韵"
+        },
+        {
+          "doc": "chats/wechat_caiyun.txt",
+          "ref": "sup1",
+          "name": "彩韵"
+        }
+      ]
+    },
+    {
+      "id": "sup:fangze",
+      "type": "Supplier",
+      "name": "芳泽",
+      "method": "llm",
+      "confidence": 0.85,
+      "status": "needs_review",
+      "forms": [
+        "SH FANGZE DAILYCHEM",
+        "芳泽",
+        "芳泽-王总"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "sup_fangze",
+          "name": "SH FANGZE DAILYCHEM"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "sup2",
+          "name": "芳泽"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sup4",
+          "name": "芳泽"
+        },
+        {
+          "doc": "chats/wechat_fangze.txt",
+          "ref": "sup1",
+          "name": "芳泽-王总"
+        }
+      ]
+    },
+    {
+      "id": "sup:huamu",
+      "type": "Supplier",
+      "name": "花沐 (杭州花沐化妆品有限公司)",
+      "method": "llm",
+      "confidence": 0.9,
+      "status": "needs_review",
+      "forms": [
+        "杭州花沐化妆品有限公司",
+        "HZ HUAMU COSMETICS",
+        "花沐",
+        "花沐面膜-小周"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2609-B.pdf",
+          "ref": "sup1",
+          "name": "杭州花沐化妆品有限公司"
+        },
+        {
+          "doc": "purchase-fapiao/发票_花沐_PO-2611-B.pdf",
+          "ref": "sup1",
+          "name": "杭州花沐化妆品有限公司"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "sup_huamu",
+          "name": "HZ HUAMU COSMETICS"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "sup2",
+          "name": "杭州花沐化妆品有限公司"
+        },
+        {
+          "doc": "memos/바이어_결제조건_메모.png",
+          "ref": "sup2",
+          "name": "花沐"
+        },
+        {
+          "doc": "chats/wechat_huamu.txt",
+          "ref": "sup1",
+          "name": "花沐面膜-小周"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sup2",
+          "name": "花沐"
+        }
+      ]
+    },
+    {
+      "id": "sup:yueyan",
+      "type": "Supplier",
+      "name": "悦颜 (广州悦颜生物科技有限公司)",
+      "method": "llm",
+      "confidence": 0.95,
+      "status": "needs_review",
+      "forms": [
+        "广州悦颜生物科技有限公司",
+        "YUEYAN BIOTECH GZ",
+        "悦颜"
+      ],
+      "members": [
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+          "ref": "sup1",
+          "name": "广州悦颜生物科技有限公司"
+        },
+        {
+          "doc": "purchase-fapiao/发票_悦颜_PO-2611-A.pdf",
+          "ref": "sup1",
+          "name": "广州悦颜生物科技有限公司"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "sup_yueyan",
+          "name": "广州悦颜生物科技有限公司"
+        },
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "sup_yueyan_en",
+          "name": "YUEYAN BIOTECH GZ"
+        },
+        {
+          "doc": "tax/进项发票清单_2026-09_11.csv",
+          "ref": "sup1",
+          "name": "广州悦颜生物科技有限公司"
+        },
+        {
+          "doc": "memos/대표_수첩메모_11-28.png",
+          "ref": "sup1",
+          "name": "悦颜"
+        },
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "sup1",
+          "name": "悦颜"
+        },
+        {
+          "doc": "chats/wechat_yueyan.txt",
+          "ref": "sup1",
+          "name": "悦颜"
+        }
+      ]
+    },
+    {
+      "id": "refund:SO-2609-A",
+      "type": "TaxRefund",
+      "name": "出口退税 SO-2609-A",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "出口退税到账 SO-2609-A"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "tr1",
+          "name": "出口退税到账 SO-2609-A"
+        }
+      ]
+    },
+    {
+      "id": "refund:SO-2609-B",
+      "type": "TaxRefund",
+      "name": "出口退税 SO-2609-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "出口退税到账 SO-2609-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "tr2",
+          "name": "出口退税到账 SO-2609-B"
+        }
+      ]
+    },
+    {
+      "id": "refund:SO-2610-A",
+      "type": "TaxRefund",
+      "name": "出口退税 SO-2610-A",
+      "method": "llm",
+      "confidence": 0.88,
+      "status": "approved",
+      "forms": [
+        "10월 10일 건 退税"
+      ],
+      "members": [
+        {
+          "doc": "chats/wechat_internal_hanwi.txt",
+          "ref": "tr1",
+          "name": "10월 10일 건 退税"
+        }
+      ]
+    },
+    {
+      "id": "refund:SO-2610-B",
+      "type": "TaxRefund",
+      "name": "出口退税 SO-2610-B",
+      "method": "code",
+      "confidence": 0.98,
+      "status": "approved",
+      "forms": [
+        "出口退税到账 SO-2610-B"
+      ],
+      "members": [
+        {
+          "doc": "bank/人民币对公账户流水_2026-09_11.csv",
+          "ref": "tr3",
+          "name": "出口退税到账 SO-2610-B"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "doc_id": "doc:chats/kakao_allday_beauty.txt",
+  "path": "chats/kakao_allday_beauty.txt",
+  "kind": "chat",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6366,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3934,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    }
+  },
+  "ms": 19984,
+  "extracted_at": "2026-11-30T06:55:54.691Z",
+  "result": {
+    "summary": "올데이뷰티 MD 최유진과 박도현 간 카카오톡 대화: 9~11월 발주·선적, 결제조건(30% 선입금·B/L 후 30일 잔금), 잔여 유통기한 12개월 요구, 마스크 LOT HM2403 유통기한 미달, 한글 라벨 '미백' 문구 이슈, 10월 2차 잔금 기한 11/27.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "올데이뷰티",
+        "attrs": {
+          "payment_terms": "30% 선입금, 잔금은 B/L 일자 기준 30일",
+          "min_remaining_shelf_life_days": 365
+        },
+        "evidence": "결제조건은 30% 선입금, 잔금은 B/L 일자 기준 30일 맞죠? ... 입고 시점 잔여 유통기한 12개월 이상만 받습니다",
+        "confidence": 0.9,
+        "note": "12개월을 365일로 표기(문서는 '12개월')"
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "최유진",
+        "attrs": {
+          "title": "MD (올데이뷰티)"
+        },
+        "evidence": "올데이뷰티 MD 최유진",
+        "confidence": 0.7,
+        "note": "바이어측 담당자; 자사 직원 아님"
+      },
+      {
+        "ref": "emp2",
+        "type": "Employee",
+        "name": "박도현",
+        "attrs": {
+          "title": "대표",
+          "nationality": "한국"
+        },
+        "evidence": "박도현 : 확인했습니다. 선적은 9/22 예정입니다.",
+        "confidence": 0.8
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "9월 첫 발주서",
+        "attrs": {
+          "order_date": "2026-09-05",
+          "etd": "2026-09-22"
+        },
+        "evidence": "9월 첫 발주서 보냈습니다 / 선적은 9/22 예정입니다",
+        "confidence": 0.7
+      },
+      {
+        "ref": "so2",
+        "type": "SalesOrder",
+        "name": "10월 2차 발주서",
+        "attrs": {
+          "order_date": "2026-10-15",
+          "status": "shipped"
+        },
+        "evidence": "10월 2차 발주서입니다 / 10월 2차 선적 완료했습니다",
+        "confidence": 0.8
+      },
+      {
+        "ref": "so3",
+        "type": "SalesOrder",
+        "name": "12월 건",
+        "attrs": {
+          "status": "hold"
+        },
+        "evidence": "12월 건 한글 라벨 시안 승인 전에는 선적하지 말아주세요",
+        "confidence": 0.6,
+        "note": "라벨 승인 전 선적 보류 요청"
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "히알마스크(H01)",
+        "attrs": {
+          "alias_short": "H01"
+        },
+        "evidence": "히알마스크(H01)와 콜라겐마스크(H03) LOT HM2403",
+        "confidence": 0.85
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "콜라겐마스크(H03)",
+        "attrs": {
+          "alias_short": "H03"
+        },
+        "evidence": "히알마스크(H01)와 콜라겐마스크(H03) LOT HM2403",
+        "confidence": 0.85
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "나이아신아마이드 앰플",
+        "attrs": {
+          "name_ko": "나이아신아마이드 앰플",
+          "kr_label_approved": false,
+          "claim_flags": [
+            "미백 문구"
+          ]
+        },
+        "evidence": "나이아신아마이드 앰플과 쌀겨 마스크의 '미백' 문구는 기능성 심사 없이는 안 됩니다",
+        "confidence": 0.85
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "쌀겨 마스크",
+        "attrs": {
+          "name_ko": "쌀겨 마스크",
+          "kr_label_approved": false,
+          "claim_flags": [
+            "미백 문구"
+          ]
+        },
+        "evidence": "쌀겨 마스크의 '미백' 문구는 기능성 심사 없이는 안 됩니다",
+        "confidence": 0.85
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "선크림",
+        "attrs": {
+          "name_ko": "선크림",
+          "claim_flags": [
+            "자외선 차단 표시",
+            "책임판매업 번호 확인"
+          ]
+        },
+        "evidence": "선크림은 자외선 차단 표시와 책임판매업 번호 확인이 필요합니다",
+        "confidence": 0.8
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "에센스",
+        "attrs": {
+          "name_ko": "에센스"
+        },
+        "evidence": "에센스, 시카크림, 토너, 시카마스크 등",
+        "confidence": 0.6
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "시카크림",
+        "attrs": {
+          "name_ko": "시카크림"
+        },
+        "evidence": "에센스, 시카크림, 토너, 시카마스크 등",
+        "confidence": 0.6
+      },
+      {
+        "ref": "sku8",
+        "type": "SKU",
+        "name": "토너",
+        "attrs": {
+          "name_ko": "토너"
+        },
+        "evidence": "에센스, 시카크림, 토너, 시카마스크 등",
+        "confidence": 0.6
+      },
+      {
+        "ref": "sku9",
+        "type": "SKU",
+        "name": "시카마스크",
+        "attrs": {
+          "name_ko": "시카마스크"
+        },
+        "evidence": "에센스, 시카크림, 토너, 시카마스크 등",
+        "confidence": 0.6
+      },
+      {
+        "ref": "b1",
+        "type": "Batch",
+        "name": "HM2403",
+        "attrs": {
+          "lot_no": "HM2403",
+          "expiry_date": "2027-03-11"
+        },
+        "evidence": "LOT HM2403 유통기한이 2027-03-11로 확인됩니다",
+        "confidence": 0.9
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "10월 2차 선적",
+        "attrs": {
+          "etd": "2026-10-28"
+        },
+        "evidence": "10월 2차 선적 완료했습니다. B/L 첨부합니다.",
+        "confidence": 0.5,
+        "note": "2026-10-28은 완료 통보일; 실제 ETD 불명"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "9월 첫 발주서 보냈습니다"
+      },
+      {
+        "from_ref": "so2",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "10월 2차 발주서입니다"
+      },
+      {
+        "from_ref": "so3",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "12월 건 한글 라벨 시안 승인 전에는 선적하지 말아주세요"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "에센스, 시카크림, 토너, 시카마스크 등 확인 부탁"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku7",
+        "evidence": "시카크림"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku8",
+        "evidence": "토너"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku9",
+        "evidence": "시카마스크"
+      },
+      {
+        "from_ref": "so1",
+        "type": "handled_by",
+        "to_ref": "emp2",
+        "evidence": "박도현 : 확인했습니다. 선적은 9/22 예정입니다."
+      },
+      {
+        "from_ref": "so2",
+        "type": "shipped_as",
+        "to_ref": "ship1",
+        "evidence": "10월 2차 선적 완료했습니다"
+      },
+      {
+        "from_ref": "b1",
+        "type": "produced_in",
+        "to_ref": "sku1",
+        "evidence": "히알마스크(H01)와 콜라겐마스크(H03) LOT HM2403"
+      },
+      {
+        "from_ref": "b1",
+        "type": "produced_in",
+        "to_ref": "sku2",
+        "evidence": "히알마스크(H01)와 콜라겐마스크(H03) LOT HM2403"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "입고 시점 잔여 유통기한 12개월 이상만 수령하며, 미만은 반품(입고 불가)이다.",
+        "scope": "올데이뷰티",
+        "severity": "block",
+        "evidence": "저희는 입고 시점 잔여 유통기한 12개월 이상만 받습니다. 그 미만은 반품입니다.",
+        "speaker": "최유진",
+        "date": "2026-09-05"
+      },
+      {
+        "statement": "결제조건: 30% 선입금, 잔금은 B/L 일자 기준 30일.",
+        "scope": "올데이뷰티",
+        "severity": "info",
+        "evidence": "결제조건은 30% 선입금, 잔금은 B/L 일자 기준 30일 맞죠? / 네 맞습니다.",
+        "speaker": "최유진",
+        "date": "2026-09-05"
+      },
+      {
+        "statement": "마스크류는 발주 시 LOT/유통기한을 함께 전달해야 한다.",
+        "scope": "올데이뷰티 마스크",
+        "severity": "warn",
+        "evidence": "마스크는 이번에도 LOT/유통기한 같이 보내주세요.",
+        "speaker": "최유진",
+        "date": "2026-10-15"
+      },
+      {
+        "statement": "한글 라벨 시안 승인 전에는 선적하지 않는다.",
+        "scope": "올데이뷰티 12월 건",
+        "severity": "block",
+        "evidence": "12월 건 한글 라벨 시안 승인 전에는 선적하지 말아주세요.",
+        "speaker": "최유진",
+        "date": "2026-11-20"
+      },
+      {
+        "statement": "'미백' 문구는 기능성 심사 없이는 사용 불가, '브라이트닝' 등으로 대체해야 한다.",
+        "scope": "나이아신아마이드 앰플, 쌀겨 마스크",
+        "severity": "block",
+        "evidence": "'미백' 문구는 기능성 심사 없이는 안 됩니다. '브라이트닝' 같은 표현으로 바꿔 주세요.",
+        "speaker": "최유진",
+        "date": "2026-11-20"
+      },
+      {
+        "statement": "선크림은 자외선 차단 표시와 책임판매업 번호 확인이 필요하다.",
+        "scope": "선크림",
+        "severity": "warn",
+        "evidence": "선크림은 자외선 차단 표시와 책임판매업 번호 확인이 필요합니다.",
+        "speaker": "최유진",
+        "date": "2026-11-20"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "shelf_life_violation",
+        "text": "LOT HM2403(H01 히알마스크, H03 콜라겐마스크) 유통기한 2027-03-11, 12개월 기준 미달로 입고 불가 통보(2026-11-02).",
+        "evidence": "LOT HM2403 유통기한이 2027-03-11로 확인됩니다. 12개월 기준 미달이라 입고 불가입니다."
+      },
+      {
+        "kind": "deadline",
+        "text": "10월 2차 잔금 기한 2026-11-27, 바이어는 이번주 내 송금 예정이라고 함.",
+        "evidence": "10월 2차 잔금 11/27 기한입니다. 이번주 내 송금 예정입니다."
+      },
+      {
+        "kind": "shipment",
+        "text": "9월 첫 발주 선적 예정 9/22; 10월 2차 선적 완료 통보 2026-10-28 (B/L 첨부).",
+        "evidence": "선적은 9/22 예정입니다 / 10월 2차 선적 완료했습니다. B/L 첨부합니다."
+      },
+      {
+        "kind": "label_compliance_hold",
+        "text": "12월 건 한글 라벨 수정 후 시안 재송부 예정(박도현, 2026-11-20).",
+        "evidence": "라벨 수정 후 시안 다시 보내드리겠습니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1009 @@
+{
+  "doc_id": "doc:inventory/库存表_2026-11-28.csv",
+  "path": "inventory/库存表_2026-11-28.csv",
+  "kind": "inventory",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6679,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 14652,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 3252
+    }
+  },
+  "ms": 46449,
+  "extracted_at": "2026-11-30T06:57:50.487Z",
+  "result": {
+    "summary": "2026-11-28 기준(파일명 日期 기준, 본문에 날짜 없음) 재고표: 24개 SKU의 30개 LOT별 累计入库·累计出库·账面库存·实盘数量·库位·保质期至 기록. 대부분 账面=实盘이며, Y01 YY2607B만 账面 850 대비 实盘 730(차이 -120)으로 \"실사 차이?\" 메모가 있음.",
+    "entities": [
+      {
+        "ref": "s_Y01",
+        "type": "SKU",
+        "name": "Y01",
+        "aliases": [
+          "히알에센스"
+        ],
+        "attrs": {
+          "name_ko": "히알에센스",
+          "alias_short": "히알에센스"
+        },
+        "evidence": "Y01,히알에센스,YY2607B,2029-07-29,2000,1150,850,730,C-01,실사 차이?",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y02",
+        "type": "SKU",
+        "name": "Y02",
+        "aliases": [
+          "시카크림"
+        ],
+        "attrs": {
+          "name_ko": "시카크림",
+          "alias_short": "시카크림"
+        },
+        "evidence": "Y02,시카크림,YY2607B,2029-07-28,1500,720,780,780,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y03",
+        "type": "SKU",
+        "name": "Y03",
+        "aliases": [
+          "비씨세럼"
+        ],
+        "attrs": {
+          "name_ko": "비씨세럼",
+          "alias_short": "비씨세럼"
+        },
+        "evidence": "Y03,비씨세럼,YY2607B,2029-07-27,800,300,500,500,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y04",
+        "type": "SKU",
+        "name": "Y04",
+        "aliases": [
+          "수분토너"
+        ],
+        "attrs": {
+          "name_ko": "수분토너",
+          "alias_short": "수분토너"
+        },
+        "evidence": "Y04,수분토너,YY2607B,2029-07-26,1500,700,800,800,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y05",
+        "type": "SKU",
+        "name": "Y05",
+        "aliases": [
+          "아이크림"
+        ],
+        "attrs": {
+          "name_ko": "아이크림",
+          "alias_short": "아이크림"
+        },
+        "evidence": "Y05,아이크림,YY2607B,2029-07-25,600,250,350,350,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y06",
+        "type": "SKU",
+        "name": "Y06",
+        "aliases": [
+          "클렌징폼"
+        ],
+        "attrs": {
+          "name_ko": "클렌징폼",
+          "alias_short": "클렌징폼"
+        },
+        "evidence": "Y06,클렌징폼,YY2607B,2029-07-24,1800,900,900,900,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y07",
+        "type": "SKU",
+        "name": "Y07",
+        "aliases": [
+          "나이아앰플"
+        ],
+        "attrs": {
+          "name_ko": "나이아앰플",
+          "alias_short": "나이아앰플"
+        },
+        "evidence": "Y07,나이아앰플,YY2610B,2029-09-30,1500,0,1500,1500,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_Y08",
+        "type": "SKU",
+        "name": "Y08",
+        "aliases": [
+          "펩타이드크림"
+        ],
+        "attrs": {
+          "name_ko": "펩타이드크림",
+          "alias_short": "펩타이드크림"
+        },
+        "evidence": "Y08,펩타이드크림,YY2609B,2029-09-29,600,0,600,600,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H01",
+        "type": "SKU",
+        "name": "H01",
+        "aliases": [
+          "히알마스크"
+        ],
+        "attrs": {
+          "name_ko": "히알마스크",
+          "alias_short": "히알마스크"
+        },
+        "evidence": "H01,히알마스크,HM2403A,2027-03-11,1200,900,300,300,C-01,유통기한 확인",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H02",
+        "type": "SKU",
+        "name": "H02",
+        "aliases": [
+          "시카마스크"
+        ],
+        "attrs": {
+          "name_ko": "시카마스크",
+          "alias_short": "시카마스크"
+        },
+        "evidence": "H02,시카마스크,HM2607B,2029-07-29,3000,1800,1200,1200,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H03",
+        "type": "SKU",
+        "name": "H03",
+        "aliases": [
+          "콜라겐마스크"
+        ],
+        "attrs": {
+          "name_ko": "콜라겐마스크",
+          "alias_short": "콜라겐마스크"
+        },
+        "evidence": "H03,콜라겐마스크,HM2403A,2027-03-11,900,600,300,300,A-02,유통기한 확인",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H04",
+        "type": "SKU",
+        "name": "H04",
+        "aliases": [
+          "쌀겨마스크"
+        ],
+        "attrs": {
+          "name_ko": "쌀겨마스크",
+          "alias_short": "쌀겨마스크"
+        },
+        "evidence": "H04,쌀겨마스크,HM2610B,2029-09-30,2400,0,2400,2400,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H05",
+        "type": "SKU",
+        "name": "H05",
+        "aliases": [
+          "수면팩"
+        ],
+        "attrs": {
+          "name_ko": "수면팩",
+          "alias_short": "수면팩"
+        },
+        "evidence": "H05,수면팩,HM2608B,2029-08-25,1200,500,700,700,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_H06",
+        "type": "SKU",
+        "name": "H06",
+        "aliases": [
+          "코팩"
+        ],
+        "attrs": {
+          "name_ko": "코팩",
+          "alias_short": "코팩"
+        },
+        "evidence": "H06,코팩,HM2608B,2029-08-24,2500,1000,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_C01",
+        "type": "SKU",
+        "name": "C01",
+        "aliases": [
+          "벨벳틴트"
+        ],
+        "attrs": {
+          "name_ko": "벨벳틴트",
+          "alias_short": "벨벳틴트"
+        },
+        "evidence": "C01,벨벳틴트,CY2609B,2029-09-09,3000,2600,400,400,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_C02",
+        "type": "SKU",
+        "name": "C02",
+        "aliases": [
+          "쿠션"
+        ],
+        "attrs": {
+          "name_ko": "쿠션",
+          "alias_short": "쿠션"
+        },
+        "evidence": "C02,쿠션,CY2609B,2029-09-08,1200,1100,100,100,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_C03",
+        "type": "SKU",
+        "name": "C03",
+        "aliases": [
+          "섀도팔레트"
+        ],
+        "attrs": {
+          "name_ko": "섀도팔레트",
+          "alias_short": "섀도팔레트"
+        },
+        "evidence": "C03,섀도팔레트,CY2609B,2029-09-07,900,400,500,500,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_C05",
+        "type": "SKU",
+        "name": "C05",
+        "aliases": [
+          "립밤"
+        ],
+        "attrs": {
+          "name_ko": "립밤",
+          "alias_short": "립밤"
+        },
+        "evidence": "C05,립밤,CY2609B,2029-09-05,2400,1200,1200,1200,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_C06",
+        "type": "SKU",
+        "name": "C06",
+        "aliases": [
+          "팩트"
+        ],
+        "attrs": {
+          "name_ko": "팩트",
+          "alias_short": "팩트"
+        },
+        "evidence": "C06,팩트,CY2609B,2029-09-04,800,200,600,600,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_F01",
+        "type": "SKU",
+        "name": "F01",
+        "aliases": [
+          "선크림"
+        ],
+        "attrs": {
+          "name_ko": "선크림",
+          "alias_short": "선크림"
+        },
+        "evidence": "F01,선크림,FZ2609B,2029-09-09,3000,1500,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_F02",
+        "type": "SKU",
+        "name": "F02",
+        "aliases": [
+          "선스틱"
+        ],
+        "attrs": {
+          "name_ko": "선스틱",
+          "alias_short": "선스틱"
+        },
+        "evidence": "F02,선스틱,FZ2609B,2029-09-08,1500,800,700,700,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_F03",
+        "type": "SKU",
+        "name": "F03",
+        "aliases": [
+          "바디로션"
+        ],
+        "attrs": {
+          "name_ko": "바디로션",
+          "alias_short": "바디로션"
+        },
+        "evidence": "F03,바디로션,FZ2609B,2029-09-07,1800,600,1200,1200,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_F04",
+        "type": "SKU",
+        "name": "F04",
+        "aliases": [
+          "바디워시"
+        ],
+        "attrs": {
+          "name_ko": "바디워시",
+          "alias_short": "바디워시"
+        },
+        "evidence": "F04,바디워시,FZ2609B,2029-09-06,1200,0,1200,1200,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "s_F05",
+        "type": "SKU",
+        "name": "F05",
+        "aliases": [
+          "핸드크림"
+        ],
+        "attrs": {
+          "name_ko": "핸드크림",
+          "alias_short": "핸드크림"
+        },
+        "evidence": "F05,핸드크림,FZ2609B,2029-09-05,2000,0,2000,2000,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b01",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-29",
+          "qty": 850,
+          "note": "SKU Y01; 累计入库 2000, 累计出库 1150, 账面库存 850, 实盘数量 730, 库位 C-01; 备注 실사 차이?"
+        },
+        "evidence": "Y01,히알에센스,YY2607B,2029-07-29,2000,1150,850,730,C-01,실사 차이?",
+        "confidence": 0.9,
+        "note": "SKU Y01 행. 账面 850 vs 实盘 730 불일치."
+      },
+      {
+        "ref": "b02",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-28",
+          "qty": 780,
+          "note": "累计入库 1500, 累计出库 720, 实盘 780, 库位 A-01"
+        },
+        "evidence": "Y02,시카크림,YY2607B,2029-07-28,1500,720,780,780,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b03",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-27",
+          "qty": 500,
+          "note": "累计入库 800, 累计出库 300, 实盘 500, 库位 A-02"
+        },
+        "evidence": "Y03,비씨세럼,YY2607B,2029-07-27,800,300,500,500,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b04",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-26",
+          "qty": 800,
+          "note": "累计入库 1500, 累计出库 700, 实盘 800, 库位 B-01"
+        },
+        "evidence": "Y04,수분토너,YY2607B,2029-07-26,1500,700,800,800,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b05",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-25",
+          "qty": 350,
+          "note": "累计入库 600, 累计出库 250, 实盘 350, 库位 B-02"
+        },
+        "evidence": "Y05,아이크림,YY2607B,2029-07-25,600,250,350,350,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b06",
+        "type": "Batch",
+        "name": "YY2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-24",
+          "qty": 900,
+          "note": "累计入库 1800, 累计出库 900, 实盘 900, 库位 C-01"
+        },
+        "evidence": "Y06,클렌징폼,YY2607B,2029-07-24,1800,900,900,900,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b07",
+        "type": "Batch",
+        "name": "HM2403A",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2403A",
+          "expiry_date": "2027-03-11",
+          "qty": 300,
+          "note": "累计入库 1200, 累计出库 900, 实盘 300, 库位 C-01; 备注 유통기한 확인"
+        },
+        "evidence": "H01,히알마스크,HM2403A,2027-03-11,1200,900,300,300,C-01,유통기한 확인",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b08",
+        "type": "Batch",
+        "name": "HM2607B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2607B",
+          "expiry_date": "2029-07-29",
+          "qty": 1200,
+          "note": "累计入库 3000, 累计出库 1800, 实盘 1200, 库位 A-01"
+        },
+        "evidence": "H02,시카마스크,HM2607B,2029-07-29,3000,1800,1200,1200,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b09",
+        "type": "Batch",
+        "name": "HM2403A",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2403A",
+          "expiry_date": "2027-03-11",
+          "qty": 300,
+          "note": "累计入库 900, 累计出库 600, 实盘 300, 库位 A-02; 备注 유통기한 확인"
+        },
+        "evidence": "H03,콜라겐마스크,HM2403A,2027-03-11,900,600,300,300,A-02,유통기한 확인",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b10",
+        "type": "Batch",
+        "name": "HM2608B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2608B",
+          "expiry_date": "2029-08-25",
+          "qty": 700,
+          "note": "累计入库 1200, 累计出库 500, 实盘 700, 库位 B-02"
+        },
+        "evidence": "H05,수면팩,HM2608B,2029-08-25,1200,500,700,700,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b11",
+        "type": "Batch",
+        "name": "HM2608B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2608B",
+          "expiry_date": "2029-08-24",
+          "qty": 1500,
+          "note": "累计入库 2500, 累计出库 1000, 实盘 1500, 库位 C-01"
+        },
+        "evidence": "H06,코팩,HM2608B,2029-08-24,2500,1000,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b12",
+        "type": "Batch",
+        "name": "CY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-09",
+          "qty": 400,
+          "note": "累计入库 3000, 累计出库 2600, 实盘 400, 库位 C-01"
+        },
+        "evidence": "C01,벨벳틴트,CY2609B,2029-09-09,3000,2600,400,400,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b13",
+        "type": "Batch",
+        "name": "CY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-08",
+          "qty": 100,
+          "note": "累计入库 1200, 累计出库 1100, 实盘 100, 库位 A-01"
+        },
+        "evidence": "C02,쿠션,CY2609B,2029-09-08,1200,1100,100,100,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b14",
+        "type": "Batch",
+        "name": "CY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-07",
+          "qty": 500,
+          "note": "累计入库 900, 累计出库 400, 实盘 500, 库位 A-02"
+        },
+        "evidence": "C03,섀도팔레트,CY2609B,2029-09-07,900,400,500,500,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b15",
+        "type": "Batch",
+        "name": "CY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-05",
+          "qty": 1200,
+          "note": "累计入库 2400, 累计出库 1200, 实盘 1200, 库位 B-02"
+        },
+        "evidence": "C05,립밤,CY2609B,2029-09-05,2400,1200,1200,1200,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b16",
+        "type": "Batch",
+        "name": "CY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "CY2609B",
+          "expiry_date": "2029-09-04",
+          "qty": 600,
+          "note": "累计入库 800, 累计出库 200, 实盘 600, 库位 C-01"
+        },
+        "evidence": "C06,팩트,CY2609B,2029-09-04,800,200,600,600,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b17",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-09",
+          "qty": 1500,
+          "note": "累计入库 3000, 累计出库 1500, 实盘 1500, 库位 C-01"
+        },
+        "evidence": "F01,선크림,FZ2609B,2029-09-09,3000,1500,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b18",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-08",
+          "qty": 700,
+          "note": "累计入库 1500, 累计出库 800, 实盘 700, 库位 A-01"
+        },
+        "evidence": "F02,선스틱,FZ2609B,2029-09-08,1500,800,700,700,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b19",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-07",
+          "qty": 1200,
+          "note": "累计入库 1800, 累计出库 600, 实盘 1200, 库位 A-02"
+        },
+        "evidence": "F03,바디로션,FZ2609B,2029-09-07,1800,600,1200,1200,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b20",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-06",
+          "qty": 1200,
+          "note": "累计入库 1200, 累计出库 0, 실사 1200, 库위 B-01"
+        },
+        "evidence": "F04,바디워시,FZ2609B,2029-09-06,1200,0,1200,1200,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b21",
+        "type": "Batch",
+        "name": "FZ2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "FZ2609B",
+          "expiry_date": "2029-09-05",
+          "qty": 2000,
+          "note": "累计入库 2000, 累计出库 0, 实盘 2000, 库位 B-02"
+        },
+        "evidence": "F05,핸드크림,FZ2609B,2029-09-05,2000,0,2000,2000,B-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b22",
+        "type": "Batch",
+        "name": "YY2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2610B",
+          "expiry_date": "2029-10-06",
+          "qty": 1500,
+          "note": "累计入库 1500, 累计出库 0, 실사 1500, 库位 C-01"
+        },
+        "evidence": "Y01,히알에센스,YY2610B,2029-10-06,1500,0,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b23",
+        "type": "Batch",
+        "name": "YY2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2610B",
+          "expiry_date": "2029-10-05",
+          "qty": 1200,
+          "note": "累计入库 1200, 累计出库 0, 실사 1200, 库位 A-01"
+        },
+        "evidence": "Y02,시카크림,YY2610B,2029-10-05,1200,0,1200,1200,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b24",
+        "type": "Batch",
+        "name": "YY2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2610B",
+          "expiry_date": "2029-09-30",
+          "qty": 1500,
+          "note": "累计入库 1500, 累计出库 0, 실사 1500, 库位 A-01"
+        },
+        "evidence": "Y07,나이아앰플,YY2610B,2029-09-30,1500,0,1500,1500,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b25",
+        "type": "Batch",
+        "name": "YY2609B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2609B",
+          "expiry_date": "2029-09-29",
+          "qty": 600,
+          "note": "累计入库 600, 累计出库 0, 실사 600, 库位 A-02"
+        },
+        "evidence": "Y08,펩타이드크림,YY2609B,2029-09-29,600,0,600,600,A-02,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b26",
+        "type": "Batch",
+        "name": "YY2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "YY2610B",
+          "expiry_date": "2029-10-03",
+          "qty": 1000,
+          "note": "累计入库 1000, 累计出库 0, 실사 1000, 库位 B-01"
+        },
+        "evidence": "Y04,수분토너,YY2610B,2029-10-03,1000,0,1000,1000,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b27",
+        "type": "Batch",
+        "name": "HM2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2610B",
+          "expiry_date": "2029-10-02",
+          "qty": 2000,
+          "note": "累计入库 2000, 累计出库 0, 실사 2000, 库位 A-01"
+        },
+        "evidence": "H02,시카마스크,HM2610B,2029-10-02,2000,0,2000,2000,A-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b28",
+        "type": "Batch",
+        "name": "HM2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2610B",
+          "expiry_date": "2029-09-30",
+          "qty": 2400,
+          "note": "累計入庫 2400, 累计出库 0, 实盘 2400, 库位 B-01"
+        },
+        "evidence": "H04,쌀겨마스크,HM2610B,2029-09-30,2400,0,2400,2400,B-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b29",
+        "type": "Batch",
+        "name": "HM2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2610B",
+          "expiry_date": "2029-10-03",
+          "qty": 1500,
+          "note": "累计入库 1500, 累计出库 0, 实盘 1500, 库位 C-01"
+        },
+        "evidence": "H01,히알마스크,HM2610B,2029-10-03,1500,0,1500,1500,C-01,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "b30",
+        "type": "Batch",
+        "name": "HM2610B",
+        "aliases": [],
+        "attrs": {
+          "lot_no": "HM2610B",
+          "expiry_date": "2029-10-01",
+          "qty": 800,
+          "note": "累计入库 800, 累计出库 0, 실사 800, 库위 A-02"
+        },
+        "evidence": "H03,콜라겐마스크,HM2610B,2029-10-01,800,0,800,800,A-02,",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "b01",
+        "type": "produced_in",
+        "to_ref": "s_Y01",
+        "evidence": "Y01,히알에센스,YY2607B,2029-07-29,2000,1150,850,730,C-01,실사 차이?"
+      },
+      {
+        "from_ref": "b02",
+        "type": "produced_in",
+        "to_ref": "s_Y02",
+        "evidence": "Y02,시카크림,YY2607B,2029-07-28,1500,720,780,780,A-01,"
+      },
+      {
+        "from_ref": "b03",
+        "type": "produced_in",
+        "to_ref": "s_Y03",
+        "evidence": "Y03,비씨세럼,YY2607B,2029-07-27,800,300,500,500,A-02,"
+      },
+      {
+        "from_ref": "b04",
+        "type": "produced_in",
+        "to_ref": "s_Y04",
+        "evidence": "Y04,수분토너,YY2607B,2029-07-26,1500,700,800,800,B-01,"
+      },
+      {
+        "from_ref": "b05",
+        "type": "produced_in",
+        "to_ref": "s_Y05",
+        "evidence": "Y05,아이크림,YY2607B,2029-07-25,600,250,350,350,B-02,"
+      },
+      {
+        "from_ref": "b06",
+        "type": "produced_in",
+        "to_ref": "s_Y06",
+        "evidence": "Y06,클렌징폼,YY2607B,2029-07-24,1800,900,900,900,C-01,"
+      },
+      {
+        "from_ref": "b07",
+        "type": "produced_in",
+        "to_ref": "s_H01",
+        "evidence": "H01,히알마스크,HM2403A,2027-03-11,1200,900,300,300,C-01,유통기한 확인"
+      },
+      {
+        "from_ref": "b08",
+        "type": "produced_in",
+        "to_ref": "s_H02",
+        "evidence": "H02,시카마스크,HM2607B,2029-07-29,3000,1800,1200,1200,A-01,"
+      },
+      {
+        "from_ref": "b09",
+        "type": "produced_in",
+        "to_ref": "s_H03",
+        "evidence": "H03,콜라겐마스크,HM2403A,2027-03-11,900,600,300,300,A-02,유통기한 확인"
+      },
+      {
+        "from_ref": "b10",
+        "type": "produced_in",
+        "to_ref": "s_H05",
+        "evidence": "H05,수면팩,HM2608B,2029-08-25,1200,500,700,700,B-02,"
+      },
+      {
+        "from_ref": "b11",
+        "type": "produced_in",
+        "to_ref": "s_H06",
+        "evidence": "H06,코팩,HM2608B,2029-08-24,2500,1000,1500,1500,C-01,"
+      },
+      {
+        "from_ref": "b12",
+        "type": "produced_in",
+        "to_ref": "s_C01",
+        "evidence": "C01,벨벳틴트,CY2609B,2029-09-09,3000,2600,400,400,C-01,"
+      },
+      {
+        "from_ref": "b13",
+        "type": "produced_in",
+        "to_ref": "s_C02",
+        "evidence": "C02,쿠션,CY2609B,2029-09-08,1200,1100,100,100,A-01,"
+      },
+      {
+        "from_ref": "b14",
+        "type": "produced_in",
+        "to_ref": "s_C03",
+        "evidence": "C03,섀도팔레트,CY2609B,2029-09-07,900,400,500,500,A-02,"
+      },
+      {
+        "from_ref": "b15",
+        "type": "produced_in",
+        "to_ref": "s_C05",
+        "evidence": "C05,립밤,CY2609B,2029-09-05,2400,1200,1200,1200,B-02,"
+      },
+      {
+        "from_ref": "b16",
+        "type": "produced_in",
+        "to_ref": "s_C06",
+        "evidence": "C06,팩트,CY2609B,2029-09-04,800,200,600,600,C-01,"
+      },
+      {
+        "from_ref": "b17",
+        "type": "produced_in",
+        "to_ref": "s_F01",
+        "evidence": "F01,선크림,FZ2609B,2029-09-09,3000,1500,1500,1500,C-01,"
+      },
+      {
+        "from_ref": "b18",
+        "type": "produced_in",
+        "to_ref": "s_F02",
+        "evidence": "F02,선스틱,FZ2609B,2029-09-08,1500,800,700,700,A-01,"
+      },
+      {
+        "from_ref": "b19",
+        "type": "produced_in",
+        "to_ref": "s_F03",
+        "evidence": "F03,바디로션,FZ2609B,2029-09-07,1800,600,1200,1200,A-02,"
+      },
+      {
+        "from_ref": "b20",
+        "type": "produced_in",
+        "to_ref": "s_F04",
+        "evidence": "F04,바디워시,FZ2609B,2029-09-06,1200,0,1200,1200,B-01,"
+      },
+      {
+        "from_ref": "b21",
+        "type": "produced_in",
+        "to_ref": "s_F05",
+        "evidence": "F05,핸드크림,FZ2609B,2029-09-05,2000,0,2000,2000,B-02,"
+      },
+      {
+        "from_ref": "b22",
+        "type": "produced_in",
+        "to_ref": "s_Y01",
+        "evidence": "Y01,히알에센스,YY2610B,2029-10-06,1500,0,1500,1500,C-01,"
+      },
+      {
+        "from_ref": "b23",
+        "type": "produced_in",
+        "to_ref": "s_Y02",
+        "evidence": "Y02,시카크림,YY2610B,2029-10-05,1200,0,1200,1200,A-01,"
+      },
+      {
+        "from_ref": "b24",
+        "type": "produced_in",
+        "to_ref": "s_Y07",
+        "evidence": "Y07,나이아앰플,YY2610B,2029-09-30,1500,0,1500,1500,A-01,"
+      },
+      {
+        "from_ref": "b25",
+        "type": "produced_in",
+        "to_ref": "s_Y08",
+        "evidence": "Y08,펩타이드크림,YY2609B,2029-09-29,600,0,600,600,A-02,"
+      },
+      {
+        "from_ref": "b26",
+        "type": "produced_in",
+        "to_ref": "s_Y04",
+        "evidence": "Y04,수분토너,YY2610B,2029-10-03,1000,0,1000,1000,B-01,"
+      },
+      {
+        "from_ref": "b27",
+        "type": "produced_in",
+        "to_ref": "s_H02",
+        "evidence": "H02,시카마스크,HM2610B,2029-10-02,2000,0,2000,2000,A-01,"
+      },
+      {
+        "from_ref": "b28",
+        "type": "produced_in",
+        "to_ref": "s_H04",
+        "evidence": "H04,쌀겨마스크,HM2610B,2029-09-30,2400,0,2400,2400,B-01,"
+      },
+      {
+        "from_ref": "b29",
+        "type": "produced_in",
+        "to_ref": "s_H01",
+        "evidence": "H01,히알마스크,HM2610B,2029-10-03,1500,0,1500,1500,C-01,"
+      },
+      {
+        "from_ref": "b30",
+        "type": "produced_in",
+        "to_ref": "s_H03",
+        "evidence": "H03,콜라겐마스크,HM2610B,2029-10-01,800,0,800,800,A-02,"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "inventory_discrepancy",
+        "text": "Y01 LOT YY2607B: 账面库存 850 vs 实盘数量 730, 차이 -120 (备注 '실사 차이?'로 원인 미기재). 다른 29개 LOT 행은 账面=实盘.",
+        "evidence": "Y01,히알에센스,YY2607B,2029-07-29,2000,1150,850,730,C-01,실사 차이?"
+      },
+      {
+        "kind": "observation",
+        "text": "전 30행에서 累计入库 − 累计出库 = 账面库存이 성립함(산술 대조 통과).",
+        "evidence": "표 전체 행 대조"
+      },
+      {
+        "kind": "observation",
+        "text": "HM2403A LOT(H01 히알마스크 账面 300, H03 콜라겐마스크 账面 300, 합계 600)의 保质期至가 2027-03-11로 다른 LOT(2029년 만료)보다 훨씬 이르고, 备注에 '유통기한 확인'이 적혀 있음.",
+        "evidence": "H01,히알마스크,HM2403A,2027-03-11,1200,900,300,300,C-01,유통기한 확인 / H03,콜라겐마스크,HM2403A,2027-03-11,900,600,300,300,A-02,유통기한 확인"
+      },
+      {
+        "kind": "observation",
+        "text": "출고 이력이 없는 LOT(累计出库 0): F04 바디워시 FZ2609B 1200, F05 핸드크림 FZ2609B 2000, Y07·Y08·Y01·Y02·Y04(YY2610B/YY2609B), H02·H04·H01·H03(HM2610B) 등 YY2610B/HM2610B/YY2609B 계열 전량 入库만 있음.",
+        "evidence": "F04,바디워시,FZ2609B,2029-09-06,1200,0,1200,1200,B-01 / F05,핸드크림,FZ2609B,2029-09-05,2000,0,2000,2000,B-02"
+      },
+      {
+        "kind": "observation",
+        "text": "출고 잔량이 적은 LOT: C02 쿠션 CY2609B 账面 100(累计出库 1100), 이 LOT의 재고 여유가 작음.",
+        "evidence": "C02,쿠션,CY2609B,2029-09-08,1200,1100,100,100,A-01,"
+      },
+      {
+        "kind": "observation",
+        "text": "문서 날짜는 본문에 없고 파일명 '库存表_2026-11-28'에서만 확인됨(재고 기준일로 추정, 명시 아님).",
+        "evidence": "파일: inventory/库存表_2026-11-28.csv"
+      },
+      {
+        "kind": "observation",
+        "text": "재고표 합계(账面库存 전체): 30개 LOT 행 기준으로 실물 합산은 하지 않음. Y01 SKU는 YY2607B(实盘 730)와 YY2610B(1500) 두 LOT로 존재.",
+        "evidence": "Y01,히알에센스,YY2607B,... / Y01,히알에센스,YY2610B,2029-10-06,1500,0,1500,1500,C-01,"
+      }
+    ]
+  }
+}

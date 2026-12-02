@@ -1,0 +1,292 @@
+{
+  "doc_id": "doc:invoices/HD20260916_PO-2609-A.pdf",
+  "path": "invoices/HD20260916_PO-2609-A.pdf",
+  "kind": "invoice",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6472,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 4715,
+    "output_tokens_details": {
+      "thinking_tokens": 741
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 16569,
+  "extracted_at": "2026-11-30T06:34:23.656Z",
+  "result": {
+    "summary": "Yiwu Hongda Daily Necessities Co., Ltd.(의왕 아님, 이우 소재 공급사)가 한울트레이딩에 발행한 상업송장 HD20260916(2026-09-16, PO Ref HT-2609-A, USD 12,722.50, 6개 품목, FOB Yiwu)",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "aliases": [
+          "Yiwu Hongda Daily Necessities Co., Ltd.",
+          "HONGDA DAILY NECESSITIES"
+        ],
+        "attrs": {
+          "aliases": [
+            "Yiwu Hongda Daily Necessities Co., Ltd.",
+            "HONGDA DAILY NECESSITIES"
+          ],
+          "country": "CHINA",
+          "currency": "USD",
+          "payment_terms": "30% T/T in advance, 70% within 7 days after B/L date"
+        },
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd. Yiwu, Zhejiang / Terms: 30% T/T in advance, 70% within 7 days after B/L date / Bank: (가상 계좌) HONGDA DAILY NECESSITIES",
+        "confidence": 0.95,
+        "note": "Shipper 표기 그대로. Bank 항목의 계좌명도 동일 공급사 표기로 보존."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "HD20260916",
+        "attrs": {
+          "invoice_no": "HD20260916",
+          "issue_date": "2026-09-16",
+          "currency": "USD",
+          "total": 12722.5,
+          "issuer_name_as_written": "Yiwu Hongda Daily Necessities Co., Ltd."
+        },
+        "evidence": "COMMERCIAL INVOICE ... Invoice No.: HD20260916 Date: 2026-09-16 PO Ref: HT-2609-A / TOTAL USD 12,722.50",
+        "confidence": 0.97,
+        "note": "본 문서에 명시된 시연용 가상 데이터. 파일명은 PO-2609-A이나 문서 내 PO Ref는 HT-2609-A."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HT-2609-A",
+        "attrs": {
+          "order_date": null,
+          "currency": "USD",
+          "total": 12722.5,
+          "status": null
+        },
+        "evidence": "Invoice No.: HD20260916 Date: 2026-09-16 PO Ref: HT-2609-A",
+        "confidence": 0.7,
+        "note": "인보이스에 기재된 PO Ref만 근거. 파일명 PO-2609-A와 표기 불일치(HT-2609-A vs PO-2609-A) — 대조 필요. 발주서 원문은 이 문서에 없음. 발주일/상태 미상."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Silicone Baking Mat",
+        "attrs": {
+          "name_en": "Silicone Baking Mat",
+          "unit_cost": 2.1,
+          "currency": "USD"
+        },
+        "evidence": "1 Silicone Baking Mat 700 USD 2.10 1,470.00",
+        "confidence": 0.9,
+        "note": "인보이스 단가를 unit_cost로 기록(USD). HS코드/KC 등 미기재."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Silicone Cooking Utensil Set",
+        "attrs": {
+          "name_en": "Silicone Cooking Utensil Set",
+          "unit_cost": 4.8,
+          "currency": "USD"
+        },
+        "evidence": "2 Silicone Cooking Utensil Set 840 USD 4.80 4,032.00",
+        "confidence": 0.9,
+        "note": "인보이스 단가 기록. HS코드/KC 미기재."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Stainless Steel Measuring Spoons",
+        "attrs": {
+          "name_en": "Stainless Steel Measuring Spoons",
+          "unit_cost": 1.35,
+          "currency": "USD"
+        },
+        "evidence": "3 Stainless Steel Measuring Spoons 830 USD 1.35 1,120.50",
+        "confidence": 0.9,
+        "note": "인보이스 단가 기록. HS코드/KC 미기재."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Kitchen Storage Basket",
+        "attrs": {
+          "name_en": "Kitchen Storage Basket",
+          "unit_cost": 1.9,
+          "currency": "USD"
+        },
+        "evidence": "4 Kitchen Storage Basket 780 USD 1.90 1,482.00",
+        "confidence": 0.9,
+        "note": "인보이스 단가 기록. HS코드/KC 미기재."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Airtight Food Container Set",
+        "attrs": {
+          "name_en": "Airtight Food Container Set",
+          "unit_cost": 5.4,
+          "currency": "USD"
+        },
+        "evidence": "5 Airtight Food Container Set 350 USD 5.40 1,890.00",
+        "confidence": 0.9,
+        "note": "인보이스 단가 기록. HS코드/KC 미기재. 식품 용기 세트이나 KC 확인 여부는 문서에 없음."
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Antibacterial Cutting Board",
+        "attrs": {
+          "name_en": "Antibacterial Cutting Board",
+          "unit_cost": 3.1,
+          "currency": "USD"
+        },
+        "evidence": "6 Antibacterial Cutting Board 880 USD 3.10 2,728.00",
+        "confidence": 0.9,
+        "note": "인보이스 단가 기록. HS코드/KC 미기재. 항균 제품 표기 있음."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd. / Invoice No.: HD20260916"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "PO Ref: HT-2609-A"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd. / PO Ref: HT-2609-A (인보이스 기준 추정)"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Silicone Baking Mat 700 USD 2.10 1,470.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Silicone Cooking Utensil Set 840 USD 4.80 4,032.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Stainless Steel Measuring Spoons 830 USD 1.35 1,120.50"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Kitchen Storage Basket 780 USD 1.90 1,482.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Airtight Food Container Set 350 USD 5.40 1,890.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "6 Antibacterial Cutting Board 880 USD 3.10 2,728.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "1 Silicone Baking Mat 700 USD 2.10 (Shipper: Yiwu Hongda)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "2 Silicone Cooking Utensil Set 840 USD 4.80 (Shipper: Yiwu Hongda)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "3 Stainless Steel Measuring Spoons 830 USD 1.35 (Shipper: Yiwu Hongda)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "4 Kitchen Storage Basket 780 USD 1.90 (Shipper: Yiwu Hongda)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "5 Airtight Food Container Set 350 USD 5.40 (Shipper: Yiwu Hongda)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "6 Antibacterial Cutting Board 880 USD 3.10 (Shipper: Yiwu Hongda)"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "공급사 Yiwu Hongda 거래 결제조건: 선금 30% T/T, 잔금 70%는 B/L 일자 후 7일 이내 지급.",
+        "scope": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "severity": "warn",
+        "speaker": null,
+        "date": "2026-09-16",
+        "evidence": "Terms: 30% T/T in advance, 70% within 7 days after B/L date"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "인보이스 HD20260916 합계 USD 12,722.50 (품목 금액 합: 1,470.00 + 4,032.00 + 1,120.50 + 1,482.00 + 1,890.00 + 2,728.00 = 12,722.50, 문서 합계와 일치)",
+        "evidence": "TOTAL USD 12,722.50"
+      },
+      {
+        "kind": "quantity",
+        "text": "인보이스 수량(pcs): Silicone Baking Mat 700 / Silicone Cooking Utensil Set 840 / Stainless Steel Measuring Spoons 830 / Kitchen Storage Basket 780 / Airtight Food Container Set 350 / Antibacterial Cutting Board 880 (총 4,380 pcs, 합계 산출값)",
+        "evidence": "Qty (pcs) 열 전체"
+      },
+      {
+        "kind": "term",
+        "text": "Incoterms FOB Yiwu, Origin CHINA",
+        "evidence": "Origin: CHINA Incoterms: FOB Yiwu"
+      },
+      {
+        "kind": "identity",
+        "text": "Consignee는 한울트레이딩 Hanul Trading Co., Ltd. (경기도 김포시 양촌읍 (가상 주소) 12, 3동, Biz Reg. 000-00-00000)",
+        "evidence": "Consignee Hanul Trading Co., Ltd. 경기도 김포시 양촌읍 (가상 주소) 12, 3동 Biz Reg. 000-00-00000"
+      },
+      {
+        "kind": "identifier_mismatch",
+        "text": "PO 번호 표기 불일치 가능성: 인보이스 PO Ref는 HT-2609-A이고 파일명은 PO-2609-A임",
+        "evidence": "PO Ref: HT-2609-A / 파일명 invoices/HD20260916_PO-2609-A.pdf"
+      },
+      {
+        "kind": "document_note",
+        "text": "문서 자체에 '본 문서는 시연용 가상 데이터입니다' 표기 및 주소·계좌가 가상으로 표시됨",
+        "evidence": "Bank: (가상 계좌) HONGDA DAILY NECESSITIES — 본 문서는 시연용 가상 데이터입니다."
+      }
+    ]
+  }
+}

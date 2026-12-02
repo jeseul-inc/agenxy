@@ -1,0 +1,457 @@
+{
+  "doc_id": "doc:packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+  "path": "packing-lists/PL_HW-CI-2609-A_SO-2609-A.pdf",
+  "kind": "packing",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7461,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 7452,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 2089
+    }
+  },
+  "ms": 25746,
+  "extracted_at": "2026-11-30T06:57:45.657Z",
+  "result": {
+    "summary": "Shanghai Hanwi Trading 명의 패킹리스트(PL). Ref Invoice HW-CI-2609-A, SEA, 수하인 Allday Beauty Co., Ltd., 6개 품목·6개 LOT 행, 마크 SO-2609-A, 한글 라벨 부착 확인 완료 표기.",
+    "entities": [
+      {
+        "ref": "pl1",
+        "type": "PackingList",
+        "name": "PACKING LIST (Ref Invoice HW-CI-2609-A)",
+        "attrs": {
+          "ref_invoice_no": "HW-CI-2609-A",
+          "lines": [
+            {
+              "no": 1,
+              "description": "Hyaluronic Acid Essence 30ml",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-29",
+              "qty": 800,
+              "cartons": 17,
+              "gw_kg": 158.33
+            },
+            {
+              "no": 2,
+              "description": "Centella Soothing Cream 50g",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-28",
+              "qty": 600,
+              "cartons": 13,
+              "gw_kg": 118.75
+            },
+            {
+              "no": 3,
+              "description": "Hydrating Toner 150ml",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-26",
+              "qty": 700,
+              "cartons": 15,
+              "gw_kg": 138.54
+            },
+            {
+              "no": 4,
+              "description": "Centella Sheet Mask 10pcs",
+              "batch_lot": "HM2607B",
+              "expiry": "2029-07-29",
+              "qty": 1200,
+              "cartons": 25,
+              "gw_kg": 237.5
+            },
+            {
+              "no": 5,
+              "description": "Sleeping Pack 100ml",
+              "batch_lot": "HM2608B",
+              "expiry": "2029-08-25",
+              "qty": 500,
+              "cartons": 11,
+              "gw_kg": 98.96
+            },
+            {
+              "no": 6,
+              "description": "Cleansing Foam 100g",
+              "batch_lot": "YY2607B",
+              "expiry": "2029-07-24",
+              "qty": 900,
+              "cartons": 19,
+              "gw_kg": 178.13
+            }
+          ],
+          "marks": "HANWI / INCHEON / SO-2609-A"
+        },
+        "evidence": "Ref Invoice: HW-CI-2609-A Mode: SEA Consignee: Allday Beauty Co., Ltd.",
+        "confidence": 0.95
+      },
+      {
+        "ref": "inv1",
+        "type": "SalesInvoice",
+        "name": "HW-CI-2609-A",
+        "attrs": {
+          "invoice_no": "HW-CI-2609-A"
+        },
+        "evidence": "Ref Invoice: HW-CI-2609-A",
+        "confidence": 0.6,
+        "note": "PL의 Ref Invoice로만 표기됨. 발행일·USD 합계 등은 이 문서에 없음. CI 원본과 대조 필요."
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "SO-2609-A",
+        "attrs": {
+          "mode": "SEA"
+        },
+        "evidence": "Marks: HANWI / INCHEON / SO-2609-A.",
+        "confidence": 0.7,
+        "note": "마크(Marks)에 기재된 번호를 수출 주문번호로 해석. 상태·주문일 미기재."
+      },
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "attrs": {},
+        "evidence": "Consignee: Allday Beauty Co., Ltd.",
+        "confidence": 0.9,
+        "note": "수하인(Consignee)으로 표기. 결제조건·license_no 등은 문서에 없음."
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "SEA shipment (HW-CI-2609-A / SO-2609-A)",
+        "attrs": {
+          "mode": "SEA"
+        },
+        "evidence": "Mode: SEA",
+        "confidence": 0.6,
+        "note": "B/L 번호·ETD·ETA 미기재."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Hyaluronic Acid Essence 30ml",
+        "attrs": {
+          "name_en": "Hyaluronic Acid Essence 30ml",
+          "spec": "30ml",
+          "kr_label_approved": true
+        },
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 800 17 158.33",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 하단 '한글 라벨 부착 상태: 확인 완료' 문구를 문서 전체에 적용한 값. SKU별 확인 기록은 아님."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Centella Soothing Cream 50g",
+        "attrs": {
+          "name_en": "Centella Soothing Cream 50g",
+          "spec": "50g",
+          "kr_label_approved": true
+        },
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 600 13 118.75",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 전체 문구 기준."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Hydrating Toner 150ml",
+        "attrs": {
+          "name_en": "Hydrating Toner 150ml",
+          "spec": "150ml",
+          "kr_label_approved": true
+        },
+        "evidence": "3 Hydrating Toner 150ml YY2607B 2029-07-26 700 15 138.54",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 전체 문구 기준."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Centella Sheet Mask 10pcs",
+        "attrs": {
+          "name_en": "Centella Sheet Mask 10pcs",
+          "spec": "10pcs",
+          "kr_label_approved": true
+        },
+        "evidence": "4 Centella Sheet Mask 10pcs HM2607B 2029-07-29 1,200 25 237.50",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 전체 문구 기준."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Sleeping Pack 100ml",
+        "attrs": {
+          "name_en": "Sleeping Pack 100ml",
+          "spec": "100ml",
+          "kr_label_approved": true
+        },
+        "evidence": "5 Sleeping Pack 100ml HM2608B 2029-08-25 500 11 98.96",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 전체 문구 기준."
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Cleansing Foam 100g",
+        "attrs": {
+          "name_en": "Cleansing Foam 100g",
+          "spec": "100g",
+          "kr_label_approved": true
+        },
+        "evidence": "6 Cleansing Foam 100g YY2607B 2029-07-24 900 19 178.13",
+        "confidence": 0.8,
+        "note": "kr_label_approved는 문서 전체 문구 기준."
+      },
+      {
+        "ref": "b1",
+        "type": "Batch",
+        "name": "YY2607B (Hyaluronic Acid Essence 30ml)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-29",
+          "qty": 800
+        },
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 800 17 158.33",
+        "confidence": 0.8,
+        "note": "수량 단위는 문서에 명시되지 않음(Qty 열)."
+      },
+      {
+        "ref": "b2",
+        "type": "Batch",
+        "name": "YY2607B (Centella Soothing Cream 50g)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-28",
+          "qty": 600
+        },
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 600 13 118.75",
+        "confidence": 0.8,
+        "note": "같은 LOT 번호 YY2607B가 SKU별로 다른 유통기한(07-24~07-29)으로 표기됨. LOT 단위 유통기한 일관성 확인 필요."
+      },
+      {
+        "ref": "b3",
+        "type": "Batch",
+        "name": "YY2607B (Hydrating Toner 150ml)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-26",
+          "qty": 700
+        },
+        "evidence": "3 Hydrating Toner 150ml YY2607B 2029-07-26 700 15 138.54",
+        "confidence": 0.8,
+        "note": "같은 LOT 번호의 SKU별 유통기한 상이."
+      },
+      {
+        "ref": "b4",
+        "type": "Batch",
+        "name": "HM2607B (Centella Sheet Mask 10pcs)",
+        "attrs": {
+          "lot_no": "HM2607B",
+          "expiry_date": "2029-07-29",
+          "qty": 1200
+        },
+        "evidence": "4 Centella Sheet Mask 10pcs HM2607B 2029-07-29 1,200 25 237.50",
+        "confidence": 0.8
+      },
+      {
+        "ref": "b5",
+        "type": "Batch",
+        "name": "HM2608B (Sleeping Pack 100ml)",
+        "attrs": {
+          "lot_no": "HM2608B",
+          "expiry_date": "2029-08-25",
+          "qty": 500
+        },
+        "evidence": "5 Sleeping Pack 100ml HM2608B 2029-08-25 500 11 98.96",
+        "confidence": 0.8
+      },
+      {
+        "ref": "b6",
+        "type": "Batch",
+        "name": "YY2607B (Cleansing Foam 100g)",
+        "attrs": {
+          "lot_no": "YY2607B",
+          "expiry_date": "2029-07-24",
+          "qty": 900
+        },
+        "evidence": "6 Cleansing Foam 100g YY2607B 2029-07-24 900 19 178.13",
+        "confidence": 0.8,
+        "note": "같은 LOT 번호의 SKU별 유통기한 상이."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "pl1",
+        "type": "packed_in",
+        "to_ref": "so1",
+        "evidence": "Ref Invoice: HW-CI-2609-A ... Marks: HANWI / INCHEON / SO-2609-A."
+      },
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_as",
+        "to_ref": "so1",
+        "evidence": "Ref Invoice: HW-CI-2609-A / Marks: ... SO-2609-A."
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Consignee: Allday Beauty Co., Ltd."
+      },
+      {
+        "from_ref": "so1",
+        "type": "shipped_as",
+        "to_ref": "ship1",
+        "evidence": "Mode: SEA"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 800 17 158.33"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 600 13 118.75"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Hydrating Toner 150ml YY2607B 2029-07-26 700 15 138.54"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Centella Sheet Mask 10pcs HM2607B 2029-07-29 1,200 25 237.50"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Sleeping Pack 100ml HM2608B 2029-08-25 500 11 98.96"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "6 Cleansing Foam 100g YY2607B 2029-07-24 900 19 178.13"
+      },
+      {
+        "from_ref": "b1",
+        "type": "produced_in",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 800 17 158.33"
+      },
+      {
+        "from_ref": "b2",
+        "type": "produced_in",
+        "to_ref": "sku2",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 600 13 118.75"
+      },
+      {
+        "from_ref": "b3",
+        "type": "produced_in",
+        "to_ref": "sku3",
+        "evidence": "3 Hydrating Toner 150ml YY2607B 2029-07-26 700 15 138.54"
+      },
+      {
+        "from_ref": "b4",
+        "type": "produced_in",
+        "to_ref": "sku4",
+        "evidence": "4 Centella Sheet Mask 10pcs HM2607B 2029-07-29 1,200 25 237.50"
+      },
+      {
+        "from_ref": "b5",
+        "type": "produced_in",
+        "to_ref": "sku5",
+        "evidence": "5 Sleeping Pack 100ml HM2608B 2029-08-25 500 11 98.96"
+      },
+      {
+        "from_ref": "b6",
+        "type": "produced_in",
+        "to_ref": "sku6",
+        "evidence": "6 Cleansing Foam 100g YY2607B 2029-07-24 900 19 178.13"
+      },
+      {
+        "from_ref": "b1",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "1 Hyaluronic Acid Essence 30ml YY2607B 2029-07-29 800 17 158.33"
+      },
+      {
+        "from_ref": "b2",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "2 Centella Soothing Cream 50g YY2607B 2029-07-28 600 13 118.75"
+      },
+      {
+        "from_ref": "b3",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "3 Hydrating Toner 150ml YY2607B 2029-07-26 700 15 138.54"
+      },
+      {
+        "from_ref": "b4",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "4 Centella Sheet Mask 10pcs HM2607B 2029-07-29 1,200 25 237.50"
+      },
+      {
+        "from_ref": "b5",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "5 Sleeping Pack 100ml HM2608B 2029-08-25 500 11 98.96"
+      },
+      {
+        "from_ref": "b6",
+        "type": "allocated_to",
+        "to_ref": "so1",
+        "evidence": "6 Cleansing Foam 100g YY2607B 2029-07-24 900 19 178.13"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "label_check",
+        "text": "한글 라벨 부착 상태 '확인 완료'로 표기됨 (PL 하단 기재, 점검자·일자 없음)",
+        "evidence": "한글 라벨 부착 상태: 확인 완료"
+      },
+      {
+        "kind": "totals_computed",
+        "text": "행 합계(계산값, 문서 미기재): Qty 4,700 / Cartons 100 / G.W. 930.21 kg",
+        "evidence": "각 행의 Qty(800,600,700,1,200,500,900), Cartons(17,13,15,25,11,19), G.W.(158.33,118.75,138.54,237.50,98.96,178.13)을 더한 값"
+      },
+      {
+        "kind": "lot_expiry_variance",
+        "text": "LOT YY2607B가 4개 SKU(1,2,3,6)에 걸쳐 있으며 유통기한이 2029-07-24~2029-07-29로 행마다 다름",
+        "evidence": "YY2607B 2029-07-29 / YY2607B 2029-07-28 / YY2607B 2029-07-26 / YY2607B 2029-07-24"
+      },
+      {
+        "kind": "shipment_detail",
+        "text": "수출 모드 SEA, 마크 HANWI / INCHEON / SO-2609-A (도착지 INCHEON 표기)",
+        "evidence": "Marks: HANWI / INCHEON / SO-2609-A."
+      },
+      {
+        "kind": "unit_note",
+        "text": "Qty 단위(개/세트 등)와 G.W. 단위 외 수량 단위가 문서에 명시되지 않음 (G.W.만 kg 표기)",
+        "evidence": "Qty / Cartons / G.W.(kg)"
+      }
+    ]
+  }
+}

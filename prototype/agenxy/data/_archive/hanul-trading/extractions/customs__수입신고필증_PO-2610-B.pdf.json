@@ -1,0 +1,266 @@
+{
+  "doc_id": "doc:customs/수입신고필증_PO-2610-B.pdf",
+  "path": "customs/수입신고필증_PO-2610-B.pdf",
+  "kind": "customs",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6455,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5989,
+    "output_tokens_details": {
+      "thinking_tokens": 2068
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 22844,
+  "extracted_at": "2026-11-30T06:34:14.416Z",
+  "result": {
+    "summary": "수입신고필증(가상 시연용): 신고번호 90500-26-813767M(신고일 2026-10-31, 신고수리), Shenzhen Qihang Electronic Technology Co., Ltd.发 USD 품목 6건 수입 신고. 과세가격 CIF 8,766,899원, 관세 0, 부가세 876,680원, 적용환율 1,384.51(USD).",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Shenzhen Qihang Electronic Technology Co., Ltd.",
+        "aliases": [
+          "Shenzhen Qihang Electronic Technology Co., Ltd."
+        ],
+        "attrs": {
+          "aliases": [
+            "Shenzhen Qihang Electronic Technology Co., Ltd."
+          ]
+        },
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd.",
+        "confidence": 0.9,
+        "note": "필증 상 공급자 표기. 국가·결제조건은 문서에 없음."
+      },
+      {
+        "ref": "shp1",
+        "type": "Shipment",
+        "name": "AWB 618-37509286",
+        "attrs": {
+          "bl_no": "AWB 618-37509286"
+        },
+        "evidence": "B/L(AWB) AWB 618-37509286",
+        "confidence": 0.8,
+        "note": "필증 항목명은 B/L(AWB)이며 번호 앞에 AWB가 붙어 있음. 운송 모드(SEA/AIR)는 문서에 명시되지 않아 생략."
+      },
+      {
+        "ref": "dec1",
+        "type": "CustomsDeclaration",
+        "name": "90500-26-813767M",
+        "attrs": {
+          "decl_no": "90500-26-813767M",
+          "decl_date": "2026-10-31",
+          "fx_rate": 1384.51,
+          "cif_krw": 8766899,
+          "duty_krw": 0,
+          "vat_krw": 876680
+        },
+        "evidence": "신고번호 90500-26-813767M 신고일 2026-10-31 ... 적용환율(관세청 고시, USD) 1,384.51 / 과세가격(CIF, KRW) 8,766,899 / 관세율 0% / 관세 0 / 부가가치세 876,680",
+        "confidence": 0.95,
+        "note": "신고수리 도장 있음. 세관 명칭: 서울관세사사무소 (가상)."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "USB 충전기 20W (20W USB Charger)",
+        "attrs": {
+          "name_ko": "USB 충전기 20W",
+          "name_en": "20W USB Charger",
+          "hs_code": "8504.40",
+          "declared_qty": 370,
+          "declared_amount": "USD 1,054.50"
+        },
+        "evidence": "1 USB 충전기 20W (20W USB Charger) 8504.40 370 USD 1,054.50",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "C타입 케이블 (Type-C Cable)",
+        "attrs": {
+          "name_ko": "C타입 케이블",
+          "name_en": "Type-C Cable",
+          "hs_code": "8544.42",
+          "declared_qty": 510,
+          "declared_amount": "USD 316.20"
+        },
+        "evidence": "2 C타입 케이블 (Type-C Cable) 8544.42 510 USD 316.20",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "LED 무드등 (LED Night Light)",
+        "attrs": {
+          "name_ko": "LED 무드등",
+          "name_en": "LED Night Light",
+          "hs_code": "9405.42",
+          "declared_qty": 700,
+          "declared_amount": "USD 1,365.00"
+        },
+        "evidence": "3 LED 무드등 (LED Night Light) 9405.42 700 USD 1,365.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "미니 선풍기 (Mini Handheld Fan)",
+        "attrs": {
+          "name_ko": "미니 선풍기",
+          "name_en": "Mini Handheld Fan",
+          "hs_code": "8414.51",
+          "declared_qty": 830,
+          "declared_amount": "USD 1,992.00"
+        },
+        "evidence": "4 미니 선풍기 (Mini Handheld Fan) 8414.51 830 USD 1,992.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "차량용 거치대 (Car Phone Holder)",
+        "attrs": {
+          "name_ko": "차량용 거치대",
+          "name_en": "Car Phone Holder",
+          "hs_code": "3926.90",
+          "declared_qty": 540,
+          "declared_amount": "USD 837.00"
+        },
+        "evidence": "5 차량용 거치대 (Car Phone Holder) 3926.90 540 USD 837.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "휴대폰 거치대 (Phone Stand)",
+        "attrs": {
+          "name_ko": "휴대폰 거치대",
+          "name_en": "Phone Stand",
+          "hs_code": "3926.90",
+          "declared_qty": 530,
+          "declared_amount": "USD 583.00"
+        },
+        "evidence": "6 휴대폰 거치대 (Phone Stand) 3926.90 530 USD 583.00",
+        "confidence": 0.9,
+        "note": "어느 품목이 Q 계열인지 문서에 명시되지 않음. 컴플라이언스 여부 미확정."
+      },
+      {
+        "ref": "rule1",
+        "type": "Rule",
+        "name": "전자제품(Q 계열) KC 인증 확인",
+        "attrs": {
+          "statement": "전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요",
+          "scope_entity": "전자제품(Q 계열)",
+          "severity": "warn"
+        },
+        "evidence": "※ 전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요",
+        "confidence": 0.8,
+        "note": "필증 하단 주석에서 추출. 발언자·날짜 없음. 대상 SKU(Q 계열 해당 여부) 문서상 불명."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 1 USB 충전기 20W"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 2 C타입 케이블"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 3 LED 무드등"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 4 미니 선풍기"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 5 차량용 거치대"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "공급자: Shenzhen Qihang Electronic Technology Co., Ltd. / 6 휴대폰 거치대"
+      },
+      {
+        "from_ref": "shp1",
+        "type": "cleared_by",
+        "to_ref": "dec1",
+        "evidence": "신고번호 90500-26-813767M / B/L(AWB) AWB 618-37509286 (동일 필증)"
+      },
+      {
+        "from_ref": "rule1",
+        "type": "applies_to",
+        "to_ref": "sup1",
+        "evidence": "※ 전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요 (공급자 Shenzhen Qihang 품목 필증)"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "전자제품(Q 계열)은 KC 인증 대상이며 필증과 별개로 확인이 필요하다.",
+        "scope": "전자제품(Q 계열)",
+        "severity": "warn",
+        "evidence": "※ 전자제품(Q 계열)은 KC 인증 대상 — 필증과 별개로 확인 필요"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "과세가격(CIF) KRW 8,766,899, 적용환율 USD 1,384.51, 관세율 0%, 관세 0원, 부가가치세 KRW 876,680.",
+        "evidence": "적용환율(관세청 고시, USD) 1,384.51 / 과세가격(CIF, KRW) 8,766,899 / 관세율 0% / 관세 0 / 부가가치세 876,680"
+      },
+      {
+        "kind": "amount",
+        "text": "품목별 신고금액 합계(라인 합산, 계산값) USD 6,147.70 (1,054.50+316.20+1,365.00+1,992.00+837.00+583.00). 문서에는 합계가 표기되어 있지 않음.",
+        "evidence": "신고금액 USD 1,054.50 / 316.20 / 1,365.00 / 1,992.00 / 837.00 / 583.00"
+      },
+      {
+        "kind": "fx_check",
+        "text": "대조 필요: 신고금액 합계 USD 6,147.70 × 적용환율 1,384.51 ≈ KRW 8.51백만원으로, 표기 과세가격 KRW 8,766,899와 차이가 있음(계산값 기준, 원문 수치 변경 없음). 또한 VAT 876,680은 과세가격의 10%(876,689.9)와 소폭 차이. 인보이스·입금 대조 시 확인 권장.",
+        "evidence": "적용환율 1,384.51 / 과세가격(CIF, KRW) 8,766,899 / 부가가치세 876,680 / 신고금액 USD 합계(계산)"
+      },
+      {
+        "kind": "quantity",
+        "text": "품목별 신고수량: USB 충전기 370, C타입 케이블 510, LED 무드등 700, 미니 선풍기 830, 차량용 거치대 540, 휴대폰 거치대 530 (합계 3,480, 계산값).",
+        "evidence": "수량 열: 370 / 510 / 700 / 830 / 540 / 530"
+      },
+      {
+        "kind": "status",
+        "text": "신고수리 상태 (도장 '신고수리' 표기).",
+        "evidence": "신고수리"
+      },
+      {
+        "kind": "party",
+        "text": "납세의무자는 한울트레이딩 (000-00-00000)이며 공급자는 Shenzhen Qihang Electronic Technology Co., Ltd. 로 표기됨. 통관 대행: 서울관세사사무소 (가상).",
+        "evidence": "납세의무자: 한울트레이딩 (000-00-00000) 공급자: Shenzhen Qihang Electronic Technology Co., Ltd. 통관: 서울관세사사무소 (가상)"
+      },
+      {
+        "kind": "doc_note",
+        "text": "문서가 '가상 시연용 서식'으로 표기됨. 파일명의 PO-2610-B는 문서 본문에 나오지 않아 PurchaseOrder와 연결하지 않음(covers/shipped_as 관계 미생성).",
+        "evidence": "(가상 시연용 서식) / 파일: customs/수입신고필증_PO-2610-B.pdf"
+      }
+    ]
+  }
+}

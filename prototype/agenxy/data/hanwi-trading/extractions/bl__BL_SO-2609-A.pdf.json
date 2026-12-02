@@ -1,0 +1,93 @@
+{
+  "doc_id": "doc:bl/BL_SO-2609-A.pdf",
+  "path": "bl/BL_SO-2609-A.pdf",
+  "kind": "bl",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7269,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1877,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 550
+    }
+  },
+  "ms": 8861,
+  "extracted_at": "2026-11-30T06:55:27.473Z",
+  "result": {
+    "summary": "선적지 상하이 → 도착지 인천 해상 선하증권(B/L No. COSU6100000000). 화주는 자사 한웨이 트레이딩, 수하인은 Allday Beauty Co., Ltd., 선명 HEUNG-A JANICE V.200, 화물 화장품 6개 품목, 운임 COLLECT.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "aliases": [],
+        "attrs": {},
+        "evidence": "Consignee Allday Beauty Co., Ltd.",
+        "confidence": 0.9,
+        "note": "B/L 수하인(Consignee)으로 표기. 한국 바이어로 추정되나 문서상 국가·사업자 정보는 없음. 다른 문서의 바이어명과 병합 여부는 판단하지 않음."
+      },
+      {
+        "ref": "ship1",
+        "type": "Shipment",
+        "name": "COSU6100000000",
+        "aliases": [
+          "HEUNG-A JANICE V.200"
+        ],
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "COSU6100000000",
+          "etd": "2026-09-22",
+          "eta": "2026-09-26"
+        },
+        "evidence": "BILL OF LADING No. COSU6100000000 ... HEUNG-A JANICE V.200 2026-09-22 2026-09-26 / Shipped on board 2026-09-22",
+        "confidence": 0.9,
+        "note": "ETA는 문서상 'ETA (est.)' 예정일. mode SEA는 선하증권 및 선박명·항차 표기에 근거한 추정이나 명시적 'SEA' 문구는 없음."
+      }
+    ],
+    "relations": [],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "shipment_fact",
+        "text": "B/L 번호 COSU6100000000, 선적일(Shipped on board) 2026-09-22, ETD 2026-09-22, ETA(est.) 2026-09-26, 항구 Shanghai→Incheon.",
+        "evidence": "Port of Loading Shanghai / Port of Discharge Incheon / ETD 2026-09-22 / ETA (est.) 2026-09-26 / Shipped on board 2026-09-22"
+      },
+      {
+        "kind": "cargo",
+        "text": "화물 설명: COSMETICS (6 items). 수량 6개 품목(개별 SKU·수량 정보는 이 문서에 없음). 대조 시 CI·PL 품목 수와 비교 필요.",
+        "evidence": "Cargo: COSMETICS (6 items)"
+      },
+      {
+        "kind": "freight",
+        "text": "운임 지급 조건 COLLECT (착지불).",
+        "evidence": "Freight: COLLECT"
+      },
+      {
+        "kind": "reference",
+        "text": "B/L 상 Ref 번호 HW-CI-2609-A. 파일명은 SO-2609-A이나 문서 본문에는 SalesOrder 번호가 명시되지 않음. Ref가 인보이스 번호인지 주문 번호인지는 문서상 불명확.",
+        "evidence": "Ref: HW-CI-2609-A"
+      },
+      {
+        "kind": "party",
+        "text": "Shipper는 Shanghai Hanwi Trading Co., Ltd.(자사 명의 표기). 자사는 Supplier/Customer로 추출하지 않음.",
+        "evidence": "Shipper Shanghai Hanwi Trading Co., Ltd."
+      },
+      {
+        "kind": "missing_info",
+        "text": "Forwarder(포워더명), 용기·중량·부피, 발행일(B/L issue date), 원산지 정보는 문서에 없음.",
+        "evidence": "문서 전체"
+      }
+    ]
+  }
+}

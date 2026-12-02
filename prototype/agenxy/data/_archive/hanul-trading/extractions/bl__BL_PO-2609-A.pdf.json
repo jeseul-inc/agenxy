@@ -1,0 +1,127 @@
+{
+  "doc_id": "doc:bl/BL_PO-2609-A.pdf",
+  "path": "bl/BL_PO-2609-A.pdf",
+  "kind": "bl",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6172,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1576,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 6862,
+  "extracted_at": "2026-11-30T06:36:07.273Z",
+  "result": {
+    "summary": "해상 선하증권(B/L) — COSU4045446525, Ningbo→Incheon, EVER GLORY V.957E, LCL 8 CBM / 185 ctns, Shipper Yiwu Hongda Daily Necessities Co., Ltd., Consignee Hanul Trading Co., Ltd.",
+    "entities": [
+      {
+        "ref": "shp1",
+        "type": "Shipment",
+        "name": "COSU4045446525",
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "COSU4045446525",
+          "etd": "2026-09-18",
+          "eta_plan": "2026-09-27"
+        },
+        "evidence": "B/L No. COSU4045446525 / ETD 2026-09-18 / ETA (est.) 2026-09-27",
+        "confidence": 0.95,
+        "note": "eta_plan은 문서상 ETA(est.)를 옮긴 값. 실제 도착일 미기재"
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "Yiwu Hongda Daily Necessities Co., Ltd.",
+        "aliases": [
+          "Yiwu Hongda Daily Necessities Co., Ltd."
+        ],
+        "attrs": {
+          "aliases": [
+            "Yiwu Hongda Daily Necessities Co., Ltd."
+          ],
+          "country": "CN"
+        },
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd.",
+        "confidence": 0.8,
+        "note": "B/L shipper 표기. 국가는 Yiwu 지명으로 보이나 문서에 명시 국가 없음"
+      },
+      {
+        "ref": "emp1",
+        "type": "Employee",
+        "name": "Hanul Trading Co., Ltd.",
+        "attrs": {},
+        "evidence": "Consignee Hanul Trading Co., Ltd.",
+        "confidence": 0.1,
+        "note": "자사(한울트레이딩)는 Supplier/Customer로 만들지 않음. Employee 엔티티 대상 아님 — 생성하지 않아야 하는 항목이므로 실제로는 무시 권장",
+        "ignore": true
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HD20260916",
+        "attrs": {
+          "status": "shipped"
+        },
+        "evidence": "Freight: COLLECT Ref: HD20260916",
+        "confidence": 0.4,
+        "note": "B/L의 Ref 값. PO 번호로 단정할 수 없음(파일명 PO-2609-A와 직접 연결 문서 없음)"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "po1",
+        "type": "shipped_as",
+        "to_ref": "shp1",
+        "evidence": "Ref: HD20260916 / B/L No. COSU4045446525 — 연결 근거가 Ref 표기에만 의존, 확실하지 않음"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "Shipper Yiwu Hongda Daily Necessities Co., Ltd. / Ref: HD20260916 — 추정 연결, 확인 필요"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "B/L 운임 조건은 COLLECT(착지급)으로 표기됨",
+        "scope": "Shipment COSU4045446525",
+        "severity": "info",
+        "evidence": "Freight: COLLECT Ref: HD20260916"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "shipment",
+        "text": "B/L COSU4045446525: Container LCL 8 CBM, Packages 185 ctns, 선적일(Shipped on board) 2026-09-18",
+        "evidence": "Container: LCL 8 CBM Packages: 185 ctns / Shipped on board 2026-09-18"
+      },
+      {
+        "kind": "shipment",
+        "text": "선적항 Ningbo → 양하항 Incheon, 선박 EVER GLORY V.957E, ETD 2026-09-18, ETA(est.) 2026-09-27",
+        "evidence": "Ningbo Incheon EVER GLORY V.957E 2026-09-18 2026-09-27"
+      },
+      {
+        "kind": "shipment",
+        "text": "B/L에 기재된 Ref HD20260916 — 인보이스/PO 대조용 참조번호",
+        "evidence": "Freight: COLLECT Ref: HD20260916"
+      },
+      {
+        "kind": "shipment",
+        "text": "B/L 수하인(Consignee)은 Hanul Trading Co., Ltd.(자사)",
+        "evidence": "Consignee Hanul Trading Co., Ltd."
+      }
+    ]
+  }
+}

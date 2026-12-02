@@ -1,0 +1,242 @@
+{
+  "doc_id": "doc:purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+  "path": "purchase-fapiao/发票_悦颜_PO-2609-A.pdf",
+  "kind": "fapiao",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "attempt": 2,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7674,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3529,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 504
+    }
+  },
+  "ms": 40242,
+  "extracted_at": "2026-11-30T06:58:47.844Z",
+  "result": {
+    "summary": "广州悦颜生物科技有限公司가 한웨이 트레이딩(상하이)에 발행한 增值税专用发票(No. 261200310000, 2026-09-13, 가격세 합계 CNY 159,996.70, 비고 주문 HW-2609-A).",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "广州悦颜生物科技有限公司",
+        "attrs": {
+          "aliases": [
+            "广州悦颜生物科技有限公司"
+          ],
+          "currency": "CNY",
+          "payment_terms": "30%预付，发货后15天内付清尾款"
+        },
+        "evidence": "销售方 名称：广州悦颜生物科技有限公司 / 收款条件：30%预付，发货后15天内付清尾款",
+        "confidence": 0.95
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "261200310000",
+        "attrs": {
+          "fapiao_no": "261200310000",
+          "issue_date": "2026-09-13",
+          "net": 141590,
+          "tax_rate": 0.13,
+          "tax": 18406.7,
+          "total": 159996.7,
+          "currency": "CNY",
+          "issuer_name_as_written": "广州悦颜生物科技有限公司"
+        },
+        "evidence": "发票号码 261200310000 开票日期 2026-09-13 合计 ¥141,590.00 ¥18,406.70 价税合计(小写)：¥159,996.70 发票专用章：广州悦颜生物科技有限公司",
+        "confidence": 0.97
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HW-2609-A",
+        "attrs": {
+          "currency": "CNY"
+        },
+        "evidence": "备注：订单 HW-2609-A",
+        "confidence": 0.8,
+        "note": "파일명은 PO-2609-A로 표기되어 있으나 발票 비고는 HW-2609-A. 발주일·납기·총액은 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "*化妆品*玻尿酸精华液30ml",
+        "attrs": {
+          "name_zh": "玻尿酸精华液30ml",
+          "spec": "30ml",
+          "unit_cost_cny": 18.5
+        },
+        "evidence": "*化妆品*玻尿酸精华液30ml 30ml 件 2,000 18.50 37,000.00 13% 4,810.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "*化妆品*积雪草舒缓面霜50g",
+        "attrs": {
+          "name_zh": "积雪草舒缓面霜50g",
+          "spec": "50g",
+          "unit_cost_cny": 22
+        },
+        "evidence": "*化妆品*积雪草舒缓面霜50g 50g 件 1,500 22.00 33,000.00 13% 4,290.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "*化妆品*维C精华30ml",
+        "attrs": {
+          "name_zh": "维C精华30ml",
+          "spec": "30ml",
+          "unit_cost_cny": 26
+        },
+        "evidence": "*化妆品*维C精华30ml 30ml 件 800 26.00 20,800.00 13% 2,704.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "*化妆品*补水爽肤水150ml",
+        "attrs": {
+          "name_zh": "补水爽肤水150ml",
+          "spec": "150ml",
+          "unit_cost_cny": 12.5
+        },
+        "evidence": "*化妆品*补水爽肤水150ml 150ml 件 1,500 12.50 18,750.00 13% 2,437.50",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "*化妆品*眼霜20g",
+        "attrs": {
+          "name_zh": "眼霜20g",
+          "spec": "20g",
+          "unit_cost_cny": 24
+        },
+        "evidence": "*化妆品*眼霜20g 20g 件 600 24.00 14,400.00 13% 1,872.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "*化妆品*洁面泡沫100g",
+        "attrs": {
+          "name_zh": "洁面泡沫100g",
+          "spec": "100g",
+          "unit_cost_cny": 9.8
+        },
+        "evidence": "*化妆品*洁面泡沫100g 100g 件 1,800 9.80 17,640.00 13% 2,293.20",
+        "confidence": 0.95
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "销售方 名称：广州悦颜生物科技有限公司; 发票专用章：广州悦颜生物科技有限公司"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "备注：订单 HW-2609-A"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "备注：订单 HW-2609-A (판매방 广州悦颜生物科技有限公司 발행 발票의 비고)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "玻尿酸精华液30ml 2,000 18.50"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "积雪草舒缓面霜50g 1,500 22.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "维C精华30ml 800 26.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "补水爽肤水150ml 1,500 12.50"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "眼霜20g 600 24.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "洁面泡沫100g 1,800 9.80"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "广州悦颜生物科技有限公司 결제조건: 30% 선지급, 발송 후 15일 이내 잔금 완납",
+        "scope": "广州悦颜生物科技有限公司",
+        "severity": "warn",
+        "evidence": "收款条件：30%预付，发货后15天内付清尾款"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "invoice_total",
+        "text": "fapiao 261200310000: 공급가 CNY 141,590.00, 세액 CNY 18,406.70 (13%), 价税合计 CNY 159,996.70, 발행일 2026-09-13",
+        "evidence": "合计 ¥141,590.00 ¥18,406.70 价税合计(小写)：¥159,996.70"
+      },
+      {
+        "kind": "invoice_lines",
+        "text": "수량/단가/금액/세액: 玻尿酸精华液30ml 2,000×18.50=37,000.00(4,810.00); 积雪草舒缓面霜50g 1,500×22.00=33,000.00(4,290.00); 维C精华30ml 800×26.00=20,800.00(2,704.00); 补水爽肤水150ml 1,500×12.50=18,750.00(2,437.50); 眼霜20g 600×24.00=14,400.00(1,872.00); 洁面泡沫100g 1,800×9.80=17,640.00(2,293.20)",
+        "evidence": "발票 품목표 6행"
+      },
+      {
+        "kind": "quantity",
+        "text": "총 수량 8,200개 (2,000+1,500+800+1,500+600+1,800), 단위 件",
+        "evidence": "数量 열 6행"
+      },
+      {
+        "kind": "buyer",
+        "text": "구매방 上海汉蔚贸易有限公司, 납세자식별번호 91310000MA0000000X, 주소 上海市浦东新区张江路88号5层 (가상)",
+        "evidence": "购买方 名称：上海汉蔚贸易有限公司 纳税人识别号：91310000MA0000000X"
+      },
+      {
+        "kind": "reference_mismatch",
+        "text": "파일명은 PO-2609-A, 발票 비고는 订单 HW-2609-A — 표기 차이 확인 필요",
+        "evidence": "파일: 发票_悦颜_PO-2609-A.pdf / 备注：订单 HW-2609-A"
+      },
+      {
+        "kind": "payment_pending_calc",
+        "text": "발票 명시 결제조건은 30% 선지급 + 발송 후 15일 내 잔금 (금액 계산은 문서에 없음). 판매방 주소는 '广州（可见）'만 기재",
+        "evidence": "收款条件：30%预付，发货后15天内付清尾款; 地址：广州（可见）"
+      }
+    ]
+  }
+}

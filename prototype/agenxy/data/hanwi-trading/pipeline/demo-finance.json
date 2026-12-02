@@ -1,0 +1,554 @@
+{
+  "run_at": "2026-11-30T07:39:20.376Z",
+  "llm": [
+    {
+      "group": "finance-evt-fapiao-fangze",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 36710,
+      "usage": {
+        "input_tokens": 8186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4986,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1821
+        }
+      }
+    },
+    {
+      "group": "finance-evt-receipt-glowlab",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 32967,
+      "usage": {
+        "input_tokens": 8306,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4772,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1550
+        }
+      }
+    },
+    {
+      "group": "finance-evt-deadline-yueyan",
+      "model": "claude-sonnet-5-5",
+      "cached": false,
+      "ms": 51920,
+      "usage": {
+        "input_tokens": 8168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 7586,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 3486
+        }
+      }
+    }
+  ],
+  "approved_pages": [
+    "wiki:customer-glowlab",
+    "wiki:supplier-fangze",
+    "wiki:supplier-yueyan",
+    "wiki:rule-yueyan-balance-deadline",
+    "wiki:rule-buyer-shortfall-bank-fee-tolerance",
+    "wiki:rule-chase-missing-purchase-fapiao",
+    "wiki:rule-glowlab-overdue-phone-reminder"
+  ],
+  "results": [
+    {
+      "event": "evt-fapiao-fangze",
+      "title": "芳泽 增值税专用发票 수신 대조 — PO-2610-B (CNY 127,916.00)",
+      "summary": "发票 261200317702(11-30 발행, 월말 통합발행 약속과 일치)은 PO 번호·세율·세액·합계가 모두 맞고, 11-29 지급액 127,916.00과 정확히 일치합니다. 발票 미수취 이슈는 종결을 제안합니다. 다만 (1) 은행 수취인명 SH FANGZE DAILYCHEM과 발票 법인명 上海芳泽日化有限公司가 같은 계좌 주체인지는 승인된 자료로 확인할 수 없고, (2) 품목 줄의 숫자가 수량인지 금액인지 불명확해 PO·입고와 대조하지 못했습니다. (3) 月结45天 기준 만기(12-15)보다 16일 먼저, 발票 도착 전에 지급된 점도 확인이 필요합니다. 공급사 병합은 보류합니다.",
+      "checks": [
+        {
+          "item": "세액 계산",
+          "result": "ok",
+          "detail": "113,200.00 × 13% = 14,716.00 → 발票 세액 14,716과 일치",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "합계 계산",
+          "result": "ok",
+          "detail": "113,200 + 14,716 = 127,916 → 발票 합계와 일치"
+        },
+        {
+          "item": "지급액 대조",
+          "result": "ok",
+          "detail": "2026-11-29 지급 CNY 127,916.00 = 발票 합계 127,916.00 (차액 0)",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "PO 대조(비고)",
+          "result": "ok",
+          "detail": "비고 'PO-2610-B'가 PO(발주일 2026-10-06, 芳泽 발주)와 일치. 통화 CNY 일치. 买方 上海汉蔚贸易有限公司는 당사 법인명으로 가정(승인 자료에 법인명 없음)"
+        },
+        {
+          "item": "발행 시점",
+          "result": "ok",
+          "detail": "발행일 2026-11-30 = 월말. 王总 10-15 '发票我们月底统一开' 약속과 일치. 수신일 12-01(월말 +1일)",
+          "wiki": "wiki:rule-chase-missing-purchase-fapiao"
+        },
+        {
+          "item": "발票 형식",
+          "result": "ok",
+          "detail": "增值税专用发票 수취 — 공급사 vat_invoice_required=true 충족"
+        },
+        {
+          "item": "품목 줄 대조",
+          "result": "warn",
+          "detail": "5개 줄(防晒霜 3000, 防晒棒 1500, 身体乳 1800, 沐浴露 1200, 护手霜 2000)의 숫자가 수량인지 금액인지 불명확. 수량이라면 합 9,500개이고 단가·금액이 스캔에 없음. 줄별 금액 합계를 net 113,200과 대조 못함. PO에 SKU(F01~F05)만 있고 수량·단가 없음. SKU 대조표는 승인 전이라 매핑 안 함"
+        },
+        {
+          "item": "공급사 법인명 vs 은행 수취인명",
+          "result": "warn",
+          "detail": "발票 판매자 上海芳泽日化有限公司 vs 지급 상대방 SH FANGZE DAILYCHEM. 승인된 자료에는 법인명 기재가 없어 동일 계좌 주체인지 확인 불가. 이름은 유사하나 추정일 뿐 → 지급 대상 검증 필요",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "지급 시점/조건",
+          "result": "warn",
+          "detail": "조건 月结45天. 货到仓 10-15 → 10월 마감(10-31) + 45일 = 2026-12-15 만기. 실제 지급 11-29로 만기 16일 전, 발票 수취(12-01) 2일 전. 조기·선지급 의도 확인 필요(월 대조일은 문서에 없음)",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "원본 진위",
+          "result": "warn",
+          "detail": "scan PDF라 OCR·위변조 위험. 세무 플랫폼 发票 查验 후 확정 필요"
+        }
+      ],
+      "entries": [
+        {
+          "side": "借",
+          "account": "库存商品 (재고상품)",
+          "amount": 113200,
+          "memo": "PO-2610-B 매입 공급가액. 입고 시 暂估/기존 기장분이 있으면 그 금액과 상계 필요"
+        },
+        {
+          "side": "借",
+          "account": "应交税费—应交增值税(进项税额) (미지급세금—부가세 매입세액)",
+          "amount": 14716,
+          "memo": "13%. 查验·공제 인증 완료 후 확정"
+        },
+        {
+          "side": "贷",
+          "account": "应付账款—芳泽 (매입채무—芳泽)",
+          "amount": 127916,
+          "memo": "11-29 지급분(借 应付账款/预付账款, 贷 银行存款 127,916)이 이미 기장되었는지 확인 후 상계. 미기장이면 지급 분개도 필요"
+        }
+      ],
+      "warnings": [
+        {
+          "level": "high",
+          "text": "은행 수취인명(SH FANGZE DAILYCHEM)과 发票 법인명(上海芳泽日化有限公司)의 동일성 미확인 상태에서 CNY 127,916 지급이 끝났습니다. 계좌 개설명·번호를 공급사에서 서면 확인하세요. 확인 전에는 공급사 표기 병합을 확정하지 마세요."
+        },
+        {
+          "level": "warn",
+          "text": "품목 줄 숫자의 의미(수량/금액) 불명확. 입고 수량(담당 刘洋)·PO 단가와 대조 전에는 장부 확정 보류."
+        },
+        {
+          "level": "warn",
+          "text": "만기 2026-12-15보다 16일 먼저, 发票 수취 전에 지급됨. 향후 月结 건은 发票 수취·만기 확인 후 지급하도록 점검 필요.",
+          "due": "2026-12-15"
+        },
+        {
+          "level": "info",
+          "text": "세무 공제(매입세액·出口退税)는 发票 查验·인증 일정에 달려 있음. 세무 담당 확인 필요."
+        },
+        {
+          "level": "info",
+          "text": "별건 참고: 悦颜 尾款 기한 12/3(D-2). 지급 승인을 대표에게 올릴 시점입니다.",
+          "due": "2026-12-03"
+        }
+      ],
+      "proposals": [
+        {
+          "action": "发票 261200317702를 세무 플랫폼에서 查验(진위·판매자·금액)하고 원본(전자发票/OFD)을 수취",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "芳泽 王总에게 개설명(户名)·계좌번호 서면 확인 및 줄별 수량·단가 명세 요청 (외부 연락)",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "입고 수량(담당 刘洋)·PO 단가와 발票 줄 대조 후 매입 분개 확정",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "위 분개 초안 기장 확정(11-29 지급 기장 여부 확인 후 상계)",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "이슈 iss:missing_fapiao:PO-2610-B 종결 (发票 수취 확인 후)",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "芳泽 표기 4종 병합(q:merge:sup:fangze)은 계좌 주체 확인 전까지 보류",
+          "requires_approval": true,
+          "approver": "이서윤"
+        }
+      ],
+      "citations": [
+        "wiki:supplier-fangze",
+        "wiki:rule-chase-missing-purchase-fapiao"
+      ],
+      "not_used": [
+        {
+          "wiki": "wiki:glossary-party-names",
+          "reason": "승인 전이라 자동 적용하지 않음 — 은행 수취인명·法人명 매칭 판단은 사람 확인 필요"
+        },
+        {
+          "wiki": "wiki:glossary-sku-names",
+          "reason": "승인 전이라 자동 적용하지 않음 — 품목 줄과 SKU(F01~F05) 매핑은 사람 확인 필요"
+        },
+        {
+          "wiki": "wiki:rule-holiday-lead-time-buffer",
+          "reason": "승인 전이며 이 건(발票 대조)과 직접 관련 없음"
+        },
+        {
+          "wiki": "wiki:rule-sunscreen-label-check",
+          "reason": "승인 전이며 매입 发票 대조와 무관(선적 라벨 점검용)"
+        }
+      ],
+      "resolves": [
+        "iss:missing_fapiao:PO-2610-B"
+      ]
+    },
+    {
+      "event": "evt-receipt-glowlab",
+      "title": "글로우랩 SO-2609-B 입금 USD 9,322.50 대조 — USD 35.00 부족, 연체 18일 후 입금",
+      "summary": "GlowLab Inc.가 12/1에 T/T SO-2609-B로 USD 9,322.50을 입금했습니다. 청구액 USD 9,357.50보다 USD 35.00 적고, 만기일 11/13보다 18일 늦었습니다. 차액 35.00은 USD 50 이하이지만, 이 허용 규칙은 뷰티온 기준이라 글로우랩에 적용할 수 있는지 확인되지 않았습니다. 그래서 수수료 처리로 확정하지 않고 대표 판단을 요청합니다. 입금 환산 CNY는 입금일 환율을 알 수 없어 장부환율 7.07로 잠정 계상했습니다.",
+      "checks": [
+        {
+          "item": "거래처 일치",
+          "result": "ok",
+          "detail": "입금자 'GlowLab Inc.'는 cus:glowlab의 alias와 일치합니다. 적요 'T/T SO-2609-B'는 so:SO-2609-B와 일치합니다.",
+          "wiki": "wiki:customer-glowlab"
+        },
+        {
+          "item": "입금액 vs 청구액",
+          "result": "warn",
+          "detail": "청구(CI HW-CI-2609-B) USD 9,357.50 − 입금 USD 9,322.50 = 부족 USD 35.00 (0.37%)."
+        },
+        {
+          "item": "차액 허용 한도(USD 50)",
+          "result": "warn",
+          "detail": "35.00은 50 이하입니다. 다만 해당 규칙은 뷰티온(100% 선입금) 기준입니다. 규칙 예외란에 다른 바이어에 적용할지는 확인되지 않았다고 되어 있습니다. 글로우랩은 O/A 후불 바이어라 자동 적용하지 않습니다.",
+          "wiki": "wiki:rule-buyer-shortfall-bank-fee-tolerance"
+        },
+        {
+          "item": "만기일 계산",
+          "result": "ok",
+          "detail": "B/L 2026-09-29 + 45일 = 2026-11-13. 결제조건 'B/L일+45일 후불(O/A)'은 카톡, CI, 결제조건 메모 세 곳에서 일치합니다.",
+          "wiki": "wiki:customer-glowlab"
+        },
+        {
+          "item": "연체 일수",
+          "result": "warn",
+          "detail": "입금일 12/1 − 만기일 11/13 = 18일 연체. 15일 기준일 11/28은 이미 지났습니다. 11/14와 11/24에 한 약속은 모두 지켜지지 않았습니다.",
+          "wiki": "wiki:rule-glowlab-overdue-phone-reminder"
+        },
+        {
+          "item": "기존 입금 레코드 구분",
+          "result": "ok",
+          "detail": "10/02 출금 CNY 6,500(货代费)과 11/08 입금 CNY 5,876(出口退税)은 바이어 대금이 아닙니다. 이번 대조에서 제외했습니다. 바이어 대금 입금은 이번 USD 9,322.50이 처음입니다."
+        },
+        {
+          "item": "장부 환산(채권)",
+          "result": "ok",
+          "detail": "USD 9,357.50 × 7.07 = CNY 66,157.53으로 SO 기재 금액과 일치합니다. 입금분 9,322.50 × 7.07 = 65,910.08, 부족분 35.00 × 7.07 = 247.45입니다."
+        },
+        {
+          "item": "입금일 환율/CNY 실수령액",
+          "result": "warn",
+          "detail": "조회 데이터에 입금일 환율과 CNY 환산액이 없습니다. 汇兑损益은 확정할 수 없습니다. 환율 기준 규칙은 승인 전 지식이라 적용하지 않았습니다."
+        }
+      ],
+      "entries": [
+        {
+          "side": "借",
+          "account": "银行存款-美元 (은행예금-외화 USD)",
+          "amount": 65910.08,
+          "memo": "USD 9,322.50 × 장부환율 7.07 잠정. 입금일 환율 확인 후 差额은 财务费用-汇兑损益으로 조정"
+        },
+        {
+          "side": "贷",
+          "account": "应收账款-GlowLab (매출채권-글로우랩)",
+          "amount": 65910.08,
+          "memo": "SO-2609-B / HW-CI-2609-B 부분 회수"
+        },
+        {
+          "side": "借",
+          "account": "财务费用-手续费 (재무비용-수수료)",
+          "amount": 247.45,
+          "memo": "[조건부] 대표가 USD 35.00 차액을 수수료로 승인할 때만 전기. 미승인 시 미수금 USD 35.00(CNY 247.45) 유지"
+        },
+        {
+          "side": "贷",
+          "account": "应收账款-GlowLab (매출채권-글로우랩)",
+          "amount": 247.45,
+          "memo": "[조건부] 위 차액 정리분"
+        }
+      ],
+      "warnings": [
+        {
+          "level": "warn",
+          "text": "USD 35.00(CNY 247.45) 부족 상태입니다. 수수료로 볼지, 바이어에 잔액을 청구할지 대표 판단이 필요합니다. 승인 전까지 미수 USD 35.00으로 둡니다.",
+          "due": "2026-12-01"
+        },
+        {
+          "level": "info",
+          "text": "15일 경과 후 대표 직접 전화 독촉 규칙의 기준 시작일(만기일 기준인지)은 메모에 없어 확인이 필요합니다. 입금이 확인되어 독촉 전화의 목적은 '잔액 35.00 안내'로 바뀝니다. 전화 여부는 대표가 결정합니다."
+        },
+        {
+          "level": "warn",
+          "text": "첫 거래에 O/A 후불을 준 건이 18일 연체 후 입금됐습니다. 신규 선적 보류는 계속 검토 사항입니다. 다음 거래는 선입금 또는 한도 조건 검토를 권합니다. 현 문서에는 선입금 비율과 허용 차액 기준이 없습니다."
+        },
+        {
+          "level": "info",
+          "text": "입금일 환율이 없어 汇兑损益을 확정하지 못했습니다. 은행 입금 CNY 환산액을 확인해 주세요."
+        },
+        {
+          "level": "high",
+          "text": "D-3 (12/3)에 悦颜 尾款 지급 기한이 있습니다. 이번 건과 별개로 지급 승인을 대표에게 올려야 합니다.",
+          "due": "2026-12-03"
+        }
+      ],
+      "proposals": [
+        {
+          "action": "위 입금 전표(借 银行存款 / 贷 应收账款 CNY 65,910.08, 잠정 환율 7.07) 장부 확정",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "USD 35.00 부족분 처리 결정: (A) 은행 수수료로 처리하고 CNY 247.45를 财务费用-手续费로 전기, (B) 글로우랩에 잔액 USD 35.00 청구. 글로우랩에 USD 50 한도를 적용할지도 함께 결정",
+          "requires_approval": true,
+          "approver": "박 대표"
+        },
+        {
+          "action": "글로우랩 김대표에게 입금 확인 및 (B) 선택 시 잔액 USD 35.00 안내 연락. 독촉 전화는 대표가 직접 진행",
+          "requires_approval": true,
+          "approver": "박 대표"
+        },
+        {
+          "action": "입금 CNY 실수령액 또는 입금일 환율을 확인해 汇兑损益 조정 전표 작성",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "연체 이슈 iss:receivable_overdue:SO-2609-B는 부족분 USD 35.00 처리가 확정되면 종결. 신규 선적 보류 해제 여부와 향후 결제조건도 함께 결정",
+          "requires_approval": true,
+          "approver": "박 대표"
+        }
+      ],
+      "citations": [
+        "wiki:customer-glowlab",
+        "wiki:rule-glowlab-overdue-phone-reminder",
+        "wiki:rule-buyer-shortfall-bank-fee-tolerance"
+      ],
+      "not_used": [
+        {
+          "wiki": "wiki:customer-beauty-on",
+          "reason": "승인 전이라 자동 적용하지 않음. 뷰티온의 USD 50 허용을 글로우랩에 확장하는 것은 사람 판단이 필요합니다."
+        },
+        {
+          "wiki": "wiki:rule-fx-rate-basis",
+          "reason": "승인 전이라 자동 적용하지 않음. 장부환율 7.07은 SO 기재값이며, 입금일 환율 차이는 사람 확인이 필요합니다."
+        },
+        {
+          "wiki": "wiki:glossary-party-names",
+          "reason": "승인 전 지식이라 쓰지 않았습니다. 거래처 매칭은 승인된 customer-glowlab의 표기로 했습니다."
+        }
+      ],
+      "resolves": []
+    },
+    {
+      "event": "evt-deadline-yueyan",
+      "title": "12/1 일일 점검 — 悦颜 잔금 CNY 92,349.25 (기한 12/3, D-2) 지급 승인 요청 / 芳泽 발票·결제조건 확인",
+      "summary": "1) 悦颜 PO-2611-A 잔금 CNY 92,349.25는 지급 기록이 없고 기한 12/3까지 2일 남았습니다. 한 번 더 늦으면 단가가 오르므로 오늘 대표 승인을 받아 12/2까지 송금하길 권합니다. 2) 悦颜 PO-2609-A는 8일 지연이 맞습니다(9/27→10/5). 11월 단가에 인상이 반영됐는지는 데이터로 확인되지 않습니다. 3) 芳泽 PO-2610-B는 '1일 지연'을 확정할 수 없습니다. 기산점에 따라 11/29(입고+45일, 정시), 12/15(10월 말+45일, 조기 지급), 11/28(공급사 주장)로 갈립니다. 发票도 없어 합계가 0이고 지급액 127,916을 검증할 수 없으며, 11/30 월말이 지났으므로 독촉이 필요합니다. 결제 실행과 외부 연락은 모두 승인 후에만 진행합니다.",
+      "checks": [
+        {
+          "item": "悦颜 PO-2611-A 잔금 계산",
+          "result": "ok",
+          "detail": "합계 131,927.50 − 선지급 39,578.25(30.00%) = 잔금 92,349.25(70%). 시스템 잔액과 일치. 발票 fp:261200314468(11/19 발행)과 수금조건 동일.",
+          "wiki": "wiki:supplier-yueyan"
+        },
+        {
+          "item": "悦颜 PO-2611-A 기한 (12/3)",
+          "result": "warn",
+          "detail": "입고 11/18 + 15일 = 12/3(목). 오늘 12/1 기준 D-2. 이슈 제목은 '기준일 +4일'이라 적혀 있으나 실제로는 2일 남았다. 위키 조건은 '발송 후 15일'인데 이슈는 '입고 후'로 계산했다. 발송일이 11/18보다 빠르면 실제 기한이 더 앞당겨질 수 있어 발송일 확인이 필요하다. 12/3은 대표 메모 11/28 기준 관리 기한이다.",
+          "wiki": "wiki:rule-yueyan-balance-deadline"
+        },
+        {
+          "item": "悦颜 PO-2609-A 지급 합계·지연일수",
+          "result": "warn",
+          "detail": "47,999.01(9/3) + 111,997.69(10/5) = 159,996.70으로 합계와 일치, 잔액 0. 잔금 기한 9/27 → 실제 10/5 = 8일 지연 확인. 규칙상 지연 시 다음 단가 인상 대상인데, 11월 주문(PO-2611-A) 단가에 반영됐는지는 제공된 데이터에서 확인할 수 없다.",
+          "wiki": "wiki:rule-yueyan-balance-deadline"
+        },
+        {
+          "item": "芳泽 PO-2610-B 만기 판정",
+          "result": "warn",
+          "detail": "위키 조건은 月结45天(월 마감 후 45일). 입고 10/15 기준으로 계산하면 +45일 = 11/29이고, 이슈의 11/28은 +44일이다. 이 경우 11/29 송금은 정시다. 10월 말(10/31)+45일 = 12/15로 보면 16일 조기 지급이다. 공급사가 주장한 11/28이면 1일 지연이다. 월 대조일이 문서에 없어 '1일 지연'은 확정할 수 없다.",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "芳泽 PO-2610-B 합계·발票·지급액 검증",
+          "result": "fail",
+          "detail": "시스템 합계 0, 발票 없음, 지급 127,916.00 → 잔액 −127,916.00(검증 기준 없음). 발票가 없으면 지급액이 맞는지, 매입세액 공제와 出口退税가 가능한지 확인할 수 없다. 공급사는 10/15에 월말 통합 발행을 약속했다. 10월 말과 11/30이 모두 지났으나 미수취다.",
+          "wiki": "wiki:rule-chase-missing-purchase-fapiao"
+        },
+        {
+          "item": "芳泽 은행 적요 vs 결제조건",
+          "result": "warn",
+          "detail": "장부 摘要는 '月结货款'뿐이고 대화에는 月结45天이 있다. 摘要만으로는 기산점을 알 수 없다. 지급 상대방 SH FANGZE DAILYCHEM은 공급사 페이지와 일치한다.",
+          "wiki": "wiki:supplier-fangze"
+        },
+        {
+          "item": "PO-2609-A·2609-B 잔액",
+          "result": "ok",
+          "detail": "悦颜 159,996.70 / 花沐 235,492.00 모두 지급 완료, 잔액 0."
+        },
+        {
+          "item": "彩韵 PO-2610-A 잔액 4,962.40",
+          "result": "warn",
+          "detail": "합계 159,420.40 − 지급 154,458.00 = 4,962.40(3.11%). 승인된 지식에는 彩韵 조건이 없어 판정하지 않는다. 사람의 확인이 필요하다."
+        }
+      ],
+      "entries": [
+        {
+          "side": "借",
+          "account": "应付账款—悦颜 (매입채무—悦颜)",
+          "amount": 92349.25,
+          "memo": "PO-2611-A 尾款70%. 대표 승인 후 실제 송금 시점에 기표. 승인 전 초안."
+        },
+        {
+          "side": "贷",
+          "account": "银行存款 (은행예금)",
+          "amount": 92349.25,
+          "memo": "적요: 尾款70% PO-2611-A / 广州悦颜生物科技有限公司"
+        }
+      ],
+      "warnings": [
+        {
+          "level": "high",
+          "text": "悦颜 PO-2611-A 잔금 CNY 92,349.25 기한 12/3(목), 오늘 기준 D-2. 또 늦으면 단가가 오른다(사장 방침). 송금 소요 시간을 고려해 12/2(수)까지 송금을 완료하길 권한다. 오늘 대표 승인이 필요하다.",
+          "due": "2026-12-03"
+        },
+        {
+          "level": "warn",
+          "text": "발송일 확인 필요: 위키 조건은 '발송 후 15일'인데 12/3은 입고 11/18 기준으로 계산했다. 실제 발송일이 더 빠르면 기한이 앞당겨진다.",
+          "due": "2026-12-02"
+        },
+        {
+          "level": "warn",
+          "text": "芳泽 发票가 월말(11/30)이 지나도 미수취다. 재촉 이력을 남기고 매입세액 공제·出口退税 일정이 지연될 수 있음을 보고한다. 이미 대금을 지급해 발票를 받을 협상력이 줄었다.",
+          "due": "2026-12-02"
+        },
+        {
+          "level": "warn",
+          "text": "芳泽 PO-2610-B 결제조건 기산점(월 마감 기준 vs 입고일 기준)을 王总에게 서면으로 확인해야 한다. 확인 전에는 '1일 지연'을 확정하지 말고, 지연 이력에 올리지도 않는다.",
+          "due": "2026-12-04"
+        },
+        {
+          "level": "warn",
+          "text": "悦颜 9월 건 8일 지연의 단가 영향 확인: PO-2611-A 단가를 PO-2609-A와 대조하라. 구조화 이슈로 올라와 있지 않아 이슈 등록이 필요하다."
+        },
+        {
+          "level": "info",
+          "text": "芳泽 지급 127,916.00은 발票 수취 후 금액을 대조하기 전까지 장부 확정을 보류한다."
+        }
+      ],
+      "proposals": [
+        {
+          "action": "悦颜 PO-2611-A 잔금 CNY 92,349.25 송금 승인(12/2까지 실행, 기한 12/3). 수취인 广州悦颜生物科技有限公司, 적요 '尾款70% PO-2611-A'.",
+          "requires_approval": true,
+          "approver": "대표"
+        },
+        {
+          "action": "悦颜 陈经理에게 PO-2611-A 발송일 확인 및 지급 예정 통지 메시지 발송(외부 연락).",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "芳泽 王总에게 PO-2610-B 增值税发票 발행 독촉 및 결제조건(月结45天 기산일·만기일) 서면 확인 요청(외부 연락). 재촉 이력 기록.",
+          "requires_approval": true,
+          "approver": "이서윤"
+        },
+        {
+          "action": "PO-2611-A 단가를 PO-2609-A와 대조해 지연에 따른 단가 인상 반영 여부를 확인하고, 필요하면 이슈로 등록한다(내부 확인).",
+          "requires_approval": false,
+          "approver": "이서윤"
+        },
+        {
+          "action": "芳泽 PO-2610-B 지급 127,916.00 장부 확정 보류. 发票 수취와 금액 대조 후 매입 기표.",
+          "requires_approval": true,
+          "approver": "이서윤"
+        }
+      ],
+      "citations": [
+        "wiki:supplier-yueyan",
+        "wiki:rule-yueyan-balance-deadline",
+        "wiki:supplier-fangze",
+        "wiki:rule-chase-missing-purchase-fapiao"
+      ],
+      "not_used": [
+        {
+          "wiki": "wiki:supplier-caiyun",
+          "reason": "승인 전 지식이라 자동 적용하지 않음 — 사람 판단 필요. 3% 할인 조건이 PO-2610-A 잔액 4,962.40(3.11%)과 관련 있을 수 있으나 확정하지 않았다."
+        },
+        {
+          "wiki": "wiki:rule-caiyun-discount-invoice-gap",
+          "reason": "승인 전이라 자동 적용하지 않음 — 사람 판단 필요. 彩韵 잔액 4,962.40을 할인분으로 처리할지는 대표 확인이 필요하다."
+        },
+        {
+          "wiki": "wiki:supplier-huamu",
+          "reason": "승인 전이라 자동 적용하지 않음 — 사람 판단 필요. PO-2611-B(花沐) 210,632 미지급 건의 월 대조일(25일)·月结30天 조건을 근거로 쓸 수 없다. 별도 기한 확인이 필요하다."
+        },
+        {
+          "wiki": "wiki:glossary-party-names",
+          "reason": "승인 전이라 자동 적용하지 않음. 거래처 표기 매칭은 승인된 공급사 페이지의 표기만 사용했다."
+        },
+        {
+          "wiki": "wiki:rule-fx-rate-basis",
+          "reason": "승인 전 목록에 있어 근거로 쓰지 않았다. 모두 CNY 거래라 환산이 필요 없다."
+        },
+        {
+          "wiki": "wiki:rule-holiday-lead-time-buffer",
+          "reason": "승인 전이라 자동 적용하지 않음. 이번 지급 기한 점검과 무관하다."
+        },
+        {
+          "wiki": "wiki:customer-glowlab",
+          "reason": "승인된 지식이지만 이번 건(공급사 지급 기한)과 무관하다. 글로우랩 연체 독촉은 별도 점검 대상이다."
+        }
+      ],
+      "resolves": []
+    }
+  ]
+}

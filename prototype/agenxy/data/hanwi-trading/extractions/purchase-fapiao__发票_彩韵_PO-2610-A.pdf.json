@@ -1,0 +1,265 @@
+{
+  "doc_id": "doc:purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+  "path": "purchase-fapiao/发票_彩韵_PO-2610-A.pdf",
+  "kind": "fapiao",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7605,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5035,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1418
+    }
+  },
+  "ms": 18533,
+  "extracted_at": "2026-11-30T06:58:13.404Z",
+  "result": {
+    "summary": "深圳彩韵美妆科技有限公司가 발행한 매입 增值税专用发票(발票号码 261200312234, 2026-10-09, 备注 订单 HW-2610-A). 화장품 5개 품목, 세액 13%, 가격 합계 ¥159,420.40, 수금조건 100%预付款.",
+    "entities": [
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "261200312234",
+        "attrs": {
+          "fapiao_no": "261200312234",
+          "issue_date": "2026-10-09",
+          "net": 141080,
+          "tax_rate": 0.13,
+          "tax": 18340.4,
+          "total": 159420.4,
+          "issuer_name_as_written": "深圳彩韵美妆科技有限公司",
+          "currency": "CNY"
+        },
+        "evidence": "增值税专⽤发票 (가상 시연용 서식) 发票号码 261200312234 开票⽇期 2026-10-09 / 合计 ¥141,080.00 ¥18,340.40 / 价税合计(⼩写)：¥159,420.40",
+        "confidence": 0.95,
+        "note": "문서 상단 '(가상 시연용 서식)' 표기 및 '시연용 가상 문서' 도장 문구 있음. 합계·세액 재계산 결과 일치(개별 행 금액·세액 합 확인)."
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "深圳彩韵美妆科技有限公司",
+        "attrs": {
+          "aliases": [
+            "深圳彩韵美妆科技有限公司"
+          ],
+          "currency": "CNY",
+          "payment_terms": "100%预付款",
+          "vat_invoice_required": true
+        },
+        "evidence": "销售方 名称：深圳彩韵美妆科技有限公司 / 地址：深圳（可见） / 收款条件：100%预付款",
+        "confidence": 0.9,
+        "note": "销售方 주소는 '深圳（可见）'로만 적혀 있어 불완전함. 결제조건은 본 발票 하단 표기 기준."
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "订单 HW-2610-A",
+        "attrs": {
+          "currency": "CNY",
+          "total_incl_tax": 159420.4
+        },
+        "evidence": "备注：订单 HW-2610-A",
+        "confidence": 0.6,
+        "note": "발票 비고란에 적힌 주문번호. 파일명은 PO-2610-A로 표기가 다름 — 병합하지 않고 원문 그대로 보존. 발주 날짜·납기는 본 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "*化妆品*丝绒唇釉3.5g",
+        "attrs": {
+          "name_zh": "丝绒唇釉",
+          "spec": "3.5g",
+          "unit_cost_cny": 11.5
+        },
+        "evidence": "*化妆品*丝绒唇釉3.5g 3.5g 件 3,000 11.50 34,500.00 13% 4,485.00",
+        "confidence": 0.9,
+        "note": "'*化妆品*'은 세금 분류 표기 접두어로 보고 품명에서 제외하지 않고 원문 유지."
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "*化妆品*气垫粉底15g",
+        "attrs": {
+          "name_zh": "气垫粉底",
+          "spec": "15g",
+          "unit_cost_cny": 38
+        },
+        "evidence": "*化妆品*气垫粉底15g 15g 件 1,200 38.00 45,600.00 13% 5,928.00",
+        "confidence": 0.9,
+        "note": "'*化妆品*'은 세금 분류 표기 접두어."
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "*化妆品*九色眼影盘",
+        "attrs": {
+          "name_zh": "九色眼影盘",
+          "spec": "9색",
+          "unit_cost_cny": 29
+        },
+        "evidence": "*化妆品*九⾊眼影盘 9색 件 900 29.00 26,100.00 13% 3,393.00",
+        "confidence": 0.9,
+        "note": "규격 '9색'은 색상 수로 보이나 문서상 그대로 기재."
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "*化妆品*润唇膏3.8g",
+        "attrs": {
+          "name_zh": "润唇膏",
+          "spec": "3.8g",
+          "unit_cost_cny": 7.2
+        },
+        "evidence": "*化妆品*润唇膏3.8g 3.8g 件 2,400 7.20 17,280.00 13% 2,246.40",
+        "confidence": 0.9,
+        "note": "'*化妆品*'은 세금 분류 표기 접두어."
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "*化妆品*粉饼12g",
+        "attrs": {
+          "name_zh": "粉饼",
+          "spec": "12g",
+          "unit_cost_cny": 22
+        },
+        "evidence": "*化妆品*粉饼12g 12g 件 800 22.00 17,600.00 13% 2,288.00",
+        "confidence": 0.9,
+        "note": "'*化妆品*'은 세금 분류 표기 접두어."
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "销售方 名称：深圳彩韵美妆科技有限公司"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "备注：订单 HW-2610-A"
+      },
+      {
+        "from_ref": "po1",
+        "type": "placed_with",
+        "to_ref": "sup1",
+        "evidence": "备注：订单 HW-2610-A / 销售方 名称：深圳彩韵美妆科技有限公司"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "*化妆品*丝绒唇釉3.5g 3,000 件 11.50 34,500.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "*化妆品*气垫粉底15g 1,200 件 38.00 45,600.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "*化妆品*九色眼影盘 900 件 29.00 26,100.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "*化妆品*润唇膏3.8g 2,400 件 7.20 17,280.00"
+      },
+      {
+        "from_ref": "po1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "*化妆品*粉饼12g 800 件 22.00 17,600.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "*化妆品*丝绒唇釉3.5g (销售方 深圳彩韵美妆科技有限公司 발행 발票 품목)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "*化妆品*气垫粉底15g (销售方 深圳彩韵美妆科技有限公司 발행 발票 품목)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "*化妆品*九色眼影盘 (销售方 深圳彩韵美妆科技有限公司 발행 발票 품목)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "*化妆品*润唇膏3.8g (销售方 深圳彩韵美妆科技有限公司 발행 발票 품목)"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "*化妆品*粉饼12g (销售方 深圳彩韵美妆科技有限公司 발행 발票 품목)"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "매입 대금 수금조건은 100%预付款(전액 선급)이다.",
+        "scope": "深圳彩韵美妆科技有限公司",
+        "severity": "info",
+        "evidence": "收款条件：100%预付款",
+        "speaker": null,
+        "date": "2026-10-09"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "invoice_total",
+        "text": "인보이스 합계 공급가 ¥141,080.00, 세액 ¥18,340.40(세율 13%), 价税合计 ¥159,420.40 (CNY). 개별 행 합계와 일치 확인.",
+        "evidence": "合计 ¥141,080.00 ¥18,340.40 / 价税合计(⼩写)：¥159,420.40"
+      },
+      {
+        "kind": "line_qty",
+        "text": "품목별 수량·단가: 丝绒唇释3.5g 3,000件×11.50; 气垫粉底15g 1,200件×38.00; 九色眼影盘 900件×29.00; 润唇膏3.8g 2,400件×7.20; 粉饼12g 800件×22.00 (단위 件).",
+        "evidence": "표 전체 (발票联 품목 행)"
+      },
+      {
+        "kind": "reference_mismatch",
+        "text": "발票 비고의 주문번호는 'HW-2610-A'이고 파일명은 'PO-2610-A'로 표기가 다름. 자동 병합하지 않고 확인 필요.",
+        "evidence": "备注：订单 HW-2610-A / 파일명 발票_彩韵_PO-2610-A.pdf"
+      },
+      {
+        "kind": "document_quality",
+        "text": "销售方 주소가 '深圳（可见）'로만 기재되어 불완전. 발票 제목·도장에 '(가상 시연용 서식)', '시연용 가상 문서' 표기가 있어 가상 샘플로 보임.",
+        "evidence": "地址：深圳（可见） / (가상 시연용 서식) / 发票专⽤章 ... 시연용 가상 문서"
+      },
+      {
+        "kind": "buyer",
+        "text": "구매방(당사 측) 명칭은 上海汉蔚贸易有限公司, 纳税人识别号 91310000MA0000000X, 주소 上海市浦东新区张江路88号5层 (가상).",
+        "evidence": "购买⽅ 名称：上海汉蔚贸易有限公司 / 纳税⼈识别号：91310000MA0000000X"
+      },
+      {
+        "kind": "no_payment_info",
+        "text": "본 발票에는 발행일 이외의 결제(입금·출금) 기록이 없음. 100%预付款 조건 대비 지급 여부는 확인 불가.",
+        "evidence": "收款条件：100%预付款 (지급 증빙 없음)"
+      }
+    ]
+  }
+}

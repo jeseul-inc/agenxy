@@ -1,0 +1,125 @@
+{
+  "group": "parties",
+  "hash": "c4018a868fc0742e",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input_tokens": 15137,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10799,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 2676
+    }
+  },
+  "at": "2026-11-30T07:18:53.878Z",
+  "ms": 63029,
+  "output": {
+    "pages": [
+      {
+        "entity_id": "cus:allday-beauty",
+        "title": "올데이뷰티 (Allday Beauty Co., Ltd.)",
+        "summary": "30% 선입금·잔금 B/L+30일 조건의 한국 바이어. 잔여 유통기한 12개월 이상, 한글 라벨 승인·표시 요건이 까다롭다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-allday-min-shelf-life",
+          "wiki:rule-allday-label-approval-before-shipment",
+          "wiki:rule-no-whitening-claim-on-korean-label",
+          "wiki:rule-sunscreen-label-check",
+          "wiki:rule-allday-mask-lot-expiry-on-order",
+          "wiki:rule-lot-exception-approval-and-short-lot-buyers"
+        ],
+        "body_md": "## 개요\n- 표기: 올데이뷰티 · Allday Beauty Co., Ltd. · 올데이. 등록번호(license_no) 제0000-0001호.\n- 거래 이력(주문):\n- SO-2609-A: 주문일 2026-09-05, ETD 2026-09-22, 상태 draft로 기록됨. CI는 HW-CI-2609-A[^d21].\n- SO-2610-C: 주문일 2026-10-15, 상태 shipped. CI는 HW-CI-2610-C[^d25].\n- SO-2611-A: 상태 draft. CI HW-CI-2611-A는 'DRAFT — 선적 보류'로 표기됨[^r40].\n- 입금 이력(USD): 2026-09-08 5,527.50 (T/T 30% 선입금 SO-2609-A), 2026-10-18 5,635.50 (T/T 30% 선입금 SO-2610-C), 2026-10-24 12,897.50 (T/T 잔금 70% SO-2609-A)[^d2].\n\n## 결제조건\n- 선입금 30%, 잔금은 B/L 일자 기준 30일. 출처별 표기가 조금씩 다름:\n- 카톡(최유진, 09-05): \"30% 선입금, 잔금은 B/L 일자 기준 30일\"[^r3]\n- CI(2609-A·2610-C·2611-A): \"선입금 30%, 잔금 B/L일+30일\", FOB Shanghai[^r33][^r38][^r39]\n- 결제조건 메모: \"올데이 — 30% 선, 잔금 B/L+30일\"[^r44]\n- 외화 계좌 摘要: \"T/T 30% 선입금\", \"T/T 잔금 70%\"[^r1]\n\n## 품질 요구\n- 입고 시점 잔여 유통기한 12개월 이상만 수령, 미만은 반품(최유진 09-05)[^r2]. 대표도 12개월 미만 LOT는 보내지 말라고 지시[^r22]. 메모에도 \"유통기한 12개월↑ 필수\"[^r45]. → [[wiki:rule-allday-min-shelf-life]]\n- 마스크류는 발주 시 LOT/유통기한을 함께 전달(10-15)[^r4]. → [[wiki:rule-allday-mask-lot-expiry-on-order]]\n- 12월 건은 한글 라벨 시안 승인 전 선적하지 않음(11-20)[^r5]. → [[wiki:rule-allday-label-approval-before-shipment]]\n- '미백' 문구는 기능성 심사 없이 불가, '브라이트닝' 등으로 대체 요청(나이아신아마이드 앰플·쌀겨 마스크)[^r6]. 대표 메모도 12월 건 '미백'→브라이트닝[^r42]. → [[wiki:rule-no-whitening-claim-on-korean-label]]\n- 선크림은 자외선 차단 표시와 책임판매업 번호 확인 필요[^r7]. → [[wiki:rule-sunscreen-label-check]]\n- 짧은 LOT 배정 관련: [[wiki:rule-lot-exception-approval-and-short-lot-buyers]]"
+      },
+      {
+        "entity_id": "cus:beauty-on",
+        "title": "뷰티온 (Beauty On Co., Ltd.)",
+        "summary": "100% 선입금 바이어이며, 입금 차액 USD 50 이하는 은행 수수료로 허용된다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-buyer-shortfall-bank-fee-tolerance"
+        ],
+        "body_md": "## 개요\n- 표기: 뷰티온 · Beauty On Co., Ltd. 등록번호(license_no) 제0000-0004.\n- 거래 이력(주문): SO-2610-B (USD). CI는 HW-CI-2610-B, FOB Shanghai, 목적지 Incheon Airport[^r37].\n- 입금 이력: 2026-10-16 USD 3,503.50, 摘要 \"T/T 100% 선입금 SO-2610-B (수수료 공제)\"[^d2].\n- 문서에 기록된 다른 주문·입금은 현재 없음.\n\n## 결제조건\n- 100% 선입금. 출처별 표기:\n- CI: \"Payment: 100% 선입금\"[^r37]\n- 결제조건 메모: \"뷰티온 — 100% 선입금 (수수료 ≤$50 OK)\"[^r47]\n- 외화 계좌 摘要: \"T/T 100% 선입금 (수수료 공제)\"[^r1]\n- 허용 차액: 입금 차액이 USD 50 이하이면 은행 수수료로 보고 넘어감(박도현 10-23)[^r24]. 속성값 fee_tolerance_usd = 50. → [[wiki:rule-buyer-shortfall-bank-fee-tolerance]]\n- 잔금 기한 기준은 해당 없음(전액 선입금).\n\n## 품질 요구\n- 유통기한·라벨·표시에 관한 뷰티온 고유 요구는 현재 문서에 기재되어 있지 않음.\n- 한글 라벨·표시 일반 점검은 sourcing AI가 별도 규칙 페이지에서 확인."
+      },
+      {
+        "entity_id": "cus:glowlab",
+        "title": "글로우랩 (GlowLab Inc.)",
+        "summary": "B/L 후 45일 후불(O/A) 바이어. 첫 거래 후불은 예외로 수락했고, 연체 15일 경과 시 대표가 직접 전화한다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-glowlab-overdue-phone-reminder"
+        ],
+        "body_md": "## 개요\n- 표기: 글로우랩 · GlowLab Inc. · 글로우 · 글로우랩 김대표(김대표). 등록번호(license_no) 제0000-0002호.\n- 주소 표기: 서울 성동구 (가상).\n- 거래 이력(주문): SO-2609-B (USD), 주문일 2026-09-10, ETD 2026-09-29, 상태 shipped. CI는 HW-CI-2609-B[^d22].\n- 수출 조건: FOB Shanghai, 원산지 CHINA, 목적지 Incheon Port[^r35].\n- 현재 문서의 입금 레코드에는 글로우랩 건이 없음.\n\n## 결제조건\n- B/L 후 45일 후불. 출처별 표기:\n- 카톡(김대표, 09-10): \"결제는 B/L 후 45일 후불\"[^r8]\n- CI: \"Payment: B/L일+45일 후불(O/A)\"[^r34]\n- 결제조건 메모: \"글로우 — B/L+45일 후불 (첫거래...)\" (문구 미완결)[^r48]\n- 첫 거래에 후불은 이례적인 예외이며 박도현이 수락함[^r8].\n- 연체 시: 15일 경과하면 대표가 직접 전화로 독촉(대표 메모 11/28)[^r43]. → [[wiki:rule-glowlab-overdue-phone-reminder]]\n- 선입금 비율·허용 차액은 문서에 기재 없음.\n\n## 품질 요구\n- 글로우랩 고유의 유통기한·라벨·표시 요구는 현재 문서에 기재되어 있지 않음."
+      },
+      {
+        "entity_id": "cus:happycos",
+        "title": "해피코스 (Happycos Co., Ltd.)",
+        "summary": "30% 선입금·잔금 B/L+14일 바이어. 유통기한이 짧은 LOT도 받으며, 샘플 출고와 CI·报关单 수량 정정 이슈가 있다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-sample-shipment-not-booked",
+          "wiki:rule-ci-declaration-qty-mismatch-correction",
+          "wiki:rule-lot-exception-approval-and-short-lot-buyers"
+        ],
+        "body_md": "## 개요\n- 표기: 해피코스 · Happycos Co., Ltd. · 해피. 등록번호(license_no) 제0000-0003.\n- 주소 표기: 경기 성남시 (가상) / 호(가상).\n- 거래 이력(주문): SO-2610-A (USD), 주문일 2026-10-01, ETD 2026-10-10. CI HW-CI-2610-A는 2026-10-08자[^r36]. 정식 오더는 10/10 선적 예정으로 안내됨[^r10].\n- 입금 이력(USD): 2026-10-03 5,350.50 (T/T 30% 선입금 SO-2610-A), 2026-10-25 12,484.50 (T/T 잔금 70% SO-2610-A)[^d2].\n- 샘플: 정식 오더 전에 DHL로 먼저 발송(박도현 10-01)[^r10]. 히알에센스 120개 샘플은 장부에 올리지 않고 재고표도 조정하지 않음[^r23]. → [[wiki:rule-sample-shipment-not-booked]]\n\n## 결제조건\n- 선입금 30%, 잔금 B/L 발행일+14일. 출처별 표기:\n- CI: \"선입금 30%, 잔금 B/L일+14일\"[^r36]\n- 결제조건 메모: \"해피 — 30% 선, 잔금 B/L+14일\"[^r46]\n- 카톡(이팀장, 10-24): \"잔금은 B/L+14일이라 오늘 처리됩니다\"[^r9]\n- 외화 계좌 摘要: \"T/T 30% 선입금\", \"T/T 잔금 70%\"[^r1]\n- 허용 차액 기준은 문서에 기재 없음.\n\n## 품질 요구\n- 유통기한이 짧은 LOT도 받아 주는 거래처로 알려져 있음(花沐 마스크 HM2403, 2027년 3월 유통기한 수령 승인)[^r20]. → [[wiki:rule-lot-exception-approval-and-short-lot-buyers]]\n- CI와 出口报关单 수량이 다르면 세관에 정정 신청하며, 出口退税 심사에 걸릴 수 있음(박도현 11-19, 담당 刘洋)[^r25]. → [[wiki:rule-ci-declaration-qty-mismatch-correction]]\n- 라벨·표시에 관한 해피코스 고유 요구는 문서에 기재 없음."
+      },
+      {
+        "entity_id": "sup:caiyun",
+        "title": "彩韵 (深圳彩韵美妆科技有限公司)",
+        "summary": "100% 선결제 공급사. 대량 주문 시 3% 할인으로 발票는 원가, 송금은 할인 후 금액이다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-caiyun-discount-invoice-gap",
+          "wiki:rule-fx-rate-basis",
+          "wiki:rule-holiday-lead-time-buffer"
+        ],
+        "body_md": "## 개요\n- 법인명: 深圳彩韵美妆科技有限公司. 표기: 彩韵. 통화 CNY, 增值税发票 필요.\n- 취급 품목: C01, C02, C03, C05, C06.\n- 담당자: 彩韵-Lily (위챗 대화 상대)[^r11].\n- 거래 이력: PO-2610-A, 발주일 2026-10-03, 세금 포함 합계 CNY 159,420.40. 발票 fp:261200312234[^d37].\n- 지급: 2026-10-04 CNY 154,458.00, 摘要 \"货款 预付款(优惠后) PO-2610-A / 深圳彩韵美妆科技有限公司\"[^d1].\n\n## 결제조건\n- 기본 조건은 100% 선결제(100%预付款)[^r11]. 발票에도 \"收款条件：100%预付款\"[^r51].\n- 대량 주문 시 총액의 97%만 송금하는 할인 적용(10-03, 이전에 합의된 우대)[^r12]. 결제조건 메모에는 \"彩韵 3%DC\"[^r49].\n- 발票 발행 방식: 할인해도 发票는 원가(할인 전 금액)로 발행, 송금은 할인 후 금액[^r13]. 송금액은 대표가 알려주는 금액[^r21].\n- 월 대조일: 해당 없음(선결제).\n- 지급 계좌 표기: 은행 적요에 법인명 深圳彩韵美妆科技有限公司로 표기됨[^d1].\n\n## 특이사항\n- 발票 금액과 송금액의 차이는 3% 할인분에서 오는 것으로 설명됨[^r13]. → [[wiki:rule-caiyun-discount-invoice-gap]]\n- 환율 환산 시 장부는 월말 환율 기준(대표 개인은 결제일 은행 환율, 세관은 월초 고시환율로 서로 다름)[^r18]. → [[wiki:rule-fx-rate-basis]]\n- 국경절·춘절 전후에는 공급사 리드타임에 7일 가산[^r27]. → [[wiki:rule-holiday-lead-time-buffer]]"
+      },
+      {
+        "entity_id": "sup:fangze",
+        "title": "芳泽 (SH FANGZE DAILYCHEM)",
+        "summary": "月结45天 공급사. 发票를 월말에 통합 발행하므로 미수취 시 지속 독촉이 필요하다.",
+        "confidence": 0.8,
+        "related_rules": [
+          "wiki:rule-chase-missing-purchase-fapiao",
+          "wiki:rule-holiday-lead-time-buffer",
+          "wiki:rule-sunscreen-label-check"
+        ],
+        "body_md": "## 개요\n- 표기: 芳泽 · SH FANGZE DAILYCHEM · 芳泽-王总(王总). 통화 CNY, 增值税发票 필요.\n- 취급 품목: F01, F02, F03, F04, F05.\n- 담당자: 王总.\n- 거래 이력: PO-2610-B, 발주일 2026-10-06.\n- 지급: 2026-11-29 CNY 127,916.00, 摘要 \"货款 月结货款 PO-2610-B / SH FANGZE DAILYCHEM\"[^d1].\n\n## 결제조건\n- 月结45天(월 마감 후 45일), 王总 확인 2026-10-06[^r14].\n- 은행 적요 표기는 \"月结货款\"[^d1].\n- 별도의 월 대조일은 문서에 기재되어 있지 않음.\n- 발票 발행 방식: 월말에 통합하여 발행(10-15, \"货到仓了。发票我们月底统一开\")[^r15].\n- 지급 계좌 표기: 은행 적요상 상대방은 SH FANGZE DAILYCHEM[^d1].\n\n## 특이사항\n- 매입 发票가 없으면 매입세액 공제도 出口退税도 받을 수 없으므로 공급사에 계속 재촉(이서윤 11-20)[^r26]. → [[wiki:rule-chase-missing-purchase-fapiao]]\n- 국경절·춘절 전후 리드타임 7일 가산[^r27]. → [[wiki:rule-holiday-lead-time-buffer]]\n- F01(선크림 계열 SKU 포함 공급): 올데이뷰티 선크림 표시 점검은 [[wiki:rule-sunscreen-label-check]] 참조."
+      },
+      {
+        "entity_id": "sup:huamu",
+        "title": "花沐 (杭州花沐化妆品有限公司)",
+        "summary": "月结30天·매월 25일 대조 마스크 공급사. 비표준 LOT(HM2403)는 대표 승인 후 수령한다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-lot-exception-approval-and-short-lot-buyers",
+          "wiki:rule-allday-min-shelf-life",
+          "wiki:rule-allday-mask-lot-expiry-on-order",
+          "wiki:rule-fx-rate-basis"
+        ],
+        "body_md": "## 개요\n- 법인명: 杭州花沐化妆品有限公司. 표기: 花沐 · HZ HUAMU COSMETICS · 花沐面膜-小周. 통화 CNY, 增值税发票 필요.\n- 취급 품목: 마스크류 H01~H06.\n- 담당자: 小周(花沐面膜), 당사 측 窗口는 刘洋[^r17].\n- 거래 이력: PO-2609-B (2026-09-08, 합계 CNY 235,492.00), PO-2611-B (2026-11-10, 합계 CNY 210,632.00).\n- 지급: 2026-10-25 CNY 235,492.00, 摘要 \"货款 月结货款 PO-2609-B / HZ HUAMU COSMETICS\"[^d1].\n\n## 결제조건\n- 月结30天, 매월 25일 대조(小周: \"老规矩月结30天，每月25日对账\")[^r16]. 결제조건 메모도 \"花沐 25일 대조\"[^r50].\n- 발票 발행 방식: 건별 发票 확인됨. 发票 fp:261200311117(PO-2609-B, 수금조건 표기 2026-09-21), fp:261200315585(PO-2611-B, 2026-11-23). 두 발票 모두 \"月结30天，每月25日对账\"[^r54][^r55].\n- 지급 계좌 표기: 은행 적요상 HZ HUAMU COSMETICS(영문 표기)[^d1]. 발票상 법인명은 杭州花沐化妆品有限公司.\n\n## 특이사항\n- 재고 원료·기존 LOT 등 통상과 다른 LOT 입고는 사전에 박 대표 승인을 받음. HM2403(유통기한 2027년 3월) LOT는 朴总이 \"可以，先收\"로 승인(09-20)[^r17]. → [[wiki:rule-lot-exception-approval-and-short-lot-buyers]]\n- 해피코스는 짧은 LOT도 받는 거래처로 언급됨[^r20]. 올데이뷰티는 잔여 유통기한 12개월 미만 LOT를 받지 않음[^r22]. → [[wiki:rule-allday-min-shelf-life]]\n- 올데이뷰티 마스크 발주 시 LOT·유통기한 전달 필요[^r4]. → [[wiki:rule-allday-mask-lot-expiry-on-order]]\n- 환율 환산은 월말 환율 기준 장부[^r18]. → [[wiki:rule-fx-rate-basis]]"
+      },
+      {
+        "entity_id": "sup:yueyan",
+        "title": "悦颜 (广州悦颜生物科技有限公司)",
+        "summary": "30% 선지급·발송 후 15일 내 잔금 공급사. 잔금이 늦으면 단가를 올린다고 해 기한 엄수가 필요하다.",
+        "confidence": 0.85,
+        "related_rules": [
+          "wiki:rule-yueyan-balance-deadline",
+          "wiki:rule-no-whitening-claim-on-korean-label",
+          "wiki:rule-fx-rate-basis",
+          "wiki:rule-holiday-lead-time-buffer"
+        ],
+        "body_md": "## 개요\n- 법인명: 广州悦颜生物科技有限公司. 표기: 悦颜 · YUEYAN BIOTECH GZ. 통화 CNY, 增值税发票 필요.\n- 취급 품목: Y01~Y08 (신제품 烟酰胺安瓶 포함).\n- 담당자: 陈经理(悦颜 측)[^r28].\n- 거래 이력:\n- PO-2609-A: 발주일 2026-09-02, 합계 CNY 159,996.70. 발票 fp:261200310000. 9월 주문 가격은 지난번과 동일[^r31].\n- PO-2611-A: 발주일 2026-11-04, 합계 CNY 131,927.50. 발票 fp:261200314468.\n- 지급(CNY): 2026-09-03 47,999.01 (预付30% PO-2609-A), 2026-10-05 111,997.69 (尾款70% PO-2609-A), 2026-11-05 39,578.25 (预付30% PO-2611-A)[^d1].\n\n## 결제조건\n- 30% 선지급, 발송 후 15일 이내 잔금 완납[^r28]. 발票도 동일 표기[^r52][^r53]. 대표 안내: \"선금 30%, 잔금은 발송 후 15일\"[^r19].\n- 은행 적요는 \"선급30% + 잔금70%\" 패턴[^d1].\n- 발票 발행 방식: 건별 발票(PO별). 지급 계좌 표기: 적요상 广州悦颜生物科技有限公司 또는 YUEYAN BIOTECH GZ로 혼용됨[^d1].\n\n## 특이사항\n- 잔금을 다시 늦추면 단가를 조정할 수 있다는 사장 방침(陈经理 10-05)[^r29]. 대표 메모 11/28: \"悦颜 尾款 12/3 !! 또 늦으면 단가↑\"[^r41]. → [[wiki:rule-yueyan-balance-deadline]]\n- 烟酰胺安瓶 외박스에 중국어 '美白'이 인쇄돼 있음. 한국용 무문구 버전 제작 가능하나, 한글 라벨은 자사에서 부착하고 현 포장 그대로 발송 예정(박도현 11-04)[^r30]. 한글 라벨의 '미백'은 '브라이트닝'으로 대체[^r42]. → [[wiki:rule-no-whitening-claim-on-korean-label]]\n- 환율 환산은 월말 환율 기준 장부[^r18]. → [[wiki:rule-fx-rate-basis]]"
+      }
+    ]
+  }
+}

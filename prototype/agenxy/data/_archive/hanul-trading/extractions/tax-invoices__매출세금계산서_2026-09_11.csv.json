@@ -1,0 +1,602 @@
+{
+  "doc_id": "doc:tax-invoices/매출세금계산서_2026-09_11.csv",
+  "path": "tax-invoices/매출세금계산서_2026-09_11.csv",
+  "kind": "tax",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 5251,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 8295,
+    "output_tokens_details": {
+      "thinking_tokens": 1481
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 26705,
+  "extracted_at": "2026-11-30T06:35:25.205Z",
+  "result": {
+    "summary": "한울트레이딩 매출세금계산서 대장(2026-09~2026-11, 24건, 계산서번호 HT-S-001~HT-S-024 중 008 누락). 공급받는자는 대성유통·하나상사·리빙온(쿠팡셀러)·마켓가온 4곳.",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "대성유통",
+        "aliases": [],
+        "attrs": {},
+        "evidence": "2026-09-08,HT-S-001,대성유통,3000000,300000,3300000.0000000005,",
+        "confidence": 0.9,
+        "note": "공급받는자 표기 그대로. kind·payment_terms는 문서에 없어 생략."
+      },
+      {
+        "ref": "cust2",
+        "type": "Customer",
+        "name": "하나상사",
+        "aliases": [],
+        "attrs": {},
+        "evidence": "2026-09-10,HT-S-002,하나상사,2100000,210000,2310000,",
+        "confidence": 0.9,
+        "note": "공급받는자 표기 그대로. kind·payment_terms는 문서에 없어 생략."
+      },
+      {
+        "ref": "cust3",
+        "type": "Customer",
+        "name": "리빙온(쿠팡셀러)",
+        "aliases": [
+          "리빙온",
+          "쿠팡셀러"
+        ],
+        "attrs": {},
+        "evidence": "2026-09-13,HT-S-003,리빙온(쿠팡셀러),7600000,760000,8360000.000000001,",
+        "confidence": 0.8,
+        "note": "괄호 안 '쿠팡셀러'가 판매채널인지 고객 구분인지 문서만으로는 불명확. aliases는 원문 분해 표기로만 기록."
+      },
+      {
+        "ref": "cust4",
+        "type": "Customer",
+        "name": "마켓가온",
+        "aliases": [],
+        "attrs": {},
+        "evidence": "2026-09-16,HT-S-004,마켓가온,4900000,490000,5390000,",
+        "confidence": 0.9,
+        "note": "공급받는자 표기 그대로."
+      },
+      {
+        "ref": "si_001",
+        "type": "SalesInvoice",
+        "name": "HT-S-001",
+        "attrs": {
+          "no": "HT-S-001",
+          "date": "2026-09-08",
+          "supply": 3000000,
+          "vat": 300000,
+          "currency": "KRW",
+          "total_as_written": "3300000.0000000005"
+        },
+        "evidence": "2026-09-08,HT-S-001,대성유통,3000000,300000,3300000.0000000005,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_002",
+        "type": "SalesInvoice",
+        "name": "HT-S-002",
+        "attrs": {
+          "no": "HT-S-002",
+          "date": "2026-09-10",
+          "supply": 2100000,
+          "vat": 210000,
+          "currency": "KRW",
+          "total_as_written": "2310000"
+        },
+        "evidence": "2026-09-10,HT-S-002,하나상사,2100000,210000,2310000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_003",
+        "type": "SalesInvoice",
+        "name": "HT-S-003",
+        "attrs": {
+          "no": "HT-S-003",
+          "date": "2026-09-13",
+          "supply": 7600000,
+          "vat": 760000,
+          "currency": "KRW",
+          "total_as_written": "8360000.000000001"
+        },
+        "evidence": "2026-09-13,HT-S-003,리빙온(쿠팡셀러),7600000,760000,8360000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_004",
+        "type": "SalesInvoice",
+        "name": "HT-S-004",
+        "attrs": {
+          "no": "HT-S-004",
+          "date": "2026-09-16",
+          "supply": 4900000,
+          "vat": 490000,
+          "currency": "KRW",
+          "total_as_written": "5390000"
+        },
+        "evidence": "2026-09-16,HT-S-004,마켓가온,4900000,490000,5390000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_005",
+        "type": "SalesInvoice",
+        "name": "HT-S-005",
+        "attrs": {
+          "no": "HT-S-005",
+          "date": "2026-09-21",
+          "supply": 4400000,
+          "vat": 440000,
+          "currency": "KRW",
+          "total_as_written": "4840000"
+        },
+        "evidence": "2026-09-21,HT-S-005,마켓가온,4400000,440000,4840000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_006",
+        "type": "SalesInvoice",
+        "name": "HT-S-006",
+        "attrs": {
+          "no": "HT-S-006",
+          "date": "2026-09-25",
+          "supply": 3900000,
+          "vat": 390000,
+          "currency": "KRW",
+          "total_as_written": "4290000"
+        },
+        "evidence": "2026-09-25,HT-S-006,대성유통,3900000,390000,4290000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_007",
+        "type": "SalesInvoice",
+        "name": "HT-S-007",
+        "attrs": {
+          "no": "HT-S-007",
+          "date": "2026-09-29",
+          "supply": 5200000,
+          "vat": 520000,
+          "currency": "KRW",
+          "total_as_written": "5720000"
+        },
+        "evidence": "2026-09-29,HT-S-007,하나상사,5200000,520000,5720000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_009",
+        "type": "SalesInvoice",
+        "name": "HT-S-009",
+        "attrs": {
+          "no": "HT-S-009",
+          "date": "2026-10-04",
+          "supply": 7200000,
+          "vat": 720000,
+          "currency": "KRW",
+          "total_as_written": "7920000.000000001"
+        },
+        "evidence": "2026-10-04,HT-S-009,마켓가온,7200000,720000,7920000.000000001,",
+        "confidence": 0.9,
+        "note": "HT-S-008 번호는 이 문서에 없음"
+      },
+      {
+        "ref": "si_010",
+        "type": "SalesInvoice",
+        "name": "HT-S-010",
+        "attrs": {
+          "no": "HT-S-010",
+          "date": "2026-10-08",
+          "supply": 7100000,
+          "vat": 710000,
+          "currency": "KRW",
+          "total_as_written": "7810000.000000001"
+        },
+        "evidence": "2026-10-08,HT-S-010,리빙온(쿠팡셀러),7100000,710000,7810000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_011",
+        "type": "SalesInvoice",
+        "name": "HT-S-011",
+        "attrs": {
+          "no": "HT-S-011",
+          "date": "2026-10-12",
+          "supply": 900000,
+          "vat": 90000,
+          "currency": "KRW",
+          "total_as_written": "990000.0000000001"
+        },
+        "evidence": "2026-10-12,HT-S-011,대성유통,900000,90000,990000.0000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_012",
+        "type": "SalesInvoice",
+        "name": "HT-S-012",
+        "attrs": {
+          "no": "HT-S-012",
+          "date": "2026-10-15",
+          "supply": 2600000,
+          "vat": 260000,
+          "currency": "KRW",
+          "total_as_written": "2860000"
+        },
+        "evidence": "2026-10-15,HT-S-012,하나상사,2600000,260000,2860000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_013",
+        "type": "SalesInvoice",
+        "name": "HT-S-013",
+        "attrs": {
+          "no": "HT-S-013",
+          "date": "2026-10-20",
+          "supply": 2900000,
+          "vat": 290000,
+          "currency": "KRW",
+          "total_as_written": "3190000.0000000005"
+        },
+        "evidence": "2026-10-20,HT-S-013,리빙온(쿠팡셀러),2900000,290000,3190000.0000000005,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_014",
+        "type": "SalesInvoice",
+        "name": "HT-S-014",
+        "attrs": {
+          "no": "HT-S-014",
+          "date": "2026-10-23",
+          "supply": 1400000,
+          "vat": 140000,
+          "currency": "KRW",
+          "total_as_written": "1540000.0000000002"
+        },
+        "evidence": "2026-10-23,HT-S-014,마켓가온,1400000,140000,1540000.0000000002,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_015",
+        "type": "SalesInvoice",
+        "name": "HT-S-015",
+        "attrs": {
+          "no": "HT-S-015",
+          "date": "2026-10-26",
+          "supply": 1000000,
+          "vat": 100000,
+          "currency": "KRW",
+          "total_as_written": "1100000"
+        },
+        "evidence": "2026-10-26,HT-S-015,리빙온(쿠팡셀러),1000000,100000,1100000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_016",
+        "type": "SalesInvoice",
+        "name": "HT-S-016",
+        "attrs": {
+          "no": "HT-S-016",
+          "date": "2026-10-29",
+          "supply": 2300000,
+          "vat": 230000,
+          "currency": "KRW",
+          "total_as_written": "2530000"
+        },
+        "evidence": "2026-10-29,HT-S-016,대성유통,2300000,230000,2530000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_017",
+        "type": "SalesInvoice",
+        "name": "HT-S-017",
+        "attrs": {
+          "no": "HT-S-017",
+          "date": "2026-11-02",
+          "supply": 4000000,
+          "vat": 400000,
+          "currency": "KRW",
+          "total_as_written": "4400000"
+        },
+        "evidence": "2026-11-02,HT-S-017,하나상사,4000000,400000,4400000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_018",
+        "type": "SalesInvoice",
+        "name": "HT-S-018",
+        "attrs": {
+          "no": "HT-S-018",
+          "date": "2026-11-04",
+          "supply": 3500000,
+          "vat": 350000,
+          "currency": "KRW",
+          "total_as_written": "3850000.0000000005"
+        },
+        "evidence": "2026-11-04,HT-S-018,리빙온(쿠팡셀러),3500000,350000,3850000.0000000005,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_019",
+        "type": "SalesInvoice",
+        "name": "HT-S-019",
+        "attrs": {
+          "no": "HT-S-019",
+          "date": "2026-11-10",
+          "supply": 7500000,
+          "vat": 750000,
+          "currency": "KRW",
+          "total_as_written": "8250000.000000001"
+        },
+        "evidence": "2026-11-10,HT-S-019,마켓가온,7500000,750000,8250000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_020",
+        "type": "SalesInvoice",
+        "name": "HT-S-020",
+        "attrs": {
+          "no": "HT-S-020",
+          "date": "2026-11-12",
+          "supply": 6000000,
+          "vat": 600000,
+          "currency": "KRW",
+          "total_as_written": "6600000.000000001"
+        },
+        "evidence": "2026-11-12,HT-S-020,대성유통,6000000,600000,6600000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_021",
+        "type": "SalesInvoice",
+        "name": "HT-S-021",
+        "attrs": {
+          "no": "HT-S-021",
+          "date": "2026-11-16",
+          "supply": 2400000,
+          "vat": 240000,
+          "currency": "KRW",
+          "total_as_written": "2640000"
+        },
+        "evidence": "2026-11-16,HT-S-021,대성유통,2400000,240000,2640000,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_022",
+        "type": "SalesInvoice",
+        "name": "HT-S-022",
+        "attrs": {
+          "no": "HT-S-022",
+          "date": "2026-11-19",
+          "supply": 7300000,
+          "vat": 730000,
+          "currency": "KRW",
+          "total_as_written": "8030000.000000001"
+        },
+        "evidence": "2026-11-19,HT-S-022,하나상사,7300000,730000,8030000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_023",
+        "type": "SalesInvoice",
+        "name": "HT-S-023",
+        "attrs": {
+          "no": "HT-S-023",
+          "date": "2026-11-22",
+          "supply": 7000000,
+          "vat": 700000,
+          "currency": "KRW",
+          "total_as_written": "7700000.000000001"
+        },
+        "evidence": "2026-11-22,HT-S-023,리빙온(쿠팡셀러),7000000,700000,7700000.000000001,",
+        "confidence": 0.9
+      },
+      {
+        "ref": "si_024",
+        "type": "SalesInvoice",
+        "name": "HT-S-024",
+        "attrs": {
+          "no": "HT-S-024",
+          "date": "2026-11-25",
+          "supply": 7200000,
+          "vat": 720000,
+          "currency": "KRW",
+          "total_as_written": "7920000.000000001"
+        },
+        "evidence": "2026-11-25,HT-S-024,마켓가온,7200000,720000,7920000.000000001,",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "si_001",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-09-08,HT-S-001,대성유통,3000000,300000,3300000.0000000005,"
+      },
+      {
+        "from_ref": "si_002",
+        "type": "billed_to",
+        "to_ref": "cust2",
+        "evidence": "2026-09-10,HT-S-002,하나상사,2100000,210000,2310000,"
+      },
+      {
+        "from_ref": "si_003",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-09-13,HT-S-003,리빙온(쿠팡셀러),7600000,760000,8360000.000000001,"
+      },
+      {
+        "from_ref": "si_004",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-09-16,HT-S-004,마켓가온,4900000,490000,5390000,"
+      },
+      {
+        "from_ref": "si_005",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-09-21,HT-S-005,마켓가온,4400000,440000,4840000,"
+      },
+      {
+        "from_ref": "si_006",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-09-25,HT-S-006,대성유통,3900000,390000,4290000,"
+      },
+      {
+        "from_ref": "si_007",
+        "type": "billed_to",
+        "to_ref": "cust2",
+        "evidence": "2026-09-29,HT-S-007,하나상사,5200000,520000,5720000,"
+      },
+      {
+        "from_ref": "si_009",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-10-04,HT-S-009,마켓가온,7200000,720000,7920000.000000001,"
+      },
+      {
+        "from_ref": "si_010",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-10-08,HT-S-010,리빙온(쿠팡셀러),7100000,710000,7810000.000000001,"
+      },
+      {
+        "from_ref": "si_011",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-10-12,HT-S-011,대성유통,900000,90000,990000.0000000001,"
+      },
+      {
+        "from_ref": "si_012",
+        "type": "billed_to",
+        "to_ref": "cust2",
+        "evidence": "2026-10-15,HT-S-012,하나상사,2600000,260000,2860000,"
+      },
+      {
+        "from_ref": "si_013",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-10-20,HT-S-013,리빙온(쿠팡셀러),2900000,290000,3190000.0000000005,"
+      },
+      {
+        "from_ref": "si_014",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-10-23,HT-S-014,마켓가온,1400000,140000,1540000.0000000002,"
+      },
+      {
+        "from_ref": "si_015",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-10-26,HT-S-015,리빙온(쿠팡셀러),1000000,100000,1100000,"
+      },
+      {
+        "from_ref": "si_016",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-10-29,HT-S-016,대성유통,2300000,230000,2530000,"
+      },
+      {
+        "from_ref": "si_017",
+        "type": "billed_to",
+        "to_ref": "cust2",
+        "evidence": "2026-11-02,HT-S-017,하나상사,4000000,400000,4400000,"
+      },
+      {
+        "from_ref": "si_018",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-11-04,HT-S-018,리빙온(쿠팡셀러),3500000,350000,3850000.0000000005,"
+      },
+      {
+        "from_ref": "si_019",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-11-10,HT-S-019,마켓가온,7500000,750000,8250000.000000001,"
+      },
+      {
+        "from_ref": "si_020",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-11-12,HT-S-020,대성유통,6000000,600000,6600000.000000001,"
+      },
+      {
+        "from_ref": "si_021",
+        "type": "billed_to",
+        "to_ref": "cust1",
+        "evidence": "2026-11-16,HT-S-021,대성유통,2400000,240000,2640000,"
+      },
+      {
+        "from_ref": "si_022",
+        "type": "billed_to",
+        "to_ref": "cust2",
+        "evidence": "2026-11-19,HT-S-022,하나상사,7300000,730000,8030000.000000001,"
+      },
+      {
+        "from_ref": "si_023",
+        "type": "billed_to",
+        "to_ref": "cust3",
+        "evidence": "2026-11-22,HT-S-023,리빙온(쿠팡셀러),7000000,700000,7700000.000000001,"
+      },
+      {
+        "from_ref": "si_024",
+        "type": "billed_to",
+        "to_ref": "cust4",
+        "evidence": "2026-11-25,HT-S-024,마켓가온,7200000,720000,7920000.000000001,"
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "sequence_gap",
+        "text": "계산서번호 HT-S-008이 목록에 없음(HT-S-007 다음이 HT-S-009). 발행 누락인지 취소·삭제인지 문서로는 확인 불가.",
+        "evidence": "2026-09-29,HT-S-007,하나상사,5200000,520000,5720000, / 2026-10-04,HT-S-009,마켓가온,7200000,720000,7920000.000000001,"
+      },
+      {
+        "kind": "data_format",
+        "text": "합계 컬럼에 부동소수점 잔여값이 있음(예: 3300000.0000000005, 8360000.000000001). 공급가액+세액 기준 정수 합계와 일치하는 것으로 보임(예: HT-S-001 3000000+300000=3300000). 원문 수치는 그대로 보존.",
+        "evidence": "2026-09-08,HT-S-001,대성유통,3000000,300000,3300000.0000000005,"
+      },
+      {
+        "kind": "aggregate",
+        "text": "2026-09 (HT-S-001~007, 7건) 공급가액 합계 31,100,000 KRW, 세액 합계 3,110,000 KRW (계산값)",
+        "evidence": "2026-09-08 ~ 2026-09-29 행"
+      },
+      {
+        "kind": "aggregate",
+        "text": "2026-10 (HT-S-009~016, 8건) 공급가액 합계 25,400,000 KRW, 세액 합계 2,540,000 KRW (계산값)",
+        "evidence": "2026-10-04 ~ 2026-10-29 행"
+      },
+      {
+        "kind": "aggregate",
+        "text": "2026-11 (HT-S-017~024, 8건) 공급가액 합계 44,900,000 KRW, 세액 합계 4,490,000 KRW (계산값)",
+        "evidence": "2026-11-02 ~ 2026-11-25 행"
+      },
+      {
+        "kind": "aggregate",
+        "text": "문서 전체 24건(중복 없음 확인, 008 누락 제외) 공급가액 합계 101,400,000 KRW (계산값)",
+        "evidence": "전체 행"
+      },
+      {
+        "kind": "customer_mix",
+        "text": "공급받는자별 건수: 대성유통 6건(001,006,011,016,020,021), 하나상사 5건(002,007,012,017,022), 리빙온(쿠팡셀러) 6건(003,010,013,015,018,023), 마켓가온 7건(004,005,009,014,019,024)",
+        "evidence": "CSV 전체 행"
+      },
+      {
+        "kind": "status_gap",
+        "text": "문서에 입금 여부·세금계산서 전송 여부 컬럼이 없어 미수금·발행완료 여부는 이 문서만으로 판단 불가. 대조하려면 입금내역 필요.",
+        "evidence": "헤더: 작성일자,계산서번호,공급받는자,공급가액,세액,합계,비고"
+      }
+    ]
+  }
+}

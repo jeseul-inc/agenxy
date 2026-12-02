@@ -1,0 +1,161 @@
+{
+  "doc_id": "doc:memos/바이어_결제조건_메모.png",
+  "path": "memos/바이어_결제조건_메모.png",
+  "kind": "memo",
+  "provider": "claude",
+  "model": "claude-sonnet-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6053,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1593,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    }
+  },
+  "ms": 8556,
+  "extracted_at": "2026-11-30T06:57:25.014Z",
+  "result": {
+    "summary": "한국 바이어 4곳(올데이, 해피, 뷰티온, 글로우)의 결제조건 및 일부 품질 요구와 공급사 할인 조건(彩韵 3%DC, 花沐 25일 대조)을 적은 손글씨 메모",
+    "entities": [
+      {
+        "ref": "cus1",
+        "type": "Customer",
+        "name": "올데이",
+        "attrs": {
+          "payment_terms": "30% 선입금, 잔금 B/L+30일",
+          "min_remaining_shelf_life_days": null
+        },
+        "evidence": "올데이 — 30% 선, 잔금 B/L+30일 / 유통기한 12개월↑ 필수!",
+        "confidence": 0.9,
+        "note": "유통기한 12개월 이상 요구(일수로 환산하지 않음)"
+      },
+      {
+        "ref": "cus2",
+        "type": "Customer",
+        "name": "해피",
+        "attrs": {
+          "payment_terms": "30% 선입금, 잔금 B/L+14일"
+        },
+        "evidence": "해피 — 30% 선, 잔금 B/L+14일",
+        "confidence": 0.9
+      },
+      {
+        "ref": "cus3",
+        "type": "Customer",
+        "name": "뷰티온",
+        "attrs": {
+          "payment_terms": "100% 선입금",
+          "fee_tolerance_usd": 50
+        },
+        "evidence": "뷰티온 — 100% 선입금 (수수료 ≤$50 OK)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "cus4",
+        "type": "Customer",
+        "name": "글로우",
+        "attrs": {
+          "payment_terms": "B/L+45일 후불 (첫거래...)"
+        },
+        "evidence": "글로우 — B/L+45일 후불 (첫거래...)",
+        "confidence": 0.85,
+        "note": "'첫거래...' 뒤 문구는 미완결"
+      },
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "彩韵",
+        "attrs": {
+          "aliases": [
+            "彩韵"
+          ],
+          "payment_terms": "3%DC"
+        },
+        "evidence": "※ 彩韵 3%DC / 花沐 25일 대조",
+        "confidence": 0.6,
+        "note": "DC는 할인(discount)으로 추정되나 메모에 명시 안 됨"
+      },
+      {
+        "ref": "sup2",
+        "type": "Supplier",
+        "name": "花沐",
+        "attrs": {
+          "aliases": [
+            "花沐"
+          ],
+          "payment_terms": "25일 대조"
+        },
+        "evidence": "※ 彩韵 3%DC / 花沐 25일 대조",
+        "confidence": 0.55,
+        "note": "'25일 대조'의 의미 불명확(매월 25일 대사 추정)"
+      }
+    ],
+    "relations": [],
+    "rules": [
+      {
+        "statement": "올데이: 30% 선입금, 잔금은 B/L+30일",
+        "scope": "올데이",
+        "severity": "info",
+        "evidence": "올데이 — 30% 선, 잔금 B/L+30일"
+      },
+      {
+        "statement": "올데이: 입고 시 유통기한 12개월 이상 필수",
+        "scope": "올데이",
+        "severity": "block",
+        "evidence": "유통기한 12개월↑ 필수!"
+      },
+      {
+        "statement": "해피: 30% 선입금, 잔금은 B/L+14일",
+        "scope": "해피",
+        "severity": "info",
+        "evidence": "해피 — 30% 선, 잔금 B/L+14일"
+      },
+      {
+        "statement": "뷰티온: 100% 선입금, 은행 수수료 차액 $50 이하는 허용",
+        "scope": "뷰티온",
+        "severity": "info",
+        "evidence": "뷰티온 — 100% 선입금 (수수료 ≤$50 OK)"
+      },
+      {
+        "statement": "글로우: B/L+45일 후불(첫거래 관련 메모, 문구 미완결)",
+        "scope": "글로우",
+        "severity": "warn",
+        "evidence": "글로우 — B/L+45일 후불 (첫거래...)"
+      },
+      {
+        "statement": "彩韵 3%DC (할인 조건 추정)",
+        "scope": "彩韵",
+        "severity": "info",
+        "evidence": "※ 彩韵 3%DC"
+      },
+      {
+        "statement": "花沐는 25일 대조",
+        "scope": "花沐",
+        "severity": "info",
+        "evidence": "花沐 25일 대조"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "fact",
+        "text": "메모 제목 '바이어 결제조건'; 바이어 4곳: 올데이, 해피, 뷰티온, 글로우",
+        "evidence": "바이어 결제조건"
+      },
+      {
+        "kind": "fact",
+        "text": "글로우는 첫거래 바이어로 보임(후불 조건 관련 주의)",
+        "evidence": "(첫거래...)"
+      }
+    ]
+  }
+}

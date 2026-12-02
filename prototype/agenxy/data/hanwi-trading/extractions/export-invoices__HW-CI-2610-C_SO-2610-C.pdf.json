@@ -1,0 +1,278 @@
+{
+  "doc_id": "doc:export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+  "path": "export-invoices/HW-CI-2610-C_SO-2610-C.pdf",
+  "kind": "ci",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7708,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5407,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1825
+    }
+  },
+  "ms": 19735,
+  "extracted_at": "2026-11-30T06:57:16.456Z",
+  "result": {
+    "summary": "한웨이 트레이딩(상하이)이 Allday Beauty Co., Ltd.에 발행한 수출 Commercial Invoice HW-CI-2610-C(2026-10-26, USD 18,785.00, FOB Shanghai, Buyer PO KR-2610-C)",
+    "entities": [
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "Allday Beauty Co., Ltd.",
+        "aliases": [
+          "Allday Beauty Co., Ltd."
+        ],
+        "attrs": {
+          "license_no": "제0000-0001호",
+          "payment_terms": "선입금 30%, 잔금 B/L일+30일"
+        },
+        "evidence": "Consignee Allday Beauty Co., Ltd. / 서울 강남구 (가상) / 책임판매업 등록번호 제0000-0001호 ; Payment: 선입금 30%, 잔금 B/L일+30일",
+        "confidence": 0.95,
+        "note": "payment_terms는 이 CI에 표기된 조건이며 고객사 일반 조건인지는 문서로 확인 불가"
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "KR-2610-C",
+        "aliases": [],
+        "attrs": {},
+        "evidence": "Buyer PO: KR-2610-C",
+        "confidence": 0.6,
+        "note": "문서에는 Buyer PO 번호만 있음. 파일명 SO-2610-C와의 대응은 파일명에서 온 추정이며 문서 본문에는 SO-2610-C 표기가 없음"
+      },
+      {
+        "ref": "si1",
+        "type": "SalesInvoice",
+        "name": "HW-CI-2610-C",
+        "aliases": [],
+        "attrs": {
+          "invoice_no": "HW-CI-2610-C",
+          "issue_date": "2026-10-26",
+          "total_usd": 18785,
+          "incoterms": "FOB Shanghai"
+        },
+        "evidence": "COMMERCIAL INVOICE ... Invoice No.: HW-CI-2610-C Date: 2026-10-26 ... TOTAL USD 18,785.00 ... Terms: FOB Shanghai",
+        "confidence": 0.97
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Hyaluronic Sheet Mask 10pcs",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Hyaluronic Sheet Mask 10pcs",
+          "spec": "10pcs",
+          "hs_code": "3304.99",
+          "unit_price_usd": 5.8
+        },
+        "evidence": "1 Hyaluronic Sheet Mask 10pcs 3304.99 500 USD 5.80 2,900.00",
+        "confidence": 0.93
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Collagen Firming Mask 5pcs",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Collagen Firming Mask 5pcs",
+          "spec": "5pcs",
+          "hs_code": "3304.99",
+          "unit_price_usd": 7.45
+        },
+        "evidence": "2 Collagen Firming Mask 5pcs 3304.99 300 USD 7.45 2,235.00",
+        "confidence": 0.93
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Sunscreen SPF50+ 50ml",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Sunscreen SPF50+ 50ml",
+          "spec": "50ml",
+          "hs_code": "3304.99",
+          "unit_price_usd": 3.1,
+          "claim_flags": [
+            "자외선 차단(SPF50+) 표기 — 기능성 문구 여부는 문서로 확인 불가"
+          ]
+        },
+        "evidence": "3 Sunscreen SPF50+ 50ml 3304.99 1,500 USD 3.10 4,650.00",
+        "confidence": 0.9,
+        "note": "SPF 표기가 있어 자외선 차단 기능성 문구 점검 대상일 수 있으나 문서에 한글 라벨 정보 없음"
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Sun Stick 18g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Sun Stick 18g",
+          "spec": "18g",
+          "hs_code": "3304.99",
+          "unit_price_usd": 2.9
+        },
+        "evidence": "4 Sun Stick 18g 3304.99 800 USD 2.90 2,320.00",
+        "confidence": 0.93
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Body Lotion 250ml",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Body Lotion 250ml",
+          "spec": "250ml",
+          "hs_code": "3304.99",
+          "unit_price_usd": 2.7
+        },
+        "evidence": "5 Body Lotion 250ml 3304.99 600 USD 2.70 1,620.00",
+        "confidence": 0.93
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Velvet Lip Tint 3.5g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Velvet Lip Tint 3.5g",
+          "spec": "3.5g",
+          "hs_code": "3304.10",
+          "unit_price_usd": 2.4
+        },
+        "evidence": "6 Velvet Lip Tint 3.5g 3304.10 800 USD 2.40 1,920.00",
+        "confidence": 0.93,
+        "note": "HS 3304.10 (문서 표기 그대로, 다른 품목과 상이)"
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "Cushion Foundation 15g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Cushion Foundation 15g",
+          "spec": "15g",
+          "hs_code": "3304.91",
+          "unit_price_usd": 7.85
+        },
+        "evidence": "7 Cushion Foundation 15g 3304.91 400 USD 7.85 3,140.00",
+        "confidence": 0.93,
+        "note": "HS 3304.91 (문서 표기 그대로)"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "si1",
+        "type": "invoiced_as",
+        "to_ref": "so1",
+        "evidence": "Buyer PO: KR-2610-C (CI가 바이어 PO 번호를 참조)"
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cust1",
+        "evidence": "Consignee Allday Beauty Co., Ltd."
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Sheet Mask 10pcs ... 500 USD 5.80 2,900.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Collagen Firming Mask 5pcs ... 300 USD 7.45 2,235.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Sunscreen SPF50+ 50ml ... 1,500 USD 3.10 4,650.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Sun Stick 18g ... 800 USD 2.90 2,320.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Body Lotion 250ml ... 600 USD 2.70 1,620.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "6 Velvet Lip Tint 3.5g ... 800 USD 2.40 1,920.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku7",
+        "evidence": "7 Cushion Foundation 15g ... 400 USD 7.85 3,140.00"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "결제 조건: 선입금 30%, 잔금은 B/L일+30일에 지급(Allday Beauty 대상 수출 건)",
+        "scope": "Allday Beauty Co., Ltd.",
+        "severity": "info",
+        "speaker": "",
+        "date": "2026-10-26",
+        "evidence": "Payment: 선입금 30%, 잔금 B/L일+30일"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "CI HW-CI-2610-C 합계 USD 18,785.00. 라인별 수량×단가 합계를 재계산하면 18,785.00으로 일치 (7개 라인: 2,900 / 2,235 / 4,650 / 2,320 / 1,620 / 1,920 / 3,140)",
+        "evidence": "TOTAL USD 18,785.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "수량(pcs): Hyaluronic Sheet Mask 10pcs 500 / Collagen Firming Mask 5pcs 300 / Sunscreen SPF50+ 50ml 1,500 / Sun Stick 18g 800 / Body Lotion 250ml 600 / Velvet Lip Tint 3.5g 800 / Cushion Foundation 15g 400",
+        "evidence": "Qty (pcs) 열 전체"
+      },
+      {
+        "kind": "trade_terms",
+        "text": "Incoterms FOB Shanghai, Origin CHINA, Destination Incheon Port",
+        "evidence": "Terms: FOB Shanghai ... Origin: CHINA Destination: Incheon Port"
+      },
+      {
+        "kind": "bank",
+        "text": "은행: BANK OF CHINA SHANGHAI, USD A/C (계좌번호 미기재)",
+        "evidence": "Bank: BANK OF CHINA SHANGHAI (가상) USD A/C"
+      },
+      {
+        "kind": "party",
+        "text": "Shipper/Exporter: Shanghai Hanwi Trading Co., Ltd., USCC 91310000MA0000000X (자사 표기). 주소 上海市浦东新区张江路88号5层 (가상)",
+        "evidence": "Shipper / Exporter Shanghai Hanwi Trading Co., Ltd. USCC 91310000MA0000000X"
+      },
+      {
+        "kind": "document_note",
+        "text": "문서 하단에 '본 문서는 시연용 가상 데이터입니다' 명시. 주소·USCC·등록번호 등에 (가상) 표기 있음",
+        "evidence": "본 문서는 시연용 가상 데이터입니다."
+      },
+      {
+        "kind": "hs_code_check",
+        "text": "HS 코드 4건은 3304.99, 1건(Velvet Lip Tint)은 3304.10, 1건(Cushion Foundation)은 3304.91로 표기됨. 报关单과 대조 필요",
+        "evidence": "HS Code 열"
+      }
+    ]
+  }
+}

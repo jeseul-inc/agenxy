@@ -1,0 +1,240 @@
+{
+  "doc_id": "doc:invoices/MJ-0923-17_PO-2609-B.pdf",
+  "path": "invoices/MJ-0923-17_PO-2609-B.pdf",
+  "kind": "invoice",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 6444,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 3502,
+    "output_tokens_details": {
+      "thinking_tokens": 809
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "ms": 12698,
+  "extracted_at": "2026-11-30T06:34:27.115Z",
+  "result": {
+    "summary": "광저우 美嘉塑料製品廠(발송인)이 한울트레이딩(수하인, PO Ref HT-2609-B)에 발행한 상업발票/판매단 CNY 90,380.00 (단호 MJ-0923-17, 2026-09-23, FOB Guangzhou)",
+    "entities": [
+      {
+        "ref": "sup1",
+        "type": "Supplier",
+        "name": "廣州美嘉塑料製品廠",
+        "aliases": [
+          "廣州美嘉塑料製品廠",
+          "GZ MEIJIA PLASTIC",
+          "Guangzhou, Guangdong 발송인"
+        ],
+        "attrs": {
+          "aliases": [
+            "廣州美嘉塑料製品廠",
+            "GZ MEIJIA PLASTIC"
+          ],
+          "country": "CHINA",
+          "currency": "CNY",
+          "payment_terms": "30% 定金, 70% 發貨前付清"
+        },
+        "evidence": "發貨方 廣州美嘉塑料製品廠 Guangzhou, Guangdong / Bank: (가상 계좌) GZ MEIJIA PLASTIC / 付款條件: 30% 定金, 70% 發貨前付清",
+        "confidence": 0.9,
+        "note": "인보이스 상단 발송인 및 은행 표기. 다른 문서의 메이지아 등 표기와의 병합은 하지 않음."
+      },
+      {
+        "ref": "inv1",
+        "type": "Invoice",
+        "name": "MJ-0923-17",
+        "attrs": {
+          "invoice_no": "MJ-0923-17",
+          "issue_date": "2026-09-23",
+          "currency": "CNY",
+          "total": 90380,
+          "issuer_name_as_written": "廣州美嘉塑料製品廠"
+        },
+        "evidence": "單號: MJ-0923-17 ⽇期: 2026-09-23 PO Ref: HT-2609-B / 合計 CNY 90,380.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "po1",
+        "type": "PurchaseOrder",
+        "name": "HT-2609-B",
+        "attrs": {
+          "currency": "CNY",
+          "total": 90380
+        },
+        "evidence": "PO Ref: HT-2609-B",
+        "confidence": 0.7,
+        "note": "인보이스에 PO Ref로만 기재됨. 발주일·상태는 문서에 없음."
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "收納箱(小)",
+        "attrs": {
+          "name_zh": "收納箱(小)",
+          "unit_cost": 12.5,
+          "currency": "CNY"
+        },
+        "evidence": "1 收納箱(⼩) 830 CNY 12.50 10,375.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "收納箱(中)",
+        "attrs": {
+          "name_zh": "收納箱(中)",
+          "unit_cost": 18,
+          "currency": "CNY"
+        },
+        "evidence": "2 收納箱(⼩)... 2 收納箱(中) 310 CNY 18.00 5,580.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "收納箱(大)",
+        "attrs": {
+          "name_zh": "收納箱(大)",
+          "unit_cost": 26.5,
+          "currency": "CNY"
+        },
+        "evidence": "3 收納箱(⼤) 410 CNY 26.50 10,865.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "三層抽屜收納櫃",
+        "attrs": {
+          "name_zh": "三層抽屜收納櫃",
+          "unit_cost": 58,
+          "currency": "CNY"
+        },
+        "evidence": "4 三層抽屜收納櫃 770 CNY 58.00 44,660.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "鞋架",
+        "attrs": {
+          "name_zh": "鞋架",
+          "unit_cost": 16.5,
+          "currency": "CNY"
+        },
+        "evidence": "5 鞋架 700 CNY 16.50 11,550.00",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "透明收納盒",
+        "attrs": {
+          "name_zh": "透明收納盒",
+          "unit_cost": 9.8,
+          "currency": "CNY"
+        },
+        "evidence": "6 透明收納盒 750 CNY 9.80 7,350.00",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "inv1",
+        "type": "invoiced_by",
+        "to_ref": "sup1",
+        "evidence": "發貨方 廣州美嘉塑料製品廠 / 單號: MJ-0923-17"
+      },
+      {
+        "from_ref": "inv1",
+        "type": "covers",
+        "to_ref": "po1",
+        "evidence": "PO Ref: HT-2609-B"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku1",
+        "evidence": "1 收納箱(小) 830 CNY 12.50 10,375.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku2",
+        "evidence": "2 收納箱(中) 310 CNY 18.00 5,580.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku3",
+        "evidence": "3 收納箱(大) 410 CNY 26.50 10,865.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku4",
+        "evidence": "4 三層抽屜收納櫃 770 CNY 58.00 44,660.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku5",
+        "evidence": "5 鞋架 700 CNY 16.50 11,550.00"
+      },
+      {
+        "from_ref": "sup1",
+        "type": "supplies",
+        "to_ref": "sku6",
+        "evidence": "6 透明收納盒 750 CNY 9.80 7,350.00"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "廣州美嘉塑料製品廠 결제조건: 30% 정금(계약금), 70% 발송 전 완납",
+        "scope": "廣州美嘉塑料製品廠",
+        "severity": "warn",
+        "evidence": "付款條件: 30% 定金, 70% 發貨前付清"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "인보이스 MJ-0923-17 합계 CNY 90,380.00 (6개 품목 금액 합산 일치: 10,375+5,580+10,865+44,660+11,550+7,350)",
+        "evidence": "合計 CNY 90,380.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "인보이스 수량 합계 3,770개 (소 830 / 중 310 / 대 410 / 三層抽屜收納櫃 770 / 鞋架 700 / 透明收納盒 750)",
+        "evidence": "數量 列 830, 310, 410, 770, 700, 750"
+      },
+      {
+        "kind": "term",
+        "text": "Incoterms FOB Guangzhou, Origin CHINA",
+        "evidence": "Origin: CHINA Incoterms: FOB Guangzhou"
+      },
+      {
+        "kind": "other",
+        "text": "문서 하단에 '본 문서는 시연용 가상 데이터입니다' 표기 및 가상 주소/가상 계좌 표기 있음",
+        "evidence": "Bank: (가상 계좌) GZ MEIJIA PLASTIC — 본 문서는 시연용 가상 데이터입니다. / 경기도 김포시 양촌읍 (가상 주소)"
+      },
+      {
+        "kind": "other",
+        "text": "수하인 Biz Reg. 번호 000-00-00000 (플레이스홀더)",
+        "evidence": "Biz Reg. 000-00-00000"
+      },
+      {
+        "kind": "other",
+        "text": "각 라인 금액은 수량×단가와 일치함을 확인함(예: 830×12.50=10,375.00)",
+        "evidence": "1 收納箱(小) 830 CNY 12.50 10,375.00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "doc_id": "doc:bl/BL_SO-2609-B.pdf",
+  "path": "bl/BL_SO-2609-B.pdf",
+  "kind": "bl",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7264,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1043,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    }
+  },
+  "ms": 4509,
+  "extracted_at": "2026-11-30T06:55:23.122Z",
+  "result": {
+    "summary": "해상 선하증권(B/L) — MSCU6101234567, Shanghai→Incheon, 선박 HEUNG-A JANICE V.201, ETD 2026-09-29, ETA(est.) 2026-10-03, 수하인 GlowLab Inc., 참조 HW-CI-2609-B, 화장품 4개 품목, 운임 COLLECT.",
+    "entities": [
+      {
+        "ref": "shp1",
+        "type": "Shipment",
+        "name": "MSCU6101234567",
+        "attrs": {
+          "mode": "SEA",
+          "bl_no": "MSCU6101234567",
+          "etd": "2026-09-29",
+          "eta": "2026-10-03",
+          "vessel_voyage": "HEUNG-A JANICE V.201",
+          "port_of_loading": "Shanghai",
+          "port_of_discharge": "Incheon",
+          "freight": "COLLECT",
+          "cargo": "COSMETICS (4 items)",
+          "shipped_on_board": "2026-09-29"
+        },
+        "evidence": "No. MSCU6101234567 / Vessel/Voyage HEUNG-A JANICE V.201, ETD 2026-09-29, ETA (est.) 2026-10-03 / Cargo: COSMETICS (4 items) Freight: COLLECT Ref: HW-CI-2609-B",
+        "confidence": 0.95,
+        "note": "ETA는 est.(추정)으로 표기됨"
+      },
+      {
+        "ref": "cust1",
+        "type": "Customer",
+        "name": "GlowLab Inc.",
+        "attrs": {},
+        "evidence": "Consignee GlowLab Inc.",
+        "confidence": 0.8,
+        "note": "B/L 수하인(Consignee) 표기. 결제조건·라이선스 등 기타 정보는 문서에 없음"
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "shp1",
+        "type": "paid_by",
+        "to_ref": "cust1",
+        "evidence": "Consignee GlowLab Inc."
+      }
+    ],
+    "rules": [],
+    "observations": [
+      {
+        "kind": "shipment_ref",
+        "text": "B/L 참조번호 HW-CI-2609-B (SalesOrder/CI 참조로 보이나 문서상 명시는 'Ref'만 있음)",
+        "evidence": "Freight: COLLECT Ref: HW-CI-2609-B"
+      },
+      {
+        "kind": "shipment_date",
+        "text": "B/L ETD 2026-09-29 / Shipped on board 2026-09-29 / ETA(est.) 2026-10-03",
+        "evidence": "Shipped on board 2026-09-29"
+      },
+      {
+        "kind": "cargo_count",
+        "text": "화장품 4 items (품목별 SKU·수량 미기재)",
+        "evidence": "Cargo: COSMETICS (4 items)"
+      },
+      {
+        "kind": "freight_terms",
+        "text": "운임 COLLECT (수하인 지급)",
+        "evidence": "Freight: COLLECT"
+      }
+    ]
+  }
+}

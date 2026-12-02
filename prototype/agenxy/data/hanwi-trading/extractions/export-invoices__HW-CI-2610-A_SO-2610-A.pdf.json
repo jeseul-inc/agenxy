@@ -1,0 +1,278 @@
+{
+  "doc_id": "doc:export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+  "path": "export-invoices/HW-CI-2610-A_SO-2610-A.pdf",
+  "kind": "ci",
+  "provider": "claude",
+  "model": "claude-haiku-5-5",
+  "attempt": 1,
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 7718,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 5655,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 2127
+    }
+  },
+  "ms": 20770,
+  "extracted_at": "2026-11-30T06:57:04.037Z",
+  "result": {
+    "summary": "한웨이 트레이딩(상하이)이 Happycos Co., Ltd.(한국 바이어)에 보내는 수출 Commercial Invoice HW-CI-2610-A(2026-10-08, USD 17,835.00, FOB Shanghai)로, 화장품 7개 품목이 포함되어 있다.",
+    "entities": [
+      {
+        "ref": "si1",
+        "type": "SalesInvoice",
+        "name": "HW-CI-2610-A",
+        "aliases": [],
+        "attrs": {
+          "invoice_no": "HW-CI-2610-A",
+          "issue_date": "2026-10-08",
+          "total_usd": 17835,
+          "incoterms": "FOB Shanghai",
+          "currency": "USD"
+        },
+        "evidence": "Invoice No.: HW-CI-2610-A Date: 2026-10-08 Buyer PO: KR-2610-A ... TOTAL USD 17,835.00 ... Terms: FOB Shanghai",
+        "confidence": 0.95
+      },
+      {
+        "ref": "so1",
+        "type": "SalesOrder",
+        "name": "KR-2610-A",
+        "aliases": [],
+        "attrs": {
+          "order_date": null,
+          "etd": null,
+          "mode": null,
+          "status": null
+        },
+        "note": "문서에는 'Buyer PO: KR-2610-A'로만 표기됨. 파일명은 SO-2610-A이나 문서 본문에는 SO 번호가 없음. 주문일·ETD·운송방식·상태는 문서에 없음.",
+        "evidence": "Buyer PO: KR-2610-A",
+        "confidence": 0.7
+      },
+      {
+        "ref": "cu1",
+        "type": "Customer",
+        "name": "Happycos Co., Ltd.",
+        "aliases": [
+          "Happycos Co., Ltd."
+        ],
+        "attrs": {
+          "license_no": "제0000-0003",
+          "payment_terms": "선입금 30%, 잔금 B/L일+14일",
+          "address_as_written": "경기 성남시 (가상) / 호(가상)"
+        },
+        "evidence": "Consignee Happycos Co., Ltd. 경기 성남시 (가상) / 책임판매업 등록번호 제0000-0003 호(가상)",
+        "confidence": 0.9
+      },
+      {
+        "ref": "sku1",
+        "type": "SKU",
+        "name": "Hyaluronic Sheet Mask 10pcs",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Hyaluronic Sheet Mask 10pcs",
+          "spec": "10pcs",
+          "hs_code": "3304.99",
+          "unit_price_usd": 5.8
+        },
+        "evidence": "1 Hyaluronic Sheet Mask 10pcs 3304.99 400 USD 5.80 2,320.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku2",
+        "type": "SKU",
+        "name": "Collagen Firming Mask 5pcs",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Collagen Firming Mask 5pcs",
+          "spec": "5pcs",
+          "hs_code": "3304.99",
+          "unit_price_usd": 7.45
+        },
+        "evidence": "2 Collagen Firming Mask 5pcs 3304.99 300 USD 7.45 2,235.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku3",
+        "type": "SKU",
+        "name": "Hyaluronic Acid Essence 30ml",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Hyaluronic Acid Essence 30ml",
+          "spec": "30ml",
+          "hs_code": "3304.99",
+          "unit_price_usd": 3.85
+        },
+        "evidence": "3 Hyaluronic Acid Essence 30ml 3304.99 200 USD 3.85 770.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku4",
+        "type": "SKU",
+        "name": "Velvet Lip Tint 3.5g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Velvet Lip Tint 3.5g",
+          "spec": "3.5g",
+          "hs_code": "3304.10",
+          "unit_price_usd": 2.4
+        },
+        "evidence": "4 Velvet Lip Tint 3.5g 3304.10 1,500 USD 2.40 3,600.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku5",
+        "type": "SKU",
+        "name": "Cushion Foundation 15g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Cushion Foundation 15g",
+          "spec": "15g",
+          "hs_code": "3304.91",
+          "unit_price_usd": 7.85
+        },
+        "evidence": "5 Cushion Foundation 15g 3304.91 600 USD 7.85 4,710.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku6",
+        "type": "SKU",
+        "name": "Eyeshadow Palette 9 Colors",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Eyeshadow Palette 9 Colors",
+          "spec": "9 Colors",
+          "hs_code": "3304.20",
+          "unit_price_usd": 6
+        },
+        "evidence": "6 Eyeshadow Palette 9 Colors 3304.20 400 USD 6.00 2,400.00",
+        "confidence": 0.95
+      },
+      {
+        "ref": "sku7",
+        "type": "SKU",
+        "name": "Tinted Lip Balm 3.8g",
+        "aliases": [],
+        "attrs": {
+          "name_en": "Tinted Lip Balm 3.8g",
+          "spec": "3.8g",
+          "hs_code": "3304.10",
+          "unit_price_usd": 1.5
+        },
+        "evidence": "7 Tinted Lip Balm 3.8g 3304.10 1,200 USD 1.50 1,800.00",
+        "confidence": 0.95
+      }
+    ],
+    "relations": [
+      {
+        "from_ref": "si1",
+        "type": "invoiced_as",
+        "to_ref": "so1",
+        "evidence": "Buyer PO: KR-2610-A (Commercial Invoice 상 Buyer PO 표기)"
+      },
+      {
+        "from_ref": "so1",
+        "type": "sold_to",
+        "to_ref": "cu1",
+        "evidence": "Consignee Happycos Co., Ltd."
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku1",
+        "evidence": "1 Hyaluronic Sheet Mask 10pcs 3304.99 400 USD 5.80 2,320.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku2",
+        "evidence": "2 Collagen Firming Mask 5pcs 3304.99 300 USD 7.45 2,235.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku3",
+        "evidence": "3 Hyaluronic Acid Essence 30ml 3304.99 200 USD 3.85 770.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku4",
+        "evidence": "4 Velvet Lip Tint 3.5g 3304.10 1,500 USD 2.40 3,600.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku5",
+        "evidence": "5 Cushion Foundation 15g 3304.91 600 USD 7.85 4,710.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku6",
+        "evidence": "6 Eyeshadow Palette 9 Colors 3304.20 400 USD 6.00 2,400.00"
+      },
+      {
+        "from_ref": "so1",
+        "type": "contains",
+        "to_ref": "sku7",
+        "evidence": "7 Tinted Lip Balm 3.8g 3304.10 1,200 USD 1.50 1,800.00"
+      }
+    ],
+    "rules": [
+      {
+        "statement": "Happycos Co., Ltd. 거래의 결제 조건은 선입금 30%, 잔금은 B/L일+14일이다.",
+        "scope": "Happycos Co., Ltd.",
+        "severity": "warn",
+        "speaker": null,
+        "date": "2026-10-08",
+        "evidence": "Terms: FOB Shanghai Payment: 선입금 30%, 잔금 B/L일+14일"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "amount",
+        "text": "인보이스 합계 USD 17,835.00 (라인 금액 합 2,320+2,235+770+3,600+4,710+2,400+1,800 = 17,835.00, TOTAL과 일치)",
+        "evidence": "TOTAL USD 17,835.00"
+      },
+      {
+        "kind": "quantity",
+        "text": "라인별 수량(pcs): Hyaluronic Sheet Mask 400, Collagen Firming Mask 300, Hyaluronic Acid Essence 200, Velvet Lip Tint 1,500, Cushion Foundation 600, Eyeshadow Palette 400, Tinted Lip Balm 1,200. 단위가 pcs로 통일되어 있어 CI 대비 报关单·PL 수량 대조 기준으로 사용 가능.",
+        "evidence": "Qty (pcs) 열 전체"
+      },
+      {
+        "kind": "price_check",
+        "text": "라인별 수량×단가가 금액과 모두 일치함(예: 400×5.80=2,320.00, 1,500×2.40=3,600.00).",
+        "evidence": "Qty (pcs) × Unit Price = Amount (USD) 전 라인"
+      },
+      {
+        "kind": "hs_code",
+        "text": "HS 코드: 3304.99(마스크팩·에센스 3종), 3304.10(립틴트·립밤 2종), 3304.91(쿠션), 3304.20(아이섀도 팔레트). 3304.99가 마스크·에센스에 적용되어 있음.",
+        "evidence": "HS Code 열"
+      },
+      {
+        "kind": "logistics",
+        "text": "Origin CHINA, Destination Incheon Port, 가격 조건 FOB Shanghai. 운송 방식(SEA/AIR), B/L 번호, ETD/ETA는 문서에 없음.",
+        "evidence": "Origin: CHINA Destination: Incheon Port"
+      },
+      {
+        "kind": "payment_info",
+        "text": "은행: BANK OF CHINA SHANGHAI (가상), USD A/C. 계좌번호는 문서에 없음.",
+        "evidence": "Bank: BANK OF CHINA SHANGHAI (가상) USD A/C"
+      },
+      {
+        "kind": "disclaimer",
+        "text": "문서 하단에 '본 문서는 시연용 가상 데이터입니다' 표기. 수출자 USCC 91310000MA0000000X는 자사(수출자) 정보라 엔티티로 만들지 않음.",
+        "evidence": "본 문서는 시연용 가상 데이터입니다."
+      }
+    ]
+  }
+}
