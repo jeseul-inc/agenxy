@@ -243,7 +243,7 @@ when it reaches its end (`web/src/demo/engine.ts`; the seeded history sends none
 logged-in demo accounts with at least one finished run in a period:
 
 ```sql
--- npx wrangler d1 execute solosquad-marketing --remote --command "…" (dates in ISO, UTC)
+-- npx wrangler d1 execute agenxy-site --remote --command "…" (dates in ISO, UTC)
 SELECT count(DISTINCT l.demo_id)                                               AS logged_in,
        count(DISTINCT d.demo_id)                                               AS finished_one,
        round(100.0 * count(DISTINCT d.demo_id) / max(count(DISTINCT l.demo_id), 1), 1) AS pct
@@ -280,7 +280,7 @@ are translations (the page says the Korean version prevails).
 
 1. `cd marketing && npm ci`
 2. `npx wrangler login`
-3. Run `npx wrangler d1 create solosquad-marketing --location apac` and paste the printed
+3. Run `npx wrangler d1 create agenxy-site --location apac` and paste the printed
    `database_id` into `wrangler.toml`. The privacy policy (`/privacy` §6) states this APAC location
    hint — if you pick another, change `web/src/marketing/messages/policy.ts` too (DM6).
 4. `npm run migrate:remote`
@@ -291,11 +291,8 @@ are translations (the page says the Korean version prevails).
 6. Bump `CONSENT_VERSION` in `wrangler.toml [vars]` whenever the consent text changes.
 7. `npm run deploy` (the marketing build, then `wrangler deploy`). This also registers the daily
    cron trigger.
-8. Add the custom domain:
-   - Either in the Cloudflare dashboard: Workers & Pages → `solosquad-marketing` → Settings →
-     Domains & Routes → Add → Custom domain (the zone must be on Cloudflare).
-   - Or add this to `wrangler.toml` and deploy again:
-     ```toml
-     routes = [{ pattern = "solosquad.example.com", custom_domain = true }]
-     ```
+8. The domain is in `wrangler.toml` (`routes`, custom domain `agenxy.app` — the zone is on
+   Cloudflare, 2026-12-03), so `npm run deploy` attaches it and makes its DNS record.
+   `www.agenxy.app` is its own one-line Worker that answers every request with a 301 to the apex:
+   `npx wrangler deploy -c www/wrangler.toml` (once; again only if `www/` changes).
 9. For each customer: `node scripts/route.mjs add <code> https://office.<customer>.com --remote`

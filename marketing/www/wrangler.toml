@@ -1,0 +1,6 @@
+# www.agenxy.app → https://agenxy.app (301, path and query kept). The site itself is ../wrangler.toml.
+# Deploy: `npx wrangler deploy -c www/wrangler.toml` from marketing/.
+name = "agenxy-www"
+main = "index.js"
+compatibility_date = "2026-10-01"
+routes = [{ pattern = "www.agenxy.app", custom_domain = true }]

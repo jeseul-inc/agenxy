@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const DATABASE = 'solosquad-marketing';
+export const DATABASE = 'agenxy-site';
 
 /** A SQL literal: strings quoted with '' doubled, numbers checked, null as NULL. */
 export function lit(v) {

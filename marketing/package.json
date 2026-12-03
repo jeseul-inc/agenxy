@@ -1,14 +1,14 @@
 {
-  "name": "solosquad-marketing",
+  "name": "agenxy-site",
   "private": true,
   "version": "2.1.0",
   "description": "SoloSquad marketing site: the landing, the login router, the demo login and the demo account request on Cloudflare Workers + D1 (decision 62, PRD v2.1.0 §3.6).",
   "type": "module",
   "scripts": {
     "build:web": "npm --prefix ../web run build:marketing",
-    "dev": "wrangler d1 migrations apply solosquad-marketing --local && wrangler dev",
-    "migrate:local": "wrangler d1 migrations apply solosquad-marketing --local",
-    "migrate:remote": "wrangler d1 migrations apply solosquad-marketing --remote",
+    "dev": "wrangler d1 migrations apply agenxy-site --local && wrangler dev",
+    "migrate:local": "wrangler d1 migrations apply agenxy-site --local",
+    "migrate:remote": "wrangler d1 migrations apply agenxy-site --remote",
     "deploy": "npm run build:web && wrangler deploy",
     "route": "node scripts/route.mjs",
     "inquiry": "node scripts/inquiry.mjs",
