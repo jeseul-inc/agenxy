@@ -141,7 +141,8 @@ function stubScroll() {
 /** A scroll a while after the last one (the stage changes at most once per STEP_SETTLE_MS). */
 let later = 0;
 function scrollTo(y: number) {
-  later += 10 * STEP_SETTLE_MS;
+  // never behind the clock the page saw when it mounted (a busy CI runner is well past 0 by then)
+  later = Math.max(later, performance.now()) + 10 * STEP_SETTLE_MS;
   vi.spyOn(performance, 'now').mockReturnValue(later);
   Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
   act(() => {
