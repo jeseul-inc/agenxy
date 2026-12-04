@@ -11,7 +11,7 @@
   flex: 1;
   min-width: 0;
   overflow: auto;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-2);
 }
@@ -47,7 +47,7 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-btn);
   background: transparent;
   color: var(--ink-2);
   font-size: 15px;
@@ -85,7 +85,7 @@ kbd {
   gap: 8px;
   height: 46px;
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: transparent;
   font-size: 14px;
   font-weight: 600;
@@ -190,7 +190,7 @@ kbd {
   flex-direction: column;
   gap: 2px;
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: var(--radius-btn);
   transition: background 0.15s ease;
 }
 
@@ -220,7 +220,7 @@ kbd {
 .new-request {
   padding: 8px 10px;
   border: 1px dashed var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-btn);
   background: transparent;
   text-align: left;
   font-size: 13.5px;
@@ -355,7 +355,7 @@ kbd {
   gap: 12px;
   padding: 10px 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: transparent;
   text-align: left;
 }
@@ -456,14 +456,14 @@ kbd {
 .segmented {
   display: inline-flex;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: var(--surface-2);
 }
 
 .segmented button {
   padding: 6px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
   background: transparent;
   font-size: 13px;
   font-weight: 600;
@@ -511,8 +511,10 @@ kbd {
 .btn {
   padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
+  border-radius: var(--radius-btn);
+  /* 2026-12-05 (user: "로그인 같은 버튼 배경 색 배경 색이랑 같은 컬러로"): an outline button has no fill of its
+     own — it shows whatever it sits on (the page --bg, a card's --surface) */
+  background: transparent;
   font-size: 13px;
   font-weight: 600;
 }

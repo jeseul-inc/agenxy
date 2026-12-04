@@ -80,7 +80,7 @@
   gap: 6px;
   padding: var(--card-pad-compact);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
 .work-post p {

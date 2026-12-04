@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Mascot } from '../characters/PenguinIcon';
-import { LocalePicker } from '../components/LocalePicker';
 import { scrollLocked } from '../components/scrollLock';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';
@@ -11,7 +10,7 @@ import { AskAct, DOMAIN_ICON, GapAct, PricingAct, ScrollAct, SignAct, StandAct, 
 import { SmoothScroll, wheelPixels } from './smooth';
 import { useInquiry } from '../marketing/Inquiry';
 import { SiteFooter } from '../marketing/SiteFooter';
-import { BrandMark } from '../marketing/BrandMark';
+import { SiteHeader } from '../marketing/SiteHeader';
 import '../marketing/messages';
 import { useTeamModal } from './LandingOrgChart';
 import type { Pointer } from './MascotCanvas';
@@ -199,8 +198,8 @@ function movedAnchor() {
  * are three stops, one example each. Reduced motion, no WebGL and short
  * screens get the same sections stacked (the three workflows one under another) with the 2D penguin
  * and native scroll. The landing is the marketing site's only (decision 62 — customer servers open
- * on their login): 데모 체험하기 (primary, `/demo`) and 로그인 (`/login`, the login router) in the top
- * bar (beside the language select, no label), the first section and the last; the price section's
+ * on their login): 데모 체험 (primary, `/demo`) and 로그인 (`/login`, the login router) in the top
+ * bar (beside the language select, no label) and the last section (no longer the first — 2026-12-05); the price section's
  * button and the line under the last card open the request modal. No arrows. The site footer
  * (대표 · email · 개인정보처리방침, 2026-11-14) follows the last section.
  */
@@ -214,7 +213,7 @@ export function Landing() {
   const [touch] = useState(() => !!window.matchMedia?.('(hover: none)').matches);
   const live = mode === 'live';
   const acting = live && ready;
-  const { step, scrolled } = useStep(live);
+  const { step } = useStep(live);
   const stop = live ? STOPS[step] : STOPS[0];
   const active: SectionId = stop.section;
   // the section (and example) that arrives starts its act's clock (clock.ts) — on time, not by scroll
@@ -278,7 +277,7 @@ export function Landing() {
   };
   const workflowsAt = firstStop('workflows');
 
-  // the two buttons (PRD §3.5.2 rev10): 데모 체험하기 (primary → /demo) · 로그인 (→ the login router),
+  // the two buttons (PRD §3.5.2 rev10): 데모 체험 (primary → /demo) · 로그인 (→ the login router),
   // in the top bar, the first section and the last one, in that order
   const demo = (cls: string) => (
     <Link className={cls} to={DEMO}>
@@ -333,11 +332,8 @@ export function Landing() {
         <h1 id="landing-hero-title" className="landing-display">
           {t('landing.hero.title')}
         </h1>
+        {/* no buttons here since 2026-12-05 (user: "hero 섹션에서 cta 버튼 제거") — the top bar has both */}
         <p className="landing-lead">{t('landing.hero.lead')}</p>
-        <div className="landing-ctas">
-          {demo('btn is-primary landing-cta')}
-          {login('btn landing-cta')}
-        </div>
       </>,
       live ? (
         <StandAct on={isOn('hero')} acting={acting} />
@@ -454,18 +450,7 @@ export function Landing() {
 
   return (
     <main className="landing" data-mode={mode} data-section={active}>
-      <header className={`landing-top ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="landing-top-inner">
-          <p className="landing-brand">
-            <BrandMark />
-          </p>
-          <div className="landing-top-actions">
-            <LocalePicker />
-            {demo('btn is-primary landing-top-cta')}
-            {login('btn landing-top-cta')}
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <nav className="landing-progress" aria-label={t('landing.nav')}>
         <ol>

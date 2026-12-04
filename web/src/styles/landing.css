@@ -60,13 +60,10 @@
   inset: 0 0 auto;
   z-index: 10;
   height: var(--landing-gnb);
-  border-bottom: 1px solid transparent;
-  background: var(--bg);
-  transition: border-color 0.15s ease;
-}
-
-.landing-top.is-scrolled {
-  border-bottom-color: var(--line);
+  /* 2026-12-05 (user: "gnb 배경 투명으로. 스크롤 맨 위에서도 gnb 아래에 선 보이도록"): no fill, and the hairline
+     is there from the top of the page */
+  border-bottom: 1px solid var(--line);
+  background: transparent;
 }
 
 .landing-top-inner {
@@ -84,6 +81,12 @@
   margin: 0;
 }
 
+.landing-brand a {
+  display: flex;
+  color: inherit;
+  border-radius: 4px;
+}
+
 .landing-top-actions {
   display: flex;
   align-items: center;
@@ -93,6 +96,17 @@
 
 .landing-top-cta {
   white-space: nowrap;
+}
+
+/* 2026-12-05 (user: "gnb 버튼 왜 상하 패딩이 다른거같냐"): the 8px padding around a 20.8px line made the
+   buttons 38.8px next to the 36px language select, and the Korean glyphs sat about 1px high in that
+   line. A fixed 36px box with a one-line text box centres the words and lines the three controls up. */
+.landing-top .btn.landing-top-cta {
+  box-sizing: border-box;
+  height: 36px;
+  padding-block: 0;
+  line-height: 1;
+  align-items: center;
 }
 
 /* the top bar's language select has no label (the languages are named in themselves) */
@@ -475,141 +489,119 @@
   pointer-events: none;
 }
 
-/* ── section 3: the org chart (DESIGN.md `### 조직도`, landing variant) ──
-   The same connector lines as the app (components/orgGeometry.ts — one SVG over the chart, it
-   unrolls with the paper's clip-path), the team spines in CSS. Two columns, 2 + 2; a tree on a phone. */
+/* ── section 3: the org chart — a circle (2026-12-05) ──
+   The owner above, one line down to the core (Chief · FDE) in the middle, every other agent on a ring
+   around them, team by team; the swarm's lines (core → everyone, neighbours, chords) under it all.
+   Positions are % of a 400 × 420 box (LandingOrgChart.tsx `orgCircle`), so the paper sets the size. */
 .landing-org {
-  --org-spine-x: 4px; /* the team dot's centre */
-  --org-indent: 18px;
-  --org-tree-indent: 20px;
-  --lorg-gap: var(--space-2); /* a team button's label → members */
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  width: min(100%, 340px);
+  margin: 0 auto;
+  aspect-ratio: 400 / 420;
 }
 
-.landing-org .org-lines {
+.landing-org-swarm {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--line-strong);
   stroke-width: 1;
+  vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+
+.landing-org-swarm path,
+.landing-org-swarm circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.landing-org-swarm .is-chord {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.landing-org-swarm .is-spoke {
+  stroke: var(--line);
+}
+
+.landing-org-swarm .is-ring {
+  stroke: var(--line-strong);
+}
+
+.landing-org-swarm .is-core {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 3;
+}
+
+/* the owner talks to Chief: the one solid, stronger line */
+.landing-org-swarm .is-owner {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
 }
 
 .landing-org button {
   font: inherit;
 }
 
-.landing-org-top,
-.landing-org-team {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lorg-gap);
-  width: 100%;
+/* the top (owner + core) is one button; its nodes sit at their spots on the circle */
+.landing-org-top {
+  position: static;
   margin: 0;
-  padding: var(--space-2);
-  border: 1px solid transparent;
-  border-radius: var(--radius-btn);
+  padding: 0;
+  border: 0;
   background: none;
   color: var(--ink);
-  text-align: left;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-/* the owner, Chief under them, their icons on the paper's centre line — the same line as the gap
-   between the two team columns, so 대표 → 임원 → both buses is one straight line, icon to icon */
-.landing-org-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-4) 0;
-}
-
-.landing-org-top > .landing-org-node {
-  grid-column: 2;
-  justify-self: start;
-  max-width: calc(100% + 14px);
-  margin-left: -14px; /* half the 28px icon */
-}
-
-.landing-org[data-layout="tree"] .landing-org-top {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.landing-org[data-layout="tree"] .landing-org-top > .landing-org-node {
-  grid-column: 1;
-  margin-left: 0;
-}
-
-.landing-org-top:hover,
-.landing-org-team:hover {
-  border-color: var(--line);
-  background: var(--surface-2);
-}
-
-.landing-org-top:active,
-.landing-org-team:active {
-  transform: translateY(1px);
-}
-
-.landing-org-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.landing-org-teams {
-  display: grid;
-  grid-template-columns: repeat(var(--org-cols, 2), minmax(0, 1fr));
-  gap: var(--space-4) var(--space-3); /* the second row's bus runs in the row gap */
-  margin: 0;
-  padding: var(--space-3) 0 0;
-  list-style: none;
-}
-
-.landing-org[data-layout="tree"] .landing-org-teams {
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0;
-  padding-top: 0;
-}
-
-.landing-org[data-layout="tree"] .landing-org-teams > li {
-  padding-left: var(--org-tree-indent);
-}
-
-/* the team's own spine: from under its dot, a tick into each member */
-.landing-org-team .landing-org-label {
-  position: relative;
 }
 
 .landing-org-node {
+  position: absolute;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  min-height: 23px;
-  font-size: 13.5px;
+  gap: var(--space-1);
+  transform: translate(-50%, -50%);
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Chief and FDE: the face, the name under it */
+.landing-org-node.is-core {
+  flex-direction: column;
+  gap: 2px;
+  transform: translate(-50%, -38%);
+  font-size: 12px;
+}
+
+.landing-org-node.is-owner {
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.landing-org-top:hover .landing-org-node.is-owner,
+.landing-org-top:focus-visible .landing-org-node.is-owner {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
 }
 
 .landing-org-avatar {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--surface-2);
   color: var(--ink-2);
+}
+
+.landing-org-avatar .icon {
+  width: 16px;
+  height: 16px;
 }
 
 /* the owner approves: an ok check beside 대표 */
@@ -617,21 +609,66 @@
   color: var(--ok);
 }
 
-/* a team's faces in one row under its name (the names are the tooltips and the team modal) */
-.landing-org-faces {
+.landing-org-teams {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-org-teams > li {
+  position: static;
+}
+
+/* a team's name: outside its arc, a button that opens the modal at that team */
+.landing-org-team {
+  position: absolute;
+  margin: 0;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.landing-org-team.is-left {
+  transform: translate(-80%, -50%);
+}
+
+.landing-org-team.is-right {
+  transform: translate(-20%, -50%);
+}
+
+.landing-org-team:hover,
+.landing-org-team:focus-visible {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+
+.landing-org-label {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding-left: var(--org-indent);
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.landing-org-faces {
+  display: contents;
 }
 
 .landing-org-face {
+  position: absolute;
   display: inline-flex;
-}
-
-.landing-org-avatar .icon {
-  width: 18px;
-  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--surface);
+  outline: 2px solid var(--surface);
 }
 
 .landing-dot {
@@ -943,7 +980,7 @@
   white-space: nowrap;
 }
 
-/* the last card: 데모 체험하기 (primary) · 로그인, then the request line */
+/* the last card: 데모 체험 (primary) · 로그인, then the request line */
 .landing-final {
   display: flex;
   flex-direction: column;
@@ -986,8 +1023,6 @@
 .landing-footer.site-footer {
   position: relative;
   z-index: 1;
-  width: var(--landing-w);
-  margin: 0 auto;
 }
 
 /* ── the six sections' own parts (PRD v2.1.0 §3.5 — decision 61) ─────── */
@@ -1168,6 +1203,29 @@
   gap: var(--space-3);
 }
 
+/* a new tab's card (2026-12-05): everything under the tabs pushes in from the right — from the left when
+   going back. The tabs row stays put. */
+.landing-flow.is-acting .landing-workflow.is-swap-next > :not(.landing-workflow-head),
+.landing-flow.is-acting .landing-workflow.is-swap-prev > :not(.landing-workflow-head) {
+  animation: landing-push-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-workflow.is-swap-prev > :not(.landing-workflow-head) {
+  --push-from: -56px;
+}
+
+@keyframes landing-push-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--push-from, 56px));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .landing-workflow-head {
   display: flex;
   flex-wrap: wrap;
@@ -1180,14 +1238,14 @@
   display: inline-flex;
   min-width: 0;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: var(--surface-2);
 }
 
 .landing-workflow-tabs button {
   padding: 4px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
   background: transparent;
   color: var(--ink-2);
   font: inherit;
@@ -1595,30 +1653,6 @@
     padding-bottom: var(--space-3);
   }
 
-  .landing-flow .landing-org {
-    gap: var(--space-2);
-  }
-
-  .landing-flow .landing-org-top,
-  .landing-flow .landing-org-team {
-    --lorg-gap: var(--space-1);
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .landing-flow .landing-org-top {
-    row-gap: var(--space-3);
-  }
-
-  .landing-flow .landing-org-node {
-    min-height: 20px;
-    font-size: 13px;
-  }
-
-  .landing-flow .landing-org-teams {
-    row-gap: var(--space-3);
-    padding-top: var(--space-2);
-  }
-
 }
 
 @media (max-width: 860px) {
@@ -1660,16 +1694,16 @@
     margin: 0;
   }
 
-  /* the scene first (the content centred in what is left), the message under it */
+  /* stacked: the message on top, the scene under it — the content centred in what is left (2026-12-05 —
+     user: "모바일뷰로 레이아웃 상하로 바뀔 때 텍스트가 상단이고 펭귄/인포그래픽이 아래로 오도록") */
   .landing-flow .landing-slide {
     display: flex;
     flex-direction: column;
   }
 
   /* (room above the content for the penguin's head — it stands behind the card's top edge — so
-     the top bar never cuts it) */
+     the message never covers it) */
   .landing-flow .landing-scene {
-    order: -1;
     flex: 1 1 auto;
     min-height: 0;
     height: auto;
@@ -1701,8 +1735,8 @@
 
   /* a phone screen has room for the title and the lead only: the rest of the message stays on the
      stacked page and the larger screens */
-  .landing-flow .landing-slide .landing-points:not(.landing-domain-lines),
-.landing-flow .landing-slide .landing-aside {
+  .landing-flow .landing-slide .landing-points,
+  .landing-flow .landing-slide .landing-aside {
     display: none;
   }
 
@@ -1749,7 +1783,7 @@
   .landing-flow .landing-copy {
     flex: none;
     align-self: stretch;
-    padding: 0 0 var(--space-6);
+    padding: var(--space-6) 0 0;
   }
 
   .landing-stack .landing-slide {
@@ -1807,49 +1841,8 @@
     display: none;
   }
 
-  .landing-org {
-    gap: var(--space-2);
-  }
-
-  .landing-org-teams {
-    row-gap: var(--space-3);
-    padding-top: var(--space-2);
-  }
-
-  .landing-org-top,
-  .landing-org-team {
-    --lorg-gap: var(--space-1);
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .landing-org-top {
-    row-gap: var(--space-3);
-  }
-
-  .landing-org-node {
-    min-height: 22px;
-    font-size: 13px;
-  }
-
   .landing-scroll-sheet {
     padding: var(--space-6) var(--space-2) var(--space-3);
-  }
-
-  /* the phone's tree is one tall column — close it up so the penguin still peeks over the paper */
-  .landing-org[data-layout="tree"] {
-    gap: var(--space-1);
-  }
-
-  .landing-org[data-layout="tree"] .landing-org-top {
-    row-gap: var(--space-2);
-  }
-
-  .landing-org[data-layout="tree"] .landing-org-team {
-    padding-block: 2px;
-  }
-
-  .landing-org[data-layout="tree"] .landing-org-node {
-    min-height: 20px;
   }
 
   .landing-card {
@@ -1868,7 +1861,8 @@
     transition: none;
   }
 
-  .landing-caret {
+  .landing-caret,
+  .landing-flow.is-acting .landing-workflow > * {
     animation: none;
   }
 }
@@ -1886,17 +1880,17 @@
   }
 }
 
-/* ② 문제 (2026-11-25 ②): a question and the general AI's answer, and under them the company's four
-   steps still undone — dashed boxes with gaps. Five words; the answer's grey lines fill in by scroll */
+/* ② 문제 (2026-11-25 ②; 2026-12-05 the three gaps): a question and the general AI's answer, and under
+   them the three gaps of the copy beside it; the answer's grey lines fill in by scroll */
 .landing-flow .landing-act.is-ask {
-  width: min(64%, 440px);
+  width: min(72%, 480px);
 }
 
 .landing-ask {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-6);
   margin: 0;
   padding: var(--space-6);
   border: 1px solid var(--line);
@@ -1946,44 +1940,114 @@
   background: var(--line);
 }
 
-/* the work: four steps, dashed (not done), the links between them broken */
-.landing-ask-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
+/* the three gaps (2026-12-05), one row per point of the copy beside it: its icon, what the work needs
+   (solid chips), a broken link, what happens instead (dashed — missing; a person; the general AI) */
+.landing-ask-gaps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.landing-ask-steps li {
-  position: relative;
+.landing-ask-gaps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, auto) minmax(28px, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.landing-ask-gaps li.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.landing-ask-row-icon {
   display: grid;
   place-items: center;
-  min-height: 44px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius-btn);
+  width: 28px;
+  height: 28px;
   color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 700;
+}
+
+.landing-ask-have,
+.landing-ask-then {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.landing-ask-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
   transition:
     border-color 0.18s ease,
     color 0.18s ease;
 }
 
-.landing-ask-steps li + li::before {
+.landing-ask-chip.is-missing {
+  border-style: dashed;
+  color: var(--ink-3);
+}
+
+.landing-ask-chip.is-person,
+.landing-ask-chip.is-ai {
+  border-color: transparent;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+/* the broken link: a dashed line with a gap in its middle */
+.landing-ask-break {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, var(--line-strong) 0 40%, transparent 40% 60%, var(--line-strong) 60% 100%) center / 100% 1.5px no-repeat;
+}
+
+.landing-ask-break::after {
   position: absolute;
   top: 50%;
-  right: calc(100% + 3px);
-  width: calc(var(--space-4) - 6px);
-  border-top: 1.5px dashed var(--line-strong);
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 1.5px 100% no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1.5px no-repeat;
   content: "";
 }
 
-/* pointed at: the undone steps show up in the attention colour */
-.landing-ask.is-on .landing-ask-steps li {
+/* pointed at: the gaps show up in the attention colour */
+.landing-ask.is-on .landing-ask-chip.is-missing,
+.landing-ask.is-on .landing-ask-row-icon {
   border-color: var(--warn);
   color: var(--warn);
+}
+
+.landing-ask.is-on .landing-ask-break {
+  background-image: linear-gradient(90deg, var(--warn) 0 40%, transparent 40% 60%, var(--warn) 60% 100%);
+}
+
+.landing-ask.is-on .landing-ask-break::after {
+  background:
+    linear-gradient(var(--warn), var(--warn)) center / 1.5px 100% no-repeat,
+    linear-gradient(var(--warn), var(--warn)) center / 100% 1.5px no-repeat;
 }
 
 /* the steps' right end: the far wing reaches there from beside the card */
@@ -2000,14 +2064,6 @@
   .landing-ask {
     gap: var(--space-5);
     padding: var(--space-4);
-  }
-
-  .landing-ask-steps {
-    gap: var(--space-2);
-  }
-
-  .landing-ask-steps li + li::before {
-    width: calc(var(--space-2) - 4px);
   }
 
   .landing-hand.is-ask {

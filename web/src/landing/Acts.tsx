@@ -6,7 +6,7 @@
 // where the stamp lands, `data-gaze` = what the penguin looks at. Without acting (no 3D yet, the
 // stacked page) every act is its plain, finished composition. The content itself never moves with
 // the penguin — no nudge, no shake (user, 2026-11-09).
-import { useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AgentIcon } from '../characters/PenguinIcon';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON, type IconName } from '../icons';
@@ -48,14 +48,25 @@ export function StandAct(_props: ActProps) {
  */
 export const pointingAt = (ms: number) => ms >= RELAY.reach && ms < RELAY.reach + RELAY.step + RELAY.release;
 
-/** The undone steps under the general AI's answer (문제). */
-export const ASK_STEPS = ['data', 'order', 'handoff', 'approval'] as const;
+/**
+ * 문제's three gaps (2026-12-05 — user: "문제 섹션 인포그래픽 왼쪽 텍스트에 맞춰서 그래픽 개선"): one row per point
+ * of the copy on the left, with that point's icon, in its order —
+ *   우리 회사를 몰라요   — the company's records · files · tools, the link to the general AI broken
+ *   이어서 하지 못해요   — order → hand-off, broken, and a person picks it up
+ *   멈출 곳을 몰라요     — a payment goes on with no approval and no record (dashed, missing)
+ */
+export const ASK_ROWS = [
+  { id: 'know', icon: 'org', have: ['data', 'file', 'tool'], then: ['ai'] },
+  { id: 'carry', icon: 'workflows', have: ['order', 'handoff'], then: ['person'] },
+  { id: 'stop', icon: 'warn', have: ['pay'], then: ['approval', 'log'] },
+] as const satisfies readonly { id: string; icon: IconName; have: readonly string[]; then: readonly string[] }[];
 
 /**
- * 문제 (2026-11-25 ② — "범용 ai로 업무를 해결할 수 없다"): a question and the general AI's answer
- * (grey lines, no words — the lines fill in with the scroll), and under it the company's four steps
- * still undone — dashed boxes with gaps between them (자료 · 순서 · 인계 · 승인). The penguin points at
- * them from beside the card's right edge. Five words on it.
+ * 문제 (2026-11-25 ② — "범용 ai로 업무를 해결할 수 없다"; 2026-12-05 the three gaps): a question and the
+ * general AI's answer (grey lines, no words — the lines fill in with the scroll), and under it the
+ * three gaps of the copy beside it, one row each, coming in one after the other as the answer fills.
+ * Each row: what the work needs (solid chips), a broken link, and what happens instead (dashed — not
+ * there). The penguin points at the rows from beside the card's right edge.
  */
 export function AskAct({ acting }: ActProps) {
   const { t } = useI18n();
@@ -65,6 +76,7 @@ export function AskAct({ acting }: ActProps) {
   const answered = Math.min(1, ms / ASK_MS);
   const pointing = acting && pointingAt(ms - ASK_MS);
   const lines = [0.92, 0.78, 0.55];
+  const chip = (k: string) => (k === 'ai' ? t('landing.problem.chart.ai') : t(`landing.problem.chip.${k}` as MessageKey));
   return (
     <div className="landing-act is-relay is-ask" data-content data-front data-testid="landing-ask">
       <figure className={`landing-ask ${pointing ? 'is-on' : ''}`} aria-label={t('landing.problem.chart')}>
@@ -81,10 +93,35 @@ export function AskAct({ acting }: ActProps) {
             ))}
           </span>
         </div>
-        <ol className="landing-ask-steps" data-gaze={pointing ? '' : undefined}>
-          {ASK_STEPS.map((k) => (
-            <li key={k}>{t(`landing.problem.step.${k}`)}</li>
-          ))}
+        <ol className="landing-ask-gaps" data-gaze={pointing ? '' : undefined}>
+          {ASK_ROWS.map((r, i) => {
+            const Icon = ICON[r.icon];
+            const on = answered >= 0.3 + i * 0.3;
+            return (
+              <li key={r.id} data-row={r.id} className={on ? 'is-in' : ''}>
+                <span className="landing-ask-row-icon" aria-hidden="true">
+                  <Icon size={16} />
+                </span>
+                <span className="sr-only">{t(`landing.problem.point${i + 1}.title` as MessageKey)}</span>
+                <span className="landing-ask-have">
+                  {r.have.map((k) => (
+                    <span key={k} className="landing-ask-chip">
+                      {chip(k)}
+                    </span>
+                  ))}
+                </span>
+                <span className="landing-ask-break" aria-hidden="true" />
+                <span className="landing-ask-then">
+                  {r.then.map((k) => (
+                    <span key={k} className={`landing-ask-chip is-${k === 'ai' ? 'ai' : k === 'person' ? 'person' : 'missing'}`}>
+                      {k === 'person' && <ICON.person size={13} aria-hidden="true" />}
+                      {chip(k)}
+                    </span>
+                  ))}
+                </span>
+              </li>
+            );
+          })}
         </ol>
         <span className="landing-hand is-ask" data-hand="R" aria-hidden="true" />
       </figure>
@@ -187,7 +224,7 @@ export function ScrollAct({ acting, onOpen }: ActProps & { onOpen: (at: string |
  * (a UI animation; the penguin's act here is the typing). Every row's room is kept from the start,
  * so the card never changes size (the penguin's spot is read from it). `f` = where the timeline is.
  */
-function WorkflowCard({ w, f, tabs }: { w: WorkflowExample; f: FlowFrame; tabs?: ReactNode }) {
+function WorkflowCard({ w, f, tabs, swap = '' }: { w: WorkflowExample; f: FlowFrame; tabs?: ReactNode; swap?: '' | 'next' | 'prev' }) {
   const { t, locale } = useI18n();
   const approved = f.stamp === 'approved';
   const team = TIER[w.team.category];
@@ -197,7 +234,7 @@ function WorkflowCard({ w, f, tabs }: { w: WorkflowExample; f: FlowFrame; tabs?:
   const typed = ask.slice(0, f.typed).join('');
   return (
     <figure
-      className={`landing-preview landing-approval landing-workflow is-${f.stamp}`}
+      className={`landing-preview landing-approval landing-workflow is-${f.stamp}${swap ? ` is-swap-${swap}` : ''}`}
       data-testid="landing-workflow"
       data-workflow={w.id}
       data-state={f.stamp}
@@ -300,6 +337,15 @@ export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: b
   const at = stacked ? 0 : clockAct.sub < 0 ? WORKFLOW_EXAMPLES.length - 1 : clockAct.sub;
   const w = WORKFLOW_EXAMPLES[at] ?? WORKFLOW_EXAMPLES[0];
   const f = useFlow(live, w, clockAct.ms);
+  // 2026-12-05 (user: "워크플로우 섹션에서 탭 넘어갈 때 오른쪽에서 요소가 밀려서 나오도록"): a new tab's card pushes
+  // in from the right (from the left when going back to an earlier tab); the section's first card just fades in
+  const prev = useRef(at);
+  const [swap, setSwap] = useState<'' | 'next' | 'prev'>('');
+  useEffect(() => {
+    if (prev.current === at) return;
+    setSwap(at > prev.current ? 'next' : 'prev');
+    prev.current = at;
+  }, [at]);
   if (stacked) {
     return (
       <div className="landing-act is-flow is-stacked" data-content data-front>
@@ -328,7 +374,7 @@ export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: b
   );
   return (
     <div className="landing-act is-flow" data-content data-front="ground">
-      <WorkflowCard key={w.id} w={w} f={f} tabs={tabs} />
+      <WorkflowCard key={w.id} w={w} f={f} tabs={tabs} swap={swap} />
     </div>
   );
 }

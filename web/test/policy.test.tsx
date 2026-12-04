@@ -70,7 +70,9 @@ describe('/privacy', () => {
     expect(container.textContent).toContain(SITE.owner[locale]);
     expect(container.textContent).toContain(SITE.email);
     // and the compact site footer under it
-    expect(screen.getByTestId('site-footer').className).toContain('is-compact');
+    // every page has the landing's top bar and the same footer (2026-12-05 — no compact variant)
+    expect(screen.getByTestId('site-header')).toBeTruthy();
+    expect(screen.getByTestId('site-footer').className).not.toContain('is-compact');
   });
 
   it('tables stack on a phone: every cell carries its column name', () => {

@@ -42,6 +42,7 @@ import { aim, atDepth, fitEraser, makeEraser, ORDER, rayAt, reach, useFrontPass,
 import type { ActId, SectionId } from './sections';
 import { ASK_MS, GAP_DRAW_MS } from './scene';
 import { actMsOf } from './clock';
+import { makeSmile, smileAt, type Smile } from './smile';
 import { BODY, headOf, moveAt, MOVE_MS, penguinHeight, spotFor, standSpot, STROKE_DEPTH, STROKE_LIFT, strokeAt, type Box, type Spot } from './staging';
 
 preloadPenguin();
@@ -218,6 +219,7 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
   // the penguin stands on the holder's origin; its height sets the camera's zoom
   const dims = useRef({ height: 0.78 });
   const morph = useRef<Morph | null>(null);
+  const smile = useRef<Smile | null>(null);
   useLayoutEffect(() => {
     penguin.position.set(0, 0, 0);
     holder.position.set(0, 0, 0);
@@ -234,11 +236,28 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
     holder.updateMatrixWorld(true);
     // the entrance's ball: from the body's own bounds (morph.ts), set up at rest
     morph.current = makeMorph(penguin, holder);
+    // a click on the penguin: ^^ (smile.ts)
+    smile.current = makeSmile(penguin, findNode(penguin, 'head'), palette.penguinBody);
     return () => {
       morph.current?.dispose();
       morph.current = null;
+      smile.current?.dispose();
+      smile.current = null;
     };
-  }, [penguin, holder]);
+  }, [penguin, holder]); // eslint-disable-line react-hooks/exhaustive-deps -- the colour follows below
+  useEffect(() => smile.current?.recolor(palette.penguinBody), [palette.penguinBody]);
+
+  // the canvas never takes a click (it lies over the content), so a click anywhere is tested against
+  // the penguin on the next frame
+  const click = useRef<{ x: number; y: number } | null>(null);
+  const smiling = useRef(-Infinity);
+  useEffect(() => {
+    const on = (e: PointerEvent) => {
+      if (e.button === 0) click.current = { x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener('pointerdown', on, { passive: true });
+    return () => window.removeEventListener('pointerdown', on);
+  }, []);
 
   const mixer = useMemo(() => new THREE.AnimationMixer(penguin), [penguin]);
   const actions = useMemo(() => new Map(clips.map((c) => [c.name as ClipName, mixer.clipAction(c)])), [clips, mixer]);
@@ -350,6 +369,17 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
       if (drawn.current === 'empty') onFail();
     }
     // the entrance: once per page load, from the first frame (never under reduced motion)
+    // a click on the penguin (once it is whole): the smile starts over
+    const hit = click.current;
+    if (hit) {
+      click.current = null;
+      const r = state.gl.domElement.getBoundingClientRect();
+      if (intro.current.told && r.width > 0) {
+        state.raycaster.setFromCamera(new THREE.Vector2(((hit.x - r.left) / r.width) * 2 - 1, -((hit.y - r.top) / r.height) * 2 + 1), state.camera);
+        if (state.raycaster.intersectObject(penguin, true).length) smiling.current = t;
+      }
+    }
+    smile.current?.set(smileAt(t - smiling.current));
     const ii = intro.current;
     if (ii.at === null) ii.at = claimIntro(reducedMotion()) ? t : -Infinity;
     // `?landing-debug`: `window.__landingIntroAt = ms` holds the entrance at that moment (frame sequences)
@@ -459,7 +489,11 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
     const px = gazeEl ? centre(gazeEl) : pointer.current;
     const ptr = touch && !gazeEl ? wander(t / 1000) : px ? { x: (px.x - head.x) / (rect.width * 0.5 || 1), y: (px.y - head.y) / (rect.height * 0.5 || 1) } : { x: 0, y: 0 };
     const want = lookAt(ptr);
-    const calm = (1 - pp.acting * (1 - GAZE_ACTING)) * (pose.done ? 1 : 0);
+    // 2026-12-05 (user: "펭귄이 커서 왼쪽으로 이동해도 왼쪽을 안 쳐다보고 왼쪽 최대가 정면"): the wave's body turn and
+    // the toned-down gaze last only while the wing is up — before, the 14° wave turn stayed on after the
+    // wave and the gaze kept its acting share, so a cursor at the far left only brought the face to front
+    const waving = act === 'wave' ? waveAt(ms).raise : 1;
+    const calm = (1 - pp.acting * waving * (1 - GAZE_ACTING)) * (pose.done ? 1 : 0);
     want.body *= calm;
     want.yaw *= calm;
     want.pitch = want.pitch * calm + ACT_PITCH * pp.acting;
@@ -467,7 +501,7 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
     const l = look.current;
     // the body turns towards the content while acting, so the far wing comes round in front of it
     const contentCx = content ? content.left + content.width / 2 : cur.x;
-    pp.yaw += ((live ? actYaw(act, cur.x, contentCx) : 0) - pp.yaw) * k(3);
+    pp.yaw += ((live ? actYaw(act, cur.x, contentCx) * waving : 0) - pp.yaw) * k(3);
     // the gaze turns the whole penguin, rigidly (2026-11-26 — "몸 형태는 원래 형태를 유지하고 시선만"): the
     // v3 penguin is one skinned body, so turning the head bone bent the face and the upper body out of
     // shape; the head bone is left to its clip

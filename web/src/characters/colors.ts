@@ -20,6 +20,8 @@ export const PENGUIN_2D = {
   face: '#F3F0EA',
   faceShade: '#C9BD98',
   eye: '#151410',
+  /** The cheeks' pink — the same as the `--cheek` token. */
+  cheek: '#E01FAE',
   /** White felt beak — its edge is drawn by the black stitch. */
   beak: '#FBF9F4',
   feet: '#151410',

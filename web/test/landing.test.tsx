@@ -608,9 +608,10 @@ describe('the scene: the content centred, the penguin around it', () => {
     expect(Object.fromEntries(SECTIONS.map((x) => [x.id, x.act]))).toEqual({ hero: 'wave', problem: 'point', now: 'point', org: 'unroll', workflows: 'type', pricing: 'point', contact: 'wave' });
   });
 
-  it('phone: the scene first with the content centred in what is left, the message under it; the canvas covers the stage', () => {
+  it('phone: the message on top, the scene under it with the content centred in what is left; the canvas covers the stage (2026-12-05)', () => {
     const phone = css.slice(css.indexOf('@media (max-width: 860px)'));
-    expect(phone).toMatch(/\.landing-flow \.landing-scene \{[^}]*order: -1;[^}]*flex: 1 1 auto;/);
+    expect(phone).toMatch(/\.landing-flow \.landing-scene \{[^}]*flex: 1 1 auto;/);
+    expect(phone).not.toMatch(/\.landing-flow \.landing-scene \{[^}]*order: -1;/);
     expect(phone).toMatch(/\.landing-mascot \{[^}]*position: absolute;[^}]*inset: 0;/);
   });
 });
@@ -1003,7 +1004,7 @@ describe('the acting', () => {
 
   it('every stop holds the stage for about a screen of scroll; the track is their sum', () => {
     for (const sec of SECTIONS) {
-      expect(STEP_LEN[sec.id], sec.id).toBe(1.4); // 2026-11-30 ②
+      expect(STEP_LEN[sec.id], sec.id).toBe(sec.id === 'contact' ? 1.4 : 1.9); // 2026-12-05: +0.5 but the last
     }
     expect(STEP_STARTS).toHaveLength(STOPS.length);
     expect(STEP_STARTS[0]).toBe(0);
@@ -1358,10 +1359,11 @@ describe('the entrance: a clay ball that becomes the penguin', () => {
     expect(dip).toBeLessThan(1);
     expect(dip).toBeGreaterThan(0.94);
     expect(introAt(INTRO_MS)).toEqual(REST);
-    // the ball becomes the body during the stretch; the face, beak, wings and feet come after it
+    // the ball becomes the body during the stretch; the eyes, cheeks and beak come only once the body
+    // has its whole shape (2026-12-05)
     for (let i = 1; i < samples.length; i++) {
       expect(samples[i].morph).toBeGreaterThanOrEqual(samples[i - 1].morph);
-      expect(samples[i].parts).toBeLessThanOrEqual(samples[i].morph + 1e-9);
+      if (samples[i].parts > 0) expect(samples[i].morph, `${samples[i].ms} ms`).toBeGreaterThan(0.999);
     }
     expect(introAt(contact + INTRO.squash).morph).toBeLessThan(0.1);
     expect(introAt(peak.ms).morph).toBeGreaterThan(0.3);
@@ -1414,7 +1416,12 @@ describe('the site footer (2026-11-14)', () => {
     expect(within(footer).getByText(owner)).toBeTruthy();
     expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
     expect(within(footer).getByRole('link', { name: policy }).getAttribute('href')).toBe('/privacy');
-    expect(footer.textContent).toContain(`© ${new Date().getFullYear()} 주식회사 제슬`);
+    // 이용약관 before 개인정보처리방침 (2026-12-05)
+    const links = within(footer).getAllByRole('link').map((a) => a.getAttribute('href'));
+    // the company name goes to the company page (2026-12-05)
+    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@toronchul.app']);
+    expect(footer.textContent).not.toContain('©'); // removed 2026-12-05
+    expect(footer.textContent).not.toMatch(/주소|Address/); // the address alone, no label
     expect(footer.textContent).toContain('주식회사 제슬');
     expect(footer.textContent).toContain('서울 강남구 언주로134길 18, 5층 라32호');
   };
@@ -1490,16 +1497,16 @@ describe('stacked fallback', () => {
 });
 
 describe('section 3: the AI team (the org chart — agents and team members) and the team modal', () => {
-  it('draws the owner (who approves) and Chief on top, the teams below as faces — a few words only, names in the reader’s language', () => {
+  it('a circle (2026-12-05): the owner talks to the core (Chief · FDE), the other agents on a ring around them, team by team — a swarm', () => {
     landing('ko');
     const org = screen.getByTestId('landing-org');
-    // no "owner and Chief" caption any more — the line from 대표 down to 임원 says it; the button still does
+    expect(org.getAttribute('data-layout')).toBe('circle');
     const top = within(org).getByRole('button', { name: '대표와 임원 · 에이전트 보기' });
     expect([...top.querySelectorAll('[data-org]')].map((n) => [n.getAttribute('data-org'), n.textContent])).toEqual([
       ['owner', '대표'],
       ['chief', '임원'],
+      ['fde', 'FDE'], // the core team's FDE — on the landing only until the product adds the agent
     ]);
-    expect(within(org).queryByText('대표와 임원')).toBeNull();
     const teams = within(org).getByRole('list', { name: '팀' });
     expect(within(teams).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
       '프로덕트 4명 · 에이전트 보기',
@@ -1507,14 +1514,19 @@ describe('section 3: the AI team (the org chart — agents and team members) and
       '비즈니스 3명 · 에이전트 보기',
       '브랜드 2명 · 에이전트 보기',
     ]);
-    // the owner approves: an ok check beside 대표
     expect(org.querySelector('[data-org="owner"] .landing-org-approves')).toBeTruthy();
-    // faces, not names (2026-11-14 — a few words on the paper): the names are the faces' tooltips
+    // faces, not names: the names are the faces' tooltips; every face has its spot on the ring
     expect(within(org).getByTitle('재무')).toBeTruthy();
     expect(within(org).queryByText('재무')).toBeNull();
-    expect(org.querySelectorAll('.landing-org-face')).toHaveLength(AGENT_COUNT - 1 + 2);
-    expect(org.textContent).toBe('대표임원프로덕트엔지니어링비즈니스브랜드');
-    expect(within(org).queryByText('PRODUCT')).toBeNull();
+    const faces = [...org.querySelectorAll<HTMLElement>('.landing-org-face')];
+    expect(faces).toHaveLength(AGENT_COUNT - 1 + 2);
+    for (const f of faces) expect(f.style.left).toMatch(/%$/);
+    expect(org.textContent).toBe('대표임원FDE프로덕트엔지니어링비즈니스브랜드');
+    // the swarm under it: the owner's one line to the core, the core to everyone, the ring, the chords
+    const swarm = org.querySelector('svg.landing-org-swarm')!;
+    expect(swarm.getAttribute('aria-hidden')).toBe('true');
+    for (const k of ['is-owner', 'is-spoke', 'is-ring', 'is-chord', 'is-core']) expect(swarm.querySelector(`.${k}`), k).toBeTruthy();
+    expect(swarm.querySelector('.is-spoke')!.getAttribute('d')!.match(/M/g)).toHaveLength(faces.length);
     // a team member (an example, no name) in the business and the brand team — a person, not a penguin
     const people = [...org.querySelectorAll('[data-person]')];
     expect(people.map((n) => [n.closest('[data-org="dept"]')!.querySelector('.landing-org-label')!.textContent, n.getAttribute('title')])).toEqual([
@@ -1594,14 +1606,25 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
     const slide = document.querySelector('[data-slide="problem"]') as HTMLElement;
     expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI 는 결제했는데, 일은 그대로인가요?');
     const copy = slide.querySelector('.landing-copy')!.textContent!;
-    expect(copy).toContain('ChatGPT · Claude 같은 범용 AI');
+    expect(copy).toContain('범용 AI 는 묻는 말에');
+    expect(copy).not.toMatch(/ChatGPT|Claude/); // removed 2026-12-05
     expect(copy).toContain('여러 AI 에이전트가 일을 나눠 맡게');
     expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['우리 회사를 몰라요', '이어서 하지 못해요', '멈출 곳을 몰라요']);
     // the picture: a question, the general AI's answer, and four steps still undone — five words
     const ask = within(slide).getByTestId('landing-ask');
     expect(ask.querySelector('.landing-ask-a b')!.textContent).toBe('범용 AI');
-    expect([...ask.querySelectorAll('.landing-ask-steps li')].map((li) => li.textContent)).toEqual(['자료', '순서', '인계', '승인']);
-    expect(ask.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^범용 AI 가 질문에 답하는 동안/);
+    // the three gaps (2026-12-05): one row per point on the left, with its icon, in its order
+    const rows = [...ask.querySelectorAll('.landing-ask-gaps li')];
+    expect(rows.map((r) => r.getAttribute('data-row'))).toEqual(['know', 'carry', 'stop']);
+    expect(rows.map((r) => r.querySelector('.sr-only')!.textContent)).toEqual(['우리 회사를 몰라요', '이어서 하지 못해요', '멈출 곳을 몰라요']);
+    const chips = (r: Element) => [...r.querySelectorAll('.landing-ask-chip')].map((c) => c.textContent);
+    expect(rows.map(chips)).toEqual([
+      ['자료', '파일', '도구', '범용 AI'],
+      ['순서', '인계', '사람이 해요'],
+      ['결제', '승인', '기록'],
+    ]);
+    for (const r of rows) expect(r.querySelector('.landing-ask-break')).toBeTruthy();
+    expect(ask.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^범용 AI 가 질문에 답하는 동안 남는 세 가지 빈틈/);
     expect(SECTIONS.find((x) => x.id === 'problem')!.act).toBe('point');
   });
 
@@ -1660,9 +1683,11 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
     const workflows = document.querySelector('[data-slide="workflows"] .landing-copy')!;
     expect(workflows.querySelector('.landing-domain-lines')).toBeNull();
     expect(workflows.textContent).toContain('아래 세 가지는 업종과 관계없이 쓰는 예시예요.');
-    // the domain lines stay on a phone (the other lines of the message do not)
+    // on a phone the message is the title and the lead only — the domain lines go too since the message
+    // sits above the picture (2026-12-05), or the org chart under them would be cut
     const phone = css.slice(css.indexOf('@media (max-width: 860px)'));
-    expect(phone).toMatch(/\.landing-flow \.landing-slide \.landing-points:not\(\.landing-domain-lines\)/);
+    expect(phone).toMatch(/\.landing-flow \.landing-slide \.landing-points,/);
+    expect(phone).not.toMatch(/landing-points:not\(\.landing-domain-lines\)/);
   });
 
   it('the old 맡기기 anchor opens the workflows (that is where the request went)', () => {
@@ -1812,46 +1837,71 @@ describe('section 1: the penguin alone (2026-11-24 — "첫번째 섹션은 인�
 });
 
 describe('the buttons', () => {
-  it('the top bar (decision 62): the language select with no 언어 label · 데모 체험하기 (primary) · 로그인 — no arrows', () => {
+  it('the top bar (decision 62): 데모 체험 (primary) · 로그인 — no arrows; the language floats in the right margin (2026-12-05)', () => {
     landing('ko');
     const top = document.querySelector('.landing-top') as HTMLElement;
-    expect(within(top).queryByText('언어')).toBeNull();
-    expect(within(top).getByRole('combobox', { name: '언어' })).toBeTruthy(); // named for screen readers only
-    const demo = within(top).getByRole('link', { name: '데모 체험하기' });
+    expect(within(top).queryByRole('combobox')).toBeNull();
+    // the language: a floating button with the flag of the language in use, one colour; its list names each language in itself
+    const float = screen.getByTestId('locale-float');
+    const button = within(float).getByRole('button', { name: '언어 · 한국어' });
+    expect(button.querySelector('svg.flag-icon')!.getAttribute('data-flag')).toBe('ko');
+    expect(button.querySelector('svg.flag-icon')!.getAttribute('fill')).toBe('currentColor');
+    fireEvent.click(button);
+    const items = within(within(float).getByRole('list', { name: '언어' })).getAllByRole('button');
+    expect(items.map((b) => b.textContent)).toEqual(['한국어', 'English', '简体中文']);
+    expect(items[0].getAttribute('aria-current')).toBe('true');
+    const demo = within(top).getByRole('link', { name: '데모 체험' });
     const login = within(top).getByRole('link', { name: '로그인' });
     expect(demo.getAttribute('href')).toBe('/demo');
     expect(login.getAttribute('href')).toBe('/login');
     expect(demo.className).toContain('is-primary');
     expect(login.className).not.toContain('is-primary');
     for (const a of [demo, login]) expect(a.querySelector('svg')).toBeNull();
-    // the language select comes before the two buttons
-    expect(top.querySelector('.landing-top-actions')!.firstElementChild!.classList.contains('locale-picker')).toBe(true);
+    fireEvent.click(items[1]);
+    expect(within(screen.getByTestId('locale-float')).getByRole('button', { name: 'Language · English' })).toBeTruthy();
   });
 
-  it('데모 체험하기 · 로그인 in the first slide (under the message) and the last; the last also opens the request modal (PRD §3.5.2 rev10)', async () => {
+  it('데모 체험 · 로그인 in the last slide (the first has none since 2026-12-05); the last also opens the request modal (PRD §3.5.2 rev10)', async () => {
     landing();
-    for (const id of ['hero', 'contact']) {
-      const slide = document.querySelector(`[data-slide="${id}"]`) as HTMLElement;
-      const links = within(slide).getAllByRole('link');
-      expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-        ['Try the demo', '/demo'],
-        ['Log in', '/login'],
-      ]);
-      expect(links[0].className).toContain('is-primary');
-      expect(links[1].className).not.toContain('is-primary');
-      for (const a of links) expect(a.querySelector('svg')).toBeNull();
-    }
-    const hero = document.querySelector('[data-slide="hero"]') as HTMLElement;
-    expect(within(hero).getAllByRole('link')[0].closest('.landing-copy')).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: 'Try the demo' })).toHaveLength(3);
+    const contact = document.querySelector('[data-slide="contact"]') as HTMLElement;
+    const links = within(contact).getAllByRole('link');
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Try the demo', '/demo'],
+      ['Log in', '/login'],
+    ]);
+    expect(links[0].className).toContain('is-primary');
+    expect(links[1].className).not.toContain('is-primary');
+    for (const a of links) expect(a.querySelector('svg')).toBeNull();
+    // the hero keeps its message only (user: "hero 섹션에서 cta 버튼 제거")
+    expect(within(document.querySelector('[data-slide="hero"]') as HTMLElement).queryAllByRole('link')).toEqual([]);
+    expect(screen.getAllByRole('link', { name: 'Try the demo' })).toHaveLength(2); // the top bar and the last card
     const start = document.querySelector('[data-slide="contact"]') as HTMLElement;
     expect(within(start).getByRole('heading', { name: 'Try it, then decide' })).toBeTruthy();
     // no other slide has a link (the workflow tabs and the price button are buttons)
-    for (const id of ['problem', 'now', 'org', 'workflows', 'pricing']) expect(within(document.querySelector(`[data-slide="${id}"]`) as HTMLElement).queryAllByRole('link'), id).toEqual([]);
+    for (const id of ['hero', 'problem', 'now', 'org', 'workflows', 'pricing']) expect(within(document.querySelector(`[data-slide="${id}"]`) as HTMLElement).queryAllByRole('link'), id).toEqual([]);
     fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Apply for one' }));
     const dialog = await screen.findByRole('dialog', { name: 'Apply for a demo account' });
     // opened from the last section: a demo account is pre-checked
     expect((within(dialog).getByLabelText('A demo account') as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('the logo in the top bar links home and reloads the page at its top (2026-12-05)', () => {
+    landing();
+    const home = screen.getByTestId('landing-home');
+    expect(home.getAttribute('href')).toBe('/');
+    expect(home.querySelector('[data-testid="brand-mark"]')).toBeTruthy();
+    const reload = vi.fn();
+    const assign = vi.fn();
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    vi.stubGlobal('location', { ...window.location, pathname: '/', hash: '#landing-pricing', reload, assign });
+    fireEvent.click(home);
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    expect(assign).toHaveBeenCalledWith('/'); // a hash on the address: load `/` itself
+    vi.stubGlobal('location', { ...window.location, pathname: '/', hash: '', reload, assign });
+    fireEvent.click(home);
+    expect(reload).toHaveBeenCalledTimes(1);
+    scroll.mockRestore();
+    vi.unstubAllGlobals();
   });
 
   it('the brand in the top bar, on the last card and in the footer is agenxy — lower case in every language, Korean particles after a vowel', () => {
@@ -1862,9 +1912,9 @@ describe('the buttons', () => {
     ] as const) {
       cleanup();
       landing(locale);
-      expect(document.querySelector('.landing-top .landing-brand')!.textContent).toBe('agenxy');
+      expect(document.querySelector('.landing-top [data-testid="landing-home"]')!.textContent).toBe('agenxy');
       expect(screen.getByText(line)).toBeTruthy();
-      expect(screen.getByTestId('site-footer').querySelector('[data-testid="brand-mark"]')!.textContent).toBe('agenxy');
+      expect(screen.getByTestId('site-footer').querySelector('[data-testid="brand-mark"]')).toBeNull(); // no logo in the footer (2026-12-05)
       expect(document.body.textContent).not.toMatch(/SoloSquad/);
     }
   });
@@ -1876,15 +1926,25 @@ describe('the buttons', () => {
     expect(fetch.mock.calls.map((c) => String(c[0])).filter((u) => u.includes('/api/me'))).toEqual([]);
   });
 
-  it('the top bar stays fixed on the page colour, with a hairline once the page has moved', () => {
+  it('the top bar stays fixed, see-through, with its hairline from the top of the page (2026-12-05)', () => {
     live();
     const { container } = landing();
     const top = container.querySelector('.landing-top')!;
     expect(top.classList.contains('is-scrolled')).toBe(false);
     scrollTo(SCREEN);
-    expect(top.classList.contains('is-scrolled')).toBe(true);
-    expect(css).toMatch(/\.landing-top \{[^}]*position: fixed;[^}]*background: var\(--bg\);/);
-    expect(css).toMatch(/\.landing-top\.is-scrolled \{\s*border-bottom-color: var\(--line\);/);
+    expect(top.classList.contains('is-scrolled')).toBe(false);
+    expect(css).toMatch(/\.landing-top \{[^}]*position: fixed;[^}]*border-bottom: 1px solid var\(--line\);[^}]*background: transparent;/);
     expect(css).not.toMatch(/box-shadow: (?!none)/);
+  });
+});
+
+describe('a click on the penguin: ^^ (2026-12-05)', () => {
+  it('the smile comes in, holds, and goes within SMILE_MS', async () => {
+    const { smileAt, SMILE_MS } = await import('../src/landing/smile');
+    expect(smileAt(-1)).toBe(0);
+    expect(smileAt(0)).toBe(0);
+    expect(smileAt(SMILE_MS / 2)).toBe(1);
+    expect(smileAt(SMILE_MS)).toBe(0);
+    for (let ms = 0; ms < SMILE_MS; ms += 16) expect(Math.abs(smileAt(ms + 16) - smileAt(ms))).toBeLessThan(0.3);
   });
 });

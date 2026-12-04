@@ -5,9 +5,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mascot } from '../characters/PenguinIcon';
-import { LocalePicker } from '../components/LocalePicker';
 import { useI18n } from '../i18n';
-import { SiteFooter } from './SiteFooter';
+import { SitePage } from './SiteHeader';
 
 const REMEMBER = 'solosquad.companyCode';
 
@@ -32,7 +31,8 @@ export function LoginRouter() {
   };
 
   return (
-    <div className="auth-page site-auth">
+    <SitePage className="site-auth-page">
+      <div className="auth-page site-auth">
       <form className="auth-card" method="post" action="/api/login/route" onSubmit={remember} data-testid="router-form">
         <div className="auth-brand">
           <Mascot size={56} />
@@ -66,10 +66,9 @@ export function LoginRouter() {
         <p className="auth-hint">
           {t('login.router.demo')} <Link to="/demo">{t('login.router.demoLink')}</Link>
         </p>
-        <LocalePicker />
       </form>
-      <SiteFooter compact />
     </div>
+    </SitePage>
   );
 }
 
@@ -78,7 +77,8 @@ export function LoginRouter() {
 export function LoginHelp() {
   const { t } = useI18n();
   return (
-    <div className="auth-page site-auth">
+    <SitePage className="site-auth-page">
+      <div className="auth-page site-auth">
       <div className="auth-card" data-testid="router-help">
         <div className="auth-brand">
           <Mascot size={56} />
@@ -94,7 +94,7 @@ export function LoginHelp() {
           {t('login.router.demo')} <Link to="/demo">{t('login.router.demoLink')}</Link>
         </p>
       </div>
-      <SiteFooter compact />
     </div>
+    </SitePage>
   );
 }

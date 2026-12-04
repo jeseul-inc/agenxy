@@ -3,16 +3,14 @@
 // messages/policy.ts: Korean is authoritative, en · zh-CN say so at the top. Draft pending legal
 // review — tracked in marketing/README.md, never shown on the page.
 import { Link } from 'react-router-dom';
-import { LocalePicker } from '../components/LocalePicker';
 import { useI18n } from '../i18n';
 import { policyFor, type PolicyBlock } from './messages/policy';
 import { SITE } from './messages/site';
-import { BrandMark } from './BrandMark';
-import { SiteFooter } from './SiteFooter';
+import { SitePage } from './SiteHeader';
 
 const anchor = (id: string) => `policy-${id}`;
 
-function Block({ block }: { block: PolicyBlock }) {
+export function Block({ block }: { block: PolicyBlock }) {
   if ('p' in block) return <p>{block.p}</p>;
   if ('ul' in block)
     return (
@@ -53,13 +51,7 @@ export function Policy() {
   const { t, locale } = useI18n();
   const policy = policyFor(locale);
   return (
-    <div className="site-policy-page">
-      <header className="site-policy-top">
-        <Link className="site-policy-brand" to="/">
-          <BrandMark />
-        </Link>
-        <LocalePicker />
-      </header>
+    <SitePage className="site-policy-page">
       <main className="site-policy">
         <article className="panel" lang={locale}>
           <h1>{t('policy.title')}</h1>
@@ -88,7 +80,6 @@ export function Policy() {
           </div>
         </article>
       </main>
-      <SiteFooter compact />
-    </div>
+    </SitePage>
   );
 }

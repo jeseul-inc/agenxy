@@ -258,6 +258,15 @@ Add `AND l.demo_id IN (SELECT id FROM demo_accounts WHERE internal = 0)` to leav
 accounts out. Per account, `node scripts/inquiry.mjs demo usage <demo id>` prints a line like
 `workflow runs: started 3 · finished 2 (approved 1 · declined 1) · finance 2/1 · sourcing 0/0 · sns 1/1`.
 
+## Terms of use (`/terms`, 2026-12-05)
+
+**법률 검토 전 초안** — like the privacy policy below: our own text, not reviewed by a lawyer yet, and
+the page does not say so. imweb's terms (imweb.me/terms) were used only as the list of articles a
+Korean SaaS's terms carry. Text: `web/src/marketing/messages/terms.ts` (16 articles + 부칙; ko is
+authoritative). Effective date: `SITE.termsEffective` in `web/src/marketing/messages/site.ts`. The
+build service, its price and refunds are left to the separate contract (제8조). The footer links it
+before the privacy policy. The Worker needs nothing: `/terms` is served by the SPA fallback.
+
 ## Privacy policy (`/privacy`, 2026-11-14)
 
 **법률 검토 전 초안** — the text is written from what this code does, not reviewed by a lawyer yet.
