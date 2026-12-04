@@ -3,11 +3,12 @@
    the modal's own, nothing under 12px. */
 
 /* ── the agenxy logo (2026-11-30, identity/logo/agenxy) ───────── */
-/* BrandMark: the small cut, sized by its height (24px in the top bars, 20px in the footer). The letters
-   follow the text colour, the open x is --cheek — the design system's pink, allowed for the logo only. */
+/* BrandMark: the small cut, sized by its height (20px in the top bars — 2026-12-05, user: "gnb에서 로고 크기
+   좀 줄여줘", was 24 — and 20px in the footer). The letters follow the text colour, the open x is
+   --cheek — the design system's pink, allowed for the logo only. */
 .brand-mark {
   display: block;
-  height: 24px;
+  height: 20px;
   width: auto;
   aspect-ratio: 788 / 162;
   color: var(--ink);
@@ -17,42 +18,50 @@
   fill: var(--cheek);
 }
 
-/* ── the site footer (2026-11-14) ──────────────────────────── */
-/* 대표 · email (mailto) · 개인정보처리방침 · © — one row that wraps; compact under the small pages */
+/* ── the site footer (2026-11-14; 2026-12-05 stacked) ──────────── */
+/* three lines (no logo — 2026-12-05): 회사명 / 대표 · 주소 / 이용약관 · 개인정보처리방침 · email. Taller than the
+   old single row. The same footer, left-aligned on the page's width, under every page (2026-12-05 — user:
+   "푸터는 좌측 정렬인 걸로 컴포넌트 통일") */
 .site-footer {
+  /* the line across the whole width, like the top bar's; the words on the page's width (2026-12-05 — user:
+     "푸터도 gnb처럼 좌우에 세로선 없이 가로선이 width 모두 채우도록") */
+  width: 100%;
+  margin: 0;
+  --footer-side: calc((100% - var(--landing-w)) / 2);
+  box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  padding: var(--space-6) 0 var(--space-8);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--footer-side) var(--space-10);
   border-top: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 13px;
   line-height: 1.5;
 }
 
-.site-footer-brand {
+.site-footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.site-footer-info p {
   margin: 0;
+}
+
+.site-footer-company {
   color: var(--ink);
-  font-weight: 700;
-  align-self: center;
+  font-weight: 600;
 }
 
-.site-footer-brand .brand-mark {
-  height: 20px;
-}
-
-.site-footer-items {
+.site-footer-line {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--space-1) var(--space-4);
 }
 
-.site-footer-items li {
+.site-footer-line > * {
   white-space: nowrap;
 }
 
@@ -69,40 +78,22 @@
   text-decoration-color: currentColor;
 }
 
-.site-footer-copy {
-  color: var(--ink-2);
-}
-
-.site-footer.is-compact {
-  justify-content: center;
-  padding: var(--space-4) 0 var(--space-6);
-  border-top: 0;
-}
-
-.site-footer.is-compact .site-footer-brand {
-  display: none;
-}
-
-.site-footer.is-compact .site-footer-items {
-  justify-content: center;
-}
-
 @media (max-width: 860px) {
-  .site-footer:not(.is-compact) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-5) 0 var(--space-6);
+  .site-footer {
+    padding: var(--space-6) var(--footer-side) var(--space-8);
   }
 
-  .site-footer-items {
-    gap: var(--space-1) var(--space-4);
+  .site-footer-line > * {
+    white-space: normal;
   }
 }
 
 /* ── login router · demo login ─────────────────────────────── */
-/* the card in the middle, the compact footer at the bottom */
-.auth-page.site-auth {
-  grid-template-rows: minmax(0, 1fr) auto;
+/* the card in the middle of the page (SitePage gives the top bar and the footer) */
+.site-auth-page .auth-page.site-auth {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-10) var(--space-4);
 }
 
 .site-auth .auth-card {
@@ -146,29 +137,52 @@
   white-space: nowrap;
 }
 
-/* ── the privacy policy (/privacy) ─────────────────────────── */
-.site-policy-page {
-  min-height: 100%;
-  padding: 0 var(--space-4);
+/* ── every page but the landing (SiteHeader.tsx SitePage, 2026-12-05): the landing's top bar and
+   frame — the same width (--landing-w) with its two edge lines from under the bar down to the footer,
+   the page in it, the footer under it (its line across the whole width) ── */
+.site-page {
+  --landing-gutter: 128px;
+  --landing-w: min(1200px, calc(100% - 2 * var(--landing-gutter)));
+  --landing-gnb: 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--landing-gnb);
+  box-sizing: border-box;
   background: var(--bg);
-}
-
-.site-policy-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  width: min(760px, 100%);
-  height: 64px;
-  margin: 0 auto;
-}
-
-.site-policy-brand {
-  display: flex;
   color: var(--ink);
-  text-decoration: none;
 }
 
+.site-page-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* the page's two edge lines, from under the top bar down to the footer (not through it) */
+.site-page-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: var(--landing-w);
+  margin: 0 auto;
+  border-inline: 1px solid var(--line);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .site-page {
+    --landing-gutter: var(--space-4);
+    --landing-w: calc(100% - 2 * var(--space-4));
+    --landing-gnb: 56px;
+  }
+}
+
+/* ── the privacy policy (/privacy) · the terms (/terms) ───────────── */
 .site-policy {
   padding: var(--space-2) 0 var(--space-10);
 }
@@ -200,6 +214,7 @@
 
 .site-policy-prevails,
 .site-policy-intro,
+.site-policy-closing,
 .site-policy section p,
 .site-policy section li {
   max-width: var(--measure, 46em);
@@ -306,10 +321,6 @@
   font-size: 14px;
 }
 
-.site-policy-page .site-footer {
-  width: min(760px, 100%);
-  margin: 0 auto;
-}
 
 /* phone: one cell under another, each with its column's name */
 @media (max-width: 640px) {
@@ -575,4 +586,341 @@
 
 .site-auth .site-apply {
   align-self: flex-start;
+}
+
+/* ── the family sites under the top bar's logo (marketing/FamilyMenu.tsx, 2026-12-05) ──
+   The logo and a ⇅ icon; on hover (focus, or the icon's click) a second bar opens under the top bar —
+   the same height, inside the page's side margins (so the page's edge lines stay in view), the
+   services side by side with only space between them (user: "gnb 바 아래에 같은 높이의 바가 생기면서
+   거기에 간격만 있게 서비스 다 넣어. 페이지 좌우 마진 안에 생겨서 구분선들 보이도록"). The logo's hover
+   area runs the top bar's full height, so the pointer can travel straight down into the bar. */
+.landing-top-inner {
+  position: relative;
+}
+
+.landing-brand {
+  align-self: stretch;
+}
+
+.family {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.family-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.family-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.family-toggle:hover,
+.family-toggle:focus-visible,
+.family:hover .family-toggle {
+  color: var(--ink);
+}
+
+.family-list {
+  position: absolute;
+  top: calc(100% + 1px); /* under the top bar's hairline */
+  right: 1px; /* inside the page's edge lines, so they stay in view */
+  left: 1px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--landing-gnb, 64px);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    visibility 0s linear 0.15s;
+}
+
+.family:hover .family-list,
+.family:focus-within .family-list,
+.family.is-open .family-list {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.family-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px; /* the agenxy logo's height (.brand-mark) — "agenxy 로고랑 같은 크기로" */
+  color: var(--ink-2);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.family-item:hover,
+.family-item:focus-visible {
+  color: var(--ink);
+}
+
+.family-toronchul-mark {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.family-out {
+  color: var(--ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-list {
+    transition: none;
+  }
+}
+
+.site-footer-company a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer-company a:hover {
+  text-decoration: underline;
+}
+
+/* ── `/company` (marketing/Company.tsx, 2026-12-05): the landing's pinned stage and its left-margin
+   section names (landing.css), three slides — the logo study across the whole width, the values, the
+   partners ── */
+.company-slide.is-wisdom .landing-scene {
+  grid-column: 1 / -1;
+}
+
+/* the logo slide has no message column: the line between the columns steps aside while it is up */
+.company .landing-grid span + span {
+  transition: border-color 0.3s ease;
+}
+
+.company[data-mode="live"][data-section="wisdom"] .landing-grid span + span {
+  border-left-color: transparent;
+}
+
+.company-values {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+}
+
+.company-values li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-4);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--line);
+}
+
+.company-values li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.company-value-no {
+  padding-top: 5px;
+  color: var(--ink-3);
+}
+
+.company-values svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.company-value-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.company-value-words b {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.company-partners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, 560px);
+}
+
+.company-partners-label {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+.company-partners ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-partners li {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.company-partners li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .company-value-words b {
+    font-size: 18px;
+  }
+
+  .company-partners li {
+    padding: var(--space-4) 0;
+    font-size: 20px;
+  }
+}
+
+.jesl-morph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+/* the mark: the 탈네모꼴 SVG (ㄹ below the line) */
+.jesl-mark {
+  width: min(80vw, 520px, 56svh * 290 / 198);
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+
+
+.jesl-jamo {
+  user-select: none;
+}
+
+/* the slogan under the mark */
+.jesl-slogan {
+  color: var(--ink-2);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+/* ── the language: a floating button in the right margin (marketing/LocaleFloat.tsx, 2026-12-05) ──
+   In the middle of the right margin, near the bottom of the screen; the flag in one colour (the ink).
+   The list opens above it. On a phone (no margin to speak of) it sits in the bottom right corner. */
+.locale-float {
+  position: fixed;
+  right: max(var(--space-4), calc((100% - var(--landing-w)) / 4 - 28px));
+  bottom: var(--space-6);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.locale-float-button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%; /* a round button (2026-12-05 — user: "크기 좀 더 키워주고, 원으로") */
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.locale-float-button:hover,
+.locale-float.is-open .locale-float-button {
+  border-color: var(--line-strong);
+}
+
+.locale-float-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  list-style: none;
+}
+
+.locale-float-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.locale-float-item:hover,
+.locale-float-item:focus-visible {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.locale-float-item[aria-current='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.flag-icon {
+  display: block;
+  flex-shrink: 0;
 }

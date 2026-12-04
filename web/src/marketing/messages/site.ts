@@ -18,8 +18,19 @@ export const SITE = {
   /** 대표자 = 개인정보 보호책임자 */
   owner: { ko: '정승원', en: 'Seungwon Jung', 'zh-CN': 'Seungwon Jung' } as Record<Locale, string>,
   email: 'contact@toronchul.app',
+  /**
+   * The company page's partners (2026-12-05 — user: "파트너는 클로베어, 부르르에이아이, Outstanding Pros 3곳"),
+   * their names as they write them, in every language (no logos yet — names in text). Clients are on hold.
+   */
+  partners: ['클로베어', '부르르에이아이', 'Outstanding Pros'],
   /** the privacy policy's 시행일 — move it (and CONSENT_VERSION in marketing/wrangler.toml) when the text changes */
   policyEffective: '2026-11-14',
   /** the policy page — the user keeps /privacy (2026-11-14); `/policy` redirects here */
   policyPath: '/privacy',
+  /** the terms of use (이용약관, 2026-12-05) — its 시행일; move it when the text in terms.ts changes */
+  termsEffective: '2026-12-05',
+  termsPath: '/terms',
+  /** The company page (제슬) and the family site 토론철 (2026-12-05). */
+  companyPath: '/company',
+  toronchul: 'https://toronchul.app',
 } as const;

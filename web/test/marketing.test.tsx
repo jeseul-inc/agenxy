@@ -577,11 +577,13 @@ describe('the request modal', () => {
 });
 
 describe('the other pages and the build', () => {
-  it.each(['/login', '/login/help', '/demo'])('%s has the compact site footer: 대표, the mailto link and the policy link', (path) => {
+  it.each(['/login', '/login/help', '/demo'])('%s has the site top bar and footer: 대표, the mailto link and the policy link', (path) => {
     stubSite();
     site(path);
     const footer = screen.getByTestId('site-footer');
-    expect(footer.className).toContain('is-compact');
+    // every page has the landing's top bar and the same footer (2026-12-05 — no compact variant)
+    expect(screen.getByTestId('site-header')).toBeTruthy();
+    expect(footer.className).not.toContain('is-compact');
     expect(within(footer).getByText('대표 정승원')).toBeTruthy();
     expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
     expect(within(footer).getByRole('link', { name: '개인정보처리방침' }).getAttribute('href')).toBe('/privacy');
@@ -594,6 +596,10 @@ describe('the other pages and the build', () => {
     expect(html).toContain('<title>SoloSquad</title>'); // the customer app's page is unchanged
     const page = marketingHtml(html);
     expect(page).toContain('<title>agenxy</title>');
+    // Google Tag Manager (2026-12-05): right after <head>, once, the marketing page only
+    expect(page).toMatch(/<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WKVMJRKC"><\/script>/);
+    expect(page.match(/googletagmanager/g)).toHaveLength(1);
+    expect(html).not.toContain('googletagmanager');
     expect(page).toContain('<meta property="og:site_name" content="agenxy" />');
     expect(page).toContain('<meta property="og:title" content="agenxy" />');
     expect(page).toContain(`<meta name="description" content="${MARKETING_HEAD.description}" />`);
@@ -612,11 +618,11 @@ describe('the other pages and the build', () => {
     for (const [locale, words] of Object.entries(marketingMessages)) {
       for (const [key, text] of Object.entries(words)) expect(text, `${locale} ${key}`).not.toMatch(/SoloSquad/i);
     }
-    // the privacy page and the footer show the mark
+    // the privacy page shows the mark in its top bar (the footer has none since 2026-12-05)
     stubSite();
     site('/privacy');
     const marks = await screen.findAllByTestId('brand-mark');
-    expect(marks.map((m) => m.textContent)).toEqual(['agenxy', 'agenxy']); // the page's top and its footer
+    expect(marks.map((m) => m.textContent)).toEqual(['agenxy']);
     // the logo (2026-11-30): an inline SVG named agenxy — letters in the text colour, the open x in --cheek
     for (const m of marks) {
       expect(m.tagName.toLowerCase()).toBe('svg');
@@ -625,7 +631,7 @@ describe('the other pages and the build', () => {
       expect(m.querySelector('path[fill="currentColor"]')).toBeTruthy();
       expect(m.querySelector('path.brand-mark-point')).toBeTruthy();
     }
-    expect(screen.getAllByRole('img', { name: 'agenxy' })).toHaveLength(2);
+    expect(screen.getAllByRole('img', { name: 'agenxy' })).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/SoloSquad/);
   });
 

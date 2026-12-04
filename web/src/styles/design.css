@@ -102,7 +102,7 @@ textarea:focus {
 .tab {
   padding: 6px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
   color: var(--ink-2);
   font-size: 13px;
 }
@@ -549,7 +549,7 @@ textarea:focus {
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
   cursor: pointer;
   font-size: 14px;
 }
@@ -1892,7 +1892,8 @@ select {
   padding: 0 36px 0 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-btn);
-  background: var(--surface) var(--select-chevron) no-repeat right 12px center / 16px 16px;
+  /* the page's own colour, like the buttons (2026-12-05 — user: "언어 선택하는 드롭다운 컴포넌트도 배경 색이랑 동일한 컬러로") */
+  background: transparent var(--select-chevron) no-repeat right 12px center / 16px 16px;
   color: var(--ink);
   font: inherit;
   font-size: 14px;
@@ -1900,6 +1901,12 @@ select {
   white-space: nowrap;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+/* the open list keeps a solid surface (the closed select is see-through) */
+select option {
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 select:hover:not(:disabled) {

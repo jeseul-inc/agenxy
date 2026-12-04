@@ -9,13 +9,14 @@ import { STOPS, type SectionId } from './sections';
 
 /** How many screens of scroll one stop of a section holds the stage (the workflows: each example). */
 export const STEP_LEN: Record<SectionId, number> = {
-  // 2026-11-30 ②: 1.4 screens each (user: "스크롤 길이 1.4배로")
-  hero: 1.4,
-  problem: 1.4,
-  now: 1.4,
-  org: 1.4,
-  workflows: 1.4,
-  pricing: 1.4,
+  // 2026-11-30 ②: 1.4 screens each (user: "스크롤 길이 1.4배로"); 2026-12-05: +0.5 for every section but the
+  // last (user: "마지막 섹션 빼고 섹션별 스크롤 길이 0.5씩 더 늘려줘") — the workflows' examples each get 1.9 too
+  hero: 1.9,
+  problem: 1.9,
+  now: 1.9,
+  org: 1.9,
+  workflows: 1.9,
+  pricing: 1.9,
   contact: 1.4,
 };
 

@@ -14,11 +14,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { codeOf, digitsOf, formatByLength, formatCompanyNo, kindForCountry, MAX_DIGITS, maxDigits } from '../../../marketing/scripts/lib/company-no.mjs';
 import { Mascot } from '../characters/PenguinIcon';
-import { LocalePicker } from '../components/LocalePicker';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';
 import { DigitsInput } from '../components/DigitsInput';
-import { SiteFooter } from './SiteFooter';
+import { SitePage } from './SiteHeader';
 import { companyNoLabel, DEMO_PREFILL_KEY, useInquiry, type DemoPrefill } from './Inquiry';
 
 export const DEMO_LOGIN_ACTION = '/api/demo/login';
@@ -124,7 +123,6 @@ function DemoLoginForm({ prefill }: { prefill: Partial<DemoPrefill> }) {
       <p className="auth-hint">
         <Link to="/login">{t('demo.login.customer')}</Link>
       </p>
-      <LocalePicker />
     </form>
   );
 }
@@ -142,9 +140,10 @@ export function DemoLogin() {
     }
   }, [location.key]);
   return (
-    <div className="auth-page site-auth">
-      <DemoLoginForm key={location.key} prefill={prefill} />
-      <SiteFooter compact />
-    </div>
+    <SitePage className="site-auth-page">
+      <div className="auth-page site-auth">
+        <DemoLoginForm key={location.key} prefill={prefill} />
+      </div>
+    </SitePage>
   );
 }

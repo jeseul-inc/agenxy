@@ -65,8 +65,9 @@
   --measure: 46em;
 
   --radius-chip: 6px;
-  --radius-btn: 10px;
-  --radius: 12px;
+  /* 2026-12-05 (user: "디자인 시스템에서 버튼, 카드류에서 radius 없도록 수정"): buttons and cards are square */
+  --radius-btn: 0;
+  --radius: 0;
   --radius-overlay: 16px;
   --radius-pill: 999px;
 

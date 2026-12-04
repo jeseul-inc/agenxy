@@ -1,34 +1,35 @@
-// The marketing site's footer (2026-11-14): 대표 · the contact email (mailto) · 개인정보처리방침
-// (/privacy) · © year. Under the landing's last section, and compact under /privacy · /login ·
-// /login/help · /demo. Who and which address: messages/site.ts.
+// The marketing site's footer (2026-11-14; 2026-12-05 — user: "푸터 높이를 좀 더 확보해서 로고 아래에 정보
+// 이동하고, 회사명, 다음 줄 대표명, 주소(주소라는 텍스트는 제거하고 주소만), 다음줄 개인정보처리방침, 컨택트메일,
+// 그리고 © 2026 주식회사 제슬는 제거"; the same day: "개인정보처리방침 앞에 이용약관도 넣고 … 푸터에서 로고 제거"):
+// three lines, no logo —
+//   주식회사 제슬
+//   대표 정승원 · 서울 강남구 …
+//   이용약관 · 개인정보처리방침 · contact@…
+// Under the landing's last section and under every other page (SiteHeader.tsx SitePage) — the same
+// footer, left-aligned, everywhere (2026-12-05). Who and which address: messages/site.ts.
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
-import { BrandMark } from './BrandMark';
 import { SITE } from './messages/site';
 
-/** The copyright sign — a legal mark drawn as text, not an icon; written as a char code because the
- * pictograph scan in web/test/icons.test.ts cannot tell it from an emoji. */
-const COPYRIGHT = String.fromCharCode(0xa9);
-
-export function SiteFooter({ compact = false, className = '' }: { compact?: boolean; className?: string }) {
+export function SiteFooter({ className = '' }: { className?: string }) {
   const { t, locale } = useI18n();
   return (
-    <footer className={`site-footer ${compact ? 'is-compact' : ''} ${className}`.trim()} aria-label={t('footer.label')} data-testid="site-footer">
-      <p className="site-footer-brand">
-        <BrandMark />
-      </p>
-      <ul className="site-footer-items">
-        <li>{SITE.company}</li>
-        <li>{t('footer.owner', { name: SITE.owner[locale] })}</li>
-        <li>{t('footer.address', { address: SITE.address })}</li>
-        <li>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </li>
-        <li>
+    <footer className={`site-footer ${className}`.trim()} aria-label={t('footer.label')} data-testid="site-footer">
+      <div className="site-footer-info">
+        <p className="site-footer-company">
+          {/* 2026-12-05 (user: "푸터에서 회사명 텍스트 클릭하면 회사 페이지로") */}
+          <Link to={SITE.companyPath}>{SITE.company}</Link>
+        </p>
+        <p className="site-footer-line">
+          <span>{t('footer.owner', { name: SITE.owner[locale] })}</span>
+          <span>{SITE.address}</span>
+        </p>
+        <p className="site-footer-line">
+          <Link to={SITE.termsPath}>{t('footer.terms')}</Link>
           <Link to={SITE.policyPath}>{t('footer.policy')}</Link>
-        </li>
-        <li className="site-footer-copy">{`${COPYRIGHT} ${new Date().getFullYear()} ${SITE.company}`}</li>
-      </ul>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
     </footer>
   );
 }

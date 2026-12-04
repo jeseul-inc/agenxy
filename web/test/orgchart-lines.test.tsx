@@ -12,7 +12,7 @@ import type { Agent, OrgChart as OrgChartData } from '../src/api/types.gen';
 import { OrgChart } from '../src/components/OrgChart';
 import { columnsFor, orgLines, roundedPath, rowsOf, type Box, type OrgBox, type OrgGeometry } from '../src/components/orgGeometry';
 import { I18nProvider } from '../src/i18n';
-import { LandingOrgChart } from '../src/landing/LandingOrgChart';
+import { LandingOrgChart, orgCircle } from '../src/landing/LandingOrgChart';
 import { renderWith } from './helpers';
 
 const read = (f: string) => readFileSync(join(process.cwd(), f), 'utf8');
@@ -182,10 +182,26 @@ describe('connector lines: the office org chart', () => {
   });
 });
 
-describe('connector lines: the landing org chart', () => {
-  const draw = () => {
+describe('the landing org chart: a circle (2026-12-05)', () => {
+  it('orgCircle: every face on one ring, clockwise from the top, the top left open for the owner, a wider step between teams', () => {
+    const { faces, labels } = orgCircle([4, 5, 4, 3]);
+    const all = faces.flat();
+    expect(all).toHaveLength(16);
+    const r = all.map((p) => Math.hypot(p.x - 200, p.y - 236));
+    for (const v of r) expect(v).toBeCloseTo(132, 5);
+    // nobody straight above the core (the owner's line comes down there)
+    for (const p of all) expect(p.y < 236 && Math.abs(p.x - 200) < 20).toBe(false);
+    // the first team starts right of the top, the last ends left of it
+    expect(all[0].x).toBeGreaterThan(200);
+    expect(all[all.length - 1].x).toBeLessThan(200);
+    expect(labels).toHaveLength(4);
+    const gap = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+    expect(gap(faces[0][3], faces[1][0])).toBeGreaterThan(gap(faces[0][0], faces[0][1]) * 1.5);
+  });
+
+  it('draws in % of its box, so the paper can be any width', () => {
     const qc = new QueryClient();
-    return render(
+    render(
       <QueryClientProvider client={qc}>
         <I18nProvider locale="en">
           <MemoryRouter>
@@ -194,32 +210,9 @@ describe('connector lines: the landing org chart', () => {
         </I18nProvider>
       </QueryClientProvider>,
     );
-  };
-
-  it('icons only (2026-11-14): four columns on the paper, 2 + 2 on a phone (a bus per row) — the tree only below that', () => {
-    atWidth(444);
-    draw();
     const org = screen.getByTestId('landing-org');
-    expect(org.getAttribute('data-layout')).toBe('columns');
-    expect(org.style.getPropertyValue('--org-cols')).toBe('4');
-    expect(org.querySelector('svg.org-lines')!.getAttribute('aria-hidden')).toBe('true');
-    expect([...org.querySelectorAll('[data-org]')].map((n) => n.getAttribute('data-org'))).toEqual(['owner', 'chief', 'dept', 'dept', 'dept', 'dept']);
-    cleanup();
-    atWidth(334); // the paper on a 390px phone
-    draw();
-    expect(screen.getByTestId('landing-org').getAttribute('data-layout')).toBe('columns');
-    expect(screen.getByTestId('landing-org').style.getPropertyValue('--org-cols')).toBe('2');
-    cleanup();
-    atWidth(180);
-    draw();
-    expect(screen.getByTestId('landing-org').getAttribute('data-layout')).toBe('tree');
-    expect(screen.getByTestId('landing-org').querySelectorAll('[data-line="branch"]')).toHaveLength(4);
-  });
-
-  it('the lines sit on the paper, so they unroll with it; a team is its faces in a row', () => {
-    expect(landingCss).toMatch(/\.landing-scroll-sheet \{[^}]*clip-path: inset\(0 -1px calc\(\(1 - var\(--unroll\)\) \* 100%\) -1px\);/);
-    expect(rule(landingCss, '.landing-org .org-lines')).toMatch(/stroke: var\(--line-strong\);/);
-    expect(rule(landingCss, '.landing-org-faces')).toMatch(/flex-wrap: wrap;/);
-    expect(rule(landingCss, '.landing-org[data-layout="tree"] .landing-org-teams > li')).toMatch(/padding-left: var\(--org-tree-indent\);/);
+    expect([...org.querySelectorAll('[data-org]')].map((n) => n.getAttribute('data-org'))).toEqual(['owner', 'chief', 'fde', 'dept', 'dept', 'dept', 'dept']);
+    for (const el of org.querySelectorAll<HTMLElement>('.landing-org-face, .landing-org-node, .landing-org-team')) expect(el.style.top).toMatch(/%$/);
+    expect(rule(landingCss, '.landing-org')).toMatch(/aspect-ratio: 400 \/ 420;/);
   });
 });

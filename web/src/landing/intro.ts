@@ -71,9 +71,11 @@ export function introAt(ms: number): IntroPose {
   else if (t < c) sy = 1 - SQUASH_MAX + (SQUASH_MAX + STRETCH_MAX) * easeOut((t - b) / INTRO.stretch);
   else if (t < d) sy = 1 + STRETCH_MAX - (STRETCH_MAX + RECOIL) * easeInOut((t - c) / INTRO.recoil);
   else sy = 1 - RECOIL + RECOIL * easeInOut((t - d) / INTRO.settle);
-  // the ball turns into the body from the push-off to the top of the recoil; the parts follow
+  // the ball turns into the body (and its wings) from the push-off to the top of the recoil; the eyes,
+  // cheeks and beak come only once the body has its shape (2026-12-05 — user: "처음 생길 때 검정, 흰색만
+  // 있다가 신체 형태 생긴 다음 눈/볼/입은 그 다음에 나오도록"), during the settle
   const morph = smooth(b - 20, d, t);
-  const parts = smooth(b + 160, d + 40, t);
+  const parts = smooth(d, d + 140, t); // quick: the face comes in at once, no white preview
   const size = easeOut(t / 180);
   const lift = t < a ? DROP * (1 - easeIn(t / a)) : 0;
   return { morph, parts, sy, size, lift, done: false };

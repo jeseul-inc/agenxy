@@ -113,6 +113,20 @@ export const MARKETING_ICONS = {
   svg: '/src/marketing/brand/favicon.svg',
   appleTouch: '/src/marketing/brand/apple-touch-icon.png',
 } as const;
+/**
+ * Google Tag Manager (2026-12-05 — user: "구글 태그 매니저 설치해줘"): the container's tag right after
+ * `<head>`, once per page — the marketing site only (customer servers never load it).
+ */
+export const MARKETING_GTM = 'GTM-WKVMJRKC';
+export const marketingGtm = (id = MARKETING_GTM) =>
+  [
+    `<script async src="https://www.googletagmanager.com/gtm.js?id=${id}"></script>`,
+    '<script>',
+    '      window.dataLayer = window.dataLayer || [];',
+    '      function gtag(){dataLayer.push(arguments);}',
+    "      gtag('js', new Date());",
+    '    </script>',
+  ].join('\n    ');
 export function marketingHtml(html: string): string {
   const { title, description } = MARKETING_HEAD;
   const meta = [
@@ -129,6 +143,7 @@ export function marketingHtml(html: string): string {
     `<link rel="apple-touch-icon" href="${MARKETING_ICONS.appleTouch}" />`,
   ].join('\n    ');
   return html
+    .replace(/<head>/, `<head>\n    ${marketingGtm()}`)
     .replace('/src/main.tsx', '/src/marketing/main.tsx')
     // the app's web manifest names the product (SoloSquad, installable office) — not this site
     .replace(/\s*<link rel="manifest"[^>]*>/, '')
