@@ -176,8 +176,10 @@
 
 @media (max-width: 860px) {
   .site-page {
-    --landing-gutter: var(--space-4);
-    --landing-w: calc(100% - 2 * var(--space-4));
+    /* a little more room at the sides on a phone — the top bar, the message and the footer alike
+       (2026-12-06 — user: "gnb, 푸터랑 텍스트 좌우 패딩도") */
+    --landing-gutter: var(--space-6);
+    --landing-w: calc(100% - 2 * var(--space-6));
     --landing-gnb: 56px;
   }
 }
@@ -852,7 +854,7 @@
    The list opens above it. On a phone (no margin to speak of) it sits in the bottom right corner. */
 .locale-float {
   position: fixed;
-  right: max(var(--space-4), calc((100% - var(--landing-w)) / 4 - 28px));
+  right: max(var(--space-6), calc((100% - var(--landing-w)) / 4 - 28px));
   bottom: var(--space-6);
   z-index: 30;
   display: flex;

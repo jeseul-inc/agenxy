@@ -1845,8 +1845,12 @@ describe('the buttons', () => {
     // the language: a floating button with the flag of the language in use, one colour; its list names each language in itself
     const float = screen.getByTestId('locale-float');
     const button = within(float).getByRole('button', { name: '언어 · 한국어' });
-    expect(button.querySelector('svg.flag-icon')!.getAttribute('data-flag')).toBe('ko');
-    expect(button.querySelector('svg.flag-icon')!.getAttribute('fill')).toBe('currentColor');
+    // one colour (the ink), every flag the same 3 : 2 rectangle (2026-12-06)
+    const flag = button.querySelector('svg.flag-icon')!;
+    expect(flag.getAttribute('data-flag')).toBe('ko');
+    expect(flag.getAttribute('fill')).toBe('currentColor');
+    expect(flag.getAttribute('viewBox')).toBe('0 0 30 20');
+    expect(Number(flag.getAttribute('width')) / Number(flag.getAttribute('height'))).toBe(1.5);
     fireEvent.click(button);
     const items = within(within(float).getByRole('list', { name: '언어' })).getAllByRole('button');
     expect(items.map((b) => b.textContent)).toEqual(['한국어', 'English', '简体中文']);
@@ -1934,7 +1938,8 @@ describe('the buttons', () => {
     expect(top.classList.contains('is-scrolled')).toBe(false);
     scrollTo(SCREEN);
     expect(top.classList.contains('is-scrolled')).toBe(false);
-    expect(css).toMatch(/\.landing-top \{[^}]*position: fixed;[^}]*border-bottom: 1px solid var\(--line\);[^}]*background: transparent;/);
+    // the page's colour, see-through, what is behind it blurred (2026-12-06)
+    expect(css).toMatch(/\.landing-top \{[^}]*position: fixed;[^}]*border-bottom: 1px solid var\(--line\);[^}]*background: color-mix\(in srgb, var\(--bg\) \d+%, transparent\);[^}]*backdrop-filter: blur\(\d+px\);/);
     expect(css).not.toMatch(/box-shadow: (?!none)/);
   });
 });
