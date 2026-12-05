@@ -60,10 +60,14 @@
   inset: 0 0 auto;
   z-index: 10;
   height: var(--landing-gnb);
-  /* 2026-12-05 (user: "gnb 배경 투명으로. 스크롤 맨 위에서도 gnb 아래에 선 보이도록"): no fill, and the hairline
-     is there from the top of the page */
+  /* the hairline is there from the top of the page (2026-12-05 — "스크롤 맨 위에서도 gnb 아래에 선 보이도록").
+     The page's colour, see-through, with what passes behind it blurred (2026-12-06 — user: "gnb 배경 투명인데
+     배경색 채워주고 대신 반투명해서 뒤에 요소 흐릿하게") — before it was clear, and a slide's words showed
+     through it sharp */
   border-bottom: 1px solid var(--line);
-  background: transparent;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 .landing-top-inner {
@@ -1657,8 +1661,10 @@
 
 @media (max-width: 860px) {
   .landing {
-    --landing-gutter: var(--space-4);
-    --landing-w: calc(100% - 2 * var(--space-4));
+    /* a little more room at the sides on a phone — the top bar, the message and the footer alike
+       (2026-12-06 — user: "gnb, 푸터랑 텍스트 좌우 패딩도") */
+    --landing-gutter: var(--space-6);
+    --landing-w: calc(100% - 2 * var(--space-6));
     --landing-gnb: 56px;
     --landing-cols: minmax(0, 1fr);
   }
@@ -1780,10 +1786,11 @@
     gap: var(--space-2);
   }
 
+  /* room between the top bar and the message (2026-12-06 — user: "gnb랑 텍스트 상단 패딩 조금 키워줘") */
   .landing-flow .landing-copy {
     flex: none;
     align-self: stretch;
-    padding: var(--space-6) 0 0;
+    padding: var(--space-10) 0 0;
   }
 
   .landing-stack .landing-slide {

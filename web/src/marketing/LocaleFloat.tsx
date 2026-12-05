@@ -1,7 +1,7 @@
 // The language switch of the marketing pages (2026-12-05 — user: "언어 선택은 우측 사이드 마진에 플로팅
 // 버튼으로 만들고, 흰색 단색 국기 아이콘으로 변경"): a floating button in the page's right margin (the
-// left one holds the landing's section names), showing the flag of the language in use, one colour
-// (the ink — white on the dark page). It opens a short list above it: each language, its flag and its
+// left one holds the landing's section names), showing the flag of the language in use — a one-colour
+// rectangular icon (the ink, white on the dark page), all three the same size (2026-12-06). It opens a short list above it: each language, its flag and its
 // own name. Chosen here, kept on this device (i18n). On a phone the margin is a sliver, so the button
 // sits in the bottom right corner.
 import { useEffect, useId, useRef, useState } from 'react';
@@ -14,75 +14,85 @@ const star = (cx: number, cy: number, r: number, turn = 0) =>
     return `${i ? 'L' : 'M'}${(cx + k * Math.sin(a)).toFixed(2)} ${(cy - k * Math.cos(a)).toFixed(2)}`;
   }).join(' ') + 'Z';
 
-/** A three-bar trigram (`broken` per bar) at (x, y), turned by `deg` — the 태극기's corners. */
+/** The direction a star at (x, y) turns to face (tx, ty) — degrees, 0 = up. */
+const facing = (x: number, y: number, tx: number, ty: number) => (Math.atan2(tx - x, -(ty - y)) * 180) / Math.PI;
+
+/** A three-bar 괘 (`broken` per bar) at (x, y), its bars turned by `deg` — the 태극기's corners. */
 const trigram = (x: number, y: number, deg: number, broken: [boolean, boolean, boolean]) => (
-  <g transform={`translate(${x} ${y}) rotate(${deg}) scale(0.62)`}>
+  <g transform={`translate(${x} ${y}) rotate(${deg})`}>
     {broken.map((b, i) =>
       b ? (
         <g key={i}>
-          <rect x={-2.2} y={-1.9 + i * 1.4} width={1.9} height={0.8} />
-          <rect x={0.3} y={-1.9 + i * 1.4} width={1.9} height={0.8} />
+          <rect x={-2.1} y={-1.65 + i * 1.25} width={1.8} height={0.8} />
+          <rect x={0.3} y={-1.65 + i * 1.25} width={1.8} height={0.8} />
         </g>
       ) : (
-        <rect key={i} x={-2.2} y={-1.9 + i * 1.4} width={4.4} height={0.8} />
+        <rect key={i} x={-2.1} y={-1.65 + i * 1.25} width={4.2} height={0.8} />
       ),
     )}
   </g>
 );
 
+/** The 태극기's diagonal (a 3 : 2 flag): atan(2/3). */
+const DIAG = 33.69;
+
 /**
- * The flag of a language's country as a round badge, one colour (currentColor): a ring, the flag's
- * marks cut to the circle (2026-12-05 — user: "국기 아이콘도 원형 아이콘으로").
+ * The flag of a language's country as a one-colour icon (currentColor — white on the dark page), every
+ * one the same 3 : 2 rectangle with the same outline (2026-12-06 — user: "국기 아이콘이 규격이 다 다른데.
+ * 흰색 단색 아이콘으로 해"), `height` px tall.
  */
-export function FlagIcon({ locale, size = 22 }: { locale: Locale; size?: number }) {
-  const clip = useId().replace(/:/g, '');
+export function FlagIcon({ locale, height = 16 }: { locale: Locale; height?: number }) {
   return (
-    <svg className="flag-icon" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-flag={locale}>
-      <defs>
-        <clipPath id={clip}>
-          <circle cx={12} cy={12} r={10.4} />
-        </clipPath>
-      </defs>
-      <circle cx={12} cy={12} r={11.2} fill="none" stroke="currentColor" strokeWidth={1.2} />
-      <g clipPath={`url(#${clip})`}>
-        {locale === 'ko' && (
-          <g>
-            {/* the 태극기 by its rule (국기법 시행령): the 태극 split along the flag's diagonal (upper left → lower
-                right, atan(2/3) ≈ 33.69° for a 3 : 2 flag), red (filled) above with its round head at the upper
-                left, blue below with its head at the lower right; the four 괘 on the diagonals, their bars
-                square to them — 건 ☰ upper left, 곤 ☷ lower right, 감 ☵ upper right, 리 ☲ lower left */}
-            <g transform="rotate(33.69 12 12)">
-              <circle cx={12} cy={12} r={4} fill="none" stroke="currentColor" strokeWidth={1} />
-              <path d="M8 12 A4 4 0 0 1 16 12 A2 2 0 0 0 12 12 A2 2 0 0 1 8 12 Z" />
-            </g>
-            {trigram(6, 8, -56.31, [false, false, false])}
-            {trigram(18, 16, -56.31, [true, true, true])}
-            {trigram(18, 8, 56.31, [true, false, true])}
-            {trigram(6, 16, 56.31, [false, true, false])}
+    <svg className="flag-icon" width={height * 1.5} height={height} viewBox="0 0 30 20" fill="currentColor" aria-hidden="true" data-flag={locale}>
+      <rect x={0.6} y={0.6} width={28.8} height={18.8} rx={1.6} fill="none" stroke="currentColor" strokeWidth={1.2} />
+      {locale === 'ko' && (
+        <g>
+          {/* the 태극 split along the diagonal, the filled (red) half above with its head at the upper left;
+              건 ☰ upper left, 곤 ☷ lower right, 감 ☵ upper right, 리 ☲ lower left — bars square to the diagonals */}
+          <g transform={`rotate(${DIAG} 15 10)`}>
+            <circle cx={15} cy={10} r={4.6} fill="none" stroke="currentColor" strokeWidth={0.9} />
+            <path d="M10.4 10 A4.6 4.6 0 0 1 19.6 10 A2.3 2.3 0 0 0 15 10 A2.3 2.3 0 0 1 10.4 10 Z" />
           </g>
-        )}
-        {locale === 'en' && (
-          <g>
-            {/* the canton, and the stripes */}
-            <rect x={0} y={0} width={11.5} height={11.5} />
-            {[2.6, 6.8].map((y) => (
-              <rect key={y} x={13} y={y} width={12} height={2} />
-            ))}
-            {[13, 17.2, 21.4].map((y) => (
-              <rect key={y} x={0} y={y} width={24} height={2} />
-            ))}
-          </g>
-        )}
-        {locale === 'zh-CN' && (
-          <g>
-            <path d={star(8.4, 9.4, 3.8)} />
-            <path d={star(13.4, 5.2, 1.2, 20)} />
-            <path d={star(15.8, 7.8, 1.2, 40)} />
-            <path d={star(15.8, 11.2, 1.2, 0)} />
-            <path d={star(13.4, 13.8, 1.2, 20)} />
-          </g>
-        )}
-      </g>
+          {trigram(6.4, 4.3, DIAG - 90, [false, false, false])}
+          {trigram(23.6, 15.7, DIAG - 90, [true, true, true])}
+          {trigram(23.6, 4.3, 90 - DIAG, [true, false, true])}
+          {trigram(6.4, 15.7, 90 - DIAG, [false, true, false])}
+        </g>
+      )}
+      {locale === 'en' && (
+        <g>
+          {/* the canton with its stars cut out, and the stripes */}
+          <path
+            fillRule="evenodd"
+            d={
+              'M2 2H14V11H2Z' +
+              [3.5, 6.5, 9.5].flatMap((y) => [4, 8, 12].map((x) => `M${x + 0.8} ${y}A0.8 0.8 0 1 0 ${x - 0.8} ${y}A0.8 0.8 0 1 0 ${x + 0.8} ${y}Z`)).join('')
+            }
+          />
+          {[2, 6.5].map((y) => (
+            <rect key={y} x={16} y={y} width={12} height={2} />
+          ))}
+          {[11, 15.5].map((y) => (
+            <rect key={y} x={2} y={y + 0.5} width={26} height={2} />
+          ))}
+        </g>
+      )}
+      {locale === 'zh-CN' && (
+        <g>
+          {/* the big star, and the four small ones each pointing at it */}
+          <path d={star(7, 7, 3.6)} />
+          {(
+            [
+              [12, 2.8],
+              [14.4, 5.2],
+              [14.4, 8.8],
+              [12, 11.2],
+            ] as const
+          ).map(([x, y]) => (
+            <path key={`${x}-${y}`} d={star(x, y, 1.2, facing(x, y, 7, 7))} />
+          ))}
+        </g>
+      )}
     </svg>
   );
 }
@@ -123,7 +133,7 @@ export function LocaleFloat() {
                   setOpen(false);
                 }}
               >
-                <FlagIcon locale={l} size={20} />
+                <FlagIcon locale={l} height={14} />
                 {LOCALE_NAMES[l]}
               </button>
             </li>
@@ -131,7 +141,7 @@ export function LocaleFloat() {
         </ul>
       )}
       <button type="button" className="locale-float-button" aria-expanded={open} aria-controls={list} aria-label={`${t('settings.language')} · ${LOCALE_NAMES[locale]}`} onClick={() => setOpen((v) => !v)}>
-        <FlagIcon locale={locale} size={30} />
+        <FlagIcon locale={locale} height={18} />
       </button>
     </div>
   );
