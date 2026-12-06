@@ -60,7 +60,7 @@ export function llmProxy(repoRoot: string): Plugin {
           Authorization: `Bearer ${key}`,
           'Content-Type': 'application/json',
           'HTTP-Referer': 'http://localhost:5180',
-          'X-Title': 'SoloSquad ax-agent-web prototype',
+          'X-Title': 'SoloSquad web-interface prototype',
         };
 
         try {

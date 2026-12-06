@@ -37,5 +37,6 @@ SoloSquad 의 에이전트 팀으로 만들고, SoloSquad 자체가 그 과정�
 
 | 프로젝트 | 종류 | 내용 | 스택 |
 |---|---|---|---|
-| [`ax-agent-web/`](./ax-agent-web/PRD.md) | client | 소규모 비즈니스용 AI 직원 '하루' 웹 인터페이스 (랜딩 + Arc 레이아웃 서비스 페이지) | TypeScript · React · Vite |
-| [`content-studio/`](./content-studio/PRD.md) | feature | 숏폼 콘텐츠 자동화 — 레퍼런스 분석 → 이미지 에셋 · TTS → 9:16 렌더 → 업로드 키트 | Remotion · 비즈라우터 |
+| [`web-interface/`](./web-interface/PRD.md) | client | 소규모 비즈니스용 AI 직원 '하루' 웹 인터페이스 (랜딩 + Arc 레이아웃 서비스 페이지) | TypeScript · React · Vite |
+| [`video-contents/`](./video-contents/PRD.md) | feature | 숏폼 콘텐츠 자동화 — 레퍼런스 분석 → 이미지 에셋 · TTS → 9:16 렌더 → 업로드 키트. 원본 제품 소재는 `public/local/sources/<제품>/`(공개 리포에 올리지 않음) | Remotion · 비즈라우터 |
+| [`fde-agent/`](./fde-agent/docs/architecture.md) | feature | FDE 에이전트가 회사 문서를 흡수해 위키 + 온톨로지를 만들고 그 위에서 AI 직원을 제안하는 시연(가상 고객사, 옛 `agenxy`) | Next.js · SQLite |

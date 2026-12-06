@@ -28,7 +28,7 @@ export const SITE = {
   /** the policy page — the user keeps /privacy (2026-11-14); `/policy` redirects here */
   policyPath: '/privacy',
   /** the terms of use (이용약관, 2026-12-05) — its 시행일; move it when the text in terms.ts changes */
-  termsEffective: '2026-12-05',
+  termsEffective: '2026-12-07',
   termsPath: '/terms',
   /** The company page (제슬) and the family site 토론철 (2026-12-05). */
   companyPath: '/company',

@@ -232,7 +232,7 @@ Add `AND l.demo_id IN (SELECT id FROM demo_accounts WHERE internal = 0)` to leav
 accounts out. Per account, `node scripts/inquiry.mjs demo usage <demo id>` prints a line like
 `workflow runs: started 3 · finished 2 (approved 1 · declined 1) · finance 2/1 · sourcing 0/0 · sns 1/1`.
 
-## Terms of use (`/terms`, 2026-12-05)
+## Terms of use (`/terms`, 2026-12-05 · updated 2026-12-07)
 
 **법률 검토 전 초안** — like the privacy policy below: our own text, not reviewed by a lawyer yet, and
 the page does not say so. imweb's terms (imweb.me/terms) were used only as the list of articles a
@@ -243,8 +243,10 @@ before the privacy policy. The Worker needs nothing: `/terms` is served by the S
 
 ## Privacy policy (`/privacy`, 2026-11-14)
 
-**법률 검토 전 초안** — the text is written from what this code does, not reviewed by a lawyer yet.
-The page itself does not say so; this note does. The Korean text is authoritative, en and zh-CN
+**법률 검토 임시 통과**(2026-12-07, 결정 70 — user: *"법률 검토는 아임웹 참고했으니까 임시 통과"*) — the
+text is written from what this code does, using the imweb policy only as the list of sections a
+Korean SaaS policy covers; a lawyer has not reviewed it. The page itself does not say so; this note
+does. The en and zh-CN texts had one review pass by Claude in place of a human review (결정 70). The Korean text is authoritative, en and zh-CN
 are translations (the page says the Korean version prevails).
 
 - Text: `web/src/marketing/messages/policy.ts` (12 sections: purpose, items, retention, deletion,

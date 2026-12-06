@@ -1,5 +1,5 @@
 {
-  "name": "ax-agent-web",
+  "name": "web-interface",
   "private": true,
   "version": "0.0.1",
   "description": "프로토타입 — 소규모 비즈니스용 AI 직원(AX) 웹 인터페이스 데모",
