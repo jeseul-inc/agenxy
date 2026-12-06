@@ -414,8 +414,8 @@ describe('the request modal', () => {
   });
 
   it.each([
-    ['en', 'Talk to us', ['Company name', 'Industry', 'Your name', 'Email', 'Phone number'], 'Finance', 'Send', 'Your demo account is ready', 'Password'],
-    ['zh-CN', '咨询', ['公司名称', '行业', '申请人姓名', '邮箱', '电话号码'], '财务管理', '提交咨询', '演示账号已开通', '密码'],
+    ['en', 'Request a consultation', ['Company name', 'Industry', 'Your name', 'Email', 'Phone number'], 'Finance', 'Send request', 'Your demo account is ready', 'Password'],
+    ['zh-CN', '申请咨询', ['公司名称', '行业', '申请人姓名', '邮箱', '电话号码'], '财务管理', '提交咨询', '演示账号已开通', '密码'],
   ] as const)('%s: the fields and the completion screen', async (locale, title, labels, finance, submit, doneTitle, passwordLabel) => {
     stubSite({ inquiry: () => new Response(JSON.stringify({ ok: true, demo: issued })) });
     site('/demo', locale);

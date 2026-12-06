@@ -50,6 +50,6 @@ venv/
 identity/_build/
 identity/_preview/
 
-# Local-only: product photos for video content, client design docs
-/prototype/video-contents/
+# Local-only: client design docs (product photos for video content live in
+# prototype/video-contents/public/local/, ignored by that project's .gitignore)
 /docs/ideation/clients/

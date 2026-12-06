@@ -3,7 +3,7 @@
 // messages/, as structured content rather than flat i18n keys — it is long prose, read only by
 // Policy.tsx.
 //
-// DRAFT — not yet reviewed by a lawyer (법률 검토 전 초안). Do not show that on the page; track it
+// Legal review: provisionally passed (임시 통과, 2026-12-07 — 결정 70), no lawyer yet. Do not show that on the page; track it
 // in marketing/README.md. The imweb policy was used only as a list of the sections a Korean SaaS
 // policy covers; every sentence here describes what this site's code does:
 //   - inquiries · inquiry_log: marketing/migrations/0001…0004, src/inquiry.ts (retain_until = sent +
@@ -89,7 +89,7 @@ function ko(): PolicyDoc {
             rows: [
               ['데모 계정 · 상담 신청', '목적(무료 사전 진단 · AX 지원사업 컨설팅 · 제휴/파트너십), 업종, 비즈니스 연관 국가, 관심 업무, 상담 내용, 추천인(선택), 회사 이름, 이름, 이메일, 동의 여부와 동의 문구의 버전', '필수'],
               ['데모 계정을 원할 때', '전화번호와 국가 번호(+82 등) — 중국은 휴대전화 번호(뒤 4자리가 데모 비밀번호에 들어가요)', '필수'],
-              ['신청할 때 고를 수 있는 것', '전화번호와 국가 번호(상담만 원할 때), 더 알려 주실 것(직접 쓰는 글), 새 소식 받기 동의', '선택'],
+              ['신청할 때 고를 수 있는 것', '새 소식 받기 동의', '선택'],
               ['신청과 함께 저절로', '화면 언어, 신청한 자리(첫 화면 · 가격 · 데모 로그인 등), 양식을 연 시각과 보낸 시각, 신청의 처리 기록(접수 · 발급 시각)', '—'],
               ['데모 계정', '아이디(신청한 이메일), 회사 이름, 화면 언어, 비밀번호의 해시값(원래 비밀번호는 저장하지 않아요), 만든 · 바뀐 · 끝나는 시각', '—'],
               ['데모를 쓸 때(데모 계정 신청 시 동의)', '로그인 · 로그아웃 · 본 화면 · 누른 버튼(예: 예시 워크플로우 실행, 승인), 예시 워크플로우를 시작하고 끝까지 마쳤는지(승인 · 거절)와 그 시각. IP 주소 · 브라우저 정보 · 직접 쓴 글은 기록하지 않아요.', '데모 계정 신청 시 필수'],
@@ -259,7 +259,7 @@ function en(): PolicyDoc {
             'Issuing demo accounts and checking demo logins — the email in your request becomes the demo ID, and the password confirms who signs in.',
             'Getting in touch — we read your request and contact you by email or phone.',
             'Preparing a consultation — if you agreed when asking for a demo account, we look at your demo usage (screens viewed, buttons pressed) before we talk.',
-            'News — only for people who separately ticked “Get news”.',
+            'News — only for people who separately ticked “Send me news”.',
             'Preventing abuse — stopping too many requests or login attempts from one place.',
             'Understanding and improving the site — statistics on visits, such as which pages are read most and where people stop filling in a request. Never for targeted advertising.',
           ],
@@ -272,11 +272,11 @@ function en(): PolicyDoc {
             rows: [
               ['Demo account or consultation request', 'Purpose (free pre-assessment, AX grant program consulting, partnership), industry, countries your business deals with, work you’re interested in, what you’d like to talk about, who referred you (optional), company name, name, email, your consents and the version of the consent text', 'Required'],
               ['When you ask for a demo account', 'Phone number and its country code (+82, …) — a mobile number in China (its last four digits go into the demo password)', 'Required'],
-              ['Optional in the request', 'Phone number and its country code (consultation only), anything else you write, consent to news', 'Optional'],
+              ['Optional in the request', 'Consent to news', 'Optional'],
               ['Recorded with the request', 'Screen language, where you sent it from (home page, pricing, demo login, …), when the form was opened and sent, the handling record (received, issued)', '—'],
               ['Demo account', 'ID (your request email), company name, screen language, a hash of the password (never the password itself), when it was made, changed and ends', '—'],
               ['Using the demo (agreed when requesting a demo account)', 'Login, logout, screens viewed and buttons pressed (e.g. running an example workflow, approving), whether an example workflow was started and run to its end (approved or declined), with their times. No IP address, browser details or anything you type.', 'Required for a demo account'],
-              ['Sending a request or a login', 'A hash of your IP address mixed with a secret value (the IP itself is not stored) and the ID tried at login — used only to count attempts.', '—'],
+              ['When you send a request or log in', 'A hash of your IP address mixed with a secret value (the IP itself is not stored) and the ID tried at login — used only to count attempts.', '—'],
               ['Viewing the site (collected automatically — section 9)', 'How you use it — pages visited, time spent, clicks, scrolling, mouse movement; where you came from (search, links); device, operating system, browser, screen size and language; approximate location (country, city) estimated from your IP address; the analytics cookies’ identifiers. Anything you type into a field is masked and not collected.', '—'],
             ],
           },
@@ -289,7 +289,7 @@ function en(): PolicyDoc {
             head: ['Information', 'Kept for'],
             rows: [
               ['Requests and their handling record', '1 year (365 days) from the request'],
-              ['Demo accounts', '1 year after the account ends (14 days by default) or is stopped — so a new request from the same email can continue it.'],
+              ['Demo accounts', '1 year after its usage period (14 days by default) ends or it is stopped — kept so a new request from the same email can continue it.'],
               ['Demo usage', '1 year from when it was recorded; deleted with the demo account.'],
               ['Attempt counters (hash, ID)', 'At most two days after their counting window (a minute, an hour or a day) ends'],
               ['Demo login cookie (browser)', 'Up to 12 hours from login, or until the demo account ends if sooner. Removed at once when you log out.'],
@@ -363,7 +363,7 @@ function en(): PolicyDoc {
             'IP addresses — never stored as they are; a SHA-256 hash mixed with a secret value is used only to count attempts.',
             'Demo login — the cookie is signed, unreadable by scripts (HttpOnly) and sent only over HTTPS (Secure). It is checked against the database on every use, so an ended or stopped demo account stops working at once.',
             'Access control — there is no web admin screen for stored information. Only operators granted access to the Cloudflare account reach the database, with command-line tools.',
-            'Keeping little — demo usage has no IP, browser details or typed text, and the internal notice of a new request carries only the company name and what was asked for (no contact details).',
+            'Keeping little — demo usage has no IP, browser details or typed text, and the internal notice of a new request carries only the company name and the type of request (no contact details).',
             'Abuse prevention — request and login attempts are limited, and automated submissions are filtered out.',
             'Automatic deletion — information past its period is deleted every day (section 4).',
           ],
@@ -386,7 +386,7 @@ function en(): PolicyDoc {
           table: {
             head: ['Item', 'Details'],
             rows: [
-              ['Privacy officer', `${owner} (Representative)`],
+              ['Privacy officer', `${owner} (CEO)`],
               ['Contact', email],
             ],
           },
@@ -455,7 +455,7 @@ function zhCN(): PolicyDoc {
             rows: [
               ['申请演示账号或咨询', '目的（免费预先诊断、AX 扶持项目咨询、合作/伙伴关系）、行业、业务相关国家、感兴趣的业务、咨询内容、推荐人（选填）、公司名称、姓名、邮箱、同意情况及同意文本的版本', '必填'],
               ['申请演示账号时', '电话号码及国家代码（+82 等）——中国为手机号（后 4 位用于演示密码）', '必填'],
-              ['申请时可选', '电话号码及国家代码（仅申请咨询时）、补充说明（自行填写的内容）、接收新消息的同意', '选填'],
+              ['申请时可选', '接收新消息的同意', '选填'],
               ['随申请自动记录', '界面语言、申请入口（首页、价格、演示登录等）、打开和提交表单的时间、申请的处理记录（受理、发放时间）', '—'],
               ['演示账号', 'ID（申请邮箱）、公司名称、界面语言、密码的哈希值（不保存密码原文）、创建、修改和到期时间', '—'],
               ['使用演示时（申请演示账号时同意）', '登录、退出、查看的页面、点击的按钮（如运行示例工作流、审批）、示例工作流是否开始并运行到结束（批准或拒绝）及其时间。不记录 IP 地址、浏览器信息或您输入的文字。', '申请演示账号时必填'],
@@ -546,7 +546,7 @@ function zhCN(): PolicyDoc {
             'IP 地址——不保存原文，只将其与密钥混合后的 SHA-256 哈希值用于统计尝试次数。',
             '演示登录——Cookie 经过签名，脚本无法读取（HttpOnly），且仅通过 HTTPS 发送（Secure）。每次使用都会与数据库核对，因此演示账号到期或被停用后立即失效。',
             '访问控制——没有查看已存信息的网页管理界面。只有获得 Cloudflare 账户权限的运营人员才能通过命令行工具访问数据库。',
-            '尽量少留存——演示使用记录不含 IP、浏览器信息或输入的文字；新申请的内部通知只包含公司名称和申请内容（不含联系方式）。',
+            '尽量少留存——演示使用记录不含 IP、浏览器信息或输入的文字；新申请的内部通知只包含公司名称和申请类型（不含联系方式）。',
             '防止滥用——限制申请和登录的尝试次数，并过滤自动提交。',
             '自动销毁——超过保存期限的信息每天自动删除（第 4 条）。',
           ],

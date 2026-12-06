@@ -320,7 +320,7 @@ describe('stepping the slides', () => {
     live();
     const spy = stubScroll();
     landing('en');
-    const pricing = screen.getByRole('button', { name: 'Book a call' });
+    const pricing = screen.getByRole('button', { name: 'Request a consultation' });
     act(() => pricing.focus());
     expect(spy).toHaveBeenCalledWith({ top: Y('landing-pricing'), left: 0, behavior: 'instant' });
   });
@@ -369,9 +369,9 @@ describe('stepping the slides', () => {
     for (const name of [
       'You pay for AI. Is the work still the same?',
       'The companies that start now pull ahead',
-      'An AI team shaped to your company, working beside your people',
-      'Ask in one line; it stops where you approve',
-      'Builds from ₩6,000,000. The call is free.',
+      'An AI team built around your company, working alongside your team',
+      'Ask in one line. It stops where you need to approve.',
+      'Setup from ₩6,000,000. Consultations are free.',
       'Try it, then decide',
     ]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
@@ -552,7 +552,7 @@ describe('the scene: the content centred, the penguin around it', () => {
     expect(within(screen.getByTestId('landing-scene-org')).getByTestId('landing-org')).toBeTruthy();
     expect(within(screen.getByTestId('landing-scene-workflows')).getAllByTestId('landing-workflow')).toHaveLength(1);
     expect(within(screen.getByTestId('landing-scene-pricing')).getAllByRole('heading', { level: 3 })).toHaveLength(3);
-    expect(within(screen.getByTestId('landing-scene-contact')).getAllByRole('button', { name: 'Talk to us / demo' })).toHaveLength(1);
+    expect(within(screen.getByTestId('landing-scene-contact')).getAllByRole('button', { name: 'Consultation / demo' })).toHaveLength(1);
     expect(container.querySelector('.landing-present')).toBeNull();
   });
 
@@ -1446,7 +1446,7 @@ describe('the site footer (2026-11-14)', () => {
     stubMotion(true);
     const { container } = landing('en');
     const footer = screen.getByTestId('site-footer');
-    check(footer, 'Representative Seungwon Jung', 'Privacy policy');
+    check(footer, 'CEO Seungwon Jung', 'Privacy policy');
     expect(footer.previousElementSibling!.classList.contains('landing-stack')).toBe(true);
     expect(container.querySelector('.landing-stack')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
   });
@@ -1786,7 +1786,7 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
 
   it.each([
     ['ko', '600만원부터', 'VAT 별도', '무료', '상담 신청하기'],
-    ['en', 'from ₩6,000,000', 'plus VAT', 'Free', 'Book a call'],
+    ['en', 'from ₩6,000,000', 'plus VAT', 'Free', 'Request a consultation'],
     ['zh-CN', '600万韩元起', '不含增值税', '免费', '申请咨询'],
   ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, usage at cost — no other amount', (locale, build, vat, free, cta) => {
     stubMotion(true);
@@ -1870,26 +1870,26 @@ describe('the buttons', () => {
   it('데모 체험 · 로그인 in the last slide (the first has none since 2026-12-05); the last also opens the request modal (PRD §3.5.2 rev10)', async () => {
     landing();
     const contact = document.querySelector('[data-slide="contact"]') as HTMLElement;
-    const links = [within(contact).getByRole('button', { name: 'Talk to us / demo' }), within(contact).getByRole('button', { name: 'Log in' })];
+    const links = [within(contact).getByRole('button', { name: 'Consultation / demo' }), within(contact).getByRole('button', { name: 'Log in' })];
     expect(links[0].className).toContain('is-primary');
     expect(links[1].className).not.toContain('is-primary');
     for (const a of links) expect(a.querySelector('svg')).toBeNull();
     // the hero keeps its message only (user: "hero 섹션에서 cta 버튼 제거")
     expect(within(document.querySelector('[data-slide="hero"]') as HTMLElement).queryAllByRole('link')).toEqual([]);
-    expect(screen.getAllByRole('button', { name: 'Talk to us / demo' })).toHaveLength(2); // the top bar and the last card
+    expect(screen.getAllByRole('button', { name: 'Consultation / demo' })).toHaveLength(2); // the top bar and the last card
     const start = document.querySelector('[data-slide="contact"]') as HTMLElement;
     expect(within(start).getByRole('heading', { name: 'Try it, then decide' })).toBeTruthy();
     // no other slide has a link (the workflow tabs and the price button are buttons)
     for (const id of ['hero', 'problem', 'now', 'org', 'workflows', 'pricing']) expect(within(document.querySelector(`[data-slide="${id}"]`) as HTMLElement).queryAllByRole('link'), id).toEqual([]);
-    fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Ask us' }));
-    expect(await screen.findByRole('dialog', { name: 'Talk to us' })).toBeTruthy();
+    fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Request a consultation' }));
+    expect(await screen.findByRole('dialog', { name: 'Request a consultation' })).toBeTruthy();
   });
 
   it('상담/데모 문의 opens the request modal with both asked; 로그인 opens the login modal — 서비스 · 데모 tabs, the same forms as the pages (2026-12-07)', async () => {
     landing();
     const top = document.querySelector('.landing-top') as HTMLElement;
-    fireEvent.click(within(top).getByRole('button', { name: 'Talk to us / demo' }));
-    const ask = await screen.findByRole('dialog', { name: 'Talk to us' });
+    fireEvent.click(within(top).getByRole('button', { name: 'Consultation / demo' }));
+    const ask = await screen.findByRole('dialog', { name: 'Request a consultation' });
     expect(within(ask).getByTestId('inquiry-step-1').hidden).toBe(false);
     fireEvent.click(within(ask).getByRole('button', { name: 'Close' }));
     fireEvent.click(within(top).getByRole('button', { name: 'Log in' }));
@@ -1931,7 +1931,7 @@ describe('the buttons', () => {
   it('the brand in the top bar, on the last card and in the footer is agenxy — lower case in every language, Korean particles after a vowel', () => {
     for (const [locale, line] of [
       ['ko', 'agenxy는 소규모 비즈니스의 일을 나눠 맡는 AI 팀이에요.'],
-      ['en', 'agenxy is an AI team that shares out the work of a small business.'],
+      ['en', 'agenxy is an AI team that shares the work of running a small business.'],
       ['zh-CN', 'agenxy 是一支为小企业分担工作的 AI 团队。'],
     ] as const) {
       cleanup();

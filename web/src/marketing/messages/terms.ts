@@ -2,7 +2,7 @@
 // 이용약관 페이지 작성해줘. 내용은 아임웹의 내용 참고"). Korean is the authoritative text; en and zh-CN are
 // translations (the page says the Korean version prevails). Same shape as policy.ts, read only by Terms.tsx.
 //
-// DRAFT — not yet reviewed by a lawyer (법률 검토 전 초안). Do not show that on the page; track it in
+// Legal review: provisionally passed (임시 통과, 2026-12-07 — 결정 70), no lawyer yet. Do not show that on the page; track it in
 // marketing/README.md. imweb's terms (imweb.me/terms, effective 2026-12-01) were used only as a list of
 // what a Korean SaaS's terms cover (purpose · definitions · posting and changing the terms · the
 // account · duties · suspension · limits · IP · notices · liability · governing law); every sentence
@@ -84,7 +84,7 @@ function ko(): TermsDoc {
           ul: [
             `‘사이트’: 회사가 운영하는 ${site}(agenxy.app와 그 하위 주소)예요.`,
             '‘이용자’: 이 약관에 따라 사이트를 이용하는 사람이에요. 데모 계정을 받은 사람도 포함해요.',
-            '‘데모 계정’: 회사가 신청을 검토해 기간을 정해 발급하는, 데모에 들어가는 아이디와 비밀번호예요.',
+            '‘데모 계정’: 상담 문의를 보내면 바로 기간을 정해 발급하는, 데모에 들어가는 아이디(신청한 이메일)와 비밀번호예요.',
             '‘데모’: 예시 회사와 만든 데이터로 AI 팀이 일하는 모습을 보여 주는 체험 화면이에요.',
             '‘도입 서비스’: 고객사에 AI 팀을 구축하고 운영을 돕는 서비스예요. 내용과 요금은 별도 계약으로 정해요.',
             '‘고객사 서버’: 도입 서비스로 고객사가 직접 운영하는 서버예요. 사이트의 로그인 안내는 이용자를 그 서버로 보내기만 해요.',
@@ -102,7 +102,7 @@ function ko(): TermsDoc {
         { p: '다음의 경우 회사는 발급하지 않거나, 발급한 뒤에도 계정을 거둘 수 있어요.' },
         {
           ul: [
-            '다른 사람이나 다른 회사의 이름 · 번호로 신청한 경우',
+            '다른 사람이나 다른 회사의 이름 · 연락처로 신청한 경우',
             '사실과 다른 내용을 적은 경우',
             '서비스를 베끼거나 분석해 경쟁에 쓰려는 등 체험 외의 목적이 분명한 경우',
             '이 약관을 어겨 이용이 제한된 적이 있는 경우',
@@ -198,7 +198,7 @@ function en(): TermsDoc {
           ul: [
             `“Site”: ${site} we run (agenxy.app and the addresses under it).`,
             '“User”: anyone who uses the site under these terms, including people given a demo account.',
-            '“Demo account”: an ID and password to enter the demo, issued for a set period after we review a request.',
+            '“Demo account”: an ID and password to enter the demo, issued for a set period as soon as you send a consultation request (the ID is the email you gave).',
             '“Demo”: a trial screen that shows an AI team at work for an example company, on made-up data.',
             '“Build service”: our service of setting up an AI team for a customer and helping run it. Its scope and price are agreed in a separate contract.',
             '“Customer server”: the server a customer runs itself under the build service. The site’s login guide only sends you on to it.',
@@ -212,11 +212,11 @@ function en(): TermsDoc {
       ],
       [{ p: 'Anything these terms do not cover follows the relevant laws and common commercial practice. Where we have a separate contract with a customer, that contract applies before these terms.' }],
       [
-        { p: 'You request a demo account with the form on the site; we check it and issue the account. Only businesses (corporations and sole proprietors) and their staff may request one.' },
+        { p: 'You request a demo account with the form on the site; we check it and issue the account. Only businesses (corporations and sole proprietors) and people who work for them may request one.' },
         { p: 'We may decline a request, or take back an account already issued, where:' },
         {
           ul: [
-            'the request uses another person’s or company’s name or number;',
+            'the request uses another person’s or company’s name or contact details;',
             'it contains untrue information;',
             'its purpose is clearly something other than a trial, such as copying or analysing the service to compete with it;',
             'the requester has had their use restricted before for breaking these terms.',
@@ -312,7 +312,7 @@ function zhCN(): TermsDoc {
           ul: [
             `“网站”：公司运营的${site}（agenxy.app 及其下级地址）。`,
             '“用户”：依照本条款使用网站的人，包括获得演示账号的人。',
-            '“演示账号”：公司审核申请后，按规定期限发放的进入演示的账号与密码。',
+            '“演示账号”：提交咨询申请后即按规定期限发放的进入演示的账号（申请时填写的邮箱）与密码。',
             '“演示”：以示例公司和虚构数据展示 AI 团队工作情况的体验画面。',
             '“导入服务”：为客户企业搭建 AI 团队并协助运营的服务，其内容与费用由另行签订的合同约定。',
             '“客户服务器”：客户企业通过导入服务自行运营的服务器。网站的登录指引仅将用户引导至该服务器。',
@@ -330,7 +330,7 @@ function zhCN(): TermsDoc {
         { p: '有下列情形之一的，公司可不予发放，或在发放后收回账号：' },
         {
           ul: [
-            '以他人或其他公司的名义、号码申请的；',
+            '以他人或其他公司的名义或联系方式申请的；',
             '填写不实内容的；',
             '明显出于体验以外的目的，例如为竞争而复制或分析本服务的；',
             '曾因违反本条款而被限制使用的。',
@@ -344,7 +344,7 @@ function zhCN(): TermsDoc {
       ],
       [
         { p: '演示是以示例公司和虚构数据运行的体验画面。请勿输入真实业务数据或个人信息。' },
-        { p: '演示中的对话、成果物和数值均为示例，不代表导入后的实际性能或结果。' },
+        { p: '演示中的对话、工作成果和数值均为示例，不代表导入后的实际性能或结果。' },
         { p: '用户在演示中打开了哪些画面、点击了什么，将按照隐私政策的说明记录和保存。' },
       ],
       [
@@ -388,7 +388,7 @@ function zhCN(): TermsDoc {
         { p: '对于自然灾害、战争、通信运营商故障等公司无法防止的原因造成的损失，公司不承担责任。' },
         { p: '对于因用户自身过错造成的损失，以及因用户在演示中输入的信息而产生的问题，公司不承担责任。' },
         { p: '演示为免费体验，除公司存在故意或重大过失外，对因使用演示造成的损失不承担责任。' },
-        { p: 'AI 生成的成果物可能有误。公司不保证演示成果物的准确性或适用于特定目的。' },
+        { p: 'AI 生成的结果可能有误。公司不保证演示结果的准确性或其适用于特定目的。' },
       ],
       [{ p: '本条款适用大韩民国法律。公司与用户之间的纠纷，由依《民事诉讼法》具有管辖权的法院审理。' }],
     ],
