@@ -24,7 +24,7 @@ export const SITE = {
    */
   partners: ['클로베어', '부르르에이아이', 'Outstanding Pros'],
   /** the privacy policy's 시행일 — move it (and CONSENT_VERSION in marketing/wrangler.toml) when the text changes */
-  policyEffective: '2026-11-14',
+  policyEffective: '2026-12-07',
   /** the policy page — the user keeps /privacy (2026-11-14); `/policy` redirects here */
   policyPath: '/privacy',
   /** the terms of use (이용약관, 2026-12-05) — its 시행일; move it when the text in terms.ts changes */

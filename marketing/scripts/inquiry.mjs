@@ -15,11 +15,11 @@
 //   node scripts/inquiry.mjs show <id>
 //   node scripts/inquiry.mjs review <id> [--note …]
 //   node scripts/inquiry.mjs reject <id> --note …
-//   node scripts/inquiry.mjs issue <id> [--days 14] [--company-no <number> --kind business|corporate|uscc|foreign] [--phone <number, E.164 or digits>]
+//   node scripts/inquiry.mjs issue <id> [--days 14] [--phone <number, E.164 or digits>]
 //   node scripts/inquiry.mjs extend <id> --days 7          (the request's demo account)
 //   node scripts/inquiry.mjs revoke <id>                   (the request's demo account)
 //   node scripts/inquiry.mjs demo list
-//   node scripts/inquiry.mjs demo create --id <id> --company-no <digits> [--kind business|corporate|foreign] [--company-name …] [--name <owner shown in the demo>] [--phone <number>] [--no-expiry | --days N] [--locale ko|en|zh-CN]
+//   node scripts/inquiry.mjs demo create --id <id> [--company-name …] [--name <owner shown in the demo>] [--phone <number>] [--no-expiry | --days N] [--locale ko|en|zh-CN]
 //                                         (the password comes from stdin — never an argument)
 //   node scripts/inquiry.mjs demo extend <demo id> --days 7
 //   node scripts/inquiry.mjs demo revoke <demo id>
@@ -32,7 +32,7 @@
 import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
 import { execute, handle, iso, parseArgs, sql } from './lib/d1.mjs';
-import { checkCompanyNo, displayCompanyNo, kindForCountry } from './lib/company-no.mjs';
+import { displayCompanyNo } from './lib/company-no.mjs';
 import { demoPassword } from './lib/demo-password.mjs';
 import { hashPassword, newPassword } from './lib/password.mjs';
 import { phoneDigits } from './lib/phone.mjs';
@@ -49,7 +49,7 @@ const die = (msg) => {
 };
 const usage = () =>
   die(
-    'usage: inquiry.mjs list [--status …] | show <id> | review <id> [--note] | reject <id> --note | issue <id> [--days 14] [--company-no --kind] [--phone] | extend <id> --days N | revoke <id> | demo list | demo create --id <id> --company-no <digits> [--company-name] [--name] [--phone (password by the request rule) | password on stdin] [--no-expiry | --days N] [--locale] | demo extend <demo id> --days N | demo revoke <demo id> | demo delete <demo id> | demo usage <demo id>   [--remote]',
+    'usage: inquiry.mjs list [--status …] | show <id> | review <id> [--note] | reject <id> --note | issue <id> [--days 14] [--phone] | extend <id> --days N | revoke <id> | demo list | demo create --id <id> [--company-name] [--name] [--phone (password by the request rule) | password on stdin] [--no-expiry | --days N] [--locale] | demo extend <demo id> --days N | demo revoke <demo id> | demo delete <demo id> | demo usage <demo id>   [--remote]',
   );
 
 const DAY = 86_400_000;
@@ -76,9 +76,9 @@ function load(inquiryId) {
 const accountOf = (row) => row.demo_account ?? row.demo_id ?? null;
 
 const MAIL = {
-  ko: (d) => `제목: SoloSquad 데모 계정을 보내 드려요\n\n${d.name}님, 신청해 주셔서 고마워요.\n\n데모 로그인: ${d.url}\n법인(사업자)등록번호: ${d.companyNo}\n아이디: ${d.demoId}\n비밀번호: ${d.password}\n사용 기간: ${d.until}까지\n\n데모는 예시 데이터로 움직여요. 궁금한 점은 이 메일에 답장해 주세요.`,
-  en: (d) => `Subject: Your SoloSquad demo account\n\nHi ${d.name}, thank you for your request.\n\nDemo login: ${d.url}\nCompany registration number: ${d.companyNo}\nID: ${d.demoId}\nPassword: ${d.password}\nAvailable until: ${d.until}\n\nThe demo runs on sample data. Reply to this email with any questions.`,
-  'zh-CN': (d) => `主题：您的 SoloSquad 演示账号\n\n${d.name}，您好，感谢您的申请。\n\n演示登录：${d.url}\n企业注册号：${d.companyNo}\n账号：${d.demoId}\n密码：${d.password}\n使用期限：至 ${d.until}\n\n演示使用示例数据运行。如有问题，请直接回复此邮件。`,
+  ko: (d) => `제목: SoloSquad 데모 계정을 보내 드려요\n\n${d.name}님, 신청해 주셔서 고마워요.\n\n데모 로그인: ${d.url}\n아이디: ${d.demoId}\n비밀번호: ${d.password}\n사용 기간: ${d.until}까지\n\n데모는 예시 데이터로 움직여요. 궁금한 점은 이 메일에 답장해 주세요.`,
+  en: (d) => `Subject: Your SoloSquad demo account\n\nHi ${d.name}, thank you for your request.\n\nDemo login: ${d.url}\nID: ${d.demoId}\nPassword: ${d.password}\nAvailable until: ${d.until}\n\nThe demo runs on sample data. Reply to this email with any questions.`,
+  'zh-CN': (d) => `主题：您的 SoloSquad 演示账号\n\n${d.name}，您好，感谢您的申请。\n\n演示登录：${d.url}\n账号：${d.demoId}\n密码：${d.password}\n使用期限：至 ${d.until}\n\n演示使用示例数据运行。如有问题，请直接回复此邮件。`,
 };
 
 /** (Re-)issue the request's account: ID = its email, password by the rule (else 16 random characters), the end moved out. */
@@ -87,16 +87,9 @@ async function issue(row) {
   const length = days(opts.days, 14);
   const demoId = String(row.email).toLowerCase();
 
-  let companyNo = row.company_no;
-  let kind = row.company_no_kind ?? null;
-  if (typeof opts['company-no'] === 'string') {
-    kind = typeof opts.kind === 'string' ? opts.kind : row.country === 'kr' ? (row.company_no_kind ?? null) : kindForCountry(row.country);
-    if (!kind) die('--kind business|corporate|uscc|foreign goes with --company-no');
-    const checked = checkCompanyNo(opts['company-no'], kind);
-    if (!checked.ok) die(`--company-no: ${checked.error === 'check' ? 'the check digit is wrong' : 'a 사업자등록번호 is 10 digits, a 법인등록번호 13, a 统一社会信用代码 18 letters and digits, another country’s 4–20'}`);
-    companyNo = checked.digits;
-  }
-  if (!companyNo) die(`inquiry ${row.id} has no company registration number — ask for it and pass --company-no --kind`);
+  // no registration number since 2026-12-07 (the demo login is the email and the password); an older row keeps its own
+  const companyNo = row.company_no ?? '';
+  const kind = row.company_no_kind ?? null;
 
   const [[known]] = run([sql`SELECT id, revoked_at, internal FROM demo_accounts WHERE id_lower = ${demoId}`]);
   if (known?.internal) die(`${known.id} is an internal account`);
@@ -115,17 +108,16 @@ async function issue(row) {
           expires_at = max(coalesce(demo_accounts.expires_at, ''), excluded.expires_at)
         RETURNING expires_at`,
     sql`UPDATE inquiries SET status = 'issued', demo_account = ${demoId}, demo_issued_at = ${iso(now)}, demo_expires_at = (SELECT expires_at FROM demo_accounts WHERE id_lower = ${demoId}),
-          company_no = ${companyNo}, company_no_kind = ${kind}, reviewed_at = coalesce(reviewed_at, ${iso(now)}), reviewed_by = coalesce(reviewed_by, ${handle()}), updated_at = ${iso(now)}
+          reviewed_at = coalesce(reviewed_at, ${iso(now)}), reviewed_by = coalesce(reviewed_by, ${handle()}), updated_at = ${iso(now)}
         WHERE id = ${row.id} AND status != 'rejected'`,
     log(row.id, 'issued', { reused: !!known, days: length }),
   ]);
   const until = acct?.expires_at ?? expires;
   const url = `${(process.env.MARKETING_URL ?? 'https://solosquad.example.com').replace(/\/+$/, '')}/demo`;
-  const shown = displayCompanyNo(companyNo, kind);
-  console.log(`${known ? 're-issued' : 'issued'} ${demoId} for inquiry ${row.id} (${row.company}, company no ${shown}), until ${until}`);
+  console.log(`${known ? 're-issued' : 'issued'} ${demoId} for inquiry ${row.id} (${row.company}), until ${until}`);
   console.log(`password: ${password}   (${demoPassword(demoId, phone) ? 'the rule: word + the phone’s last four' : 'random — the request has no phone'}; only its hash is kept)`);
   console.log(`\n--- mail draft (${locale}) to ${row.email} — send it from the agency mailbox ---\n`);
-  console.log(MAIL[locale]({ name: row.contact_name, companyNo: shown, demoId, url, until: until.slice(0, 10), password }));
+  console.log(MAIL[locale]({ name: row.contact_name, demoId, url, until: until.slice(0, 10), password }));
 }
 
 function demoAccount(demoId) {
@@ -194,12 +186,7 @@ async function readPassword() {
 async function createDemo() {
   const demoId = typeof opts.id === 'string' ? opts.id.normalize('NFKC').trim() : '';
   if (!(EMAIL.test(demoId) || PLAIN_ID.test(demoId))) die('--id: an email, or 3–40 letters, digits, . _ - (e.g. solosquad)');
-  const checked = checkCompanyNo(typeof opts['company-no'] === 'string' ? opts['company-no'] : '', null, { internal: true });
-  if (!checked.ok) die('--company-no: 4–20 digits');
-  // the kind only says how the number is shown (business 10 digits · corporate 13); no check digit here
-  const kind = typeof opts.kind === 'string' ? opts.kind : 'foreign';
-  if (!['business', 'corporate', 'foreign'].includes(kind)) die('--kind: business, corporate or foreign');
-  if ((kind === 'business' && checked.digits.length !== 10) || (kind === 'corporate' && checked.digits.length !== 13)) die(`--kind ${kind}: ${kind === 'business' ? 10 : 13} digits`);
+  // no registration number since 2026-12-07 (the demo login is the email and the password)
   const name = typeof opts['company-name'] === 'string' ? opts['company-name'].trim().slice(0, 80) : 'SoloSquad';
   // the owner (대표) the demo shows instead of the ID (2026-12-07)
   const owner = typeof opts.name === 'string' && opts.name.trim() ? opts.name.trim().slice(0, 40) : null;
@@ -220,9 +207,9 @@ async function createDemo() {
   const now = iso();
   run([
     sql`INSERT INTO demo_accounts (id, id_lower, inquiry_id, company_no, company_no_kind, company_name, owner_name, locale, password_hash, created_at, created_by, updated_at, expires_at, internal)
-        VALUES (${demoId}, ${demoId.toLowerCase()}, NULL, ${checked.digits}, ${kind}, ${name}, ${owner}, ${locale}, ${await hashPassword(password)}, ${now}, ${handle()}, ${now}, ${expires}, 1)`,
+        VALUES (${demoId}, ${demoId.toLowerCase()}, NULL, '', NULL, ${name}, ${owner}, ${locale}, ${await hashPassword(password)}, ${now}, ${handle()}, ${now}, ${expires}, 1)`,
   ]);
-  console.log(`created internal demo account ${demoId} (${name}, company no ${displayCompanyNo(checked.digits, kind)}), ${expires ? `until ${expires}` : 'no end'}`);
+  console.log(`created internal demo account ${demoId} (${name}), ${expires ? `until ${expires}` : 'no end'}`);
   if (ruled) console.log(`password: ${ruled}   (the rule: word + the phone’s last four; only its hash is kept)`);
 }
 
@@ -306,7 +293,7 @@ async function main() {
   if (verb === 'show') {
     const row = load(id);
     const [entries] = run([sql`SELECT ts, actor, action, detail FROM inquiry_log WHERE inquiry_id = ${row.id} ORDER BY ts`]);
-    console.log(JSON.stringify({ ...row, wants: JSON.parse(row.wants), requests: JSON.parse(row.requests), log: entries }, null, 2));
+    console.log(JSON.stringify({ ...row, wants: JSON.parse(row.wants), requests: JSON.parse(row.requests), purposes: row.purposes ? JSON.parse(row.purposes) : null, markets: row.markets ? JSON.parse(row.markets) : null, log: entries }, null, 2));
     return;
   }
   if (verb === 'review') {

@@ -1,20 +1,18 @@
 // The one top bar of every marketing page (2026-12-05 — user: "gnb도 모든 페이지 통일"): the agenxy logo
-// with the family sites (FamilyMenu), the demo and the login; the language floats in the right margin
+// with the family sites (FamilyMenu), 상담/데모 문의 (the request modal) and 로그인 (the login modal); the language floats in the right margin
 // (LocaleFloat). Fixed, see-through, its
 // hairline from the top of the page (landing.css `.landing-top`). The logo reloads `/` at its top.
 // `SitePage` is the frame of every page but the landing: this bar, the page's two edge lines (the same
 // `--landing-w` as the landing's grid — "레이아웃 나누는 선들도 모든 페이지 통일"; down to the footer, whose line
 // runs the whole width), the page, the footer.
 import type { MouseEvent, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
 import { FamilyMenu } from './FamilyMenu';
+import { useInquiry } from './Inquiry';
+import { useLogin } from './LoginModal';
 import { LocaleFloat } from './LocaleFloat';
 import { SiteFooter } from './SiteFooter';
-
-const DEMO = '/demo';
-const LOGIN = '/login';
 
 /** The logo's click: reload `/` at its top (no hash, no restored scroll). */
 export function toTop(e: MouseEvent<HTMLAnchorElement>) {
@@ -28,6 +26,8 @@ export function toTop(e: MouseEvent<HTMLAnchorElement>) {
 
 export function SiteHeader() {
   const { t } = useI18n();
+  const openInquiry = useInquiry();
+  const openLogin = useLogin();
   return (
     <>
     <header className="landing-top" data-testid="site-header">
@@ -42,12 +42,14 @@ export function SiteHeader() {
           </FamilyMenu>
         </p>
         <div className="landing-top-actions">
-          <Link className="btn is-primary landing-top-cta" to={DEMO}>
+          {/* 2026-12-07 (user: "데모 체험 버튼 라벨 '상담/데모 문의'로 바꾸고, 버튼 클릭하면 문의하기 모달 띄워. 로그인
+              버튼 클릭하면 로그인 모달"): both open a modal over the page */}
+          <button type="button" className="btn is-primary landing-top-cta" onClick={() => openInquiry({ source: 'site_header' })} data-testid="header-inquiry">
             {t('landing.cta.demo')}
-          </Link>
-          <Link className="btn landing-top-cta" to={LOGIN}>
+          </button>
+          <button type="button" className="btn landing-top-cta" onClick={() => openLogin()} data-testid="header-login">
             {t('landing.cta.login')}
-          </Link>
+          </button>
         </div>
       </div>
     </header>

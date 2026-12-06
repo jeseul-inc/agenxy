@@ -314,7 +314,7 @@ function DemoBand({ expires }: { expires: string | null }) {
         className="demo-band-link with-icon"
         onClick={() => {
           demoEvent('action', 'contact');
-          openInquiry({ source: 'demo_app', requests: ['consult'] });
+          openInquiry({ source: 'demo_app' });
         }}
       >
         {t('demo.contact')}

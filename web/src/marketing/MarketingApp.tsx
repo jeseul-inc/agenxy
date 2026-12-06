@@ -8,6 +8,7 @@ import { Landing } from '../landing/Landing';
 import { Company } from './Company';
 import { DemoLogin } from './DemoLogin';
 import { InquiryProvider } from './Inquiry';
+import { LoginProvider } from './LoginModal';
 import { LoginHelp, LoginRouter } from './LoginRouter';
 import './messages';
 import { SITE } from './messages/site';
@@ -17,6 +18,7 @@ import { Terms } from './Terms';
 export function MarketingApp() {
   return (
     <InquiryProvider>
+      <LoginProvider>
       <Routes>
         <Route index element={<Landing />} />
         <Route path="login" element={<LoginRouter />} />
@@ -28,6 +30,7 @@ export function MarketingApp() {
         <Route path="policy" element={<Navigate to={SITE.policyPath} replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </LoginProvider>
     </InquiryProvider>
   );
 }

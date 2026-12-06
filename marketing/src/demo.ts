@@ -5,7 +5,7 @@
 // the number is compared as its normalised code (letters and digits, upper case — China's 统一社会信用代码
 // has letters; a row from before 2026-11-13 by its digits):
 //
-//   POST /api/demo/login   a plain form {company_no, username, password} from /demo → 303 /demo/app
+//   POST /api/demo/login   a plain form {username (the email), password} from /demo → 303 /demo/app
 //                          with the session cookie, or 303 /demo?error=1 for every kind of failure
 //                          (unknown ID · wrong password or number · expired · revoked · over the limit)
 //   GET  /api/demo/me      {demo_id, company_name, owner_name, locale, expires} or 401
@@ -17,7 +17,6 @@
 import { num, type Env } from './env';
 import { hmac, ipHash, iso, json, sameSecret, sleep, withinLimit } from './http';
 import type { Inquiry } from './validate';
-import { codeOf, digitsOf, FOREIGN_MIN } from '../scripts/lib/company-no.mjs';
 import { demoPassword } from '../scripts/lib/demo-password.mjs';
 import { DUMMY_HASH, hashPassword, verifyPassword } from '../scripts/lib/password.mjs';
 
@@ -133,13 +132,13 @@ const seeOther = (path: string, url: URL, cookie?: string) => {
   return new Response(null, { status: 303, headers });
 };
 
-async function loginFields(req: Request): Promise<{ company_no: string; username: string; password: string } | null> {
+async function loginFields(req: Request): Promise<{ username: string; password: string } | null> {
   const type = req.headers.get('content-type') ?? '';
   if (!type.startsWith('application/x-www-form-urlencoded')) return null;
   const body = await req.text();
   if (body.length > 2048) return null;
   const f = new URLSearchParams(body);
-  return { company_no: f.get('company_no') ?? '', username: (f.get('username') ?? '').normalize('NFKC').trim(), password: f.get('password') ?? '' };
+  return { username: (f.get('username') ?? '').normalize('NFKC').trim(), password: f.get('password') ?? '' };
 }
 
 export async function postLogin(req: Request, env: Env): Promise<Response> {
@@ -157,14 +156,9 @@ export async function postLogin(req: Request, env: Env): Promise<Response> {
   const row = id ? await account(env, id) : null;
   // the hash is checked whatever came in, so every answer costs the same
   const passwordOk = await verifyPassword(fields?.password ?? '', row?.password_hash ?? DUMMY_HASH);
-  // the normalised codes (letters and digits, upper case — the field shows hyphens; China's code has
-  // letters); a row from before 2026-11-13 (no kind) is matched by its digits, as it always was
-  const legacy = !!row && row.company_no_kind === null;
-  const typedNo = legacy ? digitsOf(fields?.company_no ?? '') : codeOf(fields?.company_no ?? '');
-  const storedNo = row ? (legacy ? digitsOf(row.company_no) : codeOf(row.company_no)) : '';
-  const numberOk = !!row && typedNo.length >= FOREIGN_MIN && (await sameSecret(typedNo, storedNo));
+  // no registration number any more (2026-12-07 — user: "데모 로그인에서도 국가 선택이랑 같이 빼"): the email and the password
   const now = Date.now();
-  const ok = perMin && perHour && perId && !!secret(env) && passwordOk && numberOk && usable(row, now);
+  const ok = perMin && perHour && perId && !!secret(env) && passwordOk && usable(row, now);
   let res: Response;
   if (ok && row) {
     const longest = Math.floor(now / 1000) + SESSION_SECONDS;
@@ -232,8 +226,6 @@ export async function demoPage(req: Request, env: Env): Promise<Response> {
 export interface IssuedDemo {
   id: string;
   password: string;
-  company_no: string;
-  company_no_kind: Inquiry['company_no_kind'];
   company_name: string;
   expires: string;
   /** a later request from the same email: the same account, a fresh password and end */
@@ -268,7 +260,7 @@ export async function issueDemo(env: Env, v: Inquiry, inquiryId: string, ip: str
          expires_at = max(coalesce(demo_accounts.expires_at, ''), excluded.expires_at)
        WHERE demo_accounts.revoked_at IS NULL AND demo_accounts.internal = 0
        RETURNING expires_at`,
-    ).bind(id, inquiryId, v.company_no, v.company_no_kind, v.company, v.locale, hash, at, iso(now + days * DAY)),
+    ).bind(id, inquiryId, '', null, v.company, v.locale, hash, at, iso(now + days * DAY)),
   ]);
   const expires = account.results[0]?.expires_at;
   if (!expires) return null;
@@ -277,7 +269,7 @@ export async function issueDemo(env: Env, v: Inquiry, inquiryId: string, ip: str
     // no personal data in the log — the ID is the email, so it is not written here
     env.DB.prepare("INSERT INTO inquiry_log (inquiry_id, ts, actor, action, detail) VALUES (?1, ?2, 'system', 'issued', ?3)").bind(inquiryId, at, JSON.stringify({ auto: true, reused: !!known, days })),
   ]);
-  return { id, password, company_no: v.company_no, company_no_kind: v.company_no_kind, company_name: v.company, expires, reused: !!known };
+  return { id, password, company_name: v.company, expires, reused: !!known };
 }
 
 /** The daily sweep's demo part: events past the retention, and accounts that ended that long ago (with their events). */

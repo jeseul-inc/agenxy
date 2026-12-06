@@ -29,8 +29,8 @@ or example data (C62).
 | Route | What it does |
 |---|---|
 | `POST /api/login/route` | A **plain form post** `{code, id}`, so it works without JS, always answered with a **303**. A known active company code → `https://<company server>/login?u=<id>` (the ID is passed through as typed: no code prefix, never stored or checked beyond length and characters). The reserved code `demo` → `/demo?u=<id>`. Unknown, suspended, malformed or over the limit → `/login/help`. Every answer runs the same D1 lookup and is padded to the same time (`ROUTE_PAD_MS`, 250 ms). Limit per hashed IP: 10 a minute and 60 an hour. No password ever reaches this route |
-| `POST /api/inquiry` | A demo account request (JSON from the modal) → D1 `inquiries` (status `new`) plus one `inquiry_log` row (`created`). One required `company_no` with its kind (below) and, when a demo account is asked for, a required `phone`. **A request that asks for a demo account gets it at once** (2026-11-13 — no review step; below): the answer is `{ok, demo: {id, password, company_no, company_no_kind, company_name, expires, reused}}`, the request becomes `issued` and logs `issued`. Spam protection: a honeypot field (`website`, answered as received and dropped), the 3-second rule (a signed token from `GET /api/form-token`), a per-IP limit (5 an hour), 3 per email a day, and **3 new demo accounts per IP a day** (`DEMO_ISSUE_LIMIT_PER_IP_DAY` — past it the request is kept as `new` without an account, for the agency). Turnstile only runs if `TURNSTILE_ENABLED = "true"`; it is off by default because it is blocked in mainland China. Neither the IP nor the user-agent is stored |
-| `POST /api/demo/login` | The demo login: a **plain form post** `{company_no, username, password}` from `/demo` (works without JS), same-origin only. The ID is the request's email (or an internal ID like `solosquad`), any case. The number is compared as its **normalised code** — letters and digits, upper case (the field shows hyphens; China's 统一社会信用代码 has letters, 2026-11-14); a row from before 2026-11-13 (no kind) by its digits only, as before, the password is checked against its PBKDF2 hash, the account must be neither expired nor revoked (an internal account may have no end). Success → **303 `/demo/app`** with the session cookie. Every failure (wrong number, ID or password, expired, revoked, cross-site, over a limit) is the same **303 `/demo?error=1`**, padded to the same time. Limits: the router's per hashed IP (10 a minute, 60 an hour) plus 20 an hour per demo ID |
+| `POST /api/inquiry` | A demo account request (JSON from the modal) → D1 `inquiries` (status `new`) plus one `inquiry_log` row (`created`). No registration number since 2026-12-07 (a `company_no` sent by an older page is dropped; older rows keep theirs); a required `phone` when a demo account is asked for. Since 2026-12-07 the modal is **상담 문의**: every request asks for both (`requests` = demo + consult), and it also carries `purposes` (diagnosis · ax_grant · partnership, one or more), `markets` (kr · cn · us · jp · vn · other, one or more; `markets_other` text with other — migration `0006`) and a required `message`; the company's country is no longer asked — `country` comes from the phone's code (82 → kr, 86 → cn, else other). **A request that asks for a demo account gets it at once** (2026-11-13 — no review step; below): the answer is `{ok, demo: {id, password, company_name, expires, reused}}`, the request becomes `issued` and logs `issued`. Spam protection: a honeypot field (`website`, answered as received and dropped), the 3-second rule (a signed token from `GET /api/form-token`), a per-IP limit (5 an hour), 3 per email a day, and **3 new demo accounts per IP a day** (`DEMO_ISSUE_LIMIT_PER_IP_DAY` — past it the request is kept as `new` without an account, for the agency). Turnstile only runs if `TURNSTILE_ENABLED = "true"`; it is off by default because it is blocked in mainland China. Neither the IP nor the user-agent is stored |
+| `POST /api/demo/login` | The demo login: a **plain form post** `{username, password}` from `/demo` (works without JS), same-origin only. The username is the request's email (or an internal ID like `solosquad`), any case. No registration number since 2026-12-07 (one sent by an older page is ignored). The password is checked against its PBKDF2 hash, the account must be neither expired nor revoked (an internal account may have no end). Success → **303 `/demo/app`** with the session cookie. Every failure (wrong ID or password, expired, revoked, cross-site, over a limit) is the same **303 `/demo?error=1`**, padded to the same time. Limits: the router's per hashed IP (10 a minute, 60 an hour) plus 20 an hour per demo ID |
 | `GET /api/demo/me` | `{demo_id, company_name, owner_name, locale, expires}` for the signed-in demo account (`expires` null = no end; `owner_name` — 2026-12-07 — the owner the demo shows, set only on internal accounts with `demo create --name`, null = the demo ID), or 401 |
 | `POST /api/demo/event` | One usage event `{kind: view \| action, detail}` (JSON, same-origin, signed in; detail = 1–80 of `A-Z a-z 0-9 _ . : / -`, e.g. `/o/moa/w/hq/office`, `run:finance-monthly`, `approve:pay`). Under the `workflow_` prefix only the KPI's names are taken, as `action`s: `workflow_started:<finance\|sourcing\|sns>` and `workflow_done:<finance\|sourcing\|sns>:<approved\|declined>` (once per run — below). 30 a minute and 300 an hour per account |
 | `POST /api/demo/logout` | Forgets the cookie, records `logout` |
@@ -41,11 +41,8 @@ or example data (C62).
 There is **no admin HTTP API**. The agency works through `wrangler d1 execute` (below), so nothing
 on the internet needs guarding.
 
-The demo login (`/demo`) is a plain form posted to this Worker (`POST /api/demo/login`) with three
-fields: `company_no` (the number given in the request — a country select above it, 한국 by default:
-한국 = 법인(사업자)등록번호, digits only, hyphens shown by length: 10 → 3-2-5, 13 → 6-7; 중국 =
-统一社会信用代码, 18 letters and digits, upper-cased; 기타 = 4–20 letters and digits; the select is not
-sent), `username` (the request's email, or an internal ID) and
+The demo login (`/demo`) is a plain form posted to this Worker (`POST /api/demo/login`) with two
+fields (2026-12-07): `username` (labelled 이메일 — the request's email, or an internal ID) and
 `password`. The session is an **HMAC-signed cookie** (`ss_demo`, secret `DEMO_SECRET`;
 HttpOnly, Secure, SameSite=Lax, Path=/) carrying the demo ID, the company name, the locale and the
 session's end (12 hours, or the account's end when sooner). It is checked against D1 on every use,
@@ -53,7 +50,7 @@ so `revoke` or an expiry ends a session at once. Passwords are PBKDF2-SHA256 wit
 16-byte salt at **100 000 iterations — the most Workers allow**. One WebCrypto file,
 `scripts/lib/password.mjs`, serves the Worker and the CLI. The customer demo password follows an
 easy rule (below) by the owner's choice, so it is guessable from the email and the phone: what
-keeps a stranger out is the registration number asked with it, the limits (20 tries an hour per
+keeps a stranger out is the limits (20 tries an hour per
 ID, 10 a minute per IP) and that the demo holds only example data.
 
 **Usage data** (`demo_events`): login, logout, a screen viewed (its address without ids) and a
@@ -61,24 +58,9 @@ button pressed (run · approve · decline · a scripted chat intent · review ·
 setting · 상담 요청). Never what was typed, no IP, no user-agent — the same stance as the inquiries,
 and the same retention (`RETAIN_DAYS`).
 
-**The company registration number** (`company_no`, decided 2026-11-12; digits only since
-2026-11-13) is one representative number per request, stored as **digits** with its kind
-(`company_no_kind`):
-
-| Kind | Who | Digits | Shown | Check digit |
-|---|---|---|---|---|
-| `business` | a Korean 개인사업자 — 사업자등록번호 | 10 | `NNN-NN-NNNNN` | weights 1,3,7,1,3,7,1,3,5 on the first nine, plus ⌊9th × 5 / 10⌋; 10th = (10 − sum mod 10) mod 10 |
-| `corporate` | a Korean 법인 — 법인등록번호 | 13 | `NNNNNN-NNNNNNN` | weights 1,2,1,2,… on the first twelve; 13th = (10 − sum mod 10) mod 10 |
-| `foreign` | another country | 4–20 | no hyphens | none |
-
-- Country `kr` → the modal shows a 개인사업자 / 법인 toggle; other countries have none. The fields
-  take digits only (anything else is dropped as typed or pasted, full-width digits are read, an IME
-  is left alone until it ends its composition) and put the hyphens in as they are typed.
-- A Korean request without a kind (an older page) is read by its length.
-- Internal accounts (`demo create`) skip the check digit: any 4–20 digits (e.g. the owner's `solosquad`: 개인 `123-45-67890`).
-- **One source of truth**: `scripts/lib/company-no.mjs` — the Worker (`src/validate.ts`,
-  `src/demo.ts`), the CLI and the web (`web/src/marketing/Inquiry.tsx`, `DemoLogin.tsx`) all import
-  it (with `company-no.d.mts` for TypeScript).
+**The company registration number** is no longer asked (2026-12-07 — user: "사업자 번호 받는거 빼자").
+The `company_no` · `company_no_kind` columns stay for older rows (new inquiries store NULL, new demo
+accounts `''`). `scripts/lib/company-no.mjs` is kept only to show an older row's number in the CLI.
 
 **The phone** (`phone`, 2026-11-13) is required when a demo account is asked for, stored as digits
 (`scripts/lib/phone.mjs`). Korean numbers get their hyphens as typed (`010-1234-5678`,
@@ -89,7 +71,7 @@ Since 2026-11-14 the request has a **country-code select** beside the number (`p
 number, country code first) and the phone is **stored in E.164** (`+821012345678` — the national
 number's leading 0 dropped; a Korean number may be typed with or without it; a Chinese one is an
 11-digit mobile). `checkDialPhone` · `formatDialPhone` in `phone.mjs`; a request without
-`phone_dial` (an older page) uses the company country (kr → 82, cn → 86, else `other`). The demo
+`phone_dial` (an older page) uses the country it sent (kr → 82, cn → 86, else `other`). The demo
 password still takes the last four digits. **The messenger field is gone** — `reach_kind` ·
 `reach_value` are no longer read or stored (the columns stay, NULL, for older rows).
 
@@ -157,7 +139,7 @@ node scripts/route.mjs add moa http://127.0.0.1:8792     # local D1: http://127.
 # a demo account: send a request with 데모 계정 from the landing (or /demo → 데모 계정 신청하기);
 # the completion screen shows the number, ID and password → 데모 시작하기
 # an internal account with no end (the password from stdin, never an argument):
-node scripts/inquiry.mjs demo create --id <email> --company-no 1234567890 --kind business --company-name jeseul --name 정승원 --phone <number> --no-expiry   # --phone: the request rule (word + last four), printed once; without it the password is asked twice (no echo) or piped (one line)
+node scripts/inquiry.mjs demo create --id <email> --company-name jeseul --name 정승원 --phone <number> --no-expiry   # --phone: the request rule (word + last four), printed once; without it the password is asked twice (no echo) or piped (one line)
 # → http://127.0.0.1:8796/demo (Chrome keeps the Secure cookie on http://127.0.0.1)
 ```
 
@@ -185,13 +167,13 @@ node scripts/inquiry.mjs list [--status new|reviewed|issued|rejected]
 node scripts/inquiry.mjs show <id>
 node scripts/inquiry.mjs review <id> [--note …]
 node scripts/inquiry.mjs reject <id> --note …
-node scripts/inquiry.mjs issue <id> [--days 14] [--company-no <digits> --kind business|corporate|foreign] [--phone <digits>]
+node scripts/inquiry.mjs issue <id> [--days 14] [--phone <digits>]
 node scripts/inquiry.mjs extend <id> --days 7          # the inquiry's demo account
 node scripts/inquiry.mjs revoke <id>                   # the inquiry's demo account
 
 # demo accounts
 node scripts/inquiry.mjs demo list                     # id (email) · status · end (or "no end") · internal/customer · number · locale · logins · last login · inquiry · company
-node scripts/inquiry.mjs demo create --id <id> --company-no <digits> [--kind business|corporate|foreign] [--company-name …] [--no-expiry | --days N] [--locale ko|en|zh-CN]
+node scripts/inquiry.mjs demo create --id <id> [--company-name …] [--no-expiry | --days N] [--locale ko|en|zh-CN]
                                                        # an internal account; the password from stdin (piped, or typed twice without echo)
 node scripts/inquiry.mjs demo extend <demo id> --days 7  # from its end, or from now when it has ended
 node scripts/inquiry.mjs demo revoke <demo id>         # its session ends at once
@@ -208,33 +190,25 @@ or it came before 2026-11-13):
 - the password follows the rule (word + the phone's last four — `--phone` stands in for an older
   request without one); with no phone at all a 16-character random password is made. It is printed
   **once**, in your terminal; only its hash is stored;
-- `--company-no` with `--kind` replaces the number (checked like the modal: length and check
-  digit);
 - the request gets `issued`, `demo_account` and `demo_expires_at` and a log row, and a mail draft
-  in the request's language is printed for you to send from the agency mailbox (DM4) — the number,
-  the ID and the password.
+  in the request's language is printed for you to send from the agency mailbox (DM4) — the ID (the
+  email) and the password.
 
 `demo create` makes the agency's own account (`internal`): any ID (an email, or 3–40 letters,
-digits, `. _ -`), any 4–20 digit number (no check digit; `--kind business` · `corporate` only shows it with hyphens and needs 10 · 13 digits), `--no-expiry` for no end. The password is
+digits, `. _ -`), no registration number (2026-12-07), `--no-expiry` for no end. The password is
 read from stdin — never pass it as an argument (it would land in the shell history and the process
 list). Requests never touch an internal account.
 
 `--remote` works on the deployed D1 the same way. `extend` and `revoke` keep the request's
 `demo_expires_at` and log in step with the account.
 
-## The registration number and the phone by country (2026-11-14)
+## The phone by country (2026-11-14)
 
-The request modal starts with the country (한국 by default, in every language); it picks the
-formats — `scripts/lib/company-no.mjs` and `phone.mjs`, shared by the Worker, the CLI and the web:
-
-| Country | Number (`company_no_kind`) | Phone |
-|---|---|---|
-| 한국 `kr` | 사업자등록번호 10 digits (`business`) or 법인등록번호 13 (`corporate`), check digit | Korean rules, hyphens as typed |
-| 중국 `cn` | 统一社会信用代码, 18 of `0-9 A-H J-N P-R T U W-Y`, upper-cased, GB 32100-2015 check character (`uscc`) | mobile, 11 digits from 1, `1XX-XXXX-XXXX`; `+86` / `0086` taken off |
-| 기타 `other` | 4–20 letters and digits, upper-cased (`foreign`) | 6–15 digits |
-
-Stored normalised (no separators). The demo password rule is unchanged (word + the phone's last
-four digits). No migration: `company_no` is TEXT and the kind is a new value in the same column.
+The phone's country-code select picks its format (`scripts/lib/phone.mjs`, shared by the Worker, the
+CLI and the web): 한국 — Korean rules, hyphens as typed; 중국 — a mobile, 11 digits from 1,
+`1XX-XXXX-XXXX`, `+86` / `0086` taken off; 기타 — the whole number, 6–15 digits. The registration
+number by country (사업자등록번호 · 법인등록번호 · 统一社会信用代码) was asked until 2026-12-07; older rows
+keep it, and `company-no.mjs` still shows it in `list`.
 
 ## Demo KPI — accounts that ran a workflow to the end (2026-11-14)
 
@@ -284,6 +258,25 @@ are translations (the page says the Korean version prevails).
   `web/test/policy.test.tsx` checks the policy's numbers against this `wrangler.toml`.
 - Not chosen yet: a mail provider (`src/mail.ts` sends nothing). When one is added, it goes into
   §6 as a processor.
+
+### Analytics — the settings the policy promises (2026-12-07)
+
+The marketing build's `<head>` loads **Google Tag Manager** `GTM-WKVMJRKC` (`web/vite.config.ts`),
+which loads **Google Analytics 4** and **Microsoft Clarity**; GA4 exports its events to
+**BigQuery**. The policy (§2 · §3 · §4 · §6 · §9, consent version `2026-12-07.1`) states what they
+collect and for how long, so these settings must hold in the consoles (nothing in this repo sets
+them):
+
+| Where | Setting |
+|---|---|
+| GA4 › Data settings › Data retention | Event data **14 months** |
+| GA4 › Data settings › Data collection | **Google signals off**, ads personalisation off; no Google Ads link |
+| BigQuery (the GA4 export dataset) | Default table expiration **14 months** (≈ 426 days) |
+| Clarity › Settings › Masking | **Strict** (nothing typed into a field is recorded) |
+| GTM | Only GA4 and Clarity tags; any new tag, pixel or cookie → change the policy first |
+
+Clarity keeps recordings 30 days and heatmaps 13 months (its own retention, as the policy says).
+
 
 ## Deploy (you run these; this repo never deploys)
 

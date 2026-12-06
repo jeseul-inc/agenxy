@@ -59,6 +59,7 @@ import { claimIntro, DROP, INTRO, INTRO_MS, introAt, resetIntro, REST, SQUASH_MA
 import { makeMorph } from '../src/landing/morph';
 import { useHolder } from '../src/landing/holder';
 import { InquiryProvider } from '../src/marketing/Inquiry';
+import { LoginProvider } from '../src/marketing/LoginModal';
 import { Landing } from '../src/landing/Landing';
 import { MOVED_ANCHORS, SECTIONS, STOPS, type ActId } from '../src/landing/sections';
 import { DOMAINS, TIER, WORKFLOW_EXAMPLES } from '../src/landing/workflows';
@@ -157,7 +158,9 @@ function landing(locale: Locale = 'en') {
       <I18nProvider locale={locale}>
         <MemoryRouter>
           <InquiryProvider>
-            <Landing />
+            <LoginProvider>
+              <Landing />
+            </LoginProvider>
           </InquiryProvider>
         </MemoryRouter>
       </I18nProvider>
@@ -549,7 +552,7 @@ describe('the scene: the content centred, the penguin around it', () => {
     expect(within(screen.getByTestId('landing-scene-org')).getByTestId('landing-org')).toBeTruthy();
     expect(within(screen.getByTestId('landing-scene-workflows')).getAllByTestId('landing-workflow')).toHaveLength(1);
     expect(within(screen.getByTestId('landing-scene-pricing')).getAllByRole('heading', { level: 3 })).toHaveLength(3);
-    expect(within(screen.getByTestId('landing-scene-contact')).getAllByRole('link', { name: 'Try the demo' })).toHaveLength(1);
+    expect(within(screen.getByTestId('landing-scene-contact')).getAllByRole('button', { name: 'Talk to us / demo' })).toHaveLength(1);
     expect(container.querySelector('.landing-present')).toBeNull();
   });
 
@@ -1799,12 +1802,11 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
     expect(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: cta })).toBeTruthy();
   });
 
-  it('the button opens the request modal with 상담 picked (an exact quote comes from the call)', async () => {
+  it('the button opens the request modal — 상담 문의, which always comes with a demo account (2026-12-07)', async () => {
     landing('ko');
     fireEvent.click(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: '상담 신청하기' }));
-    const dialog = await screen.findByRole('dialog', { name: '데모 계정 신청하기' });
-    expect((within(dialog).getByLabelText('상담') as HTMLInputElement).checked).toBe(true);
-    expect((within(dialog).getByLabelText('데모 계정') as HTMLInputElement).checked).toBe(false);
+    const dialog = await screen.findByRole('dialog', { name: '\uC0C1\uB2F4 \uBB38\uC758' });
+    expect(within(dialog).queryByRole('checkbox', { name: '\uC0C1\uB2F4' })).toBeNull();
   });
 });
 
@@ -1855,10 +1857,9 @@ describe('the buttons', () => {
     const items = within(within(float).getByRole('list', { name: '언어' })).getAllByRole('button');
     expect(items.map((b) => b.textContent)).toEqual(['한국어', 'English', '简体中文']);
     expect(items[0].getAttribute('aria-current')).toBe('true');
-    const demo = within(top).getByRole('link', { name: '데모 체험' });
-    const login = within(top).getByRole('link', { name: '로그인' });
-    expect(demo.getAttribute('href')).toBe('/demo');
-    expect(login.getAttribute('href')).toBe('/login');
+    // 2026-12-07: 상담/데모 문의 · 로그인 are buttons that open their modals
+    const demo = within(top).getByRole('button', { name: '\uC0C1\uB2F4/\uB370\uBAA8 \uBB38\uC758' });
+    const login = within(top).getByRole('button', { name: '\uB85C\uADF8\uC778' });
     expect(demo.className).toContain('is-primary');
     expect(login.className).not.toContain('is-primary');
     for (const a of [demo, login]) expect(a.querySelector('svg')).toBeNull();
@@ -1869,25 +1870,43 @@ describe('the buttons', () => {
   it('데모 체험 · 로그인 in the last slide (the first has none since 2026-12-05); the last also opens the request modal (PRD §3.5.2 rev10)', async () => {
     landing();
     const contact = document.querySelector('[data-slide="contact"]') as HTMLElement;
-    const links = within(contact).getAllByRole('link');
-    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['Try the demo', '/demo'],
-      ['Log in', '/login'],
-    ]);
+    const links = [within(contact).getByRole('button', { name: 'Talk to us / demo' }), within(contact).getByRole('button', { name: 'Log in' })];
     expect(links[0].className).toContain('is-primary');
     expect(links[1].className).not.toContain('is-primary');
     for (const a of links) expect(a.querySelector('svg')).toBeNull();
     // the hero keeps its message only (user: "hero 섹션에서 cta 버튼 제거")
     expect(within(document.querySelector('[data-slide="hero"]') as HTMLElement).queryAllByRole('link')).toEqual([]);
-    expect(screen.getAllByRole('link', { name: 'Try the demo' })).toHaveLength(2); // the top bar and the last card
+    expect(screen.getAllByRole('button', { name: 'Talk to us / demo' })).toHaveLength(2); // the top bar and the last card
     const start = document.querySelector('[data-slide="contact"]') as HTMLElement;
     expect(within(start).getByRole('heading', { name: 'Try it, then decide' })).toBeTruthy();
     // no other slide has a link (the workflow tabs and the price button are buttons)
     for (const id of ['hero', 'problem', 'now', 'org', 'workflows', 'pricing']) expect(within(document.querySelector(`[data-slide="${id}"]`) as HTMLElement).queryAllByRole('link'), id).toEqual([]);
-    fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Apply for one' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Apply for a demo account' });
-    // opened from the last section: a demo account is pre-checked
-    expect((within(dialog).getByLabelText('A demo account') as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(within(start).getByRole('button', { name: 'No demo account yet? Ask us' }));
+    expect(await screen.findByRole('dialog', { name: 'Talk to us' })).toBeTruthy();
+  });
+
+  it('상담/데모 문의 opens the request modal with both asked; 로그인 opens the login modal — 서비스 · 데모 tabs, the same forms as the pages (2026-12-07)', async () => {
+    landing();
+    const top = document.querySelector('.landing-top') as HTMLElement;
+    fireEvent.click(within(top).getByRole('button', { name: 'Talk to us / demo' }));
+    const ask = await screen.findByRole('dialog', { name: 'Talk to us' });
+    expect(within(ask).getByTestId('inquiry-step-1').hidden).toBe(false);
+    fireEvent.click(within(ask).getByRole('button', { name: 'Close' }));
+    fireEvent.click(within(top).getByRole('button', { name: 'Log in' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Log in' });
+    const tabs = within(dialog).getAllByRole('tab');
+    expect(tabs.map((b) => [b.textContent, b.getAttribute('aria-selected')])).toEqual([
+      ['Service login', 'true'],
+      ['Demo login', 'false'],
+    ]);
+    const service = within(dialog).getByTestId('router-form');
+    expect(service.getAttribute('action')).toBe('/api/login/route');
+    expect(service.querySelector('input[name="code"]')).toBeTruthy();
+    fireEvent.click(tabs[1]);
+    const demo = within(dialog).getByTestId('demo-form');
+    expect(demo.getAttribute('action')).toBe('/api/demo/login');
+    expect([...demo.querySelectorAll('input[name]')].map((i) => i.getAttribute('name'))).toEqual(['username', 'password']);
+    expect(within(dialog).queryByTestId('router-form')).toBeNull();
   });
 
   it('the logo in the top bar links home and reloads the page at its top (2026-12-05)', () => {

@@ -108,92 +108,47 @@ describe('the login router (/login)', () => {
 });
 
 describe('the demo login (/demo)', () => {
-  it('one plain form — company registration number + ID + password — posted to this site’s demo login (works without JS)', async () => {
+  it('one plain form — email + password (2026-12-07: no number, no country, no sub text) — posted to this site’s demo login (works without JS)', async () => {
     const calls = stubSite();
     site('/demo');
     const form = screen.getByTestId('demo-form') as HTMLFormElement;
     expect(form.getAttribute('action')).toBe('/api/demo/login');
     expect(form.method).toBe('post');
     expect(within(form).getByRole('button', { name: '데모 시작하기' })).toHaveProperty('disabled', false);
-    const number = within(form).getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement;
-    expect(number.name).toBe('company_no');
-    expect(number.required).toBe(true);
-    expect(within(form).getByText('데모를 신청할 때 적은 번호예요. 숫자만 치면 돼요.')).toBeTruthy();
-    expect(within(form).getByText('신청할 때 적은 이메일이에요.')).toBeTruthy();
-    expect(number.inputMode).toBe('numeric');
-    expect([...form.querySelectorAll('input')].map((i) => i.name)).toEqual(['company_no', 'username', 'password']);
-    expect(within(form).queryByLabelText(/법인명|회사 이름/)).toBeNull();
-    expect(within(form).getByLabelText(/^아이디/)).toHaveProperty('name', 'username');
+    expect([...form.querySelectorAll('input')].map((i) => i.name)).toEqual(['username', 'password']);
+    expect(form.querySelector('select')).toBeNull();
+    const email = within(form).getByLabelText('이메일') as HTMLInputElement;
+    expect(email.name).toBe('username');
+    expect(email.placeholder).toBe('name@company.com');
+    expect(email.closest('label')!.querySelector('small')).toBeNull();
     expect(within(form).getByLabelText('비밀번호')).toHaveProperty('name', 'password');
-    expect((within(form).getByLabelText(/^아이디/) as HTMLInputElement).placeholder).toBe('name@company.com');
+    expect(within(form).queryByLabelText(/등록번호|아이디/)).toBeNull();
     expect(screen.getByText('데모는 예시 데이터로 움직여요.')).toBeTruthy();
-    expect(screen.queryByLabelText(/회사 코드/)).toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
     // nothing to ask the site before the form works
     expect(calls).toEqual([]);
   });
 
-  it('the number takes digits only and shows hyphens by length: 10 → 3-2-5, 13 → 6-7, else none', () => {
-    stubSite();
-    site('/demo');
-    const number = screen.getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement;
-    const type = (v: string) => {
-      fireEvent.change(number, { target: { value: v } });
-      return number.value;
-    };
-    expect(type('12345')).toBe('12345');
-    expect(type('1234567891')).toBe('123-45-67891');
-    expect(type('123-45-678912')).toBe('12345678912');
-    expect(type('1101111234569')).toBe('110111-1234569');
-    expect(type('abc１２３4')).toBe('1234');
-    expect(type('1'.repeat(30))).toBe('1'.repeat(20));
-  });
-
   it('?error=1 (every failure the same): one sentence, no hint at which field was wrong', () => {
     stubSite();
     site('/demo?error=1&u=samsungDemo');
-    expect(screen.getByRole('alert').textContent).toBe('법인(사업자)등록번호 · 아이디 · 비밀번호를 다시 확인해 주세요. 데모 기간이 끝났다면 담당자에게 알려 주세요.');
-    expect((screen.getByLabelText(/^아이디/) as HTMLInputElement).value).toBe('samsungDemo');
+    expect(screen.getByRole('alert').textContent).toBe('이메일과 비밀번호를 다시 확인해 주세요. 데모 기간이 끝났다면 담당자에게 알려 주세요.');
+    expect((screen.getByLabelText('이메일') as HTMLInputElement).value).toBe('samsungDemo');
   });
 
-  it('?u= fills the demo ID (the router sends the code demo here); the number is still asked for', () => {
+  it('?u= fills the email (the router sends the code demo here)', () => {
     stubSite();
     site('/demo?u=samsungDemo');
-    expect((screen.getByLabelText(/^아이디/) as HTMLInputElement).value).toBe('samsungDemo');
-    expect((screen.getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement).value).toBe('');
+    expect((screen.getByLabelText('이메일') as HTMLInputElement).value).toBe('samsungDemo');
   });
 
-  it('a country select (한국 by default): 중국 takes the 统一社会信用代码 with letters, upper-cased; 기타 letters and digits; not sent', () => {
-    stubSite();
-    site('/demo');
-    const country = screen.getByTestId('demo-country') as HTMLSelectElement;
-    expect(country.value).toBe('kr');
-    expect(country.name).toBe('');
-    fireEvent.change(country, { target: { value: 'cn' } });
-    const no = screen.getByLabelText(/^통일사회신용코드/) as HTMLInputElement;
-    expect(no.name).toBe('company_no');
-    expect(screen.getByText('데모를 신청할 때 적은 통일사회신용코드 18자리예요. 영문은 대문자로 바뀌어요.')).toBeTruthy();
-    fireEvent.change(no, { target: { value: '913501 00m000100y43xx' } });
-    expect(no.value).toBe('91350100M000100Y43');
-    fireEvent.change(country, { target: { value: 'kr' } });
-    expect((screen.getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement).value).toBe('9135010000010043');
-    fireEvent.change(country, { target: { value: 'other' } });
-    const other = screen.getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement;
-    fireEvent.change(other, { target: { value: 'hrb-12345' } });
-    expect(other.value).toBe('HRB12345');
-    cleanup();
-    site('/demo', 'zh-CN');
-    fireEvent.change(screen.getByTestId('demo-country'), { target: { value: 'cn' } });
-    expect(screen.getByLabelText(/^统一社会信用代码/)).toHaveProperty('name', 'company_no');
-  });
-
-  it('the three fields in English and Chinese', () => {
+  it('the two fields in English and Chinese', () => {
     stubSite();
     site('/demo', 'en');
-    expect(screen.getByLabelText(/^Company registration number/)).toHaveProperty('name', 'company_no');
+    expect(screen.getByLabelText('Email')).toHaveProperty('name', 'username');
     cleanup();
     site('/demo', 'zh-CN');
-    expect(screen.getByLabelText(/^企业注册号/)).toHaveProperty('name', 'company_no');
+    expect(screen.getByLabelText('邮箱')).toHaveProperty('name', 'username');
   });
 });
 
@@ -201,43 +156,73 @@ describe('the request modal', () => {
   const open = async () => {
     site('/demo');
     fireEvent.click(screen.getByTestId('demo-apply'));
-    return screen.findByRole('dialog', { name: '데모 계정 신청하기' });
+    return screen.findByRole('dialog', { name: '상담 문의' });
   };
-  const number = (dialog: HTMLElement) => within(dialog).getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement;
   const phone = (dialog: HTMLElement) => within(dialog).getByLabelText(/^전화번호/) as HTMLInputElement;
+  // page 1: 목적 · 업종 · 비즈니스 연관 국가 · 관심 업무 · 상담 내용
+  const page1 = (dialog: HTMLElement) => {
+    const check = (label: string) => {
+      if (!(within(dialog).getByLabelText(label) as HTMLInputElement).checked) fireEvent.click(within(dialog).getByLabelText(label));
+    };
+    check('무료 사전 진단');
+    fireEvent.change(within(dialog).getByLabelText(/^업종/), { target: { value: 'wholesale_retail' } });
+    if (!within(dialog).queryByLabelText('대한민국')) fireEvent.click(within(dialog).getByTestId('inquiry-markets'));
+    check('대한민국');
+    check('재무 관리');
+    fireEvent.change(within(dialog).getByLabelText(/^상담 내용/), { target: { value: '엑셀로 손익을 정리하고 있어요.' } });
+  };
   const fill = (dialog: HTMLElement) => {
+    page1(dialog);
     fireEvent.change(within(dialog).getByLabelText(/^회사 이름/), { target: { value: '에이스상사' } });
-    fireEvent.change(number(dialog), { target: { value: '123-45-67891' } });
-    fireEvent.change(within(dialog).getByLabelText(/^업종/), { target: { value: 'retail' } });
-    fireEvent.change(within(dialog).getByLabelText(/^담당자 이름/), { target: { value: '김민지' } });
+    fireEvent.change(within(dialog).getByLabelText(/^신청자 이름/), { target: { value: '김민지' } });
     fireEvent.change(within(dialog).getByLabelText(/^이메일/), { target: { value: 'minji@example.com' } });
     fireEvent.change(phone(dialog), { target: { value: '01012345678' } });
-    fireEvent.click(within(dialog).getByLabelText('재무 관리'));
     fireEvent.click(within(dialog).getByLabelText('개인정보 수집 · 이용에 동의해요(필수)'));
     fireEvent.click(within(dialog).getByLabelText(/^데모 사용 기록/));
   };
+  // page 1 filled (업종 · 업무) and on to page 2 — the company, the contact, the consents
+  const toPage2 = (dialog: HTMLElement) => {
+    page1(dialog);
+    fireEvent.click(within(dialog).getByTestId('inquiry-next'));
+  };
+  // two pages since 2026-12-07: 다음 (page 1 checked) → 문의 보내기
   const send = async (dialog: HTMLElement) => {
+    const next = within(dialog).queryByTestId('inquiry-next');
+    if (next && !(within(dialog).getByTestId('inquiry-step-1') as HTMLElement).hidden) fireEvent.click(next);
+    const submit = within(dialog).queryByRole('button', { name: '문의 보내기' });
+    if (!submit) return;
     await act(async () => {
-      fireEvent.click(within(dialog).getByRole('button', { name: '신청 보내기' }));
+      fireEvent.click(submit);
     });
   };
   const issued = {
     id: 'minji@example.com',
     password: 'moon5678',
-    company_no: '1234567891',
-    company_no_kind: 'business',
     company_name: '에이스상사',
     expires: '2026-11-28T00:00:00.000Z',
     reused: false,
   };
 
-  it('opens from the demo login with 데모 계정 pre-checked, the fields, and a link to the privacy page', async () => {
+  it('opens from the demo login as 상담 문의 (2026-12-07): no 데모 계정 / 상담 choice, page 1 the business, the work and the subject, page 2 the rest; a link to the privacy page', async () => {
     stubSite();
     const dialog = await open();
-    expect((within(dialog).getByLabelText('데모 계정') as HTMLInputElement).checked).toBe(true);
-    expect((within(dialog).getByLabelText('상담') as HTMLInputElement).checked).toBe(false);
-    for (const label of [/^회사 이름/, /^법인\(사업자\)등록번호/, /^업종/, /^나라/, /^담당자 이름/, /^이메일/, /^전화번호/, '국가 번호', '재무 관리', '상품 소싱', 'SNS 마케팅', '새 소식 받기(선택)']) expect(within(dialog).getByLabelText(label)).toBeTruthy();
-    expect((within(dialog).getByLabelText(/^나라/) as HTMLSelectElement).value).toBe('kr');
+    expect(within(dialog).queryByLabelText('데모 계정')).toBeNull();
+    expect(within(dialog).queryByLabelText('상담')).toBeNull();
+    const [one, two] = [within(dialog).getByTestId('inquiry-step-1'), within(dialog).getByTestId('inquiry-step-2')];
+    expect([one.hidden, two.hidden]).toEqual([false, true]);
+    for (const label of ['무료 사전 진단', 'AX 지원사업 컨설팅', '제휴/파트너십', /^업종/, '재무 관리', /^상담 내용/]) expect(one.contains(within(dialog).getByLabelText(label))).toBe(true);
+    // no page count (2026-12-07); 나라 is gone — 비즈니스 연관 국가 is on page 1
+    expect(within(dialog).queryByText('1 / 2')).toBeNull();
+    expect(within(dialog).queryByLabelText(/^나라|등록번호|USCC/)).toBeNull();
+    expect(dialog.querySelector('[name="company_no"]')).toBeNull();
+    expect(one.contains(within(dialog).getByTestId('inquiry-markets'))).toBe(true);
+    toPage2(dialog);
+    expect([one.hidden, two.hidden]).toEqual([true, false]);
+    for (const label of [/^회사 이름/, /^신청자 이름/, /^이메일/, /^전화번호/, '개인정보 수집 · 이용에 동의해요(필수)']) expect(two.contains(within(dialog).getByLabelText(label))).toBe(true);
+    fireEvent.click(within(dialog).getByTestId('inquiry-back'));
+    expect(one.hidden).toBe(false);
+    fireEvent.click(within(dialog).getByTestId('inquiry-next'));
+    for (const label of [/^회사 이름/, /^업종/, /^신청자 이름/, /^이메일/, /^전화번호/, '국가 번호', '재무 관리', '상품 소싱', 'SNS 마케팅', '새 소식 받기(선택)']) expect(within(dialog).getByLabelText(label)).toBeTruthy();
     // no messenger any more (2026-11-14) — the phone with its country code, +82 first
     expect(within(dialog).queryByLabelText(/메신저/)).toBeNull();
     expect(dialog.querySelector('[name="reach_value"]')).toBeNull();
@@ -251,142 +236,64 @@ describe('the request modal', () => {
     expect(trap.closest('[aria-hidden="true"]')).toBeTruthy();
   });
 
-  it('the demo-usage consent line and the phone’s password hint show only while 데모 계정 is asked for (DM6 ⓑ)', async () => {
+  it('every request gets a demo account: the demo-usage consent line and the phone’s password hint always show, the phone required (DM6 ⓑ)', async () => {
     stubSite();
     const dialog = await open();
     expect(within(dialog).getByLabelText(/^데모 사용 기록/)).toBeTruthy();
     expect(within(dialog).getByText('뒤 4자리가 데모 비밀번호에 들어가요. 숫자만 치면 돼요.')).toBeTruthy();
-    fireEvent.click(within(dialog).getByLabelText('데모 계정'));
-    expect(within(dialog).queryByLabelText(/^데모 사용 기록/)).toBeNull();
-    expect(within(dialog).queryByText('뒤 4자리가 데모 비밀번호에 들어가요. 숫자만 치면 돼요.')).toBeNull();
-    expect(phone(dialog).closest('.field')!.textContent).toContain('선택');
+    expect(phone(dialog).closest('.field')!.textContent).not.toContain('선택');
   });
 
   it('validation: marks every missing field and sends nothing', async () => {
     const calls = stubSite();
     const dialog = await open();
+    // page 1 first: 다음 checks only its own fields
+    fireEvent.click(within(dialog).getByTestId('inquiry-next'));
+    expect(within(dialog).getByRole('alert').textContent).toBe('표시한 칸을 확인해 주세요.');
+    expect(within(dialog).getAllByText('하나 이상 골라 주세요.')).toHaveLength(3); // 목적 · 비즈니스 연관 국가 · 관심 업무
+    expect(within(dialog).getByLabelText(/^업종/).getAttribute('aria-invalid')).toBe('true');
+    expect(within(dialog).getByTestId('inquiry-step-2').hidden).toBe(true);
+    expect(within(dialog).queryByText('동의해야 신청할 수 있어요.')).toBeNull();
+    toPage2(dialog);
     fireEvent.change(within(dialog).getByLabelText(/^이메일/), { target: { value: 'not-an-email' } });
     await send(dialog);
     expect(within(dialog).getByRole('alert').textContent).toBe('표시한 칸을 확인해 주세요.');
     expect(within(dialog).getByText('이메일 주소를 확인해 주세요.')).toBeTruthy();
-    expect(within(dialog).getByText('하나 이상 골라 주세요.')).toBeTruthy();
     expect(within(dialog).getAllByText('동의해야 신청할 수 있어요.')).toHaveLength(2);
     expect(within(dialog).getByLabelText(/^회사 이름/).getAttribute('aria-invalid')).toBe('true');
-    expect(number(dialog).getAttribute('aria-invalid')).toBe('true');
     // the phone is required with a demo account
     expect(phone(dialog).getAttribute('aria-invalid')).toBe('true');
     expect(calls.some((c) => c.url === '/api/inquiry')).toBe(false);
   });
 
-  it('the number: 개인사업자 / 법인 toggle, digits only, hyphens as typed, capped, the check digit', async () => {
+  it('비즈니스 연관 국가 (2026-12-07): a dropdown of checkboxes, the picked ones as chips with an ×; 기타 asks for the countries', async () => {
     const calls = stubSite();
     const dialog = await open();
-    const toggle = within(dialog).getByRole('radiogroup', { name: '사업자 구분' });
-    const [sole, corp] = within(toggle).getAllByRole('radio');
-    expect([sole.textContent, corp.textContent]).toEqual(['개인사업자', '법인']);
-    expect(sole.getAttribute('aria-checked')).toBe('true');
-    expect(within(dialog).getByText('사업자등록번호 10자리 — 숫자만 치면 돼요. 데모 로그인할 때 이 번호를 다시 적어요.')).toBeTruthy();
-    const no = number(dialog);
-    expect(no.inputMode).toBe('numeric');
-    expect(no.placeholder).toBe('123-45-67890');
-    const type = (v: string) => {
-      fireEvent.change(no, { target: { value: v } });
-      return no.value;
-    };
-    expect(type('123')).toBe('123');
-    expect(type('1234')).toBe('123-4');
-    expect(type('12345a6')).toBe('123-45-6');
-    expect(type('１２３４５６７８９１')).toBe('123-45-67891');
-    expect(type('123456789123')).toBe('123-45-67891'); // 10 at most
-    // 법인: 13 digits, NNNNNN-NNNNNNN — the digits typed so far stay
-    fireEvent.click(corp);
-    expect(corp.getAttribute('aria-checked')).toBe('true');
-    expect(no.value).toBe('123456-7891');
-    expect(no.placeholder).toBe('123456-1234567');
-    expect(type('11011112345699')).toBe('110111-1234569');
-
+    const button = within(dialog).getByTestId('inquiry-markets');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(button);
+    const menu = within(dialog).getByRole('group', { name: '비즈니스 연관 국가' });
+    expect(within(menu).getAllByRole('checkbox').map((c) => c.closest('label')!.textContent)).toEqual(['대한민국', '중국', '미국', '일본', '베트남', '기타']);
+    fireEvent.click(within(menu).getByLabelText('중국'));
+    fireEvent.click(within(menu).getByLabelText('미국'));
+    const picked = within(dialog).getByRole('list', { name: '비즈니스 연관 국가' });
+    expect(within(picked).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['중국', '미국']);
+    fireEvent.click(within(picked).getByRole('button', { name: '중국 빼기' }));
+    expect(within(picked).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['미국']);
+    expect(within(dialog).queryByLabelText(/^기타 국가/)).toBeNull();
+    fireEvent.click(within(menu).getByLabelText('기타'));
+    const other = within(dialog).getByLabelText(/^기타 국가/) as HTMLInputElement;
+    // Esc closes the list, not the modal
+    fireEvent.keyDown(menu, { key: 'Escape' });
+    expect(within(dialog).queryByRole('group', { name: '비즈니스 연관 국가' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: '상담 문의' })).toBeTruthy();
     fill(dialog);
-    fireEvent.click(sole);
-    type('123-45-6789');
     await send(dialog);
-    expect(within(dialog).getByText('사업자등록번호는 10자리예요.')).toBeTruthy();
-    type('1234567890');
+    expect(within(dialog).getByTestId('inquiry-step-1').hidden).toBe(false);
+    expect(other.getAttribute('aria-invalid')).toBe('true');
+    fireEvent.change(other, { target: { value: '태국, 독일' } });
     await send(dialog);
-    expect(within(dialog).getByText('번호가 맞지 않아요. 숫자를 다시 확인해 주세요.')).toBeTruthy();
-    expect(calls.some((c) => c.url === '/api/inquiry')).toBe(false);
-    fireEvent.click(corp);
-    type('1101111234569');
-    await send(dialog);
-    expect(calls.find((c) => c.url === '/api/inquiry')!.body).toMatchObject({ company_no: '1101111234569', company_no_kind: 'corporate' });
-  });
-
-  it('the country comes first and is 한국 by default — in every language (2026-11-14)', async () => {
-    for (const locale of ['ko', 'zh-CN', 'en'] as const) {
-      stubSite();
-      site('/demo', locale);
-      fireEvent.click(screen.getByTestId('demo-apply'));
-      const dialog = await screen.findByRole('dialog');
-      const country = within(dialog).getByTestId('inquiry-country') as HTMLSelectElement;
-      expect(country.value).toBe('kr');
-      expect([...country.options].map((o) => o.value)).toEqual(['kr', 'cn', 'other']);
-      // the first field of the company block
-      expect(dialog.querySelector('.inquiry-grid .field select, .inquiry-grid .field input')).toBe(country);
-      cleanup();
-    }
-  });
-
-  it('China: 统一社会信用代码 (18, letters upper-cased as typed, the check character) and a mobile (+86 taken off)', async () => {
-    const calls = stubSite();
-    const dialog = await open();
-    fill(dialog);
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'cn' } });
-    expect(within(dialog).queryByRole('radiogroup')).toBeNull();
-    const no = within(dialog).getByLabelText(/^통일사회신용코드/) as HTMLInputElement;
-    expect(within(dialog).getByText(/^통일사회신용코드\(统一社会信用代码\) 18자리/)).toBeTruthy();
-    expect(no.inputMode).toBe('text');
-    expect(no.placeholder).toBe('91350100M000100Y43');
-    fireEvent.change(no, { target: { value: '9135-0100 m000100y4' } });
-    expect(no.value).toBe('91350100M000100Y4');
-    await send(dialog);
-    expect(within(dialog).getByText('통일사회신용코드는 18자리예요.')).toBeTruthy();
-    fireEvent.change(no, { target: { value: '91350100M000100Y44' } });
-    await send(dialog);
-    expect(within(dialog).getByText('번호가 맞지 않아요. 숫자를 다시 확인해 주세요.')).toBeTruthy();
-    expect(calls.some((c) => c.url === '/api/inquiry')).toBe(false);
-    fireEvent.change(no, { target: { value: '91350100m000100y43zz' } });
-    expect(no.value).toBe('91350100M000100Y43');
-    const p = within(dialog).getByLabelText(/^휴대전화 번호/) as HTMLInputElement;
-    expect(p.placeholder).toBe('138-0013-8000');
-    fireEvent.change(p, { target: { value: '13800138000' } });
-    expect(p.value).toBe('138-0013-8000');
-    // the code follows the country: +86 beside it, so a pasted +86 is taken off what shows
-    expect((within(dialog).getByLabelText('국가 번호') as HTMLSelectElement).value).toBe('86');
-    fireEvent.change(p, { target: { value: '+86 138 0013 8000' } });
-    expect(p.value).toBe('138-0013-8000');
-    await send(dialog);
-    const body = calls.find((c) => c.url === '/api/inquiry')!.body!;
-    expect(body).toMatchObject({ country: 'cn', company_no: '91350100M000100Y43', phone: '8613800138000', phone_dial: '86' });
-    expect(body.company_no_kind).toBeUndefined();
-  });
-
-  it('another country: letters and digits (4–20), no hyphens; the phone 기타 (the whole number, digits only); back to 한국 keeps the digits', async () => {
-    const calls = stubSite();
-    const dialog = await open();
-    fill(dialog);
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'other' } });
-    fireEvent.change(number(dialog), { target: { value: 'hrb-12345' } });
-    expect(number(dialog).value).toBe('HRB12345');
-    fireEvent.change(phone(dialog), { target: { value: '+49 151 1234 5678' } });
-    expect(phone(dialog).value).toBe('4915112345678');
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'kr' } });
-    expect(number(dialog).value).toBe('123-45');
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'other' } });
-    fireEvent.change(number(dialog), { target: { value: 'hrb-12345' } });
-    fireEvent.change(phone(dialog), { target: { value: '+49 151 1234 5678' } });
-    expect((within(dialog).getByLabelText('국가 번호') as HTMLSelectElement).value).toBe('other');
-    expect(within(dialog).getByText('국가 번호부터 숫자로 적어 주세요.')).toBeTruthy();
-    await send(dialog);
-    expect(calls.find((c) => c.url === '/api/inquiry')!.body).toMatchObject({ country: 'other', company_no: 'HRB12345', phone: '4915112345678', phone_dial: 'other' });
+    expect(calls.find((c) => c.url === '/api/inquiry')!.body).toMatchObject({ purposes: ['diagnosis'], markets: ['us', 'other', 'kr'], markets_other: '태국, 독일' });
   });
 
   it('the phone: digits only, Korean hyphens as typed, checked', async () => {
@@ -411,24 +318,29 @@ describe('the request modal', () => {
     expect(calls.some((c) => c.url === '/api/inquiry')).toBe(false);
   });
 
-  it('the country code (2026-11-14): follows the company country until picked by hand; a picked code stays; the leading 0 may be left off', async () => {
+  it('the country code (2026-11-14): +82 first, picked by hand; China a mobile; 기타 the whole number; the leading 0 may be left off', async () => {
     const calls = stubSite();
     const dialog = await open();
     fill(dialog);
     const dial = within(dialog).getByLabelText('국가 번호') as HTMLSelectElement;
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'cn' } });
-    expect(dial.value).toBe('86');
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'kr' } });
     expect(dial.value).toBe('82');
-    fireEvent.change(dial, { target: { value: '81' } });
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'cn' } });
-    expect(dial.value).toBe('81');
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'kr' } });
+    fireEvent.change(dial, { target: { value: '86' } });
+    const mobile = within(dialog).getByLabelText(/^휴대전화 번호/) as HTMLInputElement;
+    expect(mobile.placeholder).toBe('138-0013-8000');
+    fireEvent.change(mobile, { target: { value: '+86 138 0013 8000' } });
+    expect(mobile.value).toBe('138-0013-8000');
+    fireEvent.change(dial, { target: { value: 'other' } });
+    fireEvent.change(phone(dialog), { target: { value: '+49 151 1234 5678' } });
+    expect(phone(dialog).value).toBe('4915112345678');
+    expect(within(dialog).getByText('국가 번호부터 숫자로 적어 주세요.')).toBeTruthy();
     fireEvent.change(dial, { target: { value: '82' } });
     fireEvent.change(phone(dialog), { target: { value: '1012345678' } });
     expect(phone(dialog).value).toBe('10-1234-5678');
     await send(dialog);
-    expect(calls.find((c) => c.url === '/api/inquiry')!.body).toMatchObject({ country: 'kr', phone: '1012345678', phone_dial: '82' });
+    const body = calls.find((c) => c.url === '/api/inquiry')!.body!;
+    expect(body).toMatchObject({ phone: '1012345678', phone_dial: '82' });
+    // no number and no country sent: the Worker takes the country from the phone
+    expect([body.company_no, body.company_no_kind, body.country]).toEqual([undefined, undefined, undefined]);
   });
 
   it('submits to /api/inquiry with source, requests, digits and the form token; no account back → the received state', async () => {
@@ -439,20 +351,19 @@ describe('the request modal', () => {
     const done = await screen.findByRole('dialog', { name: '신청을 받았어요' });
     expect(within(done).getByText('확인하고 데모 계정을 메일로 보내 드려요.')).toBeTruthy();
     expect(within(done).getByText('에이스상사')).toBeTruthy();
-    expect(within(done).getByText('123-45-67891')).toBeTruthy();
     const sent = calls.find((c) => c.url === '/api/inquiry')!.body!;
     expect(sent).toMatchObject({
       company: '에이스상사',
-      company_no: '1234567891',
-      company_no_kind: 'business',
-      business_type: 'retail',
-      country: 'kr',
+      business_type: 'wholesale_retail',
       contact_name: '김민지',
       email: 'minji@example.com',
       phone: '01012345678',
       phone_dial: '82',
       wants: ['finance'],
-      requests: ['demo'],
+      purposes: ['diagnosis'],
+      markets: ['kr'],
+      message: '엑셀로 손익을 정리하고 있어요.',
+      requests: ['demo', 'consult'],
       consent_required: true,
       consent_demo: true,
       consent_news: false,
@@ -461,11 +372,12 @@ describe('the request modal', () => {
       source: 'demo_login',
       form_token: '123.abc',
     });
+    expect(sent.company_no).toBeUndefined();
     expect(sent.reach_value).toBeUndefined();
     expect(sent.reach_kind).toBeUndefined();
   });
 
-  it('the account comes back → the completion screen shows number, ID, password and end, and starts the demo login filled in (no password)', async () => {
+  it('the account comes back → the completion screen shows email, password and end, and starts the demo login filled in (no password)', async () => {
     stubSite({ inquiry: () => new Response(JSON.stringify({ ok: true, demo: issued })) });
     const dialog = await open();
     fill(dialog);
@@ -475,49 +387,26 @@ describe('the request modal', () => {
     const account = within(done).getByTestId('inquiry-account');
     const pairs = [...account.querySelectorAll('dt')].map((dt) => [dt.textContent, dt.nextElementSibling!.textContent]);
     expect(pairs).toEqual([
-      ['법인(사업자)등록번호', '123-45-67891'],
-      ['아이디', 'minji@example.com'],
+      ['이메일', 'minji@example.com'],
       ['비밀번호', 'moon5678'],
       ['사용 기간', `${new Date('2026-11-28T00:00:00.000Z').toLocaleDateString('ko')}까지`],
     ]);
     // no mail promised yet — the mail hook sends nothing
-    expect(done.textContent).not.toMatch(/메일/);
+    expect(done.textContent).not.toMatch(/메일로|보내 드려요/);
     await act(async () => {
       fireEvent.click(within(done).getByTestId('inquiry-start-demo'));
     });
     expect(screen.queryByRole('dialog')).toBeNull();
     const form = screen.getByTestId('demo-form');
-    expect((within(form).getByLabelText(/^법인\(사업자\)등록번호/) as HTMLInputElement).value).toBe('123-45-67891');
-    expect((within(form).getByLabelText(/^아이디/) as HTMLInputElement).value).toBe('minji@example.com');
+    expect((within(form).getByLabelText('이메일') as HTMLInputElement).value).toBe('minji@example.com');
     expect((within(form).getByLabelText('비밀번호') as HTMLInputElement).value).toBe('');
     expect(sessionStorage.getItem('solosquad.demoPrefill')).toBeNull();
   });
 
-  it('China: the completion screen names the 统一社会信用代码 and the demo login opens on 중국 with it filled in', async () => {
-    stubSite({ inquiry: () => new Response(JSON.stringify({ ok: true, demo: { ...issued, id: 'li@example.cn', company_no: '91350100M000100Y43', company_no_kind: 'uscc' } })) });
-    const dialog = await open();
-    fill(dialog);
-    fireEvent.change(within(dialog).getByLabelText(/^나라/), { target: { value: 'cn' } });
-    fireEvent.change(within(dialog).getByLabelText(/^통일사회신용코드/), { target: { value: '91350100M000100Y43' } });
-    fireEvent.change(within(dialog).getByLabelText(/^휴대전화 번호/), { target: { value: '13800138000' } });
-    await send(dialog);
-    const done = await screen.findByRole('dialog', { name: '데모 계정이 나왔어요' });
-    const account = within(done).getByTestId('inquiry-account');
-    expect([...account.querySelectorAll('dt')].map((dt) => [dt.textContent, dt.nextElementSibling!.textContent])[0]).toEqual(['통일사회신용코드', '91350100M000100Y43']);
-    await act(async () => {
-      fireEvent.click(within(done).getByTestId('inquiry-start-demo'));
-    });
-    const form = screen.getByTestId('demo-form');
-    expect((within(form).getByTestId('demo-country') as HTMLSelectElement).value).toBe('cn');
-    expect((within(form).getByLabelText(/^통일사회신용코드/) as HTMLInputElement).value).toBe('91350100M000100Y43');
-    expect((within(form).getByLabelText(/^아이디/) as HTMLInputElement).value).toBe('li@example.cn');
-  });
-
-  it('a repeat request for the same email says the account was renewed; a call too adds one line', async () => {
+  it('a repeat request for the same email says the account was renewed; the call adds one line (every request is one)', async () => {
     stubSite({ inquiry: () => new Response(JSON.stringify({ ok: true, demo: { ...issued, reused: true } })) });
     const dialog = await open();
     fill(dialog);
-    fireEvent.click(within(dialog).getByLabelText('상담'));
     await send(dialog);
     const done = await screen.findByRole('dialog', { name: '데모 계정이 나왔어요' });
     expect(within(done).getByText('이미 있던 데모 계정이에요. 비밀번호와 사용 기간을 새로 맞췄어요. 이 화면을 닫기 전에 적어 두세요.')).toBeTruthy();
@@ -525,18 +414,20 @@ describe('the request modal', () => {
   });
 
   it.each([
-    ['en', 'Apply for a demo account', ['Company name', 'Company registration number', 'Industry', 'Your name', 'Email', 'Phone number'], 'Finance', 'Send request', 'Your demo account is ready', 'Password'],
-    ['zh-CN', '申请演示账号', ['公司名称', '企业注册号', '行业', '联系人姓名', '邮箱', '电话号码'], '财务管理', '提交申请', '演示账号已开通', '密码'],
+    ['en', 'Talk to us', ['Company name', 'Industry', 'Your name', 'Email', 'Phone number'], 'Finance', 'Send', 'Your demo account is ready', 'Password'],
+    ['zh-CN', '咨询', ['公司名称', '行业', '申请人姓名', '邮箱', '电话号码'], '财务管理', '提交咨询', '演示账号已开通', '密码'],
   ] as const)('%s: the fields and the completion screen', async (locale, title, labels, finance, submit, doneTitle, passwordLabel) => {
     stubSite({ inquiry: () => new Response(JSON.stringify({ ok: true, demo: issued })) });
     site('/demo', locale);
     fireEvent.click(screen.getByTestId('demo-apply'));
     const dialog = await screen.findByRole('dialog', { name: title });
-    const [company, no, kind, name, email, tel] = labels.map((l) => within(dialog).getByLabelText(new RegExp(`^${l}`)));
-    fireEvent.change(within(dialog).getByLabelText(new RegExp(`^${locale === 'en' ? 'Country' : '国家'}$`)), { target: { value: 'kr' } });
+    const [company, kind, name, email, tel] = labels.map((l) => within(dialog).getByLabelText(new RegExp(`^${l}`)));
+    fireEvent.click(within(dialog).getByLabelText(locale === 'en' ? 'Free pre-assessment' : '免费预先诊断'));
+    fireEvent.click(within(dialog).getByTestId('inquiry-markets'));
+    fireEvent.click(within(dialog).getByLabelText(locale === 'en' ? 'South Korea' : '韩国'));
+    fireEvent.change(dialog.querySelector('textarea[name="message"]')!, { target: { value: 'Hi' } });
     fireEvent.change(company, { target: { value: 'Ace' } });
-    fireEvent.change(no, { target: { value: '1234567891' } });
-    fireEvent.change(kind, { target: { value: 'retail' } });
+    fireEvent.change(kind, { target: { value: 'wholesale_retail' } });
     fireEvent.change(name, { target: { value: 'Kim' } });
     fireEvent.change(email, { target: { value: 'kim@example.com' } });
     fireEvent.change(tel, { target: { value: '01012345678' } });
@@ -544,6 +435,7 @@ describe('the request modal', () => {
     const boxes = dialog.querySelectorAll<HTMLInputElement>('.inquiry-consent input[type="checkbox"]');
     fireEvent.click(boxes[0]);
     fireEvent.click(boxes[1]);
+    fireEvent.click(within(dialog).getByTestId('inquiry-next'));
     await act(async () => {
       fireEvent.click(within(dialog).getByRole('button', { name: submit }));
     });
