@@ -99,7 +99,7 @@ function DemoHost() {
     DATA[locale]()
       .then((data) => {
         if (!live) return;
-        const next = new DemoEngine(data, { demoId: session.demo_id, companyName: session.company_name, expires: endOf(session) });
+        const next = new DemoEngine(data, { demoId: session.demo_id, companyName: session.company_name, ownerName: session.owner_name ?? null, expires: endOf(session) });
         next.onAction = (detail) => demoEvent('action', detail);
         current.current?.stop();
         current.current = next;
@@ -228,7 +228,7 @@ const engineId = (e: DemoEngine) => {
 /** 처음 상태로 — the same example company, made again in memory. */
 function restart(old: DemoEngine, ref: { current: DemoEngine | null }, session: DemoSessionInfo, qc: QueryClient): DemoEngine {
   old.stop();
-  const next = new DemoEngine(old.data, { demoId: session.demo_id, companyName: session.company_name, expires: endOf(session) });
+  const next = new DemoEngine(old.data, { demoId: session.demo_id, companyName: session.company_name, ownerName: session.owner_name ?? null, expires: endOf(session) });
   next.onAction = (detail) => demoEvent('action', detail);
   ref.current = next;
   qc.clear();

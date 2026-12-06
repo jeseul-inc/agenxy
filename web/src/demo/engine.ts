@@ -104,6 +104,8 @@ export interface DemoData {
 export interface DemoAccount {
   demoId: string;
   companyName: string;
+  /** the owner's name shown in the demo (2026-12-07 — an internal account's `--name`); null = the demo ID */
+  ownerName?: string | null;
   /** the account's end, epoch seconds; null = no end (an internal account) */
   expires: number | null;
 }
@@ -352,8 +354,9 @@ export class DemoEngine {
 
   // ------------------------------------------------------------------ pieces
 
+  /** Who the owner (대표) is in the demo: the account's name, or its ID. */
   private ownerName(): string {
-    return this.account.demoId;
+    return this.account.ownerName || this.account.demoId;
   }
 
   private replyFor(st: StepDef): string {
@@ -680,7 +683,7 @@ export class DemoEngine {
   me(): Me {
     const owner = this.data.users.find((u) => u.id === OWNER_ID) ?? this.data.users[0];
     return {
-      user: { ...owner, username: this.account.demoId.toLowerCase(), display: this.account.demoId, locale: this.locale, title: this.data.owner_title, two_factor: false },
+      user: { ...owner, username: this.account.demoId.toLowerCase(), display: this.ownerName(), locale: this.locale, title: this.data.owner_title, two_factor: false },
       stage: 'full',
       csrf: 'demo',
       local: false,
@@ -705,11 +708,11 @@ export class DemoEngine {
   }
 
   private people(): OrgPerson[] {
-    return this.data.people.map((p) => (p.id === OWNER_ID ? { ...p, display: this.account.demoId, username: this.account.demoId.toLowerCase() } : p));
+    return this.data.people.map((p) => (p.id === OWNER_ID ? { ...p, display: this.ownerName(), username: this.account.demoId.toLowerCase() } : p));
   }
 
   private orgChart(): OrgChart {
-    return { ...this.data.org_chart, owners: this.data.org_chart.owners.map((o) => (o.id === OWNER_ID ? { ...o, display: this.account.demoId } : o)) };
+    return { ...this.data.org_chart, owners: this.data.org_chart.owners.map((o) => (o.id === OWNER_ID ? { ...o, display: this.ownerName() } : o)) };
   }
 
   private company(): Company {

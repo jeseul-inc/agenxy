@@ -168,6 +168,10 @@ describe('the engine', () => {
     const e = new DemoEngine(DATA.ko, ACCOUNT, { pace: FAST });
     expect(get<{ name: string }>(e, '/company').name).toBe('삼성전자');
     expect(get<{ user: { display: string } }>(e, '/me').user.display).toBe('samsungDemo');
+    // an internal account's owner name (2026-12-07) is who the owner is; the login name stays the ID
+    const named = new DemoEngine(DATA.ko, { ...ACCOUNT, ownerName: '\uC815\uC2B9\uC6D0' }, { pace: FAST });
+    const me = get<{ user: { display: string; username: string } }>(named, '/me').user;
+    expect(me).toMatchObject({ display: '\uC815\uC2B9\uC6D0', username: 'samsungdemo' });
     for (const [m, p] of [['PUT', '/company'], ['POST', '/users'], ['PATCH', '/o/moa/workflows/finance-monthly'], ['PUT', '/o/moa/approval-policy'], ['POST', '/snapshot/run']] as const) {
       expect(e.handle(m, p, new URLSearchParams(), {}).status).toBe(403);
     }

@@ -19,7 +19,7 @@
 //   node scripts/inquiry.mjs extend <id> --days 7          (the request's demo account)
 //   node scripts/inquiry.mjs revoke <id>                   (the request's demo account)
 //   node scripts/inquiry.mjs demo list
-//   node scripts/inquiry.mjs demo create --id <id> --company-no <digits> [--kind business|corporate|foreign] [--company-name …] [--no-expiry | --days N] [--locale ko|en|zh-CN]
+//   node scripts/inquiry.mjs demo create --id <id> --company-no <digits> [--kind business|corporate|foreign] [--company-name …] [--name <owner shown in the demo>] [--phone <number>] [--no-expiry | --days N] [--locale ko|en|zh-CN]
 //                                         (the password comes from stdin — never an argument)
 //   node scripts/inquiry.mjs demo extend <demo id> --days 7
 //   node scripts/inquiry.mjs demo revoke <demo id>
@@ -49,7 +49,7 @@ const die = (msg) => {
 };
 const usage = () =>
   die(
-    'usage: inquiry.mjs list [--status …] | show <id> | review <id> [--note] | reject <id> --note | issue <id> [--days 14] [--company-no --kind] [--phone] | extend <id> --days N | revoke <id> | demo list | demo create --id <id> --company-no <digits> [--company-name] [--no-expiry | --days N] [--locale] (password on stdin) | demo extend <demo id> --days N | demo revoke <demo id> | demo delete <demo id> | demo usage <demo id>   [--remote]',
+    'usage: inquiry.mjs list [--status …] | show <id> | review <id> [--note] | reject <id> --note | issue <id> [--days 14] [--company-no --kind] [--phone] | extend <id> --days N | revoke <id> | demo list | demo create --id <id> --company-no <digits> [--company-name] [--name] [--phone (password by the request rule) | password on stdin] [--no-expiry | --days N] [--locale] | demo extend <demo id> --days N | demo revoke <demo id> | demo delete <demo id> | demo usage <demo id>   [--remote]',
   );
 
 const DAY = 86_400_000;
@@ -201,6 +201,8 @@ async function createDemo() {
   if (!['business', 'corporate', 'foreign'].includes(kind)) die('--kind: business, corporate or foreign');
   if ((kind === 'business' && checked.digits.length !== 10) || (kind === 'corporate' && checked.digits.length !== 13)) die(`--kind ${kind}: ${kind === 'business' ? 10 : 13} digits`);
   const name = typeof opts['company-name'] === 'string' ? opts['company-name'].trim().slice(0, 80) : 'SoloSquad';
+  // the owner (대표) the demo shows instead of the ID (2026-12-07)
+  const owner = typeof opts.name === 'string' && opts.name.trim() ? opts.name.trim().slice(0, 40) : null;
   const locale = typeof opts.locale === 'string' ? opts.locale : 'ko';
   if (!LOCALES.includes(locale)) die('--locale: ko, en or zh-CN');
   const noEnd = opts['no-expiry'] === true;
@@ -209,14 +211,19 @@ async function createDemo() {
 
   const [[taken]] = run([sql`SELECT id FROM demo_accounts WHERE id_lower = ${demoId.toLowerCase()}`]);
   if (taken) die(`${taken.id} already exists — demo delete it first to make it again`);
-  const password = await readPassword();
+  // --phone: the request's rule (2026-12-07 — user: "데모 계정 생성할 때 비밀번호 자동으로 생성해서 주지 않아? 그 방식으로"):
+  // word for the email + the phone's last four digits, shown once below; otherwise typed or piped
+  const ruled = typeof opts.phone === 'string' ? demoPassword(demoId, opts.phone) : null;
+  if (opts.phone !== undefined && !ruled) die('--phone: at least 4 digits');
+  const password = ruled ?? (await readPassword());
   if (password.length < 8 || password.length > 128) die('the password is 8–128 characters');
   const now = iso();
   run([
-    sql`INSERT INTO demo_accounts (id, id_lower, inquiry_id, company_no, company_no_kind, company_name, locale, password_hash, created_at, created_by, updated_at, expires_at, internal)
-        VALUES (${demoId}, ${demoId.toLowerCase()}, NULL, ${checked.digits}, ${kind}, ${name}, ${locale}, ${await hashPassword(password)}, ${now}, ${handle()}, ${now}, ${expires}, 1)`,
+    sql`INSERT INTO demo_accounts (id, id_lower, inquiry_id, company_no, company_no_kind, company_name, owner_name, locale, password_hash, created_at, created_by, updated_at, expires_at, internal)
+        VALUES (${demoId}, ${demoId.toLowerCase()}, NULL, ${checked.digits}, ${kind}, ${name}, ${owner}, ${locale}, ${await hashPassword(password)}, ${now}, ${handle()}, ${now}, ${expires}, 1)`,
   ]);
   console.log(`created internal demo account ${demoId} (${name}, company no ${displayCompanyNo(checked.digits, kind)}), ${expires ? `until ${expires}` : 'no end'}`);
+  if (ruled) console.log(`password: ${ruled}   (the rule: word + the phone’s last four; only its hash is kept)`);
 }
 
 function demoCommand(sub, demoId) {

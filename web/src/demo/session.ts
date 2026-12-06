@@ -6,6 +6,8 @@
 export interface DemoSessionInfo {
   demo_id: string;
   company_name: string;
+  /** the owner's name to show (internal accounts, 2026-12-07); null or absent = the demo ID */
+  owner_name?: string | null;
   locale: string;
   /** the account's end (ISO); null = no end (an internal account) */
   expires: string | null;
