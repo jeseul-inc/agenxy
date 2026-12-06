@@ -754,7 +754,7 @@ describe('the acting', () => {
 
   it('the content never shakes: no animation or transform on the gap chart or the approval card', () => {
     for (const sel of ['.landing-act.is-gap', '.landing-gap-plot', '.landing-approval', '.landing-preview', '.landing-act.is-flow', '.landing-workflow-ask', '.landing-workflow-pieces', '.landing-task-chip']) {
-      for (const m of css.matchAll(new RegExp(`(^|\\n)([^\\n{}]*${sel.replace(/[.[\]]/g, '\\$&')}[^\\n{},]*)\\{([^}]*)\\}`, 'g'))) {
+      for (const m of css.matchAll(new RegExp(`(^|\\n)([^\\n{}]*${sel.replace(/[.[\]\\]/g, '\\$&')}[^\\n{},]*)\\{([^}]*)\\}`, 'g'))) {
         if (/\.landing-approve\b|\.landing-stamp-mark|\.landing-decline|\.btn/.test(m[2])) continue; // the button and its ink, not the card
         expect(m[3], m[2]).not.toMatch(/animation|transform|translate|rotate/);
       }
