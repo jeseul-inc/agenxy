@@ -25,15 +25,15 @@ const opened = (msAgo = 5000) => formToken(env, Date.now() - msAgo);
 async function request(over: Record<string, unknown> = {}) {
   return {
     company: '에이스상사',
-    company_no: '123-45-67891',
-    company_no_kind: 'business',
-    business_type: 'retail',
+    business_type: 'wholesale_retail',
     country: 'kr',
     contact_name: '김민지',
     email: freshEmail(),
     phone: '010-1234-5678',
     phone_dial: '82',
     wants: ['finance', 'sns'],
+    purposes: ['diagnosis'],
+    markets: ['kr', 'cn'],
     requests: ['demo'],
     message: '엑셀로 손익을 정리하고 있어요.',
     consent_required: true,
@@ -54,12 +54,13 @@ describe('validation (the modal checks the same)', () => {
     const r = validateInquiry({ company: 'x'.repeat(81), business_type: 'bank', email: 'nope', wants: ['crypto'], requests: [], consent_required: false, locale: 'fr', source: 'ads' });
     expect(!r.ok && r.fields).toEqual({
       company: 'too_long',
-      company_no: 'required',
       contact_name: 'required',
       email: 'invalid',
       business_type: 'invalid',
-      country: 'required',
+      message: 'required',
       wants: 'invalid',
+      purposes: 'required',
+      markets: 'required',
       requests: 'required',
       consent_required: 'required',
       locale: 'invalid',
@@ -67,19 +68,29 @@ describe('validation (the modal checks the same)', () => {
     });
   });
 
+  it('purposes and the business countries (2026-12-07): one or more of each, 기타 needs the countries typed; the subject is required', () => {
+    const base = { company: 'Acme', business_type: 'ict', country: 'kr', contact_name: 'Li', email: 'li@acme.kr', wants: ['sourcing'], requests: ['consult'], message: 'hi', consent_required: true, locale: 'ko', source: 'site_header' };
+    const ok = validateInquiry({ ...base, purposes: ['diagnosis', 'ax_grant'], markets: ['kr', 'other'], markets_other: ' 태국, 독일 ' });
+    expect(ok.ok && [ok.value.purposes, ok.value.markets, ok.value.markets_other]).toEqual([['diagnosis', 'ax_grant'], ['kr', 'other'], '태국, 독일']);
+    const plain = validateInquiry({ ...base, purposes: ['partnership'], markets: ['us'], markets_other: 'ignored' });
+    expect(plain.ok && plain.value.markets_other).toBeNull();
+    const bad = validateInquiry({ ...base, purposes: ['lunch'], markets: ['other'], message: ' ' });
+    expect(!bad.ok && bad.fields).toEqual({ purposes: 'invalid', markets_other: 'required', message: 'required' });
+  });
+
   it('asking for a demo account needs the demo-usage consent and a phone too (DM6 ⓑ · the password); a call alone does not', () => {
-    const base = { company: 'Acme', company_no: '91350100M000100Y43', business_type: 'online', country: 'cn', contact_name: 'Li', email: 'LI@ACME.CN', wants: ['sourcing'], consent_required: true, locale: 'zh-CN', source: 'pricing' };
+    const base = { company: 'Acme', business_type: 'ict', country: 'cn', contact_name: 'Li', email: 'LI@ACME.CN', wants: ['sourcing'], purposes: ['partnership'], markets: ['cn'], message: 'hello', consent_required: true, locale: 'zh-CN', source: 'pricing' };
     expect(validateInquiry({ ...base, requests: ['demo'] })).toEqual({ ok: false, fields: { consent_demo: 'required', phone: 'required' } });
     const call = validateInquiry({ ...base, requests: ['consult'] });
-    expect(call.ok && call.value).toMatchObject({ email: 'li@acme.cn', company_no: '91350100M000100Y43', company_no_kind: 'uscc', phone: null, requests: ['consult'], consent_demo: false });
+    expect(call.ok && call.value).toMatchObject({ email: 'li@acme.cn', company_no: null, company_no_kind: null, phone: null, requests: ['consult'], consent_demo: false });
     const demo = validateInquiry({ ...base, requests: ['demo'], consent_demo: true, phone: '+86 138 0013 8000' });
     expect(demo.ok && demo.value).toMatchObject({ phone: '+8613800138000' }); // E.164 (2026-11-14) — the country code from the company's country when the page sent none
   });
 
   it('the phone: E.164 stored with the picked country code; Korean and Chinese by their rules; anything but digits and separators refused', () => {
-    const base = { company: 'Acme', company_no: '1234567891', company_no_kind: 'business', business_type: 'online', country: 'kr', contact_name: 'Li', email: 'li@acme.kr', wants: ['sourcing'], requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing' };
+    const base = { company: 'Acme', business_type: 'ict', country: 'kr', contact_name: 'Li', email: 'li@acme.kr', wants: ['sourcing'], purposes: ['partnership'], markets: ['cn'], message: 'hello', requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing' };
     const stored = (phone: unknown, phone_dial?: unknown, country = 'kr') => {
-      const r = validateInquiry({ ...base, phone, phone_dial, country, ...(country === 'cn' ? { company_no: '91350100M000100Y43' } : {}) });
+      const r = validateInquiry({ ...base, phone, phone_dial, country });
       return r.ok ? r.value.phone : (r.fields.phone ?? r.fields.phone_dial);
     };
     // Korea: the leading 0 taken or not, dropped in storage
@@ -105,38 +116,20 @@ describe('validation (the modal checks the same)', () => {
   });
 
   it('the messenger field is gone (2026-11-14): one sent by an older page is not kept', () => {
-    const r = validateInquiry({ company: 'Acme', company_no: '1234567891', company_no_kind: 'business', business_type: 'online', country: 'kr', contact_name: 'Li', email: 'li@acme.kr', wants: ['sourcing'], requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing', reach_kind: 'kakao', reach_value: 'li-kakao' });
+    const r = validateInquiry({ company: 'Acme', business_type: 'ict', country: 'kr', contact_name: 'Li', email: 'li@acme.kr', wants: ['sourcing'], purposes: ['partnership'], markets: ['cn'], message: 'hello', requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing', reach_kind: 'kakao', reach_value: 'li-kakao' });
     expect(r.ok).toBe(true);
     expect(JSON.stringify(r.ok && r.value)).not.toContain('kakao');
   });
 
-  it('the company registration number: digits only, with its kind; a Korean one by its check digit; another country’s 4–20 digits', () => {
-    const base = { company: 'Acme', business_type: 'online', contact_name: 'Li', email: 'li@acme.cn', wants: ['sourcing'], requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing' };
-    const stored = (company_no: unknown, country: string, company_no_kind?: string) => {
-      const r = validateInquiry({ ...base, company_no, country, company_no_kind });
-      return r.ok ? `${r.value.company_no}/${r.value.company_no_kind}` : (r.fields.company_no ?? r.fields.company_no_kind);
+  it('no registration number (2026-12-07): one sent by an older page is not kept; the country follows the phone', () => {
+    const base = { company: 'Acme', business_type: 'ict', contact_name: 'Li', email: 'li@acme.cn', wants: ['sourcing'], purposes: ['partnership'], markets: ['cn'], message: 'hello', requests: ['consult'], consent_required: true, locale: 'ko', source: 'pricing' };
+    const old = validateInquiry({ ...base, country: 'kr', company_no: '123-45-67891', company_no_kind: 'business' });
+    expect(old.ok && [old.value.company_no, old.value.company_no_kind, old.value.country]).toEqual([null, null, 'kr']);
+    const byPhone = (phone_dial: string, phone: string) => {
+      const r = validateInquiry({ ...base, phone, phone_dial });
+      return r.ok ? r.value.country : r.fields;
     };
-    expect(stored('123-45-67891', 'kr', 'business')).toBe('1234567891/business'); // 사업자등록번호
-    expect(stored(' 123 45 67891 ', 'kr', 'business')).toBe('1234567891/business');
-    expect(stored('110111-1234569', 'kr', 'corporate')).toBe('1101111234569/corporate'); // 법인등록번호
-    expect(stored('１２３４５６７８９１', 'kr', 'business')).toBe('1234567891/business'); // full-width digits
-    expect(stored('1101111234569', 'kr')).toBe('1101111234569/corporate'); // an older page: no kind → by length
-    expect(stored('123-45-67890', 'kr', 'business')).toBe('invalid'); // the check digit
-    expect(stored('110111-1234569', 'kr', 'business')).toBe('invalid'); // 13 digits for a 사업자등록번호
-    expect(stored('123-45-6789', 'kr', 'business')).toBe('invalid');
-    expect(stored('1234567891', 'kr', 'sole')).toBe('invalid');
-    expect(stored('HRB-12345', 'other')).toBe('HRB12345/foreign'); // letters and digits (2026-11-14)
-    expect(stored('HRB/12345', 'other')).toBe('invalid');
-    expect(stored('12345', 'other')).toBe('12345/foreign');
-    expect(stored('123-45-67890', 'other', 'business')).toBe('1234567890/foreign'); // no check digit for another country
-    // China (2026-11-14): the 统一社会信用代码, 18 with its check character, upper-cased
-    expect(stored('91350100m000100y43', 'cn', 'business')).toBe('91350100M000100Y43/uscc');
-    expect(stored('91350100M000100Y44', 'cn')).toBe('invalid');
-    expect(stored('1234567891', 'cn')).toBe('invalid');
-    expect(stored('123', 'other')).toBe('invalid');
-    expect(stored('1'.repeat(21), 'other')).toBe('invalid');
-    expect(stored('   ', 'kr', 'business')).toBe('required');
-    expect(stored(12345678, 'other')).toBe('required');
+    expect([byPhone('82', '010-1234-5678'), byPhone('86', '138-0013-8000'), byPhone('1', '(202) 555-0123')]).toEqual(['kr', 'cn', 'other']);
   });
 });
 
@@ -152,15 +145,18 @@ describe('POST /api/inquiry', () => {
     const row = await env.DB.prepare('SELECT * FROM inquiries WHERE email = ?1').bind(body.email).first<Record<string, unknown>>();
     expect(row).toMatchObject({
       company: '에이스상사',
-      company_no: '1234567891',
-      company_no_kind: 'business',
+      company_no: null,
+      company_no_kind: null,
       phone: '+821012345678',
-      business_type: 'retail',
+      business_type: 'wholesale_retail',
       country: 'kr',
       contact_name: '김민지',
       reach_kind: null,
       reach_value: null,
       wants: '["finance","sns"]',
+      purposes: '["diagnosis"]',
+      markets: '["kr","cn"]',
+      markets_other: null,
       requests: '["consult"]',
       consent_required: 1,
       consent_demo: 0,
@@ -238,26 +234,26 @@ describe('POST /api/inquiry', () => {
 });
 
 describe('the demo account, issued on the request (2026-11-13 — no review)', () => {
-  type Answer = { ok: true; demo?: { id: string; password: string; company_no: string; company_no_kind: string; company_name: string; expires: string; reused: boolean } };
+  type Answer = { ok: true; demo?: { id: string; password: string; company_name: string; expires: string; reused: boolean } };
   const account = (id: string) => env.DB.prepare('SELECT * FROM demo_accounts WHERE id_lower = ?1').bind(id.toLowerCase()).first<Record<string, unknown>>();
-  const signIn = (company_no: string, username: string, password: string) =>
+  const signIn = (username: string, password: string) =>
     SELF.fetch('https://marketing.test/api/demo/login', {
       method: 'POST',
       redirect: 'manual',
       headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://marketing.test', 'cf-connecting-ip': freshIp() },
-      body: new URLSearchParams({ company_no, username, password }).toString(),
+      body: new URLSearchParams({ username, password }).toString(),
     });
 
   it('ID = the email, password = word + the phone’s last four, 14 days; only the hash is stored; the account signs in', async () => {
     const r = await post(await request({ email: 'Abc123@Example.com', phone: '010-9876-5432' }));
     const out = (await r.json()) as Answer;
     expect(out.ok).toBe(true);
-    expect(out.demo).toMatchObject({ id: 'abc123@example.com', password: 'apple5432', company_no: '1234567891', company_no_kind: 'business', company_name: '에이스상사', reused: false });
+    expect(out.demo).toMatchObject({ id: 'abc123@example.com', password: 'apple5432', company_name: '에이스상사', reused: false });
     const days = (Date.parse(out.demo!.expires) - Date.now()) / 86_400_000;
     expect(days).toBeGreaterThan(13.9);
     expect(days).toBeLessThanOrEqual(14);
     const row = await account('abc123@example.com');
-    expect(row).toMatchObject({ id: 'abc123@example.com', company_no: '1234567891', company_no_kind: 'business', created_by: 'system', internal: 0, revoked_at: null, expires_at: out.demo!.expires });
+    expect(row).toMatchObject({ id: 'abc123@example.com', created_by: 'system', internal: 0, revoked_at: null, expires_at: out.demo!.expires });
     expect(await verifyPassword('apple5432', String(row!.password_hash))).toBe(true);
     expect(JSON.stringify(row)).not.toContain('apple5432');
     const inquiry = await env.DB.prepare('SELECT * FROM inquiries WHERE email = ?1').bind('abc123@example.com').first<Record<string, unknown>>();
@@ -266,30 +262,29 @@ describe('the demo account, issued on the request (2026-11-13 — no review)', (
     const log = await env.DB.prepare('SELECT action, detail FROM inquiry_log WHERE inquiry_id = ?1 ORDER BY ts, action').bind(inquiry!.id).all<{ action: string; detail: string }>();
     expect(log.results.map((l) => l.action)).toEqual(['created', 'issued']);
     expect(log.results[1].detail).not.toContain('abc123');
-    // the demo login: the number with or without hyphens, the email in any case
-    const login = await signIn('123-45-67891', 'ABC123@example.COM', 'apple5432');
+    // the demo login: the email in any case and the password (no number since 2026-12-07)
+    const login = await signIn('ABC123@example.COM', 'apple5432');
     expect(login.headers.get('location')).toBe('https://marketing.test/demo/app');
   });
 
-  it('a Chinese company (2026-11-14): its 统一社会信用代码 and mobile; the account signs in with the code, letters in any case', async () => {
-    const r = await post(await request({ country: 'cn', company_no: '91350100m000100y43', company_no_kind: undefined, phone: '138 0013 8000', phone_dial: '86', email: 'Li.Wei@example.cn', locale: 'zh-CN' }));
+  it('a Chinese mobile: the inquiry country follows the phone (+86), the account signs in', async () => {
+    const r = await post(await request({ country: undefined, phone: '138 0013 8000', phone_dial: '86', email: 'Li.Wei@example.cn', locale: 'zh-CN' }));
     const out = (await r.json()) as Answer;
-    expect(out.demo).toMatchObject({ id: 'li.wei@example.cn', password: 'lemon8000', company_no: '91350100M000100Y43', company_no_kind: 'uscc' });
-    expect(await account('li.wei@example.cn')).toMatchObject({ company_no: '91350100M000100Y43', company_no_kind: 'uscc', locale: 'zh-CN' });
-    const row = await env.DB.prepare('SELECT country, phone, company_no, company_no_kind FROM inquiries WHERE email = ?1').bind('li.wei@example.cn').first();
-    expect(row).toEqual({ country: 'cn', phone: '+8613800138000', company_no: '91350100M000100Y43', company_no_kind: 'uscc' });
-    expect((await signIn('91350100m000100y43', 'li.wei@example.cn', 'lemon8000')).headers.get('location')).toBe('https://marketing.test/demo/app');
-    expect((await signIn('913501000001004', 'li.wei@example.cn', 'lemon8000')).headers.get('location')).toBe('https://marketing.test/demo?error=1');
+    expect(out.demo).toMatchObject({ id: 'li.wei@example.cn', password: 'lemon8000' });
+    expect(await account('li.wei@example.cn')).toMatchObject({ locale: 'zh-CN' });
+    const row = await env.DB.prepare('SELECT country, phone, company_no FROM inquiries WHERE email = ?1').bind('li.wei@example.cn').first();
+    expect(row).toEqual({ country: 'cn', phone: '+8613800138000', company_no: null });
+    expect((await signIn('li.wei@example.cn', 'lemon8000')).headers.get('location')).toBe('https://marketing.test/demo/app');
   });
 
-  it('the same email again: the same account — a fresh password from the new phone, the new number, a later end — linked to the new request', async () => {
+  it('the same email again: the same account — a fresh password from the new phone, a later end — linked to the new request', async () => {
     const email = 'penguin.fan@example.com';
     const first = ((await (await post(await request({ email, phone: '010-1111-2222' }))).json()) as Answer).demo!;
     await env.DB.prepare('UPDATE demo_accounts SET expires_at = ?1 WHERE id = ?2').bind(new Date(Date.now() + 86_400_000).toISOString(), email).run();
-    const again = await post(await request({ email: email.toUpperCase(), phone: '010-3333-4444', company_no: '110111-1234569', company_no_kind: 'corporate' }));
+    const again = await post(await request({ email: email.toUpperCase(), phone: '010-3333-4444' }));
     const second = ((await again.json()) as Answer).demo!;
     expect(first.password).toBe('penguin2222');
-    expect(second).toMatchObject({ id: email, password: 'penguin4444', company_no: '1101111234569', company_no_kind: 'corporate', reused: true });
+    expect(second).toMatchObject({ id: email, password: 'penguin4444', reused: true });
     expect(Date.parse(second.expires)).toBeGreaterThan(Date.now() + 13 * 86_400_000);
     expect((await env.DB.prepare('SELECT count(*) AS n FROM demo_accounts WHERE id_lower = ?1').bind(email).first<{ n: number }>())!.n).toBe(1);
     const linked = await env.DB.prepare('SELECT id, status, demo_account FROM inquiries WHERE email = ?1 ORDER BY created_at').bind(email).all<Record<string, unknown>>();
@@ -298,8 +293,8 @@ describe('the demo account, issued on the request (2026-11-13 — no review)', (
       ['issued', email],
     ]);
     expect((await account(email))!.inquiry_id).toBe(linked.results[1].id);
-    expect((await signIn('1101111234569', email, 'penguin2222')).headers.get('location')).toBe('https://marketing.test/demo?error=1');
-    expect((await signIn('110111-1234569', email, 'penguin4444')).headers.get('location')).toBe('https://marketing.test/demo/app');
+    expect((await signIn(email, 'penguin2222')).headers.get('location')).toBe('https://marketing.test/demo?error=1');
+    expect((await signIn(email, 'penguin4444')).headers.get('location')).toBe('https://marketing.test/demo/app');
   });
 
   it('a later request never shortens the end', async () => {

@@ -9,7 +9,6 @@ import { demoPassword, FALLBACK_WORD, wordFor, WORDS } from '../../scripts/lib/d
 import { hashPassword, verifyPassword } from '../../scripts/lib/password.mjs';
 import { checkDialPhone, checkPhone, dialForCountry, dialMax, dialOf, DIAL_CODES, DIAL_OTHER, formatDialPhone, formatPhone, koreaLocal } from '../../scripts/lib/phone.mjs';
 import { checkCode, checkServer } from '../../scripts/lib/routes.mjs';
-import { companyNoOf } from '../../src/validate';
 
 describe('the registration number (scripts/lib/company-no.mjs)', () => {
   it('사업자등록번호 check digit: weights 1,3,7,1,3,7,1,3,5 plus the ×5 carry', () => {
@@ -61,15 +60,6 @@ describe('the registration number (scripts/lib/company-no.mjs)', () => {
     expect(formatByLength('1101111234569')).toBe('110111-1234569');
     expect(formatByLength('12345678912')).toBe('12345678912');
     expect(formatByLength('12345')).toBe('12345');
-  });
-
-  it('the Worker reads a Korean number by its kind (or its length from an older page); other countries are foreign', () => {
-    expect(companyNoOf('123-45-67891', 'kr', 'business')).toMatchObject({ ok: true, kind: 'business' });
-    expect(companyNoOf('1101111234569', 'kr', undefined)).toMatchObject({ ok: true, kind: 'corporate' });
-    expect(companyNoOf('91350100M000100Y43', 'cn', 'business')).toMatchObject({ ok: true, kind: 'uscc', digits: '91350100M000100Y43' });
-    expect(companyNoOf('1234567891', 'cn', undefined)).toEqual({ ok: false, error: 'length' });
-    expect(companyNoOf('HRB 12345', 'other', 'business')).toMatchObject({ ok: true, kind: 'foreign', digits: 'HRB12345' });
-    expect(companyNoOf('1234567890', 'kr', 'business')).toEqual({ ok: false, error: 'check' });
   });
 
   it('display: Korean kinds with hyphens, others plain, old rows with letters as they are', () => {

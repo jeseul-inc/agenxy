@@ -17,7 +17,12 @@
 //     settings; sessionStorage solosquad.demoPrefill (ID + number, removed when /demo opens)
 //   - Cloudflare, Inc. (US) hosts the Worker and D1; the D1 location hint is `apac`
 //     (marketing/README.md deploy step 3); D1 Time Travel keeps deleted rows restorable ≤ 30 days
-//   - no mail provider yet (src/mail.ts is a no-op); no analytics, no ad pixels, no external fonts
+//   - no mail provider yet (src/mail.ts is a no-op); no ad pixels, no external fonts
+//   - analytics (2026-12-07 — user: "구글 태그 매니저(구글 애널리틱스, ms clarity, bigquery 쓸거임"): the marketing
+//     build's <head> loads Google Tag Manager (GTM-WKVMJRKC, web/vite.config.ts), which
+//     loads Google Analytics 4 and Microsoft Clarity; GA4 exports to BigQuery. The settings this text promises are
+//     kept in marketing/README.md "Analytics" (GA4 retention 14 months · Google signals and ads personalisation
+//     off · BigQuery tables expire after 14 months · Clarity masking strict)
 // When any of these change, change this text, SITE.policyEffective and CONSENT_VERSION together.
 import type { Locale } from '../../i18n';
 import { SITE } from './site';
@@ -68,11 +73,12 @@ function ko(): PolicyDoc {
         { p: '받은 개인정보는 아래 목적에만 써요. 목적이 바뀌면 미리 알리고, 필요하면 다시 동의를 받아요.' },
         {
           ul: [
-            '데모 계정 발급과 데모 로그인 확인 — 신청한 이메일이 데모 아이디가 되고, 법인(사업자)등록번호와 비밀번호로 로그인하는 사람을 확인해요.',
+            '데모 계정 발급과 데모 로그인 확인 — 신청한 이메일이 데모 아이디가 되고, 비밀번호로 로그인하는 사람을 확인해요.',
             '상담 연락 — 신청 내용을 확인하고 이메일 · 전화로 연락해요.',
             '상담 준비 — 데모 계정을 신청하며 동의한 분의 데모 사용 기록(본 화면 · 누른 버튼)을 상담할 때 참고해요.',
             '새 소식 안내 — ‘새 소식 받기’에 따로 동의한 분에게만 보내요.',
             '부정 이용 방지 — 같은 곳에서 지나치게 많은 신청 · 로그인 시도가 들어오는 것을 막아요.',
+            '사이트 이용 분석 · 개선 — 어떤 화면을 많이 보고 어디서 신청을 그만두는지 같은 방문 기록을 통계로 보고 사이트를 고쳐요. 맞춤형 광고에는 쓰지 않아요.',
           ],
         },
       ],
@@ -81,13 +87,14 @@ function ko(): PolicyDoc {
           table: {
             head: ['언제', '항목', '필수 · 선택'],
             rows: [
-              ['데모 계정 · 상담 신청', '회사 이름, 나라, 회사의 등록번호와 그 구분(한국 개인사업자의 사업자등록번호 · 한국 법인의 법인등록번호 · 중국 회사의 통일사회신용코드 · 다른 나라의 등록번호), 업종, 담당자 이름, 이메일, 맡기고 싶은 일, 원하는 것(데모 계정 · 상담), 동의 여부와 동의 문구의 버전', '필수'],
+              ['데모 계정 · 상담 신청', '목적(무료 사전 진단 · AX 지원사업 컨설팅 · 제휴/파트너십), 업종, 비즈니스 연관 국가, 관심 업무, 상담 내용, 추천인(선택), 회사 이름, 이름, 이메일, 동의 여부와 동의 문구의 버전', '필수'],
               ['데모 계정을 원할 때', '전화번호와 국가 번호(+82 등) — 중국은 휴대전화 번호(뒤 4자리가 데모 비밀번호에 들어가요)', '필수'],
               ['신청할 때 고를 수 있는 것', '전화번호와 국가 번호(상담만 원할 때), 더 알려 주실 것(직접 쓰는 글), 새 소식 받기 동의', '선택'],
               ['신청과 함께 저절로', '화면 언어, 신청한 자리(첫 화면 · 가격 · 데모 로그인 등), 양식을 연 시각과 보낸 시각, 신청의 처리 기록(접수 · 발급 시각)', '—'],
-              ['데모 계정', '아이디(신청한 이메일), 법인(사업자)등록번호와 그 구분, 회사 이름, 화면 언어, 비밀번호의 해시값(원래 비밀번호는 저장하지 않아요), 만든 · 바뀐 · 끝나는 시각', '—'],
+              ['데모 계정', '아이디(신청한 이메일), 회사 이름, 화면 언어, 비밀번호의 해시값(원래 비밀번호는 저장하지 않아요), 만든 · 바뀐 · 끝나는 시각', '—'],
               ['데모를 쓸 때(데모 계정 신청 시 동의)', '로그인 · 로그아웃 · 본 화면 · 누른 버튼(예: 예시 워크플로우 실행, 승인), 예시 워크플로우를 시작하고 끝까지 마쳤는지(승인 · 거절)와 그 시각. IP 주소 · 브라우저 정보 · 직접 쓴 글은 기록하지 않아요.', '데모 계정 신청 시 필수'],
               ['신청 · 로그인을 보낼 때', '접속 IP 주소를 비밀값과 섞어 바꾼 해시값(원래 IP 는 저장하지 않아요), 로그인을 시도한 아이디 — 시도 횟수를 세는 데만 써요.', '—'],
+              ['사이트를 볼 때(자동 수집 — 9번)', '방문한 페이지 · 머문 시간 · 누른 곳 · 스크롤 · 마우스 움직임 같은 이용 기록, 들어온 경로(검색 · 링크), 기기 · 운영체제 · 브라우저 · 화면 크기 · 언어, IP 주소로 추정한 대략적 위치(나라 · 도시), 분석 쿠키의 식별자. 입력 칸에 적은 글은 가려서 수집하지 않아요.', '—'],
             ],
           },
         },
@@ -103,6 +110,10 @@ function ko(): PolicyDoc {
               ['데모 사용 기록', '기록된 날부터 1년. 데모 계정이 지워지면 함께 지워요.'],
               ['시도 횟수 기록(해시값 · 아이디)', '횟수를 세는 기간(1분 · 1시간 · 하루)이 지난 뒤 길어도 이틀 안'],
               ['데모 로그인 쿠키(브라우저)', '로그인부터 최대 12시간, 데모 계정이 그보다 먼저 끝나면 그때까지. 로그아웃하면 바로 지워요.'],
+              ['방문 기록 — Google Analytics', '수집한 날부터 14개월'],
+              ['방문 기록 — Google BigQuery 로 옮긴 원자료', '수집한 날부터 14개월(기간이 지난 표는 자동으로 지워져요)'],
+              ['방문 기록 — Microsoft Clarity', '화면 기록(재생)은 30일, 집계(히트맵 등)는 13개월'],
+              ['분석 쿠키(브라우저)', '9번에 적은 기간'],
             ],
           },
         },
@@ -115,6 +126,7 @@ function ko(): PolicyDoc {
             '방법 — 데이터베이스에서 행을 삭제해요. 다만 저장소인 Cloudflare D1 의 복구 기능(Time Travel) 때문에 지운 뒤 최대 30일 동안은 Cloudflare 의 복구용 기록에 남을 수 있고, 그 뒤 사라져요. 저희는 이 기능으로 지운 개인정보를 되살리지 않아요.',
             '요청으로 지울 때 — 7번의 방법으로 요청을 받으면 해당 정보를 데이터베이스에서 바로 지워요.',
             '데모 계정 안내는 신청 완료 화면에 한 번 보여 줄 뿐, 비밀번호를 따로 적어 두거나 출력하지 않아요.',
+            '방문 기록 — Google Analytics · BigQuery · Microsoft Clarity 의 보존 기간 설정(3번)에 따라 기간이 지나면 자동으로 지워져요.',
           ],
         },
       ],
@@ -137,13 +149,23 @@ function ko(): PolicyDoc {
             ],
           },
         },
+        { p: '사이트 이용 분석을 위해 아래 서비스도 써요. 이것도 개인정보의 국외 이전에 해당해요. 사이트의 페이지를 열 때마다 방문 기록(2번)이 암호화된 연결(HTTPS)로 전송되고, 보유 기간은 3번과 같아요. 원하지 않으면 9번의 방법으로 분석 쿠키를 막으면 되고, 막아도 사이트와 데모는 그대로 쓸 수 있어요.' },
+        {
+          table: {
+            head: ['받는 자', '맡기는 일', '이전 국가'],
+            rows: [
+              ['Google LLC (미국 회사) — 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA', 'Google 태그 관리자(Google Tag Manager)로 분석 도구 불러오기, Google Analytics 로 방문 통계 내기, Google BigQuery 에 방문 기록 원자료 보관 · 분석', '미국 등 Google 데이터센터가 있는 나라'],
+              ['Microsoft Corporation (미국 회사) — One Microsoft Way, Redmond, WA 98052, USA', 'Microsoft Clarity 로 화면 이용 기록(히트맵 · 화면 기록 재생) 분석', '미국 등 Microsoft 데이터센터가 있는 나라'],
+            ],
+          },
+        },
         { p: '지금은 메일 자동 발송 서비스를 쓰지 않아요. 데모 계정 안내 메일을 자동으로 보내게 되면 그 업체를 이 표에 더하고 이 방침을 바꿔 알려 드려요.' },
       ],
       [
         {
           ul: [
             '정보주체는 언제든 자기 개인정보의 열람, 정정, 삭제, 처리 정지, 동의 철회를 요구할 수 있어요. 새 소식 받기 동의만 따로 철회할 수도 있어요.',
-            `요구는 ${email} 로 이메일을 보내 주세요. 본인 확인을 위해 신청할 때 쓴 이메일 주소에서 보내 주시고, 확인이 더 필요하면 신청한 회사 이름이나 등록번호를 여쭤볼 수 있어요.`,
+            `요구는 ${email} 로 이메일을 보내 주세요. 본인 확인을 위해 신청할 때 쓴 이메일 주소에서 보내 주시고, 확인이 더 필요하면 신청한 회사 이름을 여쭤볼 수 있어요.`,
             '법정대리인이나 위임을 받은 사람도 요구할 수 있어요. 이때는 위임장을 함께 보내 주세요.',
             '요구를 받으면 10일 안에 처리하고 결과를 알려 드려요. 법령에 따라 거절해야 하는 경우에는 그 이유를 알려 드려요.',
             '데모 계정 삭제를 요구하면 그 계정과 데모 사용 기록을 함께 지워요.',
@@ -167,10 +189,11 @@ function ko(): PolicyDoc {
       [
         {
           ul: [
-            '쿠키는 하나만 써요 — ss_demo: 데모에 로그인했을 때만 생기고, 로그인 상태를 지키는 데만 써요(3번의 기간). 광고 · 분석 쿠키, 외부 분석 도구(예: Google Analytics), 광고 픽셀은 쓰지 않고, 행태정보로 맞춤형 광고를 하지 않아요.',
+            '데모 로그인 쿠키 — ss_demo: 데모에 로그인했을 때만 생기고, 로그인 상태를 지키는 데만 써요(3번의 기간).',
+            '분석 쿠키 — Google 태그 관리자로 불러오는 Google Analytics(_ga · _ga_로 시작하는 쿠키, 최대 2년)와 Microsoft Clarity(_clck 1년 · _clsk 1일 · CLID 1년)가 방문을 구분하는 식별자를 남겨요. 사이트 이용 통계와 개선에만 쓰고, 광고 기능(Google 신호 · 광고 개인화)은 켜지 않으며 행태정보로 맞춤형 광고를 하지 않아요. 광고 픽셀은 쓰지 않아요.',
             '브라우저 저장소(이 기기에만 남고 서버로 보내지 않아요) — 화면 언어, 테마(라이트 · 다크), 로그인 화면의 회사 코드, 데모 화면의 보기 설정(사이드바 · 사무실 보기 · 확대 정도).',
-            '데모 계정 완료 화면에서 데모 로그인으로 넘어갈 때, 아이디와 등록번호를 이 탭의 임시 저장소(sessionStorage)에 잠깐 두고 로그인 화면이 열리면 바로 지워요. 비밀번호는 넣지 않아요.',
-            '거부 방법 — 브라우저 설정에서 쿠키를 막거나 사이트 데이터를 지울 수 있어요. 쿠키를 막으면 데모에 로그인할 수 없어요.',
+            '데모 계정 완료 화면에서 데모 로그인으로 넘어갈 때, 아이디를 이 탭의 임시 저장소(sessionStorage)에 잠깐 두고 로그인 화면이 열리면 바로 지워요. 비밀번호는 넣지 않아요.',
+            '거부 방법 — 브라우저 설정에서 쿠키를 막거나 사이트 데이터를 지울 수 있어요. 분석만 막으려면 이 사이트의 분석 쿠키(_ga · _clck 등)를 막거나 Google Analytics 차단 부가 기능(tools.google.com/dlpage/gaoptout)을 쓰면 되고, 그래도 사이트와 데모는 그대로 쓸 수 있어요. 쿠키를 모두 막으면 데모에 로그인할 수 없어요.',
           ],
         },
       ],
@@ -233,11 +256,12 @@ function en(): PolicyDoc {
         { p: 'We use what we receive only for the purposes below. If a purpose changes, we tell you first and ask for consent again where needed.' },
         {
           ul: [
-            'Issuing demo accounts and checking demo logins — the email in your request becomes the demo ID, and the company registration number and password confirm who signs in.',
+            'Issuing demo accounts and checking demo logins — the email in your request becomes the demo ID, and the password confirms who signs in.',
             'Getting in touch — we read your request and contact you by email or phone.',
             'Preparing a consultation — if you agreed when asking for a demo account, we look at your demo usage (screens viewed, buttons pressed) before we talk.',
             'News — only for people who separately ticked “Get news”.',
             'Preventing abuse — stopping too many requests or login attempts from one place.',
+            'Understanding and improving the site — statistics on visits, such as which pages are read most and where people stop filling in a request. Never for targeted advertising.',
           ],
         },
       ],
@@ -246,13 +270,14 @@ function en(): PolicyDoc {
           table: {
             head: ['When', 'What', 'Required or optional'],
             rows: [
-              ['Demo account or consultation request', 'Company name, country, the company’s registration number and its kind (a Korean sole proprietor’s business registration number, a Korean corporation’s corporate registration number, a Chinese company’s unified social credit code, another country’s registration number), industry, contact name, email, what you want to hand over, what you ask for (demo account, consultation), your consents and the version of the consent text', 'Required'],
+              ['Demo account or consultation request', 'Purpose (free pre-assessment, AX grant program consulting, partnership), industry, countries your business deals with, work you’re interested in, what you’d like to talk about, who referred you (optional), company name, name, email, your consents and the version of the consent text', 'Required'],
               ['When you ask for a demo account', 'Phone number and its country code (+82, …) — a mobile number in China (its last four digits go into the demo password)', 'Required'],
               ['Optional in the request', 'Phone number and its country code (consultation only), anything else you write, consent to news', 'Optional'],
               ['Recorded with the request', 'Screen language, where you sent it from (home page, pricing, demo login, …), when the form was opened and sent, the handling record (received, issued)', '—'],
-              ['Demo account', 'ID (your request email), company registration number and its kind, company name, screen language, a hash of the password (never the password itself), when it was made, changed and ends', '—'],
+              ['Demo account', 'ID (your request email), company name, screen language, a hash of the password (never the password itself), when it was made, changed and ends', '—'],
               ['Using the demo (agreed when requesting a demo account)', 'Login, logout, screens viewed and buttons pressed (e.g. running an example workflow, approving), whether an example workflow was started and run to its end (approved or declined), with their times. No IP address, browser details or anything you type.', 'Required for a demo account'],
               ['Sending a request or a login', 'A hash of your IP address mixed with a secret value (the IP itself is not stored) and the ID tried at login — used only to count attempts.', '—'],
+              ['Viewing the site (collected automatically — section 9)', 'How you use it — pages visited, time spent, clicks, scrolling, mouse movement; where you came from (search, links); device, operating system, browser, screen size and language; approximate location (country, city) estimated from your IP address; the analytics cookies’ identifiers. Anything you type into a field is masked and not collected.', '—'],
             ],
           },
         },
@@ -268,6 +293,10 @@ function en(): PolicyDoc {
               ['Demo usage', '1 year from when it was recorded; deleted with the demo account.'],
               ['Attempt counters (hash, ID)', 'At most two days after their counting window (a minute, an hour or a day) ends'],
               ['Demo login cookie (browser)', 'Up to 12 hours from login, or until the demo account ends if sooner. Removed at once when you log out.'],
+              ['Visit records — Google Analytics', '14 months from collection'],
+              ['Visit records — raw data exported to Google BigQuery', '14 months from collection (expired tables are deleted automatically)'],
+              ['Visit records — Microsoft Clarity', 'Session recordings 30 days; aggregates (heatmaps and the like) 13 months'],
+              ['Analytics cookies (browser)', 'As listed in section 9'],
             ],
           },
         },
@@ -280,6 +309,7 @@ function en(): PolicyDoc {
             'Method — rows are deleted from the database. Cloudflare D1’s recovery feature (Time Travel) may keep them in Cloudflare’s recovery history for up to 30 days, after which they are gone. We do not use it to bring deleted personal information back.',
             'On request — when we receive a request as in section 7, we delete the information from the database right away.',
             'Demo account details are shown once on the completion screen; we do not write down or print passwords.',
+            'Visit records are deleted automatically when the retention set in Google Analytics, BigQuery and Microsoft Clarity (section 3) runs out.',
           ],
         },
       ],
@@ -302,13 +332,23 @@ function en(): PolicyDoc {
             ],
           },
         },
+        { p: 'To understand how the site is used we also use the services below; this too is a transfer abroad. Each time you open a page, the visit records (section 2) are sent over an encrypted connection (HTTPS), and they are kept as in section 3. If you do not want this, block the analytics cookies as in section 9 — the site and the demo keep working.' },
+        {
+          table: {
+            head: ['Recipient', 'What it does', 'Country'],
+            rows: [
+              ['Google LLC (a US company) — 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA', 'Google Tag Manager loads the analytics tools; Google Analytics produces visit statistics; Google BigQuery keeps and analyses the raw visit records', 'The United States and other countries with Google data centres'],
+              ['Microsoft Corporation (a US company) — One Microsoft Way, Redmond, WA 98052, USA', 'Microsoft Clarity analyses how pages are used (heatmaps, session recordings)', 'The United States and other countries with Microsoft data centres'],
+            ],
+          },
+        },
         { p: 'We do not use an automatic email service yet. If we start sending demo account emails automatically, we will add that provider to this table and announce the change.' },
       ],
       [
         {
           ul: [
             'You may at any time ask to see, correct or delete your personal information, to stop its processing, or to withdraw your consent. You can withdraw the news consent on its own.',
-            `Send your request to ${email}, from the email address you used in your request so we can confirm it is you; we may ask for the company name or registration number if we need more.`,
+            `Send your request to ${email}, from the email address you used in your request so we can confirm it is you; we may ask for the company name if we need more.`,
             'A legal representative or someone you authorise may ask for you, with a letter of authorisation.',
             'We act within 10 days and tell you the result. If the law requires us to refuse, we tell you why.',
             'Deleting a demo account deletes its usage record with it.',
@@ -332,10 +372,11 @@ function en(): PolicyDoc {
       [
         {
           ul: [
-            'One cookie — ss_demo: set only when you log in to the demo, used only to keep you logged in (period in section 3). No advertising or analytics cookies, no outside analytics tools (such as Google Analytics), no ad pixels, and no targeted advertising based on behaviour.',
+            'Demo login cookie — ss_demo: set only when you log in to the demo, used only to keep you logged in (period in section 3).',
+            'Analytics cookies — Google Analytics, loaded through Google Tag Manager (_ga and cookies starting _ga_, up to 2 years), and Microsoft Clarity (_clck 1 year, _clsk 1 day, CLID 1 year) leave identifiers that tell visits apart. They are used only for site statistics and improvement; advertising features (Google signals, ads personalisation) are off, there is no targeted advertising based on behaviour, and no ad pixels.',
             'Browser storage (kept on this device only, never sent to us) — screen language, theme (light or dark), the company code on the login page, the demo’s view settings (sidebar, office view, zoom).',
-            'Going from the demo account completion screen to the demo login, the ID and registration number wait in this tab’s temporary storage (sessionStorage) and are removed as soon as the login page opens. The password is never put there.',
-            'How to refuse — block cookies or clear site data in your browser settings. Without cookies you cannot log in to the demo.',
+            'Going from the demo account completion screen to the demo login, the ID waits in this tab’s temporary storage (sessionStorage) and is removed as soon as the login page opens. The password is never put there.',
+            'How to refuse — block cookies or clear site data in your browser settings. To refuse only analytics, block this site’s analytics cookies (_ga, _clck, …) or use the Google Analytics opt-out add-on (tools.google.com/dlpage/gaoptout); the site and the demo keep working. Without any cookies you cannot log in to the demo.',
           ],
         },
       ],
@@ -398,11 +439,12 @@ function zhCN(): PolicyDoc {
         { p: '收到的个人信息仅用于以下目的。目的变更时，我们会事先告知，必要时重新征得同意。' },
         {
           ul: [
-            '发放演示账号并核验演示登录——申请时填写的邮箱即演示账号 ID，并以企业注册号和密码确认登录者身份。',
+            '发放演示账号并核验演示登录——申请时填写的邮箱即演示账号 ID，并以密码确认登录者身份。',
             '联系沟通——查看申请内容，并通过邮件或电话与您联系。',
             '准备咨询——对申请演示账号时同意的用户，咨询时参考其演示使用记录（查看的页面、点击的按钮）。',
             '新消息通知——仅发送给另行勾选“接收新消息”的用户。',
             '防止滥用——阻止来自同一来源的过多申请或登录尝试。',
+            '分析与改进网站——以统计方式查看访问记录（如哪些页面浏览最多、在哪一步放弃申请），据此改进网站。不用于定向广告。',
           ],
         },
       ],
@@ -411,13 +453,14 @@ function zhCN(): PolicyDoc {
           table: {
             head: ['场景', '项目', '必填或选填'],
             rows: [
-              ['申请演示账号或咨询', '公司名称、国家、企业注册号及其类型（韩国个人经营者的营业执照号、韩国法人的法人登记号、中国企业的统一社会信用代码、其他国家的注册号）、行业、联系人姓名、邮箱、想交给我们的工作、申请内容（演示账号、咨询）、同意情况及同意文本的版本', '必填'],
+              ['申请演示账号或咨询', '目的（免费预先诊断、AX 扶持项目咨询、合作/伙伴关系）、行业、业务相关国家、感兴趣的业务、咨询内容、推荐人（选填）、公司名称、姓名、邮箱、同意情况及同意文本的版本', '必填'],
               ['申请演示账号时', '电话号码及国家代码（+82 等）——中国为手机号（后 4 位用于演示密码）', '必填'],
               ['申请时可选', '电话号码及国家代码（仅申请咨询时）、补充说明（自行填写的内容）、接收新消息的同意', '选填'],
               ['随申请自动记录', '界面语言、申请入口（首页、价格、演示登录等）、打开和提交表单的时间、申请的处理记录（受理、发放时间）', '—'],
-              ['演示账号', 'ID（申请邮箱）、企业注册号及其类型、公司名称、界面语言、密码的哈希值（不保存密码原文）、创建、修改和到期时间', '—'],
+              ['演示账号', 'ID（申请邮箱）、公司名称、界面语言、密码的哈希值（不保存密码原文）、创建、修改和到期时间', '—'],
               ['使用演示时（申请演示账号时同意）', '登录、退出、查看的页面、点击的按钮（如运行示例工作流、审批）、示例工作流是否开始并运行到结束（批准或拒绝）及其时间。不记录 IP 地址、浏览器信息或您输入的文字。', '申请演示账号时必填'],
               ['提交申请或登录时', '将访问 IP 地址与密钥混合后的哈希值（不保存 IP 原文），以及登录时尝试的 ID——仅用于统计尝试次数。', '—'],
+              ['浏览网站时（自动收集——第 9 条）', '使用记录（访问的页面、停留时间、点击位置、滚动、鼠标移动）、来源（搜索、链接）、设备、操作系统、浏览器、屏幕尺寸和语言、根据 IP 地址推测的大致位置（国家、城市）、分析 Cookie 的标识符。在输入框中填写的文字会被遮盖，不予收集。', '—'],
             ],
           },
         },
@@ -433,6 +476,10 @@ function zhCN(): PolicyDoc {
               ['演示使用记录', '自记录之日起 1 年；演示账号删除时一并删除。'],
               ['尝试次数记录（哈希值、ID）', '计数周期（1 分钟、1 小时或 1 天）结束后最多两天内'],
               ['演示登录 Cookie（浏览器）', '自登录起最长 12 小时；若演示账号更早到期，则至到期为止。退出登录时立即删除。'],
+              ['访问记录——Google Analytics', '自收集之日起 14 个月'],
+              ['访问记录——导出至 Google BigQuery 的原始数据', '自收集之日起 14 个月（到期的数据表自动删除）'],
+              ['访问记录——Microsoft Clarity', '会话录像 30 天，汇总数据（热图等）13 个月'],
+              ['分析 Cookie（浏览器）', '见第 9 条所列期限'],
             ],
           },
         },
@@ -445,6 +492,7 @@ function zhCN(): PolicyDoc {
             '方法——从数据库中删除相应数据行。但由于存储所用 Cloudflare D1 的恢复功能（Time Travel），删除后最多 30 天内这些数据可能仍保留在 Cloudflare 的恢复记录中，之后即消失。我们不会利用该功能恢复已删除的个人信息。',
             '应要求删除——按第 7 条的方式收到要求后，我们会立即从数据库中删除相应信息。',
             '演示账号信息只在申请完成页面显示一次，我们不会另行记录或打印密码。',
+            '访问记录——按 Google Analytics、BigQuery 和 Microsoft Clarity 的保存期限设置（第 3 条）到期后自动删除。',
           ],
         },
       ],
@@ -467,13 +515,23 @@ function zhCN(): PolicyDoc {
             ],
           },
         },
+        { p: '为分析网站的使用情况，我们还使用以下服务，这同样属于个人信息的跨境传输。每次打开网站页面时，访问记录（第 2 条）通过加密连接（HTTPS）传输，保存期限与第 3 条相同。如不希望如此，可按第 9 条的方法阻止分析 Cookie，网站和演示仍可正常使用。' },
+        {
+          table: {
+            head: ['接收方', '委托事项', '传输国家'],
+            rows: [
+              ['Google LLC（美国公司）——1600 Amphitheatre Parkway, Mountain View, CA 94043, USA', '通过 Google 跟踪代码管理器（Google Tag Manager）加载分析工具，通过 Google Analytics 统计访问，在 Google BigQuery 中保存和分析访问记录原始数据', '美国及其他设有 Google 数据中心的国家'],
+              ['Microsoft Corporation（美国公司）——One Microsoft Way, Redmond, WA 98052, USA', '通过 Microsoft Clarity 分析页面使用情况（热图、会话录像）', '美国及其他设有 Microsoft 数据中心的国家'],
+            ],
+          },
+        },
         { p: '目前我们尚未使用自动邮件发送服务。若今后自动发送演示账号邮件，我们会将该服务商加入此表并更新本政策予以告知。' },
       ],
       [
         {
           ul: [
             '信息主体可随时要求查阅、更正、删除自己的个人信息，要求停止处理，或撤回同意。也可单独撤回接收新消息的同意。',
-            `请发送邮件至 ${email}。为确认是您本人，请使用申请时填写的邮箱发送；如需进一步确认，我们可能会询问申请时的公司名称或注册号。`,
+            `请发送邮件至 ${email}。为确认是您本人，请使用申请时填写的邮箱发送；如需进一步确认，我们可能会询问申请时的公司名称。`,
             '法定代理人或受托人也可代为提出，请一并附上委托书。',
             '收到要求后我们会在 10 天内处理并告知结果。如依法须拒绝，我们会告知理由。',
             '要求删除演示账号时，其演示使用记录将一并删除。',
@@ -497,10 +555,11 @@ function zhCN(): PolicyDoc {
       [
         {
           ul: [
-            '只使用一个 Cookie——ss_demo：仅在登录演示时设置，仅用于保持登录状态（期限见第 3 条）。不使用广告或分析 Cookie、外部分析工具（如 Google Analytics）或广告像素，也不基于行为信息投放定向广告。',
+            '演示登录 Cookie——ss_demo：仅在登录演示时设置，仅用于保持登录状态（期限见第 3 条）。',
+            '分析 Cookie——通过 Google 跟踪代码管理器加载的 Google Analytics（_ga 及以 _ga_ 开头的 Cookie，最长 2 年）和 Microsoft Clarity（_clck 1 年、_clsk 1 天、CLID 1 年）会留下区分访问的标识符。仅用于网站统计和改进；不开启广告功能（Google 信号、广告个性化），不基于行为信息投放定向广告，也不使用广告像素。',
             '浏览器存储（仅保存在本设备，不会发送给我们）——界面语言、主题（浅色或深色）、登录页面的公司代码、演示界面的显示设置（侧边栏、办公室视图、缩放）。',
-            '从演示账号完成页面转到演示登录时，ID 和注册号会暂存在当前标签页的临时存储（sessionStorage）中，登录页面打开后立即删除。密码从不存入其中。',
-            '拒绝方法——可在浏览器设置中阻止 Cookie 或清除网站数据。阻止 Cookie 后将无法登录演示。',
+            '从演示账号完成页面转到演示登录时，ID 会暂存在当前标签页的临时存储（sessionStorage）中，登录页面打开后立即删除。密码从不存入其中。',
+            '拒绝方法——可在浏览器设置中阻止 Cookie 或清除网站数据。如只想拒绝分析，可阻止本网站的分析 Cookie（_ga、_clck 等）或使用 Google Analytics 停用插件（tools.google.com/dlpage/gaoptout），网站和演示仍可正常使用。阻止全部 Cookie 后将无法登录演示。',
           ],
         },
       ],

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { Mascot } from '../characters/PenguinIcon';
 import { scrollLocked } from '../components/scrollLock';
 import { useI18n, type MessageKey } from '../i18n';
@@ -9,6 +8,7 @@ import { useTheme } from '../theme';
 import { AskAct, DOMAIN_ICON, GapAct, PricingAct, ScrollAct, SignAct, StandAct, WorkflowAct } from './Acts';
 import { SmoothScroll, wheelPixels } from './smooth';
 import { useInquiry } from '../marketing/Inquiry';
+import { useLogin } from '../marketing/LoginModal';
 import { SiteFooter } from '../marketing/SiteFooter';
 import { SiteHeader } from '../marketing/SiteHeader';
 import '../marketing/messages';
@@ -206,6 +206,7 @@ function movedAnchor() {
 export function Landing() {
   const { t } = useI18n();
   const openInquiry = useInquiry();
+  const openLogin = useLogin();
   const { theme } = useTheme();
   const [mode, setMode] = useState<LandingMode>(landingMode);
   const [mobile, setMobile] = useState(isMobile);
@@ -277,17 +278,17 @@ export function Landing() {
   };
   const workflowsAt = firstStop('workflows');
 
-  // the two buttons (PRD §3.5.2 rev10): 데모 체험 (primary → /demo) · 로그인 (→ the login router),
-  // in the top bar, the first section and the last one, in that order
+  // the two buttons (PRD §3.5.2 rev10; 2026-12-07 — 상담/데모 문의 opens the request modal, 로그인 the
+  // login modal with its 서비스 · 데모 tabs), in the top bar and the last section
   const demo = (cls: string) => (
-    <Link className={cls} to={DEMO}>
+    <button type="button" className={cls} onClick={() => openInquiry({ source: 'landing_start' })}>
       {t('landing.cta.demo')}
-    </Link>
+    </button>
   );
   const login = (cls: string) => (
-    <Link className={cls} to={LOGIN}>
+    <button type="button" className={cls} onClick={() => openLogin()}>
       {t('landing.cta.login')}
-    </Link>
+    </button>
   );
 
   const slide = (id: SectionId, copy: ReactNode, act: ReactNode) => {
@@ -415,7 +416,7 @@ export function Landing() {
         </h2>
         <p className="landing-lead">{t('landing.pricing.lead')}</p>
         <div className="landing-ctas">
-          <button type="button" className="btn is-primary landing-cta" onClick={() => openInquiry({ source: 'pricing', requests: ['consult'] })}>
+          <button type="button" className="btn is-primary landing-cta" onClick={() => openInquiry({ source: 'pricing' })}>
             {t('landing.pricing.cta')}
           </button>
         </div>

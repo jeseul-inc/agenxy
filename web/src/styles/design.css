@@ -1891,7 +1891,8 @@ select {
   max-width: 100%;
   padding: 0 36px 0 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-btn);
+  /* a form may square its fields (the marketing site's, 2026-12-07) without touching the buttons */
+  border-radius: var(--select-radius, var(--radius-btn));
   /* the page's own colour, like the buttons (2026-12-05 — user: "언어 선택하는 드롭다운 컴포넌트도 배경 색이랑 동일한 컬러로") */
   background: transparent var(--select-chevron) no-repeat right 12px center / 16px 16px;
   color: var(--ink);

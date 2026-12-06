@@ -13,9 +13,6 @@ export interface IssuedDemo {
   /** the login ID: the request's email, lower case */
   id: string;
   password: string;
-  /** digits */
-  company_no: string;
-  company_no_kind: 'business' | 'corporate' | 'foreign';
   company_name: string;
   /** ISO */
   expires: string;

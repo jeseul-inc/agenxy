@@ -18,7 +18,9 @@ const remembered = () => {
   }
 };
 
-export function LoginRouter() {
+/** The company-code form: the `/login` page's card, or the 서비스 tab of the login modal (`inModal`: no
+ * heading — the tab says it — and no line to the demo login — the other tab is it). */
+export function RouterForm({ inModal = false }: { inModal?: boolean }) {
   const { t } = useI18n();
   const [code, setCode] = useState(remembered);
   const remember = () => {
@@ -31,15 +33,15 @@ export function LoginRouter() {
   };
 
   return (
-    <SitePage className="site-auth-page">
-      <div className="auth-page site-auth">
-      <form className="auth-card" method="post" action="/api/login/route" onSubmit={remember} data-testid="router-form">
-        <div className="auth-brand">
-          <Mascot size={56} />
-          <div>
-            <h1>{t('login.router.title')}</h1>
+      <form className={inModal ? 'site-login-form' : 'auth-card'} method="post" action="/api/login/route" onSubmit={remember} data-testid="router-form">
+        {!inModal && (
+          <div className="auth-brand">
+            <Mascot size={56} />
+            <div>
+              <h1>{t('login.router.title')}</h1>
+            </div>
           </div>
-        </div>
+        )}
         <label className="field">
           <span>{t('login.router.code')}</span>
           <small id="router-code-hint">{t('login.router.code.hint')}</small>
@@ -63,11 +65,21 @@ export function LoginRouter() {
         </label>
         <button className="btn is-primary is-block">{t('login.router.next')}</button>
         <p className="auth-hint">{t('login.router.code.help')}</p>
-        <p className="auth-hint">
-          {t('login.router.demo')} <Link to="/demo">{t('login.router.demoLink')}</Link>
-        </p>
+        {!inModal && (
+          <p className="auth-hint">
+            {t('login.router.demo')} <Link to="/demo">{t('login.router.demoLink')}</Link>
+          </p>
+        )}
       </form>
-    </div>
+  );
+}
+
+export function LoginRouter() {
+  return (
+    <SitePage className="site-auth-page">
+      <div className="auth-page site-auth">
+        <RouterForm />
+      </div>
     </SitePage>
   );
 }

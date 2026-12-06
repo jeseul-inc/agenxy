@@ -1,5 +1,5 @@
 // The demo login and session (2026-11-13 — the demo is a frontend-only copy on this site): a plain
-// form {company_no, username, password} answered with a 303 (/demo/app with an HttpOnly signed
+// form {username (the email), password} answered with a 303 (/demo/app with an HttpOnly signed
 // cookie, or /demo?error=1 for every failure, the same way), the same-origin rule, the per-IP and
 // per-ID limits, /api/demo/me, usage events (allow-listed, no IP or user-agent), logout, the
 // /demo/app gate and the sweep.
@@ -80,15 +80,9 @@ describe('POST /api/demo/login', () => {
     expect(ev.results.length).toBeGreaterThan(0);
   });
 
-  it('another country’s number, any case and dashes', async () => {
-    const r = await login({ company_no: 'hrb12345', username: 'hrbDemo', password: PASSWORD });
-    expect(r.headers.get('location')).toBe(`${ORIGIN}/demo/app`);
-  });
-
-  it('every failure is the same 303 /demo?error=1 without a cookie: wrong password · number · unknown ID · expired · revoked · empty · cross-site', async () => {
+  it('every failure is the same 303 /demo?error=1 without a cookie: wrong password · unknown ID · expired · revoked · empty · cross-site', async () => {
     const tries: [Record<string, string>, string | null | undefined][] = [
       [{ company_no: '1234567890', username: 'samsungDemo', password: 'wrong-password!!' }, undefined],
-      [{ company_no: '1111111111', username: 'samsungDemo', password: PASSWORD }, undefined],
       [{ company_no: '1234567890', username: 'nobodyDemo', password: PASSWORD }, undefined],
       [{ company_no: '1234567890', username: 'oldDemo', password: PASSWORD }, undefined],
       [{ company_no: '1234567890', username: 'goneDemo', password: PASSWORD }, undefined],
@@ -104,23 +98,10 @@ describe('POST /api/demo/login', () => {
     }
   });
 
-  it('a Chinese company (2026-11-14): its 统一社会信用代码 with letters, any case, spaces or hyphens — its digits alone do not do', async () => {
+  it('no registration number (2026-12-07): the email and the password alone; a number sent by an older page changes nothing', async () => {
     await addAccount('li@example.cn', { companyNo: '91350100M000100Y43', kind: 'uscc', name: '福州示例有限公司' });
-    for (const company_no of ['91350100M000100Y43', '91350100m000100y43', '913501 00M000 100Y43', '９１３５０１００Ｍ０００１００Ｙ４３']) {
-      expect((await login({ company_no, username: 'li@example.cn', password: PASSWORD })).headers.get('location'), company_no).toBe(`${ORIGIN}/demo/app`);
-    }
-    for (const company_no of ['913501000001004', '91350100M000100Y44', '91350100M000100Y4']) {
-      expect((await login({ company_no, username: 'li@example.cn', password: PASSWORD })).headers.get('location'), company_no).toBe(`${ORIGIN}/demo?error=1`);
-    }
-    // a Korean account with its kind: compared the same way (digits — the hyphens drop out)
-    await addAccount('kim@example.kr', { companyNo: '1234567891', kind: 'business' });
-    expect((await login({ company_no: '123-45-67891', username: 'kim@example.kr', password: PASSWORD })).headers.get('location')).toBe(`${ORIGIN}/demo/app`);
-  });
-
-  it('the number is compared by its digits: hyphens, spaces or none', async () => {
-    for (const company_no of ['1234567890', '123 45 67890', '１２３-４５-６７８９０']) {
-      expect((await login({ company_no, username: 'samsungDemo', password: PASSWORD })).headers.get('location')).toBe(`${ORIGIN}/demo/app`);
-    }
+    expect((await login({ username: 'li@example.cn', password: PASSWORD })).headers.get('location')).toBe(`${ORIGIN}/demo/app`);
+    expect((await login({ company_no: '1111111111', username: 'li@example.cn', password: PASSWORD })).headers.get('location')).toBe(`${ORIGIN}/demo/app`);
   });
 
   it('an email as the ID (accounts issued on a request), any case', async () => {
