@@ -8,7 +8,7 @@
 //   POST /api/demo/login   a plain form {company_no, username, password} from /demo → 303 /demo/app
 //                          with the session cookie, or 303 /demo?error=1 for every kind of failure
 //                          (unknown ID · wrong password or number · expired · revoked · over the limit)
-//   GET  /api/demo/me      {demo_id, company_name, locale, expires} or 401
+//   GET  /api/demo/me      {demo_id, company_name, owner_name, locale, expires} or 401
 //   POST /api/demo/event   one usage event {kind: view|action, detail} — rate-limited
 //   POST /api/demo/logout  forgets the cookie
 //
@@ -54,6 +54,8 @@ interface AccountRow {
   /** business · corporate · uscc · foreign; NULL on rows from before 2026-11-13 */
   company_no_kind: string | null;
   company_name: string;
+  /** the owner's name shown in the demo (internal accounts, `demo create --name`); null = the demo ID */
+  owner_name: string | null;
   locale: string;
   password_hash: string;
   /** null = no end (internal accounts) */
@@ -64,6 +66,8 @@ interface AccountRow {
 export interface DemoSession {
   demo_id: string;
   company_name: string;
+  /** the owner's name shown in the demo; null = show the demo ID */
+  owner_name: string | null;
   locale: string;
   /** the account's end (ISO) — the demo band shows it; null = no end */
   expires: string | null;
@@ -106,7 +110,7 @@ const setCookie = (value: string, maxAge: number) => `${COOKIE}=${value}; Path=/
 const usable = (row: AccountRow | null, now: number): row is AccountRow => !!row && !row.revoked_at && (row.expires_at === null || Date.parse(row.expires_at) > now);
 
 const account = (env: Env, id: string) =>
-  env.DB.prepare('SELECT id, company_no, company_no_kind, company_name, locale, password_hash, expires_at, revoked_at FROM demo_accounts WHERE id_lower = ?1').bind(id.toLowerCase()).first<AccountRow>();
+  env.DB.prepare('SELECT id, company_no, company_no_kind, company_name, owner_name, locale, password_hash, expires_at, revoked_at FROM demo_accounts WHERE id_lower = ?1').bind(id.toLowerCase()).first<AccountRow>();
 
 /** The signed-in demo account, checked against D1 (revoked or expired → null). */
 export async function currentDemo(req: Request, env: Env, now = Date.now()): Promise<DemoSession | null> {
@@ -114,7 +118,7 @@ export async function currentDemo(req: Request, env: Env, now = Date.now()): Pro
   if (!s) return null;
   const row = await account(env, s.demo_id);
   if (!usable(row, now)) return null;
-  return { demo_id: row.id, company_name: row.company_name, locale: row.locale, expires: row.expires_at };
+  return { demo_id: row.id, company_name: row.company_name, owner_name: row.owner_name ?? null, locale: row.locale, expires: row.expires_at };
 }
 
 /** A form post or fetch from this site — a cross-site page cannot sign someone in or post events. */

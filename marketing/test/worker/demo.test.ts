@@ -132,8 +132,8 @@ describe('POST /api/demo/login', () => {
 
   it('an internal account with no end: signs in, a 12-hour session, /me says expires null', async () => {
     await env.DB.prepare(
-      `INSERT INTO demo_accounts (id, id_lower, company_no, company_no_kind, company_name, locale, password_hash, created_at, created_by, expires_at, internal)
-       VALUES ('solosquad', 'solosquad', '0000000000', 'foreign', 'SoloSquad', 'ko', ?1, ?2, 'agency', NULL, 1)`,
+      `INSERT INTO demo_accounts (id, id_lower, company_no, company_no_kind, company_name, owner_name, locale, password_hash, created_at, created_by, expires_at, internal)
+       VALUES ('solosquad', 'solosquad', '0000000000', 'foreign', 'SoloSquad', '정승원', 'ko', ?1, ?2, 'agency', NULL, 1)`,
     )
       .bind(await hashPassword(PASSWORD, { iterations: 1000 }), new Date().toISOString())
       .run();
@@ -141,7 +141,8 @@ describe('POST /api/demo/login', () => {
     expect(r.headers.get('location')).toBe(`${ORIGIN}/demo/app`);
     expect(Number(/Max-Age=(\d+)/.exec(r.headers.get('set-cookie') ?? '')?.[1])).toBe(12 * 3600);
     const me = (await (await SELF.fetch(`${ORIGIN}/api/demo/me`, { headers: { cookie: cookieFrom(r) } })).json()) as Record<string, unknown>;
-    expect(me).toEqual({ demo_id: 'solosquad', company_name: 'SoloSquad', locale: 'ko', expires: null });
+    // an internal account's owner name (2026-12-07 — `demo create --name`)
+    expect(me).toEqual({ demo_id: 'solosquad', company_name: 'SoloSquad', owner_name: '정승원', locale: 'ko', expires: null });
   });
 
   it('10 a minute per IP (the router’s limit), counted whether they succeed or not', async () => {
@@ -165,7 +166,8 @@ describe('the session', () => {
     const me = await SELF.fetch(`${ORIGIN}/api/demo/me`, { headers: { cookie } });
     expect(me.status).toBe(200);
     const body = (await me.json()) as Record<string, unknown>;
-    expect(body).toMatchObject({ demo_id: 'samsungDemo', company_name: '삼성전자', locale: 'ko' });
+    // an account issued on a request has no owner name: the demo shows its ID
+    expect(body).toMatchObject({ demo_id: 'samsungDemo', company_name: '삼성전자', owner_name: null, locale: 'ko' });
     expect(Date.parse(String(body.expires))).toBeGreaterThan(Date.now());
     expect((await SELF.fetch(`${ORIGIN}/api/demo/me`)).status).toBe(401);
     const forged = await signSession({ ...env, DEMO_SECRET: 'other' }, { demo_id: 'samsungDemo', company_name: 'x', locale: 'ko', exp: Math.floor(Date.now() / 1000) + 600 });
