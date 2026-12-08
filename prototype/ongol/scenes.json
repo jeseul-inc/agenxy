@@ -1,0 +1,91 @@
+[
+  {
+    "id": "village",
+    "seconds": 16,
+    "action": "village",
+    "line": "빙하 깊은 곳에, 옹골이 있었다.",
+    "art": "Wide establishing view from ground level, tiny amber lantern huts in lower left, a flat snowy plaza across the lower quarter, one diagonal ray from a slit far above."
+  },
+  {
+    "id": "flight",
+    "seconds": 18,
+    "action": "practice",
+    "line": "이 마을에 세 초를 나는 펭귄이 살았다.",
+    "art": "Low side view of a flat snow-covered practice field in the cavern at dusk. A wide horizontal snowy ground plane in the lower quarter. Spare ink strokes in the snow.",
+    "jumps": [
+      2,
+      10
+    ]
+  },
+  {
+    "id": "alone",
+    "seconds": 16,
+    "action": "alone",
+    "line": "등불이 집으로 향하는 저녁, 한 발자국만 벽으로 향했다.",
+    "art": "Side view, warm lights of home far left, vast looming near-black ice wall far right. Continuous walkable ice floor at lower quarter, atmospheric night."
+  },
+  {
+    "id": "crossing",
+    "seconds": 30,
+    "action": "climb",
+    "line": "세 번째 날갯짓이 닿는 곳에, 다음 발판이 있었다.",
+    "art": "Straight-on cross section of narrow vertical glacial shaft. Alternating protruding snow shelves from left and right sides. Lowest shelf on left near bottom, next right a little higher, next left higher, next right higher. Thin light high above. No village.",
+    "ledges": [
+      [
+        510,
+        585
+      ],
+      [
+        724,
+        473
+      ],
+      [
+        573,
+        370
+      ],
+      [
+        710,
+        293
+      ],
+      [
+        595,
+        242
+      ],
+      [
+        672,
+        194
+      ]
+    ],
+    "jumps": [
+      1.2,
+      7.2,
+      13.2,
+      19.2,
+      25.2
+    ]
+  },
+  {
+    "id": "rope",
+    "seconds": 20,
+    "action": "rope",
+    "line": "처음 하늘을 본 날, 그는 옹골에 줄을 내렸다.",
+    "art": "Edge of glacier at dawn, a broad pale ice plateau across top right with a deep steep diagonal slope down to bottom left. Indigo to apricot light. Vast sky.",
+    "rope": [
+      [
+        712,
+        179
+      ],
+      [
+        372,
+        600
+      ]
+    ]
+  },
+  {
+    "id": "morning",
+    "seconds": 20,
+    "action": "dawn",
+    "line": "옹골에서 펭귄 났다.",
+    "art": "Wide low horizon at sunrise over Antarctic plateau. Infinite pale peach and warm gold sky, snow ridge across lower quarter, spacious contemplative ending."
+  }
+]
