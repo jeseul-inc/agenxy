@@ -992,8 +992,9 @@
 }
 
 /* the mark: the 탈네모꼴 SVG (ㄹ below the line) */
+.jesl-morph > .jeseul-mark,
 .jesl-mark {
-  width: min(80vw, 520px, 56svh * 290 / 198);
+  width: min(80vw, 520px, 56svh * 290 / 164);
   height: auto;
   overflow: visible;
   color: var(--ink);

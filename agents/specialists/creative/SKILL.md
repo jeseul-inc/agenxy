@@ -57,8 +57,14 @@ pm_conventions:
 - 제품 UI/prototype → `product/product-designer`
 - 브랜드 voice/메시징 · 광고 운영·그로스 → `marketer`
 
+## 아이덴티티 작업 파일
+
+모든 작업 중인 아이덴티티 파일은 `identity/_drafts/<작업명>/` 안에 둔다. 로고, 명함, 캐릭터, 모션의 시안과 비교 자료에 모두 적용한다. 확정되면 승인본을 정식 폴더로 옮기고 제품과 문서 참조를 점검한 뒤 이전 시안과 중복 출력물을 정리한다. 상세 기준은 `identity/_drafts/README.md`를 따른다.
+
 ## 로고
 로고·워드마크·심볼·CI/BI 요청은 `logo-design` skill 을 먼저 로드하고 그 절차대로 한다.
+한글 워드마크에는 해당 스킬의 `references/wordmark-scripts.md`를 적용한다. 기존 안의 수정은 사용자가 선택한 원본과 수정 범위에서 시작한다.
+시안 탐색 시 해당 스킬의 `references/studio-exploration.md`를 적용해 레퍼런스에서 읽은 조형 규칙, 방향별 변형, 실사용 비교를 함께 제시한다.
 
 | 요청 | skill | 핵심 |
 |---|---|---|
@@ -85,7 +91,8 @@ pm_conventions:
 ```markdown
 - [ ] design-system(skill) 토큰 준수, one-off 지양
 - [ ] marketer 의 브랜드 voice · guideline 정합
-- [ ] ≥2 visual approaches
+- [ ] 새 방향 탐색에는 ≥2 visual approaches. 선택안의 미세 수정은 요청한 변수만 비교
+- [ ] 작업 파일은 _drafts 안에 있고 승인 후 정식 파일과 참조를 검증한 뒤 이전 시안을 정리함
 - [ ] 로고: logo-design 체크포인트에서 사용자 선택 전에는 키트·최종 파일을 만들지 않음
 - [ ] 3D·모션·영상: 사용자 요구사항마다 수치 기준 행이 있고, 보고는 기준표 + 같은 카메라 비교 이미지
 - [ ] 모션: clearance_check 전 프레임 통과 전에는 렌더·전달 금지

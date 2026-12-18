@@ -4,7 +4,7 @@
    section that is up and acts on it (landing/staging.ts).
    Tokens only; no gradients, tinted bands or shadows; nothing under 12px.
    data-mode="live" = the pinned stage + 3D + the smoothed wheel (2026-11-30 — the screen holds, the
-   stage swaps per stop) · "static" = the same sections stacked, 2D penguin, native scroll. */
+   stage swaps per stop) · "static" = the same sections stacked, rendered still, native scroll. */
 
 .landing {
   /* the left margin holds the section names (.landing-progress) */
@@ -1624,7 +1624,7 @@
   display: none;
 }
 
-/* no acting here: the 2D penguin stands beside the prompt box */
+/* no acting here: the rendered still stands beside the prompt box */
 .landing-stack .landing-slide.is-hero .landing-scene {
   flex-direction: row;
   align-items: center;
@@ -2078,4 +2078,61 @@
     right: 14%;
     bottom: auto;
   }
+}
+
+/* The still is exported from the live mascot canvas, including its lighting. */
+.landing-static-mascot img {
+  width: auto;
+  height: min(36svh, 240px);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Compact mobile browser windows, including the space taken by the address bar. */
+@media (max-width: 860px) and (max-height: 650px) {
+  .landing-flow .landing-display { font-size: 26px; }
+  .landing-flow .landing-title { font-size: 21px; }
+  .landing-flow .landing-lead { font-size: 14px; line-height: 1.45; }
+  .landing-flow .landing-act.is-stand { height: 35svh; }
+}
+@media (min-width: 560px) and (max-height: 599px) {
+  .landing-flow .landing-slide:not(.company-slide) {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .landing-flow .landing-slide:not(.company-slide) .landing-copy { align-self: center; padding: 0; gap: 6px; }
+  .landing-flow .landing-slide:not(.company-slide) .landing-scene { height: 100%; min-height: 0; padding: 18px 0 0; }
+  .landing-flow .landing-act:not(.is-stand) { zoom: .72; }
+  .landing-flow .landing-act.is-stand { height: 52svh; }
+  .landing-flow .landing-slide .landing-points, .landing-flow .landing-slide .landing-aside { display: none; }
+}
+
+/* Leave headroom for the actor, but don't reserve the desktop workflow spacer twice. */
+@media (max-width: 860px) and (max-height: 820px) {
+  .landing-flow .landing-act.is-flow { margin-top: 0; }
+  .landing-flow .landing-price { padding: 8px 12px; row-gap: 2px; }
+  .landing-flow .landing-prices { gap: 6px; }
+  .landing-flow .landing-workflow { gap: 6px; }
+}
+@media (max-width: 860px) and (max-height: 700px) {
+  .landing-flow .landing-slide:not(.company-slide) .landing-copy { padding-top: 10px; gap: 6px; }
+  .landing-flow .landing-slide:not(.company-slide) .landing-scene { padding: 56px 0 6px; }
+  .landing-flow .landing-slide.is-pricing .landing-scene { padding-top: 24px; }
+  .landing-flow .landing-act:not(.is-stand) { zoom: .8; }
+  .landing-flow .landing-ask { gap: 10px; padding: 12px; }
+}
+@media (max-width: 860px) and (max-height: 540px) {
+  .landing-flow .landing-act:not(.is-stand) { zoom: .7; }
+  .landing-flow .landing-slide:not(.company-slide) .landing-scene { padding-top: 36px; }
+  .landing-flow .landing-display { font-size: 24px; }
+  .landing-flow .landing-title { font-size: 19px; }
+  .landing-flow .landing-lead { font-size: 13px; line-height: 1.4; }
+  .landing-flow .landing-slide.is-pricing .landing-scene { padding-top: 8px; }
+}
+
+@media (max-width: 559px) and (max-height: 520px), (min-width: 560px) and (max-height: 359px) {
+  .landing-flow .landing-act.is-flow { zoom: .61; }
+  .landing-flow .landing-slide.is-workflows .landing-scene { padding-top: 26px; }
+  .landing-flow .landing-act.is-scroll, .landing-flow .landing-act.is-gap { zoom: .60; }
 }

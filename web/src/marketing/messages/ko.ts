@@ -151,7 +151,7 @@ export const ko = {
   'family.newTab': "새 탭에서 열기",
   'company.title': "제슬",
   'company.slogan': "나의 슬기를 다하라",
-  'company.logo': "제슬 로고 시안 — 자음과 모음이 글꼴을 바꿔 가며 움직여요",
+  'company.logo': "제슬 로고",
   'company.nav': "회사 소개 목차",
   'company.section.wisdom': "나의 슬기",
   'company.section.values': "핵심 가치",

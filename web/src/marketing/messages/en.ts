@@ -153,7 +153,7 @@ export const en: Record<MarketingKey, string> = {
   'family.newTab': "opens in a new tab",
   'company.title': "Jeseul",
   'company.slogan': "Give it all your wisdom",
-  'company.logo': "Jeseul logo study — its letters keep changing typeface",
+  'company.logo': "Jeseul logo",
   'company.nav': "About the company",
   'company.section.wisdom': "Our wisdom",
   'company.section.values': "Core values",

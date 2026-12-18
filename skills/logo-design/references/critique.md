@@ -1,5 +1,7 @@
 # Critiquing a Logo
 
+워드마크는 먼저 [문자별 설계와 비평](wordmark-scripts.md)을 적용한다. 대소문자·x-height·커닝 중심의 절차는 라틴 문자에 해당한다.
+
 Use when the user asks for feedback on a logo (theirs or anyone's), wants to compare options, or needs a diagnosis
 before a redesign. Be specific, kind and useful: name what works, what doesn't, why, and exactly how to fix it.
 

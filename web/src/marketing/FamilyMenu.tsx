@@ -4,7 +4,7 @@
 // 달아줘. 제슬 로고는 만들면 로고만 표시할거고, 토론철은 … 로고+토론철 텍스트 가로로"):
 //   [agenxy ⇅]        ← the logo (home) and the open/close icon
 //   [제슬] [💬 토론철 ↗] ← on hover (or focus, or the icon's click), side by side under it
-// 제슬 is the company page here (`/company`), shown by its temporary wordmark (JeseulMark); 토론철 opens
+// 제슬 is the company page here (`/company`), shown by its wordmark (JeseulMark); 토론철 opens
 // toronchul.app in a new tab.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,15 +19,12 @@ export function ToronchulMark({ size = 20 }: { size?: number }) {
   return <img className="family-toronchul-mark" src={toronchulMark} width={size} height={size} alt="" />;
 }
 
-/**
- * 제슬's temporary wordmark (2026-12-05 — user: "제슬 임시로고는 두껍고 둥글고 뚱뚱한 폰트로 제슬 써서"): 제슬 in
- * Bagel Fat One, outlined (identity/logo/jeseul), in the ink colour — `height` px tall.
- */
+/** Final Jeseul wordmark, shared with the company page. */
 export function JeseulMark({ height = 20, label }: { height?: number; label?: string }) {
   const [, , w, h] = JESEUL_MARK.viewBox.split(' ').map(Number);
   return (
     <svg className="jeseul-mark" viewBox={JESEUL_MARK.viewBox} height={height} width={(height * w) / h} fill="currentColor" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <path d={JESEUL_MARK.d} />
+      {JESEUL_MARK.paths.map((d, i) => <path key={i} d={d} />)}
     </svg>
   );
 }

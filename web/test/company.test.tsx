@@ -83,7 +83,15 @@ describe('/company: like the landing — slides and their names in the left marg
   });
 });
 
-describe('/company: the 제슬 logo study', () => {
+describe('/company: the final 제슬 wordmark and archived letter studies', () => {
+  it('opens at the wordmark when arriving from a scrolled landing page', () => {
+    const scroll = vi.fn();
+    vi.stubGlobal('scrollY', 1400);
+    vi.stubGlobal('scrollTo', scroll);
+    site('/company');
+    expect(scroll).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+  });
+
   it('the page: the mark in the middle, five jamo, the family menu and the footer', () => {
     site('/company');
     const page = screen.getByTestId('site-company');
@@ -91,7 +99,10 @@ describe('/company: the 제슬 logo study', () => {
     // the slogan under the mark, not the typefaces' names (2026-12-05)
     expect(within(page).getByText('나의 슬기를 다하라')).toBeTruthy();
     expect(page.textContent).not.toMatch(/Noto|Gugi|Nanum/);
-    expect(screen.getByRole('img', { name: /제슬 로고 시안/ })).toBeTruthy();
+    const logo = screen.getByRole('img', { name: '제슬 로고' });
+    expect(logo.getAttribute('viewBox')).toBe('-4 -6 290 164');
+    expect(logo.querySelectorAll('path')).toHaveLength(8);
+    expect(page.querySelector('.jesl-jamo')).toBeNull();
     expect(SLOTS.map((s) => s.jamo).join('')).toBe('ㅈㅔㅅㅡㄹ');
     expect(screen.getByTestId('family')).toBeTruthy();
     expect(screen.getByTestId('site-footer')).toBeTruthy();

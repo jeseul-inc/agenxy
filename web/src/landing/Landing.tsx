@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
-import { Mascot } from '../characters/PenguinIcon';
+import penguinStill from '../characters/landing-penguin.webp';
 import { scrollLocked } from '../components/scrollLock';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';
@@ -27,16 +27,17 @@ export type LandingMode = 'live' | 'static';
 export const LOGIN = '/login';
 export const DEMO = '/demo';
 
-/** Shorter than this, a slide does not fit one screen — the page stacks its sections instead (also on a phone held sideways). */
+/** Desktop minimum. Compact phones have a separate layout in landing.css. */
 export const MIN_STAGE_HEIGHT = 600;
 
-/**
- * Pinned slides with the 3D penguin when WebGL works, motion is welcome and the screen is tall
- * enough; otherwise the sections stacked with the 2D penguin.
- */
-export function landingMode(): LandingMode {
-  const short = typeof window !== 'undefined' && window.innerHeight > 0 && window.innerHeight < MIN_STAGE_HEIGHT;
-  return webglForcedOff() || prefersReducedMotion() || short || !hasWebGL() ? 'static' : 'live';
+function viewportFits(mobile: boolean) {
+  const { innerWidth: width, innerHeight: height } = window;
+  return height >= MIN_STAGE_HEIGHT || (mobile && height >= (width >= 560 ? 320 : 480));
+}
+
+function viewport() {
+  const mobile = isMobile();
+  return { mobile, fits: viewportFits(mobile), reduced: prefersReducedMotion() };
 }
 
 /**
@@ -195,9 +196,8 @@ function movedAnchor() {
  * stage on time — the message leaves upward and the next rises in from below, the picture fades out
  * and the next fades in, and the penguin walks to that section's spot inside the same frame and plays
  * its act. Scrolling back plays it the other way (the message comes down from above). The workflows
- * are three stops, one example each. Reduced motion, no WebGL and short
- * screens get the same sections stacked (the three workflows one under another) with the 2D penguin
- * and native scroll. The landing is the marketing site's only (decision 62 — customer servers open
+ * are three stops. Phones keep the scroll track even if the GPU fails. Reduced motion
+ * and very small viewports get stacked sections with a still from the production model. The landing is the marketing site's only (decision 62 — customer servers open
  * on their login): 데모 체험 (primary, `/demo`) and 로그인 (`/login`, the login router) in the top
  * bar (beside the language select, no label) and the last section (no longer the first — 2026-12-05); the price section's
  * button and the line under the last card open the request modal. No arrows. The site footer
@@ -208,12 +208,14 @@ export function Landing() {
   const openInquiry = useInquiry();
   const openLogin = useLogin();
   const { theme } = useTheme();
-  const [mode, setMode] = useState<LandingMode>(landingMode);
-  const [mobile, setMobile] = useState(isMobile);
+  const [{ mobile, fits, reduced }, setViewport] = useState(viewport);
+  const [graphics, setGraphics] = useState(() => !webglForcedOff() && hasWebGL());
+  const live = fits && !reduced && (mobile || graphics);
+  const mode: LandingMode = live ? 'live' : 'static';
+  const render3d = live && graphics;
   const [ready, setReady] = useState(false);
   const [touch] = useState(() => !!window.matchMedia?.('(hover: none)').matches);
-  const live = mode === 'live';
-  const acting = live && ready;
+  const acting = render3d && ready;
   const { step } = useStep(live);
   const stop = live ? STOPS[step] : STOPS[0];
   const active: SectionId = stop.section;
@@ -221,7 +223,7 @@ export function Landing() {
   useEffect(() => {
     if (live) startAct(stop.section, stop.sub);
   }, [live, stop.section, stop.sub]);
-  const fail = useCallback(() => setMode('static'), []);
+  const fail = useCallback(() => setGraphics(false), []);
   const onReady = useCallback(() => setReady(true), []);
   const smooth = useSmoothScroll(live);
   const team = useTeamModal();
@@ -229,17 +231,20 @@ export function Landing() {
 
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    const on = () => {
-      if (mq?.matches) setMode('static');
+    const update = () => {
+      const next = viewport();
+      setViewport(prev => prev.fits === next.fits && prev.mobile === next.mobile && prev.reduced === next.reduced ? prev : next);
     };
-    mq?.addEventListener?.('change', on);
-    return () => mq?.removeEventListener?.('change', on);
+    mq?.addEventListener?.('change', update);
+    window.addEventListener('resize', update);
+    return () => {
+      mq?.removeEventListener?.('change', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
   useEffect(() => {
-    const on = () => setMobile(isMobile());
-    window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
-  }, []);
+    if (!render3d) setReady(false);
+  }, [render3d]);
 
   const pointer = useRef<Pointer | null>(null);
   useEffect(() => {
@@ -336,11 +341,11 @@ export function Landing() {
         {/* no buttons here since 2026-12-05 (user: "hero 섹션에서 cta 버튼 제거") — the top bar has both */}
         <p className="landing-lead">{t('landing.hero.lead')}</p>
       </>,
-      live ? (
+      render3d ? (
         <StandAct on={isOn('hero')} acting={acting} />
       ) : (
         <div className="landing-static-mascot" aria-hidden="true" data-testid="landing-static-mascot">
-          <Mascot size={240} />
+          <img src={penguinStill} alt="" height={240} />
         </div>
       ),
     ),
@@ -502,7 +507,7 @@ export function Landing() {
               <span />
               <span />
             </div>
-            <MascotStage section={active} acting={acting} theme={theme} mobile={mobile} pointer={pointer} touch={touch} pin={stage} onReady={onReady} onFail={fail} />
+            {render3d && <MascotStage section={active} acting={acting} theme={theme} mobile={mobile} pointer={pointer} touch={touch} pin={stage} onReady={onReady} onFail={fail} />}
             {slides}
           </div>
         </div>

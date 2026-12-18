@@ -3,7 +3,7 @@
 // the slides change. Nothing shows where the penguin goes until the 3D one draws (no 2D poster —
 // user, 2026-11-10: "2d 펭귄 나오는거 없애주고"): the 3D chunk loads after the first paint and the penguin
 // enters as a clay ball that becomes the penguin (intro.ts). If it never draws (MascotCanvas counts
-// draw calls) or fails, the page falls back to the stacked page with the 2D penguin. Rendering stops
+// draw calls) or fails, the hero uses a still of the same model. Rendering stops
 // when the tab is hidden or the layer is off-screen. Decoration only (aria-hidden).
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Theme } from '../theme';

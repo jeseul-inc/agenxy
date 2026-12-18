@@ -362,7 +362,7 @@ function Mascot({ section, act: clipAct, acting, theme, mobile, pointer, touch, 
     const t = now();
     const k = (rate: number) => 1 - Math.exp(-rate * dt);
 
-    // the safety net: nothing drawn within GIVE_UP_SECONDS → the stacked page (an empty stage meanwhile)
+    // the safety net: nothing drawn within GIVE_UP_SECONDS → the fallback still (an empty stage meanwhile)
     if (drawn.current === 'waiting') {
       running.current += dt;
       drawn.current = drawState(state.gl.info.render.calls, running.current);

@@ -153,7 +153,7 @@ export const zhCN: Record<MarketingKey, string> = {
   'family.newTab': "在新标签页打开",
   'company.title': "Jeseul",
   'company.slogan': "竭尽我的智慧",
-  'company.logo': "Jeseul 标志草案 — 字母不断变换字体",
+  'company.logo': "Jeseul 标志",
   'company.nav': "公司介绍目录",
   'company.section.wisdom': "我的智慧",
   'company.section.values': "核心价值",

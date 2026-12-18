@@ -1298,12 +1298,12 @@ describe('regression: the penguin that appeared, then disappeared', () => {
     expect(drawState(0, GIVE_UP_SECONDS)).toBe('empty');
   });
 
-  it('while the 3D penguin loads there is no 2D penguin on the stage — nothing where it goes, the content as usual', async () => {
+  it('while the 3D penguin loads there is no 3D still on the stage — nothing where it goes, the content as usual', async () => {
     canvas.behaviour = 'never';
     live();
     const { container } = landing();
     const stage = () => container.querySelector('.landing-stage')!;
-    // before the 3D chunk (first paint) and while it has not drawn: no poster, no 2D penguin in the stage
+    // before the 3D chunk (first paint) and while it has not drawn: no poster, no 3D still in the stage
     expect(stage()).toBeTruthy();
     expect(stage().querySelector('svg.penguin, .landing-poster')).toBeNull();
     await waitFor(() => expect(screen.getByTestId('mascot-canvas')).toBeTruthy());
@@ -1316,12 +1316,12 @@ describe('regression: the penguin that appeared, then disappeared', () => {
     expect(container.querySelector('.landing-flow.is-acting')).toBeNull();
   });
 
-  it('a 3D layer that gives up falls back to the stacked page with the 2D penguin', async () => {
+  it('a 3D layer that gives up falls back to the stacked page with the 3D still', async () => {
     canvas.behaviour = 'fail';
     live();
     const { container } = landing();
     await waitFor(() => expect(container.querySelector('.landing')!.getAttribute('data-mode')).toBe('static'));
-    expect(screen.getByTestId('landing-static-mascot').querySelector('svg.penguin')).toBeTruthy();
+    expect(screen.getByTestId('landing-static-mascot').querySelector('img')).toBeTruthy();
   });
 
   it('when it has drawn, the canvas takes over from the poster', async () => {
@@ -1453,7 +1453,7 @@ describe('the site footer (2026-11-14)', () => {
 });
 
 describe('stacked fallback', () => {
-  it('reduced motion: the sections stacked, the 2D penguin, the gap not lit, no acting', () => {
+  it('reduced motion: the sections stacked, the 3D still, the gap not lit, no acting', () => {
     stubMotion(true);
     stubWebGL();
     vi.useFakeTimers();
@@ -1464,7 +1464,7 @@ describe('stacked fallback', () => {
     expect(container.querySelector('.landing-stack')).toBeTruthy();
     for (const s of SECTIONS) expect(document.getElementById(`landing-${s.id}`)!.tagName).toBe('SECTION');
     expect(container.querySelectorAll('.landing-slide.is-on')).toHaveLength(SECTIONS.length);
-    expect(screen.getByTestId('landing-static-mascot').querySelector('svg.penguin')).toBeTruthy();
+    expect(screen.getByTestId('landing-static-mascot').querySelector('img')).toBeTruthy();
     act(() => void vi.advanceTimersByTime(20_000));
     expect(document.querySelector('.landing-gap')!.classList.contains('is-on')).toBe(false);
     expect(cues.relayAt).toBe(-Infinity);
@@ -1488,6 +1488,32 @@ describe('stacked fallback', () => {
     window.history.replaceState(null, '', '/');
     const again = landing();
     expect(again.container.querySelector('.landing')!.getAttribute('data-mode')).toBe('static');
+  });
+
+  it.each([[375, 560], [390, 844], [812, 375]])('keeps the phone stage and 3D canvas at %dx%d', async (width, height) => {
+    live();
+    vi.stubGlobal('innerWidth', width);
+    vi.stubGlobal('innerHeight', height);
+    const { container } = landing();
+    expect(container.querySelector('.landing-pin')).toBeTruthy();
+    expect(await screen.findByTestId('mascot-canvas')).toBeTruthy();
+    expect(container.querySelector('.landing-stack')).toBeNull();
+  });
+
+  it('keeps the mobile track after WebGL fails and recovers after a short viewport', async () => {
+    canvas.behaviour = 'fail';
+    live();
+    vi.stubGlobal('innerWidth', 375);
+    vi.stubGlobal('innerHeight', 560);
+    const { container } = landing();
+    expect((await screen.findByTestId('landing-static-mascot')).querySelector('img')).toBeTruthy();
+    expect(container.querySelector('.landing-pin')).toBeTruthy();
+    vi.stubGlobal('innerHeight', 290);
+    fireEvent.resize(window);
+    expect(container.querySelector('.landing-stack')).toBeTruthy();
+    vi.stubGlobal('innerHeight', 560);
+    fireEvent.resize(window);
+    expect(container.querySelector('.landing-pin')).toBeTruthy();
   });
 
   it('a screen too short for one slide stacks too', () => {
@@ -1831,10 +1857,10 @@ describe('section 1: the penguin alone (2026-11-24 — "첫번째 섹션은 인�
     expect(TEAMS.length).toBe(5);
   });
 
-  it('stacked: a large 2D penguin in its place', () => {
+  it('stacked: a large 3D still in its place', () => {
     stubMotion(true);
     landing('ko');
-    expect(screen.getByTestId('landing-static-mascot').querySelector('svg.penguin')).toBeTruthy();
+    expect(screen.getByTestId('landing-static-mascot').querySelector('img')).toBeTruthy();
     expect(screen.queryByTestId('landing-hero-penguin')).toBeNull();
   });
 });

@@ -1,5 +1,7 @@
 # Typography for Logos
 
+워드마크는 먼저 [문자별 설계와 비평](wordmark-scripts.md)을 적용한다. 대소문자·x-height·커닝 중심의 절차는 라틴 문자에 해당한다.
+
 Typography is pictures of words. We decode letterforms the way we decode images: their shapes carry attitude,
 history and culture before a single word is read. Read this when designing wordmarks, lettermarks, lockups, or
 choosing brand typefaces.

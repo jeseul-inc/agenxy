@@ -3,16 +3,16 @@
 // 것처럼"): a pinned stage, one screen high, its sections swapping as the page scrolls through a track —
 // the message of the next one rises in from below, the picture fades over — and their names in the
 // left margin. Reduced motion and short screens get the sections stacked. Three sections:
-//   나의 슬기 — the logo study (the five jamo changing typeface, JeslMorph.tsx) and the slogan under it
+//   나의 슬기 — the final company mark and the slogan under it
 //   핵심 가치 — the three values
 //   고객/파트너 — the partners (clients on hold)
 // The top bar and the footer are every page's (SiteHeader.tsx · SiteFooter.tsx).
-import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';
 import { MIN_STAGE_HEIGHT } from '../landing/Landing';
 import { stepFor } from '../landing/scene';
-import { JeslMorph } from './JeslMorph';
+import { JeseulMark } from './FamilyMenu';
 import { SITE } from './messages/site';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -67,6 +67,10 @@ function useSection(enabled: boolean) {
 
 export function Company() {
   const { t } = useI18n();
+  // The home track is longer. A family-menu or footer link must open on the wordmark.
+  useLayoutEffect(() => {
+    if (!window.location.hash && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
   const [mode] = useState(companyMode);
   const live = mode === 'live';
   const at = useSection(live);
@@ -108,7 +112,10 @@ export function Company() {
         <h1 id="company-wisdom-title" className="sr-only">
           {t('company.title')} · {t('company.slogan')}
         </h1>
-        <JeslMorph still={reduced()} />
+        <figure className="jesl-morph">
+          <JeseulMark height={164} label={t('company.logo')} />
+          <figcaption className="jesl-slogan">{t('company.slogan')}</figcaption>
+        </figure>
       </>,
     ),
     slide(
