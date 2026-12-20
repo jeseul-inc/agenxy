@@ -58,7 +58,7 @@ function ko(): TermsDoc {
   const [y, m, d] = SITE.termsEffective.split('-').map(Number);
   const site = `${SITE.brand} 사이트`;
   return doc(
-    `${SITE.company}(이하 ‘회사’)이 운영하는 ${site}(agenxy.app)를 이용할 때의 조건을 알려 드려요. 사이트를 이용하거나 데모 계정을 신청하면 이 약관에 동의한 것으로 봐요.`,
+    `${SITE.company.ko}(이하 ‘회사’)이 운영하는 ${site}(agenxy.app)를 이용할 때의 조건을 알려 드려요. 사이트를 이용하거나 데모 계정을 신청하면 이 약관에 동의한 것으로 봐요.`,
     [
       '제1조 (목적)',
       '제2조 (용어의 정의)',
@@ -172,7 +172,7 @@ function en(): TermsDoc {
   const date = new Date(`${SITE.termsEffective}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const site = `the ${SITE.brand} site`;
   return doc(
-    `These terms set out how you may use ${site} (agenxy.app), run by ${SITE.company} (“we”). By using the site or requesting a demo account, you agree to them.`,
+    `These terms set out how you may use ${site} (agenxy.app), run by ${SITE.company.en} (“we”). By using the site or requesting a demo account, you agree to them.`,
     [
       'Article 1 (Purpose)',
       'Article 2 (Definitions)',
@@ -286,7 +286,7 @@ function zhCN(): TermsDoc {
   const [y, m, d] = SITE.termsEffective.split('-').map(Number);
   const site = `${SITE.brand} 网站`;
   return doc(
-    `本条款说明使用${SITE.company}（以下简称“公司”）运营的${site}（agenxy.app）时的条件。使用本网站或申请演示账号，即视为同意本条款。`,
+    `本条款说明使用${SITE.company['zh-CN']}（以下简称“公司”）运营的${site}（agenxy.app）时的条件。使用本网站或申请演示账号，即视为同意本条款。`,
     [
       '第1条（目的）',
       '第2条（用语定义）',

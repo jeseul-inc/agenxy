@@ -147,6 +147,7 @@ export const zhCN: Record<MarketingKey, string> = {
   'policy.back': '返回首页',
   'footer.label': '网站信息',
   'footer.owner': '代表 {name}',
+  'footer.registration': '营业登记号码 {no}',
   'family.label': "旗下网站",
   'family.jeseul': "Jeseul",
   'family.toronchul': "Toronchul",

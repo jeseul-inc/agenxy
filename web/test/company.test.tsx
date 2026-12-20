@@ -52,7 +52,7 @@ describe('the family sites under the logo', () => {
   it('the footer’s company name goes to the company page', () => {
     site('/');
     const footer = screen.getByTestId('site-footer');
-    expect(within(footer).getByRole('link', { name: SITE.company }).getAttribute('href')).toBe(SITE.companyPath);
+    expect(within(footer).getByRole('link', { name: SITE.company.ko }).getAttribute('href')).toBe(SITE.companyPath);
   });
 });
 

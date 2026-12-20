@@ -145,6 +145,7 @@ export const ko = {
   'policy.back': '처음으로',
   'footer.label': '사이트 정보',
   'footer.owner': '대표 {name}',
+  'footer.registration': '사업자등록번호 {no}',
   'family.label': "패밀리 사이트",
   'family.jeseul': "제슬",
   'family.toronchul': "토론철",

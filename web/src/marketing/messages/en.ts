@@ -147,6 +147,7 @@ export const en: Record<MarketingKey, string> = {
   'policy.back': "Back to home",
   'footer.label': 'About this site',
   'footer.owner': "CEO {name}",
+  'footer.registration': 'Business registration no. {no}',
   'family.label': "Family sites",
   'family.jeseul': "Jeseul",
   'family.toronchul': "Toronchul",
