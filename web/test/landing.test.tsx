@@ -1416,18 +1416,25 @@ describe('the entrance: a clay ball that becomes the penguin', () => {
 });
 
 describe('the site footer (2026-11-14)', () => {
-  const check = (footer: HTMLElement, owner: string, policy: string) => {
+  const check = (footer: HTMLElement, owner: string, policy: string, locale: 'ko' | 'en' = 'ko') => {
     expect(within(footer).getByText(owner)).toBeTruthy();
-    expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
+    expect(within(footer).getByRole('link', { name: 'contact@agenxy.app' }).getAttribute('href')).toBe('mailto:contact@agenxy.app');
     expect(within(footer).getByRole('link', { name: policy }).getAttribute('href')).toBe('/privacy');
     // 이용약관 before 개인정보처리방침 (2026-12-05)
     const links = within(footer).getAllByRole('link').map((a) => a.getAttribute('href'));
     // the company name goes to the company page (2026-12-05)
-    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@toronchul.app']);
+    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@agenxy.app', 'https://github.com/jeseul-inc/agenxy']);
     expect(footer.textContent).not.toContain('©'); // removed 2026-12-05
     expect(footer.textContent).not.toMatch(/주소|Address/); // the address alone, no label
-    expect(footer.textContent).toContain('주식회사 제슬');
-    expect(footer.textContent).toContain('서울 강남구 언주로134길 18, 5층 라32호');
+    // the legal name and address in the page's language, and the registration number (2026-12-20)
+    expect(footer.textContent).toContain(locale === 'ko' ? '주식회사 제슬' : 'Jeseul');
+    expect(footer.textContent).toContain(
+      locale === 'ko'
+        ? '서울 강남구 언주로134길 18, 5층 라32호'
+        : 'Ra32-ho, 5F, 18 Eonju-ro 134-gil, Gangnam-gu, Seoul, 06061, Republic of Korea',
+    );
+    expect(footer.textContent).toContain(locale === 'ko' ? '사업자등록번호 157-87-03658' : 'Business registration no. 157-87-03658');
+    if (locale !== 'ko') expect(footer.textContent).not.toMatch(/[가-힣]/);
   };
 
   it('live: after the sections — outside the flow, every stop and anchor where it was', () => {
@@ -1446,7 +1453,7 @@ describe('the site footer (2026-11-14)', () => {
     stubMotion(true);
     const { container } = landing('en');
     const footer = screen.getByTestId('site-footer');
-    check(footer, 'CEO Seungwon Jung', 'Privacy policy');
+    check(footer, 'CEO Jung Seungwon', 'Privacy policy', 'en');
     expect(footer.previousElementSibling!.classList.contains('landing-stack')).toBe(true);
     expect(container.querySelector('.landing-stack')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
   });

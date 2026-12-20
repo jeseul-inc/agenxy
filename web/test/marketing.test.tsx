@@ -477,7 +477,7 @@ describe('the other pages and the build', () => {
     expect(screen.getByTestId('site-header')).toBeTruthy();
     expect(footer.className).not.toContain('is-compact');
     expect(within(footer).getByText('대표 정승원')).toBeTruthy();
-    expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
+    expect(within(footer).getByRole('link', { name: 'contact@agenxy.app' }).getAttribute('href')).toBe('mailto:contact@agenxy.app');
     expect(within(footer).getByRole('link', { name: '개인정보처리방침' }).getAttribute('href')).toBe('/privacy');
   });
 

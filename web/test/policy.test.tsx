@@ -59,7 +59,7 @@ describe('/privacy', () => {
     const h2 = screen.getAllByRole('heading', { level: 2 });
     expect(h2).toHaveLength(12);
     expect(h2[0].textContent).toBe(first);
-    const toc = screen.getByRole('navigation');
+    const toc = container.querySelector<HTMLElement>('.site-policy-toc')!;
     expect(within(toc).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(POLICY_SECTIONS.map((id) => `#policy-${id}`));
     expect(container.textContent).toContain(SITE.policyEffective);
     // the translations say the Korean text prevails; the Korean page does not need to
@@ -86,11 +86,11 @@ describe('/privacy', () => {
     const shape = (l: Locale) => policyFor(l).sections.map((s) => [s.id, s.blocks.map((b) => Object.keys(b)[0])]);
     expect(shape('en')).toEqual(shape('ko'));
     expect(shape('zh-CN')).toEqual(shape('ko'));
-    // the legal name and address are shown as registered (Hangul) in every language; nothing else is
-    const legal = (t: string) => t.split(SITE.company).join('').split(SITE.address).join('');
-    expect(text('en')).toContain(SITE.company);
-    expect(legal(text('en'))).not.toMatch(/[가-힣]/);
-    expect(legal(text('zh-CN'))).not.toMatch(/[가-힣]/);
+    // the English legal name (2026-12-20) in en and zh-CN — no Hangul left in the translations
+    expect(text('en')).toContain(SITE.company.en);
+    expect(text('zh-CN')).toContain(SITE.company['zh-CN']);
+    expect(text('en')).not.toMatch(/[가-힣]/);
+    expect(text('zh-CN')).not.toMatch(/[가-힣]/);
   });
 });
 

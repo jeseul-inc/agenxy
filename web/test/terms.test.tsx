@@ -37,7 +37,7 @@ describe('/terms', () => {
     const h2 = container.querySelectorAll('h2');
     expect(h2).toHaveLength(TERMS_ARTICLES.length);
     expect(h2[0].textContent).toBe(first);
-    const toc = screen.getByRole('navigation');
+    const toc = container.querySelector<HTMLElement>('.site-policy-toc')!;
     expect(within(toc).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(TERMS_ARTICLES.map((id) => `#terms-${id}`));
     expect(container.textContent).toContain(SITE.termsEffective);
     expect(!!container.querySelector('.site-policy-prevails')).toBe(prevails);

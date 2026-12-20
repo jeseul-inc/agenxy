@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SoloSquad — Master Guide</title>
+<title>SoloSquad v2 — Master Guide</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -211,87 +211,89 @@
 <body>
 
 <aside class="sidebar">
-  <h1>SoloSquad <span style="font-size: 0.6em; color: #64748b; font-weight: 400;">v1.4.3</span></h1>
+  <h1>SoloSquad <span style="font-size: 0.6em; color: #64748b; font-weight: 400;">v2.0.0</span></h1>
 
   <nav>
     <ul>
       <li>
-        <a data-target="s1" class="active">1. Getting Started</a>
+        <a data-target="s1" class="active">1. Getting started</a>
         <ul class="sub">
-          <li><a href="#s1-1">1.1 What SoloSquad Is</a></li>
-          <li><a href="#s1-2">1.2 Core Concepts</a></li>
-          <li><a href="#s1-3">1.3 Why It Helps</a></li>
+          <li><a href="#s1-1">1.1 What SoloSquad v2 is</a></li>
+          <li><a href="#s1-2">1.2 What changed from v1</a></li>
+          <li><a href="#s1-3">1.3 Current status</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s2">2. How It Works</a>
+        <a data-target="s2">2. How it works</a>
         <ul class="sub">
-          <li><a href="#s2-1">2.1 Components</a></li>
-          <li><a href="#s2-2">2.2 How a Message Is Processed</a></li>
-          <li><a href="#s2-3">2.3 Folder Structure</a></li>
-          <li><a href="#s2-4">2.4 Context &amp; Memory</a></li>
+          <li><a href="#s2-1">2.1 Layers</a></li>
+          <li><a href="#s2-2">2.2 How one request flows</a></li>
+          <li><a href="#s2-3">2.3 State and resuming</a></li>
+          <li><a href="#s2-4">2.4 Context and history</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s3">3. Key Concepts</a>
+        <a data-target="s3">3. Concepts</a>
         <ul class="sub">
-          <li><a href="#s3-1">3.1 Chief &middot; PM &middot; Specialists</a></li>
-          <li><a href="#s3-2">3.2 The Three Work Types</a></li>
-          <li><a href="#s3-3">3.3 Channel Structure</a></li>
-          <li><a href="#s3-4">3.4 SKILL.md &middot; KNOWLEDGE.md</a></li>
+          <li><a href="#s3-1">3.1 Customer · org · workspace</a></li>
+          <li><a href="#s3-2">3.2 Agents · teams · skills</a></li>
+          <li><a href="#s3-3">3.3 Threads · runs · crons · workflows</a></li>
+          <li><a href="#s3-4">3.4 Connections and harnesses</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s4">4. Onboarding</a>
+        <a data-target="s4">4. Install and start</a>
         <ul class="sub">
-          <li><a href="#s4-1">4.1 Pick Your Situation</a></li>
-          <li><a href="#s4-2">4.2 New Install</a></li>
-          <li><a href="#s4-3">4.3 Attach an Existing Repo</a></li>
-          <li><a href="#s4-4">4.4 Version Update</a></li>
+          <li><a href="#s4-1">4.1 What you need</a></li>
+          <li><a href="#s4-2">4.2 Install</a></li>
+          <li><a href="#s4-3">4.3 Your first customer — init</a></li>
+          <li><a href="#s4-4">4.4 More orgs and workspaces</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s5">5. Messenger Connection</a>
+        <a data-target="s5">5. LLM connections</a>
         <ul class="sub">
-          <li><a href="#s5-1">5.1 Preparation (Developer Portal)</a></li>
-          <li><a href="#s5-2">5.2 init → Invite → Channels</a></li>
-          <li><a href="#s5-3">5.3 Verify It Works</a></li>
+          <li><a href="#s5-1">5.1 Subscription login</a></li>
+          <li><a href="#s5-2">5.2 API keys</a></li>
+          <li><a href="#s5-3">5.3 Check · enable · disable</a></li>
+          <li><a href="#s5-4">5.4 Routing and budgets</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s6">6. Usage</a>
         <ul class="sub">
-          <li><a href="#s6-1">6.1 The Basic Conversation Flow</a></li>
-          <li><a href="#s6-2">6.2 Commands</a></li>
-          <li><a href="#s6-3">6.3 Automated Crons</a></li>
-          <li><a href="#s6-4">6.4 Recommended First Tasks</a></li>
+          <li><a href="#s6-1">6.1 Talking — chat</a></li>
+          <li><a href="#s6-2">6.2 Approvals</a></li>
+          <li><a href="#s6-3">6.3 Crons</a></li>
+          <li><a href="#s6-4">6.4 Workflows</a></li>
+          <li><a href="#s6-5">6.5 The web</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s7">7. Operations Guide</a>
+        <a data-target="s7">7. Operations</a>
         <ul class="sub">
-          <li><a href="#s7-1">7.1 Running 24/7</a></li>
-          <li><a href="#s7-2">7.2 Updates &amp; Bot Restart</a></li>
-          <li><a href="#s7-3">7.3 Multiple Businesses &amp; Repos</a></li>
-          <li><a href="#s7-4">7.4 Security &amp; Backup</a></li>
+          <li><a href="#s7-1">7.1 Running 24/7 — serve</a></li>
+          <li><a href="#s7-2">7.2 As an OS service</a></li>
+          <li><a href="#s7-3">7.3 Watching</a></li>
+          <li><a href="#s7-4">7.4 Backups · snapshots · retention</a></li>
+          <li><a href="#s7-5">7.5 Customising · security</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s8">8. Glossary</a>
         <ul class="sub">
-          <li><a href="#s8-1">8.1 Core Terms</a></li>
-          <li><a href="#s8-2">8.2 File Dictionary</a></li>
-          <li><a href="#s8-3">8.3 Abbreviations</a></li>
+          <li><a href="#s8-1">8.1 Key terms</a></li>
+          <li><a href="#s8-2">8.2 Files</a></li>
+          <li><a href="#s8-3">8.3 Commands at a glance</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s9">9. Troubleshooting &amp; FAQ</a>
         <ul class="sub">
-          <li><a href="#s9-1">9.1 Install / Run</a></li>
-          <li><a href="#s9-2">9.2 Migration</a></li>
-          <li><a href="#s9-3">9.3 Uninstall · Reinstall</a></li>
-          <li><a href="#s9-4">9.4 Bot · Scheduler · dev_capability</a></li>
-          <li><a href="#s9-5">9.5 FAQ</a></li>
+          <li><a href="#s9-1">9.1 Run these first — doctor · validate</a></li>
+          <li><a href="#s9-2">9.2 Common problems</a></li>
+          <li><a href="#s9-3">9.3 Coming from v1</a></li>
+          <li><a href="#s9-4">9.4 FAQ</a></li>
         </ul>
       </li>
     </ul>
@@ -302,1205 +304,394 @@
 
 <!-- ========================== SECTION 1 ========================== -->
 <section id="s1" class="active">
-  <h2><span class="num">1.</span>Getting Started</h2>
+  <h2><span class="num">1.</span>Getting started</h2>
 
-  <h3 id="s1-1">1.1 What SoloSquad Is</h3>
-  <p><strong>SoloSquad</strong> is a 24/7 AI team built for solo founders. You talk to a single lead agent called the <strong>Chief</strong> inside the messenger you already use every day (<strong>Discord</strong>), and the Chief distributes the work across a team of specialists to handle product planning, market analysis, marketing, and engineering on your behalf. There is no web dashboard and no separate app to learn &mdash; <strong>the messenger is your workspace</strong>.</p>
-  <pre><code>npm install -g solosquad
-solosquad init</code></pre>
-  <p>Installation is a single npm command, and configuration is a single run of the setup wizard (see Chapter 4, Onboarding). All of your code and data stays on your own machine (or your own server), and the only outbound connections SoloSquad makes are to the Claude API and to the messenger servers.</p>
-
-  <h3 id="s1-2">1.2 Core Concepts</h3>
-
-  <h4>1. An agent team &mdash; talk to one Chief and the whole team moves</h4>
-  <p>You only ever talk to a single agent, the <strong>Chief</strong>. The Chief reads the intent behind your request and hands it to the <strong>PM</strong> (the orchestrator), who then calls in as many specialists across the four teams as the job needs and gathers their results. You never have to summon the twenty-some agents yourself.</p>
-  <p><strong>Topology — a hierarchical supervisor, not a swarm.</strong> The Chief dynamically decomposes and delegates but keeps control to the end (it owns the final SYNTHESIZE step). Three tiers: <strong>Chief</strong> (org supervisor) → <strong>4 team leaders</strong> (pm · engineer · designer · marketer) → <strong>specialists</strong> (bounded workers). The delegation graph is a <em>DAG, not a pure tree</em> — the PM also routes to the engineer/designer/marketer leaders (plan→hand-off), so SoloSquad validates the graph for reference integrity and cycles (<code>solosquad agent validate --graph</code>). Each spawned agent gets its own context window.</p>
-  <div class="tree">                   You (the solo founder)
-                       │   Chat in Discord #command-&lt;handle&gt;
-                       ▼
-              ┌──────────────────┐
-              │       Chief       │   tier: leader · the one and only channel you talk to
-              │  (name is free —  │   Reads intent → classifies → DECOMPOSE → DISPATCH → SYNTHESIZE
-              │   e.g. SoloSquad)  │
-              └─────────┬────────┘
-                        │  delegates (DAG)
-                        ▼
-              ┌──────────────────┐
-              │        PM         │   leader · product · 2nd-tier orchestrator (also calls eng/des/mkt)
-              └─────────┬────────┘
-          ┌─────────────┼─────────────┬──────────────┐
-          ▼             ▼             ▼              ▼
-       Product       Engineering   Design        Marketing
-       team          team          team          team
-       PMF, planning, frontend,    research,     GTM, content,
-       strategy,     backend, API, UX, UI        brand,
-       analysis      data, QA, sec               performance</div>
-
-  <h4>2. Three work types &mdash; every request becomes one of three things</h4>
-  <p>The Chief sorts each incoming request into one of three categories &mdash; <strong>workflow</strong>, <strong>goal</strong>, or <strong>cron</strong> (light chit-chat is simply answered on the spot). These three types cover everything SoloSquad does.</p>
-  <div class="tree"> workflow   A one-off project that moves through several stages.
-            e.g. "Redesign the landing page" → research → planning → design → build
-            → Recorded as a task card + progress thread in #works-&lt;handle&gt;
- ─────────────────────────────────────────────────────────────
- goal       A target you set against a metric and let it iterate autonomously.
-            e.g. "Improve signup conversion" → try → measure → keep/discard, repeated as a cycle
-            → solosquad goal new / run
- ─────────────────────────────────────────────────────────────
- cron       A cron that repeats automatically at fixed times.
-            e.g. an 08:00 morning brief and an 18:00 evening brief, every day
-            → solosquad cron start</div>
-
-  <h4>3. Three-layer isolation &mdash; keep multiple businesses from bleeding together</h4>
-  <p>So that you can run several businesses at once without their information mixing, SoloSquad separates everything into three layers.</p>
-  <div class="tree">Layer 0  Workspace (shared)    User profile &middot; principles &middot; agent definitions — shared by all work
-   ▼
-Layer 1  Organization (business/product)   Memory &middot; workflows &middot; messenger channels — isolated per business
-   ▼
-Layer 2  Repository (code)    The actual product code — separated per repo</div>
-
-  <h4>4. Self-hosted</h4>
-  <p>Everything runs directly on your own PC, Mac Mini, or VPS. No data is ever sent to a SoloSquad operator server; the only parties SoloSquad talks to are the Claude API and the messenger servers.</p>
-
-  <h3 id="s1-3">1.3 Why It Helps</h3>
+  <h3 id="s1-1">1.1 What SoloSquad v2 is</h3>
+  <p><strong>SoloSquad</strong> is an <strong>AI agent company</strong> for small businesses. You hand work to the lead agent, <strong>Chief</strong>, and Chief passes it to specialist agents — product, engineering, data, sales, finance, marketing — until it is done. v2 is the engine that runs this company <strong>24/7 on the customer's own server</strong>.</p>
   <ul>
-    <li><strong>You're solo, but never alone.</strong> Four teams of twenty-some specialist AIs are always on standby.</li>
-    <li><strong>It works while you sleep.</strong> Crons post briefs at fixed times each day, and goals iterate autonomously toward their metrics.</li>
-    <li><strong>Your businesses never mix.</strong> Your main project and side projects are isolated by per-organization memory and channels.</li>
-    <li><strong>You own your code and data.</strong> It's an open-source npm package with no external SaaS dependency.</li>
+    <li><strong>Many tasks run at once</strong>, and after a crash or a reboot they <strong>pick up where they stopped</strong>.</li>
+    <li>It <strong>creates work on a schedule</strong> (crons) and <strong>waits for a person</strong> before risky commands.</li>
+    <li>It <strong>combines several subscriptions and API keys</strong> (Claude, OpenAI and others); when one account hits its limit, work moves to another.</li>
+    <li>All data stays on the customer's server; the only outside traffic is to the LLM providers the customer connected.</li>
   </ul>
+  <pre><code>git clone https://github.com/jeseul-inc/agenxy.git
+cd agenxy/python &amp;&amp; uv sync
+uv run solosquad init ~/clients/moa --org moa
+uv run solosquad chat -s ~/clients/moa</code></pre>
+  <p>The full steps are in <a href="#s4-1">chapter 4 (Install and start)</a> and <a href="#s5-1">chapter 5 (LLM connections)</a>.</p>
+
+  <h3 id="s1-2">1.2 What changed from v1</h3>
+  <table>
+    <tr><th></th><th>v1 (1.4.3)</th><th>v2 (2.0.0)</th></tr>
+    <tr><td>Language · install</td><td>TypeScript · <code>npm install -g solosquad</code></td><td>Python 3.12 · repository + <code>uv</code></td></tr>
+    <tr><td>How work moves</td><td>Chief → PM → specialist, each step a fresh call (delegation)</td><td><strong>swarm</strong> — the working agent hands control to the next (handoff), which keeps reading the same conversation</td></tr>
+    <tr><td>Where you talk</td><td>Discord · Slack bot</td><td>CLI (<code>solosquad chat</code>) · customer web (<code>solosquad serve</code>). Messengers return in v2.4</td></tr>
+    <tr><td>LLMs</td><td>Claude Code only</td><td>Four harnesses (claude-code · codex · opencode · lite) · many connections shared by limits and budgets</td></tr>
+    <tr><td>Units</td><td>workspace → org → repository</td><td>customer → org (business) → workspace (office)</td></tr>
+    <tr><td>Resuming</td><td>session files</td><td>graph checkpoints — finished steps never run again</td></tr>
+  </table>
+  <p>There is no migration from a v1 workspace to v2; v2 is a fresh install (→ <a href="#s9-3">9.3</a>).</p>
+
+  <h3 id="s1-3">1.3 Current status</h3>
   <div class="callout info">
-    <strong>The version this document covers</strong>
-    The current version is <span class="badge now">v1.4.3</span> (Research Workflow — a bundled autonomous hypothesis-validation main workflow (diverge/converge, blind backtest, numeric eval, Track2 verify); goals run unattended for 8h+; deliverables move to org-level <code>&lt;org&gt;/reports/</code>. 1.4.2 hotfixes — fixes 1.4.1's <code>solosquad start</code> bringing up only the scheduler with the bot never starting (the embedded scheduler's keep-alive is now separated) + rate-limit notice de-dupe (<code>warning</code> announced once per reset window, only <code>exceeded</code> is urgent). 1.4.1 = works-thread chat — Chief reads messages in <code>works-&lt;handle&gt;</code> task threads and replies inside the thread; no permission change needed (the invite already grants SendMessagesInThreads + the MessageContent intent), thread&rarr;task context injection, single shared session. Also <code>solosquad start</code> runs bot + cron + supervisor in one (with a <code>scheduler.pid</code> singleton lock to prevent double-firing). v1.4.0 = the session-orchestration re-scoped subset: 🆕 session-start marker, S-1, S-2a, the leading-indicator cron preset, and the <code>_log.md</code> workflow audit log). Chapters 1&ndash;7 of this document are written against the v1.2.x line. For the detailed per-version change history, see <code>CHANGELOG.md</code> in the repository root (the single source of truth).
-    <br><strong>v2 (in development · unreleased)</strong> A Python v2 engine is being developed in the repository's <code>python/</code> directory; it is not part of the npm package. This manual covers the npm release v1.4.3.
+    <strong>v2.0.0 — in development · installed from the repository</strong>
+    The engine core is implemented; the pre-release checks (a 24-hour soak and live runs of codex and opencode) remain. The engine reports <code>2.0.0.dev0</code>. One-line install (<code>curl</code> / <code>irm</code>) and updates come in v2.3, cloud deployment and messengers in v2.4. Until then, clone the repository and run <code>uv run solosquad …</code>.
   </div>
+  <p>The v1 npm package (<code>solosquad@1.4.3</code>) stays; v1 only gets hotfixes on <code>release/v1</code>. The two use different data folders, so they can live on one machine without touching each other (v1 = <code>~/.solosquad</code>, v2 = <code>~/.solosquad/v2</code>).</p>
 </section>
 
 <!-- ========================== SECTION 2 ========================== -->
 <section id="s2">
-  <h2><span class="num">2.</span>How It Works</h2>
+  <h2><span class="num">2.</span>How it works</h2>
 
-  <h3 id="s2-1">2.1 Components</h3>
-  <p>SoloSquad runs as two long-lived processes plus a file-based store. There is no separate database server and no cloud backend.</p>
-  <table>
-    <thead><tr><th>Component</th><th>Role</th><th>How it runs</th></tr></thead>
-    <tbody>
-      <tr><td><code>solosquad bot</code></td><td>Receives messenger messages, lets the Chief handle them, and sends the replies. Owns all conversation, including workflow and goal instructions.</td><td>24/7 resident process</td></tr>
-      <tr><td><code>solosquad cron start</code></td><td>Runs crons at their appointed times (morning/evening briefs, etc.).</td><td>24/7 resident process</td></tr>
-      <tr><td>Messenger adapter</td><td>The Discord adapter (Slack is a post-v1.0 slot). Both the bot and the scheduler use it through a common interface.</td><td>Internal module</td></tr>
-      <tr><td>File-based store</td><td>JSONL memory plus workflow artifacts (Markdown), under <code>&lt;org&gt;/memory/</code> and <code>&lt;org&gt;/workflows/</code>.</td><td>File system</td></tr>
-    </tbody>
-  </table>
-  <p>Both processes call <strong>Claude Code</strong> internally to run the agents. In other words, Claude does the actual work, and SoloSquad is the orchestration layer that wires the messenger to the agents to the file store.</p>
+  <h3 id="s2-1">2.1 Layers</h3>
+  <div class="tree"> Surface     CLI ── local HTTP + SSE (127.0.0.1 · token) ── customer web
+ Operations  threads · runs · crons · crash recovery
+ Company     swarm (Chief = entry) ⇄ agent nodes · handoff
+ Graph       StateGraph · Pregel · Command/Send · interrupt
+ Routing     connection pool → workspace policy → Chief's policy · slots · fallback
+ Harness     claude-code · codex · opencode · lite (+ guard)
+ Storage     SQLite — checkpoints · runs · ledger (data folder)</div>
+  <p>Upper layers call lower ones, never the other way. The graph engine is an <strong>in-house implementation</strong> with LangGraph's names and behaviour (no runtime dependency; the original is the golden-test reference); only the LLM call inside a node is handed to a harness.</p>
 
-  <h3 id="s2-2">2.2 How a Message Is Processed</h3>
-  <p>When you send a message to <code>#command-&lt;handle&gt;</code>, it is processed in the following order.</p>
-  <pre><code>1. Your message  (#command-&lt;handle&gt;)
-       ▼
-2. The Chief classifies the intent  → chat │ workflow │ goal │ cron
-       ▼
-3. chat        → answered right there in the #command channel
-   anything else → a task card + thread is created in #works-&lt;handle&gt;, and the work is delegated to the PM
-       ▼
-4. The PM breaks the work into stages and calls (Task) the specialists it needs
-       ▼
-5. The results are gathered and the Chief reports back to you</code></pre>
-  <p>The Chief keeps a separate conversation session per (user, organization), so even if you restart the bot it picks up "what we were talking about last time." Workflow stage state, goal cycles, and memory are all persisted to disk and are never lost.</p>
+  <h3 id="s2-2">2.2 How one request flows</h3>
+  <div class="tree"> person: "Sum up this month's sales"
+   │  message added to a thread · a run starts
+   ▼
+ Chief          default agent — answers or hands off
+   │  handoff(finance) · keeps reading the same messages
+   ▼
+ finance        does the work ── risky command? pause, ask for approval
+   │  handoff(chief)
+   ▼
+ Chief          reports back</div>
+  <ol>
+    <li>A request goes into a <strong>thread</strong> (one conversation) and starts a <strong>run</strong> (one execution). Runs in one thread go in order; different threads run at the same time.</li>
+    <li><strong>Chief</strong> takes it first and answers or <strong>hands off</strong> to the right specialist. A handoff is an MCP tool the agent calls; the receiving agent reads the whole conversation so far — nothing is summarised and re-injected.</li>
+    <li>Each time an agent runs, the <strong>router</strong> picks the connection (subscription or API key) and model by rule (→ <a href="#s5-4">5.4</a>).</li>
+    <li>When an agent tries a command that matches a guard rule, the graph pauses with <code>interrupt</code> and waits for a person (→ <a href="#s6-2">6.2</a>).</li>
+  </ol>
 
-  <h3 id="s2-3">2.3 Folder Structure</h3>
-  <p>A single workspace contains one or more organizations (businesses/products), and each organization contains repositories (code) &mdash; a three-layer structure. Reduced to the essentials, it looks like this.</p>
-  <div class="tree">~/my-workspace/                      Workspace root
-├── AGENTS.md                       Single persistent guide (shared by all AI tools)
-├── .solosquad/
-│   ├── workspace.yaml              Workspace settings — timezone, brief times, etc.
-│   ├── .env                        Messenger token + MESSENGER (gitignored)
-│   └── agents/                     Bundled agent definitions (SKILL.md)
-└── &lt;org&gt;/                          Organization = a business/product (one or more)
-    ├── .org.yaml                   Org metadata (chief_name, etc.)
-    ├── memory/                     JSONL memory (signals &middot; decisions &middot; cron-logs …)
-    ├── workflows/&lt;wf-id&gt;/           Workflow progress state + per-stage artifacts
-    ├── goals/&lt;goal-id&gt;/             Goal intent + cycle results
-    ├── discord/                    Channel mapping (guild_id &middot; channel IDs)
-    └── repositories/&lt;repo&gt;/         The actual product code (each keeps its own .git &middot; CLAUDE.md)</div>
-  <p>Per-organization character (philosophy, tone, domain knowledge) is layered in from files such as <code>&lt;org&gt;/core/</code> and <code>&lt;org&gt;/domain/</code>, without ever touching the bundled agent definitions themselves. The files you are most likely to edit by hand are just <code>workspace.yaml</code> (brief times and timezone) and <code>.env</code> (tokens).</p>
+  <h3 id="s2-3">2.3 State and resuming</h3>
+  <p>The graph <strong>checkpoints</strong> its state to SQLite at every step (super-step). If the process dies or the machine reboots, <code>serve</code> resumes every run that was <code>running</code> from its last checkpoint, and finished steps do not run again. Each agent activation opens a fresh CLI session; <strong>the graph state is the only source of truth</strong> — the CLI's own resume is not relied on.</p>
 
-  <h3 id="s2-4">2.4 Context &amp; Memory</h3>
-  <p>SoloSquad injects <em>only the context that's needed</em> on every call (Just-in-Time). Because it doesn't always load the full set of agent definitions, both cost and confusion are reduced. Memory falls into three kinds.</p>
-  <table>
-    <thead><tr><th>Kind</th><th>Where</th><th>Examples</th><th>Lifespan</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Persistent</strong></td><td>SKILL.md &middot; KNOWLEDGE.md &middot; core/ &middot; principles</td><td>Role definitions &middot; know-how &middot; policy</td><td>Permanent</td></tr>
-      <tr><td><strong>Episodic</strong></td><td><code>&lt;org&gt;/workflows/</code> &middot; JSONL memory</td><td>Progress records for a specific project or period</td><td>Days to months</td></tr>
-      <tr><td><strong>Transient</strong></td><td>The current Claude session context</td><td>Working memory of the immediately preceding call</td><td>Minutes</td></tr>
-    </tbody>
-  </table>
-  <p>Every cron and decision record is appended as JSONL (one line equals one event), and older entries are automatically rolled into a searchable archive (<code>archive.sqlite</code>). You will almost never need to manage memory by hand &mdash; a housekeeping cron runs every midnight and takes care of archiving and log cleanup on its own.</p>
+  <h3 id="s2-4">2.4 Context and history</h3>
+  <p>An agent's prompt is assembled in one place: the owner profile, the org's knowledge, the agent's definition (SKILL.md), the team's knowledge and the conversation. The whole history is stored, but the prompt carries the newest messages within <strong>60%</strong> of the receiving model's context window. Tokens and cost go into a <strong>ledger</strong> per task, agent and connection (<code>solosquad status</code>).</p>
 </section>
 
 <!-- ========================== SECTION 3 ========================== -->
 <section id="s3">
-  <h2><span class="num">3.</span>Key Concepts</h2>
+  <h2><span class="num">3.</span>Concepts</h2>
 
-  <h3 id="s3-1">3.1 Chief &middot; PM &middot; Specialists</h3>
-  <p>SoloSquad's agents are organized into three layers. You only ever need to talk to one of them &mdash; the <strong>Chief</strong>.</p>
-  <table>
-    <thead><tr><th>Role</th><th>What it does</th><th>Talks to you?</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Chief</strong></td><td>The organization's lead. It receives your requests, classifies their intent, delegates the work to the PM, and then reports the results back to you. You're free to choose its name (e.g. SoloSquad, Hermes, Atlas).</td><td><strong>Yes</strong> &mdash; the only channel</td></tr>
-      <tr><td><strong>PM</strong></td><td>The orchestrator. It breaks the work the Chief hands over into stages, decides which specialists to call, and coordinates their execution.</td><td>No (internal)</td></tr>
-      <tr><td><strong>Specialists (4 teams)</strong></td><td>They do the actual work: Product (PMF, planning, strategy, analysis), Engineering (frontend, backend, API, data, infrastructure, quality, security), Design (research, UX, UI), and Marketing (GTM, content, brand, performance).</td><td>No (called by the PM)</td></tr>
-    </tbody>
-  </table>
-  <p>Each specialist's role and operating procedure is defined in a file called <code>SKILL.md</code> (see 3.4), and you don't have to summon them one by one &mdash; the Chief and the PM attach the right specialist for you.</p>
+  <h3 id="s3-1">3.1 Customer · org · workspace</h3>
+  <p>v2 has three levels.</p>
+  <ul>
+    <li><strong>Customer (solution)</strong> — one customer = one private git repository. The owner's details, connections and server settings live in <code>core/</code>.</li>
+    <li><strong>Org (business)</strong> — one company the owner runs, with its agent team, knowledge, workflows and crons. A customer can have several (<code>solosquad add org</code>).</li>
+    <li><strong>Workspace (office)</strong> — a business unit inside an org, with its execution policy, timezone and retention, and its own database (<code>solosquad add workspace</code>).</li>
+  </ul>
+  <p>Agents and skills are looked up <strong>workspace → org team → engine bundle</strong>; the first hit wins. To change a bundled definition, copy it into the org's <code>team/</code> and add <code>derived_from: &lt;name&gt;@&lt;version&gt;</code> — so an engine update can tell you what changed underneath.</p>
 
-  <h3 id="s3-2">3.2 The Three Work Types &mdash; workflow &middot; goal &middot; cron</h3>
-  <p>The Chief sorts every request into one of the following three types (light conversation is answered directly, with no classification).</p>
+  <h3 id="s3-2">3.2 Agents · teams · skills</h3>
+  <p>The bundle ships <strong>15 agents · 5 teams · 34 skills · 7 crons</strong> (see <code>solosquad assets</code>). There are no team leads; Chief hands work to every agent directly.</p>
   <table>
-    <thead><tr><th>Type</th><th>What it is</th><th>Example</th><th>How it's handled</th></tr></thead>
-    <tbody>
-      <tr><td><strong>workflow</strong></td><td>A one-off project that runs through several stages</td><td>"Redesign the landing page" → research → planning → design → build</td><td>Recorded as a task card + progress thread in <code>#works-&lt;handle&gt;</code>. The PM calls specialists stage by stage.</td></tr>
-      <tr><td><strong>goal</strong></td><td>A target set against a metric that iterates autonomously</td><td>"Improve signup conversion" → try → measure → keep/discard cycle</td><td><code>solosquad goal new / run</code>. Keep/discard is repeated based on the metric.</td></tr>
-      <tr><td><strong>cron</strong></td><td>A cron that repeats automatically at fixed times</td><td>An 08:00 morning brief and an 18:00 evening brief, every day</td><td><code>solosquad cron start</code> runs it at the cron time (see 6.3).</td></tr>
-    </tbody>
+    <tr><th>Team</th><th>Agents</th></tr>
+    <tr><td>Core</td><td>chief — talks with people, turns requests into tasks, hands work to every agent</td></tr>
+    <tr><td>Product</td><td>product-manager · product-designer · researcher · data-analyst</td></tr>
+    <tr><td>Engineering</td><td>frontend-engineer · backend-engineer · data-engineer · infra · quality-assurance</td></tr>
+    <tr><td>Business</td><td>business-strategy · sales · finance</td></tr>
+    <tr><td>Brand</td><td>marketer · creative</td></tr>
   </table>
-  <p>These three types are the whole of how SoloSquad works. Think of "do this once, now" as a workflow, "keep pushing this number up" as a goal, and "do a set task every day or week" as a cron.</p>
+  <p>An agent is one <code>SKILL.md</code> (frontmatter + body). Its handoff targets come from the frontmatter's <code>handoffs:</code>, or from the team setup when absent. Teams are data in the org's <code>team/teams.yaml</code>.</p>
 
-  <h3 id="s3-3">3.3 Channel Structure &mdash; command &middot; works</h3>
-  <p>Two Discord channels are created automatically for each user. The handle is your own identifier (chosen during onboarding; see Chapter 5).</p>
-  <table>
-    <thead><tr><th>Channel</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td><code>#command-&lt;handle&gt;</code></td><td><strong>Instructions + conversation.</strong> This is where you send requests and talk to the Chief.</td></tr>
-      <tr><td><code>#works-&lt;handle&gt;</code></td><td><strong>Work record.</strong> Workflows, goals, and crons are registered here as task cards + progress threads so you can track their progress.</td></tr>
-    </tbody>
-  </table>
-  <p>Because the channel names are handle-based, the same channel pair is reused even if you use several Discord servers or later move to a different messenger. And when the owner-only gate is enabled, only you (the registered user ID) receive the Chief's responses.</p>
+  <h3 id="s3-3">3.3 Threads · runs · crons · workflows</h3>
+  <dl class="terms">
+    <dt>thread</dt><dd>One conversation, holding its messages and graph state. Continue it with <code>chat --thread &lt;id&gt;</code>.</dd>
+    <dt>run</dt><dd>One execution on a thread: pending · running · waiting for approval (interrupted) · done · failed (<code>solosquad runs</code>).</dd>
+    <dt>cron</dt><dd>A rule that starts runs on a schedule: <code>orgs/&lt;org&gt;/crons/&lt;name&gt;.md</code> — frontmatter <code>schedule:</code> (five-field crontab in the workspace timezone) and the body as the prompt. With <code>thread:</code> it always uses that thread (a standing goal); without, a fresh thread each time.</dd>
+    <dt>workflow</dt><dd>Work with defined steps and approval points. The engine ships templates (<code>workflows templates</code>); an org copies and edits one (<code>workflows add</code>).</dd>
+  </dl>
 
-  <h3 id="s3-4">3.4 SKILL.md &middot; KNOWLEDGE.md &middot; AGENTS.md</h3>
-  <p>An agent's behavior is defined by a handful of Markdown files. You don't normally need to think about them, but if you want to customize behavior it helps to know what they are.</p>
+  <h3 id="s3-4">3.4 Connections and harnesses</h3>
+  <p>A <strong>connection</strong> is one right to use an LLM — a subscription login, an API key or a local LLM. A <strong>harness</strong> is what actually runs an agent on it.</p>
   <table>
-    <thead><tr><th>File</th><th>Role</th><th>Who edits it</th></tr></thead>
-    <tbody>
-      <tr><td><code>SKILL.md</code></td><td>The identity and operating procedure of a single specialist. There are several in a workspace.</td><td>Shipped in the bundle + you may extend it</td></tr>
-      <tr><td><code>KNOWLEDGE.md</code></td><td>Know-how, terminology, and taboos shared across a whole team. Injected together when a specialist from that team is called.</td><td>Shipped in the bundle + you may extend it</td></tr>
-      <tr><td><code>AGENTS.md</code></td><td>The workspace's single persistent guide &mdash; the rules and forbidden paths every AI tool must follow. One per workspace.</td><td><strong>People only</strong> (AI must not edit it)</td></tr>
-    </tbody>
+    <tr><th>Harness</th><th>Runs on</th><th>Tools</th><th>Guard</th></tr>
+    <tr><td><code>claude-code</code></td><td>Claude Code CLI (<code>claude</code> login = subscription)</td><td>full</td><td>blocked before it runs (hook inside the CLI)</td></tr>
+    <tr><td><code>codex</code></td><td>OpenAI Codex CLI</td><td>full</td><td>stopped as it starts</td></tr>
+    <tr><td><code>opencode</code></td><td>OpenCode CLI — OpenRouter · OpenAI-compatible · local server API keys</td><td>full</td><td>stopped as it starts</td></tr>
+    <tr><td><code>lite</code></td><td>an OpenAI-compatible endpoint, called directly</td><td>none (short jobs: classify, summarise)</td><td>not needed</td></tr>
   </table>
-  <p>Per-organization character is added without touching <code>SKILL.md</code>, through separate files such as <code>&lt;org&gt;/core/</code> (philosophy, tone) and <code>&lt;org&gt;/domain/</code> (market, customer, and product knowledge). The <code>CLAUDE.md</code> inside one of your code repositories is read automatically by Claude Code whenever it works in that repository.</p>
+  <div class="callout warn">
+    <strong>The guard on codex and opencode</strong>
+    These CLIs have no pre-execution hook, so the engine kills the process as soon as a tool call is reported. A command that starts in that same instant can still run. The codex and opencode adapters are not yet verified against live binaries (fixture-tested only).
+  </div>
 </section>
 
 <!-- ========================== SECTION 4 ========================== -->
 <section id="s4">
-  <h2><span class="num">4.</span>Onboarding</h2>
+  <h2><span class="num">4.</span>Install and start</h2>
 
-  <h3 id="s4-1">4.1 Pick Your Situation</h3>
-  <p>The steps you follow differ depending on your situation. Pick your type first.</p>
-  <table>
-    <thead><tr><th>Situation</th><th>Type</th><th>Go to</th></tr></thead>
-    <tbody>
-      <tr><td>You're installing SoloSquad for the first time (starting from a fresh PC/Mac)</td><td><strong>A. New install</strong></td><td>&sect;4.2</td></tr>
-      <tr><td>You want to attach an AI team to a code repository you already run</td><td><strong>B. Attach an existing repo</strong></td><td>&sect;4.3</td></tr>
-      <tr><td>You're on an older version and need to move to the latest one</td><td><strong>C. Version update</strong></td><td>&sect;4.4</td></tr>
-    </tbody>
-  </table>
+  <h3 id="s4-1">4.1 What you need</h3>
+  <ul>
+    <li><strong>Python 3.12</strong> and <strong><a href="https://docs.astral.sh/uv/">uv</a></strong></li>
+    <li><strong>git</strong></li>
+    <li>The CLI of each harness you use — <strong>Claude Code</strong> (<code>claude</code>, logged in once) for a subscription, <strong>OpenCode</strong> or <strong>Codex</strong> for API keys</li>
+  </ul>
+  <pre><code># macOS
+brew install python@3.12 uv git
+npm install -g @anthropic-ai/claude-code   # for a subscription connection
+claude                                     # log in once</code></pre>
 
-  <h3 id="s4-2">4.2 New Install &mdash; Creating Your First Workspace</h3>
-  <p>The full sequence is <strong>prerequisites → install → the <code>init</code> wizard → messenger connection → start the bot</strong>. Because the Discord bot values are entered partway through the wizard, <strong>finishing <a href="#s5-1">&sect;5.1's preparation</a> first (token &middot; Application ID &middot; your User ID)</strong> lets you run through everything in one uninterrupted pass.</p>
+  <h3 id="s4-2">4.2 Install</h3>
+  <pre><code>git clone https://github.com/jeseul-inc/agenxy.git
+cd agenxy/python
+uv sync
+uv run solosquad version     # 2.0.0.dev0
+uv run solosquad doctor      # environment check, no LLM call</code></pre>
+  <p>Every command in this guide runs as <code>uv run solosquad …</code> from <code>agenxy/python</code>; below it is shortened to <code>solosquad …</code>.</p>
 
-  <div class="step">
-    <div class="step-head">Step 1 &mdash; Install the prerequisites (Node.js &middot; git &middot; Claude Code)</div>
-    <p>Install one set per operating system.</p>
-    <pre><code># macOS
-brew install node git
-npm install -g @anthropic-ai/claude-code
+  <h3 id="s4-3">4.3 Your first customer — <code>init</code></h3>
+  <pre><code>solosquad init ~/clients/moa --org moa --display "Moa Living"</code></pre>
+  <p>Creates <code>core/</code>, the first org and its first workspace (named <code>hq</code> by default), detects where the server runs (local · intranet · cloud) and writes it to <code>core/server.yaml</code>. Use <code>--type</code> · <code>--cloud</code> · <code>--region</code> only when detection is wrong.</p>
+  <div class="tree">~/clients/moa/                 customer = one private git repository
+├── core/
+│   ├── engine.lock            the engine version this customer runs
+│   ├── solution.yaml          pseudonymous customer id
+│   ├── server.yaml            server: type · country · snapshot target · access default
+│   ├── connections.yaml       LLM connections (no secrets here)
+│   ├── owner/                 owner profile · voice · preferences
+│   └── custom/{config,policies,hooks,tools,patches}/
+└── orgs/moa/
+    ├── org.yaml               business details · budget
+    ├── team/{agents,skills}/  edited copies of bundled definitions · teams.yaml
+    ├── knowledge/  workflows/  goals/  crons/
+    └── workspaces/hq/
+        ├── workspace.yaml     execution policy · timezone · retention · access limits
+        ├── local.yaml         folders · apps that may be analysed
+        └── repositories/</div>
+  <p>Data is kept outside the repository in <code>~/.solosquad/v2/data/&lt;customer id&gt;/</code> (<code>core.db</code>, an <code>org.db</code> per org, an <code>office.db</code> per workspace). Set <code>SOLOSQUAD_HOME</code> to move it.</p>
+  <p>Then fill in the company — the account holder under the LLM providers' terms.</p>
+  <pre><code>solosquad company set -s ~/clients/moa …     # options: solosquad company set --help
+solosquad company show -s ~/clients/moa</code></pre>
 
-# Windows (PowerShell)
-winget install OpenJS.NodeJS.LTS
-winget install Git.Git
-npm install -g @anthropic-ai/claude-code
-
-# Linux (Ubuntu)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs git
-npm install -g @anthropic-ai/claude-code</code></pre>
-    <p>Verify with <code>node --version</code> (<strong>v20 or newer</strong> &mdash; required by <code>engines</code> in <code>package.json</code>), <code>git --version</code>, and <code>claude --version</code>. The GitHub CLI (<code>gh</code>) is optional, but it must be present for the engineering agents to open PRs.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 2 &mdash; Log in to Claude</div>
-    <p>SoloSquad uses Claude Code as its backend, so you must <strong>subscribe first</strong> to a plan that includes Claude Code (Max is recommended) at <a href="https://claude.ai">claude.ai</a>. You can log in here up front, or skip it &mdash; the <code>init</code> wizard's <strong>Step 1.5</strong> detects your auth state and opens the same OAuth flow on the spot. The result is identical, so take whichever route suits you.</p>
-    <pre><code>claude login        # Browser OAuth — your credentials are stored on this machine
-                    # (skip it and init Step 1.5 walks you through the same flow)</code></pre>
-    <p>SoloSquad never handles an API key directly; it delegates to Claude Code's login state.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 3 &mdash; Install SoloSquad</div>
-    <pre><code>npm install -g solosquad
-solosquad --version</code></pre>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 4 &mdash; Create a workspace and run <code>init</code></div>
-    <p>Create a directory with whatever name you like and run <code>init</code> inside it; that directory becomes your workspace.</p>
-    <pre><code>mkdir my-saas
-cd my-saas
-solosquad init</code></pre>
-    <p>The wizard asks the following in order (you can accept most defaults by pressing Enter):</p>
-    <ol>
-      <li><strong>Name and role</strong> &mdash; used so the agents can address you and match their tone (the default role is <code>founder</code>).</li>
-      <li><strong>Messenger choice</strong> &mdash; Discord (Slack is currently disabled).</li>
-      <li><strong>Bot token</strong> &mdash; the Discord bot token you issued in <a href="#s5-1">&sect;5.1 step 2</a>.</li>
-      <li><strong>Confirm the handle</strong> &mdash; the value auto-extracted from the bot username is proposed as the default. This handle becomes your channel names (<code>command-&lt;handle&gt;</code> and <code>works-&lt;handle&gt;</code>) and your own identifier.</li>
-      <li><strong>Confirm the Application ID</strong> <span class="badge now">v1.2.9</span> &mdash; the value auto-detected from the bot token is proposed as the default (press Enter to accept). It's used to build the invite URL. If detection fails, paste the value from <a href="#s5-1">&sect;5.1 step 4</a>.</li>
-      <li><strong>Your Discord User ID</strong> <span class="badge now">v1.2.9</span> &mdash; the app owner's ID is auto-detected and proposed as the default (press Enter to accept). Used for the owner-only gate. If detection doesn't fire (team-owned apps and the like), look it up via the Developer Mode steps in <a href="#s5-1">&sect;5.1 step 5</a> and type it in.</li>
-      <li><strong>Timezone and brief times</strong> &mdash; defaults to Asia/Seoul and 08:00 / 18:00.</li>
-      <li><strong>First organization + Chief name</strong> &mdash; you set the organization (business/product) name and the Chief's name.</li>
-    </ol>
-    <p>Once your input is complete, the wizard <strong>auto-generates the Discord invite URL and opens it in your browser</strong> (continued in &sect;5.2).</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 5 &mdash; Start the bot + scheduler</div>
-    <pre><code>solosquad doctor            # Environment diagnostics — confirm everything is ✓
-solosquad bot               # Messenger bot (separate terminal)
-solosquad cron start        # Automated crons (separate terminal)</code></pre>
-    <p>For ways to keep these running 24/7 (Docker, system service, VPS), see &sect;7.1.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 6 &mdash; Your first message</div>
-    <p>Send <code>hi</code> to the Discord <code>#command-&lt;handle&gt;</code> channel; if the Chief responds, you're set.</p>
-  </div>
-
-  <h3 id="s4-3">4.3 Attach an Existing Repo</h3>
-  <p>If you already have a code repository, register it with the workspace. Because the move is one-off and a mistake is costly, we recommend <strong>previewing first with <code>--dry-run</code></strong>.</p>
-  <pre><code># 1) Tidy up existing work
-cd ~/projects/my-saas
-git status && git push          # safety net
-
-# 2) Preview from the workspace → then actually register
-solosquad add repo ~/projects/my-saas --dry-run   # check for risks (zero disk changes)
-solosquad add repo ~/projects/my-saas             # actual registration
-#   or, for a git URL, clone:  solosquad add repo https://github.com/me/x.git
-
-# 3) Verify
-solosquad sync                  # reconcile repositories/ ↔ .org.yaml</code></pre>
-  <p>The repo lands in <code>&lt;org&gt;/repositories/&lt;repo&gt;/</code>, and the repo's own <code>.git</code>, <code>CLAUDE.md</code>, and <code>.claude/skills/</code> are preserved as-is and loaded automatically when work happens. If you have several organizations, it asks which one to attach to; if you have just one, it's assigned automatically.</p>
-
-  <h3 id="s4-4">4.4 Version Update</h3>
-  <p>Two things are distinct &mdash; <strong>update</strong> (refreshing the CLI package) and <strong>migrate</strong> (reconciling the workspace structure). <code>solosquad doctor</code> tells you which of the two you need.</p>
-  <pre><code># 1) Refresh the CLI
-solosquad update                 # compare with latest + auto-install
-#   or: npm install -g solosquad@latest
-
-# 2) Only when a structural change is involved — reconcile the workspace
-solosquad migrate --dry-run      # preview (zero changes)
-solosquad migrate --apply        # apply (auto-backup → apply → verify)
-solosquad migrate --rollback     # restore from the latest backup (if needed)</code></pre>
-  <div class="callout info">
-    <strong>Bot restart is automatic</strong> <span class="badge now">v1.2.8</span>
-    <code>migrate --apply</code> automatically sends a restart signal to a running bot. Cloud setups (systemd, PM2, Docker) respawn automatically, and locally, if you launched the bot with <code>solosquad bot --supervise</code>, it restarts on its own. If work is in progress, it waits for the current turn's response to finish (graceful drain) before restarting cleanly. For details, see &sect;7.2.
-  </div>
-  <div class="callout warn">
-    <strong>Pre-apply checklist</strong>
-    Stop any running <code>bot</code> and <code>cron start</code> (or rely on supervise), close the workspace in your IDE (to avoid file locks), <code>git commit</code>/<code>stash</code> any in-progress code, and run <code>--dry-run</code> first. For multiple workspaces, run it separately in each one.
-  </div>
+  <h3 id="s4-4">4.4 More orgs and workspaces</h3>
+  <pre><code>solosquad add org shop -s ~/clients/moa                    # a new org from the bundled package
+solosquad add workspace store2 --org moa -s ~/clients/moa  # one more workspace in an org
+solosquad layout ~/clients/moa                             # show the structure</code></pre>
+  <p>With several orgs or workspaces, pick one with <code>--org</code> · <code>-w</code>; with only one, leave them out.</p>
 </section>
 
 <!-- ========================== SECTION 5 ========================== -->
 <section id="s5">
-  <h2><span class="num">5.</span>Messenger Connection</h2>
-  <p>For the AI to converse in a messenger, it needs a <strong>bot account</strong>. The official messenger for v1.0 is a single one, <strong>Discord</strong> (the Slack adapter ships in the code but is a post-v1.0 slot). One workspace uses one messenger.</p>
-  <p>The full flow is <strong>(1) Developer Portal preparation (&sect;5.1) → (2) the <code>init</code> wizard (&sect;4.2 Step 4) → auto-generated invite URL → (3) add to your server + auto-create channels (&sect;5.2)</strong>. It's designed to finish with a single click.</p>
-  <div class="callout tip">
-    <strong>How this chapter and &sect;4.2 divide the work</strong>
-    <strong>&sect;5.1</strong> is the reference for <em>the values you prepare</em> in the Developer Portal; <strong>&sect;4.2 Step 4</strong> is the reference for <em>the <code>init</code> wizard's prompt order</em>. Neither repeats the other, so on a first install just read them in order: <strong>&sect;5.1 → &sect;4.2 → &sect;5.2</strong>.
-  </div>
+  <h2><span class="num">5.</span>LLM connections</h2>
 
-  <h3 id="s5-1">5.1 Preparation &mdash; Discord Developer Portal</h3>
-  <p>Before running <code>init</code>, create one bot and get three values in hand: <strong>token &middot; Application ID &middot; your User ID</strong>. Steps 1&ndash;3 are required; steps 4&ndash;5 are usually auto-detected by <code>init</code>, but <strong>you must enter them by hand when detection fails, so copying them up front is recommended</strong>.</p>
-  <div class="step">
-    <div class="step-head">1. Create an Application</div>
-    <p>Go to <a href="https://discord.com/developers/applications">discord.com/developers/applications</a> → <strong>New Application</strong> → enter a name → Create.</p>
-    <div class="callout tip">
-      <strong>Bot name</strong>
-      You're free to choose any bot name &mdash; for example, the Chief's name or <em>SoloSquad</em>, etc. Matching the Developer Portal bot name to the Chief's name makes the identity you see in the messenger look more consistent, which is a nice touch &mdash; but it is not required.
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-head">2. Issue the bot token</div>
-    <p>In the left sidebar, go to <strong>Bot</strong> → <strong>Reset Token</strong> → copy it immediately (it's shown only once). This value is the bot token you'll enter in <code>init</code>.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">3. Turn on the Message Content Intent (required)</div>
-    <p>On the same Bot page, go to <strong>Privileged Gateway Intents</strong> → turn <strong>Message Content Intent</strong> ON → Save. If it's off, message bodies arrive empty and the bot can't respond.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">4. Copy the Application ID</div>
-    <p>In the left sidebar, go to <strong>General Information</strong> → <strong>Application ID</strong> → <strong>Copy</strong>. It's a 17&ndash;20 digit number (e.g. <code>1234567890123456789</code>).</p>
-    <p><code>init</code> auto-detects this by calling <code>/oauth2/applications/@me</code> with your bot token <span class="badge now">v1.2.9</span>, so you can normally just press Enter. <strong>But when detection fails you have to paste it yourself, so copy it up front.</strong> It becomes the <code>client_id</code> in the invite URL &mdash; get it wrong and the invite link won't open.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">5. Copy your own Discord User ID (Developer Mode)</div>
-    <p><strong>This is a different value from the Application ID.</strong> The Application ID identifies the <em>bot</em>; this one identifies <em>you, the human</em>, and drives the <strong>owner-only gate</strong> (which makes the bot accept commands only from you). Find it in the Discord app:</p>
-    <ol>
-      <li><strong>Turn on Developer Mode</strong> &mdash; in the Discord app, click the <strong>gear icon (User Settings)</strong> at the bottom left → <strong>Advanced</strong> → toggle <strong>Developer Mode</strong> ON. The <em>Copy User ID</em> menu only appears once this is on.</li>
-      <li><strong>Copy your ID</strong> &mdash; in any server or DM, <strong>right-click your own name (or avatar)</strong> → <strong>Copy User ID</strong>. On mobile: profile → three-dot menu → <em>Copy User ID</em>. It's a 17&ndash;20 digit number.</li>
-    </ol>
-    <p><code>init</code> auto-detects the <strong>app owner's</strong> ID and proposes it as the default <span class="badge now">v1.2.9</span>. In the two cases below detection either fails or picks the wrong account, so <strong>enter the value you copied above by hand</strong>:</p>
-    <ul>
-      <li><strong>Team-owned apps</strong> &mdash; if you put the app under a Team in the Developer Portal, the owner is the team rather than a person, so no individual ID is found.</li>
-      <li><strong>The account that made the bot differs from the one issuing commands</strong> &mdash; e.g. you created the app on a work account but chat from a personal one.</li>
-    </ul>
-    <div class="callout tip">
-      <strong>You may leave it blank</strong>
-      Press Enter to skip and the bot registers <strong>the author of the first message</strong> in <code>#command-&lt;handle&gt;</code> as the owner. Note that whoever speaks there first gets registered &mdash; on a busy server, entering the ID by hand is safer.
-    </div>
-  </div>
+  <h3 id="s5-1">5.1 Subscription login</h3>
+  <p>To use a Claude subscription (Pro · Max), log in once with <code>claude</code> on that machine, then register the connection. The engine never handles the key; it uses Claude Code's login.</p>
+  <pre><code>solosquad connections add claude-max --kind subscription \
+    --harness claude-code --models sonnet,haiku -s ~/clients/moa</code></pre>
 
-  <h3 id="s5-2">5.2 <code>init</code> → Invite → Auto-create Channels</h3>
-  <p>Once you enter the bot token above into the <code>init</code> wizard from &sect;4.2, the rest is mostly automatic.</p>
-  <div class="step">
-    <div class="step-head">1. init auto-detects + confirms</div>
-    <p>Once you supply the bot token alone, the wizard fills in and proposes the <strong>handle, Application ID, and your User ID</strong> automatically <span class="badge now">v1.2.9</span>. In most cases you can accept each by pressing Enter. <strong>For the full prompt order see <a href="#s4-2">&sect;4.2 Step 4</a></strong> &mdash; that is this document's reference for the wizard.</p>
-    <p>When auto-detection fails, the values you type in are the <strong>Application ID</strong> and <strong>your User ID</strong> you copied ahead of time in <a href="#s5-1">&sect;5.1 steps 4&ndash;5</a>.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">2. Invite URL is auto-generated + opened in the browser</div>
-    <p>Once your input is complete, the wizard composes an invite URL with the recommended permissions, prints it, and opens it in your browser (if that fails, copy the URL and open it yourself). If you need it again later, run <code>solosquad discord invite-url</code>.</p>
-    <p>Only the 10 recommended permissions (view/manage channels, send messages, embed and attach, read history, create/manage/send in threads, slash commands) are included; the risky permissions that trigger verification (Administrator, Manage Guild, Manage Roles, Kick, Ban, Mention Everyone) are deliberately excluded.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">3. Choose a server + Authorize</div>
-    <p>On the OAuth page that opens, pick a server you own and click <strong>Authorize</strong>; the bot then joins that server.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">4. Channels are auto-created</div>
-    <p>When the bot joins the server, a welcome embed appears with two buttons (<strong>Auto-create channels</strong> / Manual). Clicking <strong>Auto-create</strong> creates <code>#command-&lt;handle&gt;</code> and <code>#works-&lt;handle&gt;</code> automatically, and the Chief posts its first greeting.</p>
-  </div>
+  <h3 id="s5-2">5.2 API keys</h3>
+  <pre><code>solosquad connections add router --kind api_key --harness opencode \
+    --provider openrouter --models openrouter/gpt-5 \
+    --secret-env OPENROUTER_API_KEY -s ~/clients/moa
+solosquad connections set-secret router -s ~/clients/moa    # asks for the key and stores it</code></pre>
+  <p>Keys are stored outside git, in each workspace's data folder, with mode <code>0600</code>. <code>connections.yaml</code> never holds a key.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td><code>--kind</code></td><td><code>subscription</code> · <code>api_key</code> · <code>local_llm</code></td></tr>
+    <tr><td><code>--harness</code></td><td><code>claude-code</code> · <code>codex</code> · <code>opencode</code> · <code>lite</code></td></tr>
+    <tr><td><code>--models</code></td><td>models to use on this connection (comma-separated)</td></tr>
+    <tr><td><code>--slots</code></td><td>how many runs may use it at once (default 2)</td></tr>
+    <tr><td><code>--budget</code></td><td>monthly cap (USD)</td></tr>
+    <tr><td><code>--org</code></td><td>attach to one org only (separate billing) — <code>orgs/&lt;org&gt;/connections.yaml</code></td></tr>
+  </table>
 
-  <h3 id="s5-3">5.3 Verify It Works</h3>
-  <pre><code>solosquad bot                 # start the bot
-solosquad doctor --discord    # 5-step diagnostics (in another terminal)
-#  ✓ token  ✓ /users/@me  ✓ bot_user_id match  ✓ guild membership  ✓ channel registration</code></pre>
-  <p>Send <code>hi</code> to <code>#command-&lt;handle&gt;</code>; if the Chief replies in the form <code>**[name]** ...</code>, the whole path is healthy. If something's wrong, <code>doctor --discord</code> tells you which step is blocked and what to do next.</p>
+  <h3 id="s5-3">5.3 Check · enable · disable</h3>
+  <pre><code>solosquad connections list -s ~/clients/moa
+solosquad connections check -s ~/clients/moa       # asks each harness whether it is usable now
+solosquad connections disable router -s ~/clients/moa
+solosquad connections enable router -s ~/clients/moa</code></pre>
+  <p>A disabled connection's models drop out of routing.</p>
+
+  <h3 id="s5-4">5.4 Routing and budgets</h3>
+  <p>Each time an agent runs, the router filters three times — <strong>① the connection pool</strong> (enabled connections · free slots · limits) <strong>② the workspace's execution policy</strong> (<code>execution</code> in <code>workspace.yaml</code> — whether external APIs, subscription CLIs, internal and local LLMs are allowed) <strong>③ Chief's policy</strong> (<code>orgs/&lt;org&gt;/policy.yaml</code>). It decides by rule, with no LLM call, and reports only the exceptions to Chief. When a connection hits its limit, running tasks continue on another.</p>
+  <pre><code># orgs/moa/policy.yaml — the file Chief edits
+budget:
+  monthly_usd: 200
+  warn_at: 0.8
+agents:
+  chief:            {models: [sonnet, gpt-5]}
+  backend-engineer: {models: [opus, sonnet], connections: [claude-max]}
+tags:
+  bulk-summary: {models: [haiku, gpt-5-mini]}</code></pre>
+  <p>Owner-wide defaults go in <code>core/custom/policies/routing.yaml</code>.</p>
 </section>
 
 <!-- ========================== SECTION 6 ========================== -->
 <section id="s6">
   <h2><span class="num">6.</span>Usage</h2>
 
-  <h3 id="s6-1">6.1 The Basic Conversation Flow</h3>
-  <p>The way you work is simple. Make a request in the <code>#command-&lt;handle&gt;</code> channel as if you were just talking, and the Chief classifies the intent and handles it (see the three work types in 3.2).</p>
-  <ul>
-    <li><strong>A light question or chat</strong> → answered right there on the spot.</li>
-    <li><strong>Something that needs several stages</strong> → captured as a workflow, with a task card + progress thread created in <code>#works-&lt;handle&gt;</code>, and specialists called stage by stage.</li>
-    <li><strong>When you want to make the intent explicit</strong> → use a slash command.</li>
-  </ul>
-  <pre><code>You: rewrite the landing page hero copy
-Chief: (calls Content Writer) — here are 3 draft versions. ...
+  <h3 id="s6-1">6.1 Talking — <code>chat</code></h3>
+  <pre><code>solosquad chat -s ~/clients/moa                           # talk (empty line = quit)
+solosquad chat -s ~/clients/moa -m "Plan this week's work"  # send one message and exit
+solosquad chat -s ~/clients/moa --thread &lt;id&gt;             # continue a thread</code></pre>
+  <p>Chief answers first and hands off when needed; each reply shows the agent's name. If <code>serve</code> is running, chat attaches to it; if not, it starts one workspace in place.</p>
 
-You: /plan revise the pricing policy
-Chief: Wrote the PRD → broke it into stages → registered it in the #works channel.</code></pre>
-  <table>
-    <thead><tr><th>Slash</th><th>Meaning</th></tr></thead>
-    <tbody>
-      <tr><td><code>/think &lt;topic&gt;</code></td><td>Organize hypotheses and signals (the pre-planning stage)</td></tr>
-      <tr><td><code>/plan &lt;topic&gt;</code></td><td>Write a PRD + break it into stages</td></tr>
-      <tr><td><code>/build</code></td><td>Execute the prepared stages</td></tr>
-      <tr><td><code>/review</code></td><td>Summarize completed stages + report blocking issues</td></tr>
-      <tr><td><code>/ship</code></td><td>Trigger the release/deploy stage</td></tr>
-      <tr><td><code>/cancel</code> <span class="badge now">v1.2.9</span></td><td>Abort the work Chief is currently running</td></tr>
-      <tr><td><code>/grant</code> · <code>/revoke</code> <span class="badge now">v1.2.9</span></td><td>Enable / disable dev mode (file writes + git, push excluded)</td></tr>
-    </tbody>
-  </table>
-  <p>Adding <code>@&lt;repo&gt;</code> to a request lets you target a specific repository (e.g. "<code>@my-api</code> add a signup endpoint").</p>
+  <h3 id="s6-2">6.2 Approvals</h3>
+  <p>When an agent tries a command that matches a guard rule, the run pauses <strong>waiting for approval</strong>. Inside <code>chat</code> you are asked <code>approve?</code> on the spot; elsewhere, answer like this:</p>
+  <pre><code>solosquad status -s ~/clients/moa                 # threads waiting for approval
+solosquad approve &lt;thread&gt; -s ~/clients/moa       # approve
+solosquad approve &lt;thread&gt; --deny -s ~/clients/moa</code></pre>
+  <p>The default rules cover recursive deletes (<code>rm -rf</code>), force pushes (<code>git push --force</code>) and <code>git reset --hard</code>. Only <strong>the same command</strong> a person approved goes through. Add or change rules in <code>core/custom/policies/guard.yaml</code>.</p>
+  <pre><code># core/custom/policies/guard.yaml
+include_defaults: true
+rules:
+  - tool: "Bash"
+    command: "\\bdeploy\\b"
+    action: interrupt        # allow · interrupt · deny
+    reason: "production deploy"</code></pre>
 
-  <h3 id="s6-2">6.2 Commands</h3>
-  <p>These are the commands you'll use most in day-to-day work (for the full list, run <code>solosquad --help</code>).</p>
-  <table>
-    <thead><tr><th>Command</th><th>Role</th></tr></thead>
-    <tbody>
-      <tr><td><code>solosquad init</code></td><td>The workspace setup wizard</td></tr>
-      <tr><td><code>solosquad bot</code> / <code>cron start</code></td><td>Start the messenger bot / automated crons</td></tr>
-      <tr><td><code>solosquad chat</code> <span class="badge now">v1.2.9</span></td><td>Talk to Chief directly from the terminal (no messenger)</td></tr>
-      <tr><td><code>solosquad status</code></td><td>Dashboard — organizations, workflows, recent activity</td></tr>
-      <tr><td><code>solosquad doctor</code> / <code>doctor --discord</code></td><td>Environment diagnostics / Discord 5-step diagnostics</td></tr>
-      <tr><td><code>solosquad update</code> / <code>migrate</code></td><td>Refresh the CLI / reconcile the workspace structure</td></tr>
-      <tr><td><code>solosquad add org &lt;name&gt;</code> / <code>add repo &lt;url|path&gt;</code></td><td>Add an organization / register a repository (see 7.3)</td></tr>
-      <tr><td><code>solosquad goal new / run / list / status / stop</code></td><td>Manage autonomous goals + run their cycles</td></tr>
-      <tr><td><code>solosquad workflow list / show &lt;id&gt;</code></td><td>List workflows / show details</td></tr>
-      <tr><td><code>solosquad discord invite-url</code></td><td>Regenerate the invite URL</td></tr>
-      <tr><td><code>solosquad cron run [&lt;name&gt;|--all]</code></td><td>Run crons manually</td></tr>
-    </tbody>
-  </table>
+  <h3 id="s6-3">6.3 Crons</h3>
+  <pre><code># orgs/moa/crons/weekly-report.md
+---
+schedule: "0 9 * * MON"
+---
+Sum up last week's sales, inquiries and open tasks, and report to Chief.</code></pre>
+  <pre><code>solosquad cron list --org moa -s ~/clients/moa
+solosquad cron run weekly-report --org moa -s ~/clients/moa   # fire it once now</code></pre>
+  <p>Crons fire while <code>serve</code> runs, in the workspace timezone (<code>timezone</code> in <code>workspace.yaml</code>, default <code>Asia/Seoul</code>). The bundled cron prompts (morning and evening briefs and others) are in the engine's <code>crons/</code>.</p>
 
-  <h3 id="s6-3">6.3 Automated Crons</h3>
-  <p><code>solosquad cron start</code> runs the following automatically at fixed times. The briefs you see are posted to <code>#works-&lt;handle&gt;</code>.</p>
-  <table>
-    <thead><tr><th>Default time</th><th>Cron</th><th>Role</th></tr></thead>
-    <tbody>
-      <tr><td>08:00 daily</td><td>Morning Brief</td><td>An overnight progress summary (active goals, in-progress workflows, decisions)</td></tr>
-      <tr><td>18:00 daily</td><td>Evening Brief</td><td>Today's decisions and completions + tomorrow's priorities</td></tr>
-      <tr><td>23:00 daily</td><td>PM Compaction</td><td>Externalizes completed workflows (PM context management, internal)</td></tr>
-      <tr><td>00:00 daily</td><td>System Housekeeping</td><td>Memory archiving + log cleanup (quietly, internal)</td></tr>
-    </tbody>
-  </table>
-  <p>Adjust the times and which crons are active by editing <code>timezone</code> and <code>briefings</code> in <code>.solosquad/workspace.yaml</code> to fit your own daily rhythm. To run a specific cron right away, use <code>solosquad cron run morning-brief</code>.</p>
+  <h3 id="s6-4">6.4 Workflows</h3>
+  <pre><code>solosquad workflows templates                          # templates shipped with the engine (e.g. monthly-pnl)
+solosquad workflows add monthly-pnl --org moa -s ~/clients/moa
+solosquad workflows list --org moa -s ~/clients/moa</code></pre>
+  <p>The org owns and edits its copy; each step can have an approval point.</p>
 
-  <h3 id="s6-4">6.4 Recommended First Tasks</h3>
-  <ol>
-    <li>Confirm <code>solosquad doctor</code> is all ✓.</li>
-    <li>Send <code>hi</code> to <code>#command-&lt;handle&gt;</code> and confirm the Chief responds.</li>
-    <li><strong>Introduce yourself.</strong> Tell the Chief about you, your business, and your goals in a single paragraph, and your later responses will have the right context (principles and tone are recorded in <code>&lt;org&gt;/core/</code>).</li>
-    <li><strong>Run one small workflow.</strong> For example: "Lay out this week's single key hypothesis and how to validate it." Watch a task card appear in the <code>#works</code> channel.</li>
-    <li><strong>Adjust the brief times.</strong> Set the morning/evening times in <code>workspace.yaml</code> to match your own routine.</li>
-  </ol>
+  <h3 id="s6-5">6.5 The web</h3>
+  <p>With <code>solosquad serve</code> running, the same address (default <code>http://127.0.0.1:7420</code>) serves the login and the customer web — office, tasks, workflows, org chart, connections, calendar, settings. Create the owner account once:</p>
+  <pre><code>solosquad accounts create-owner owner -s ~/clients/moa    # password + authenticator-app code
+solosquad accounts list -s ~/clients/moa
+solosquad accounts assign …                                # give a person an org or a workspace</code></pre>
+  <p>Logins use a password and a one-time code (or a passkey). Each workspace can be limited to a private network or allowed IPs with <code>access</code> in <code>workspace.yaml</code>.</p>
 </section>
 
 <!-- ========================== SECTION 7 ========================== -->
 <section id="s7">
-  <h2><span class="num">7.</span>Operations Guide</h2>
+  <h2><span class="num">7.</span>Operations</h2>
 
-  <h3 id="s7-1">7.1 Running 24/7</h3>
-  <p>For the bot to keep its messenger connection alive, <code>solosquad bot</code> (and <code>cron start</code>) must stay up. Choose the approach that fits your situation.</p>
-  <table>
-    <thead><tr><th>Approach</th><th>For</th><th>Characteristics</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Local terminal</strong></td><td>The simplest way to start</td><td>Works only while the terminal is open. Disconnects when the PC sleeps (use <code>caffeinate -dims</code> on macOS, disable sleep on Windows).</td></tr>
-      <tr><td><strong>Docker Compose</strong></td><td>Background + auto-restart</td><td><code>docker compose up -d --build</code>. With <code>restart: unless-stopped</code> it comes back automatically after a reboot. Mounts the host's <code>~/.claude</code> to share the login.</td></tr>
-      <tr><td><strong>System service</strong></td><td>Auto-start without Docker</td><td>macOS launchd or Windows NSSM to start automatically on login.</td></tr>
-      <tr><td><strong>Cloud VPS</strong></td><td>24/7 even when your PC is off</td><td>Hetzner, Vultr, Railway, Fly.io, etc. from ~$4/month. Register with systemd. For details see <code>manual/cloud-deployment.md</code>.</td></tr>
-    </tbody>
-  </table>
-  <pre><code># Local — two terminals
-solosquad bot
-solosquad cron start
+  <h3 id="s7-1">7.1 Running 24/7 — <code>serve</code></h3>
+  <pre><code>solosquad serve -s ~/clients/moa                 # every workspace
+solosquad serve -s ~/clients/moa --org moa -w hq # one workspace</code></pre>
+  <p>One server runs all of a customer's workspaces — a run manager, crons and workflows per workspace, one login and web, daily upkeep and snapshots. It listens on <code>127.0.0.1:7420</code>; change it with <code>--host</code> · <code>--port</code>. Up to four runs go at once in a workspace by default.</p>
 
-# Docker — from the workspace
-docker compose up -d --build
-docker compose logs -f bot</code></pre>
+  <h3 id="s7-2">7.2 As an OS service</h3>
+  <pre><code>solosquad service print -s ~/clients/moa      # show the service file, change nothing
+solosquad service install -s ~/clients/moa    # register and start
+solosquad service uninstall -s ~/clients/moa</code></pre>
+  <p>macOS uses launchd (<code>~/Library/LaunchAgents</code>), Linux a systemd user unit, Windows a Task Scheduler task at logon. It restarts on failure, and after a reboot and login it carries on with its tasks.</p>
 
-  <h3 id="s7-2">7.2 Updates &amp; Bot Restart <span class="badge now">v1.2.8~9</span></h3>
-  <p>When you update (&sect;4.4), there's no need to manually stop and start the bot. The behavior differs by environment.</p>
-  <table>
-    <thead><tr><th>Environment</th><th>How it restarts</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Cloud</strong> (systemd, PM2, Docker)</td><td><code>migrate --apply</code> sends the bot a SIGTERM → the process manager respawns it automatically. No extra input needed.</td></tr>
-      <tr><td><strong>Local + supervise</strong></td><td>Launched with <code>solosquad bot --supervise</code>, it detects the exit and respawns automatically.</td></tr>
-      <tr><td><strong>Local + manual</strong></td><td>The bot exits cleanly, so just bring it back up with <code>solosquad bot</code>.</td></tr>
-    </tbody>
-  </table>
-  <div class="callout info">
-    <strong>What if it restarts mid-task?</strong>
-    If the Chief is generating a response, it isn't cut off instantly &mdash; it waits up to 120 seconds for the current turn to finish (graceful drain) before restarting. You receive a normal response rather than silence. Conversation sessions, workflow stages, goals, and memory all live on disk, so they carry over after the restart.
-  </div>
+  <h3 id="s7-3">7.3 Watching</h3>
+  <pre><code>solosquad status -s ~/clients/moa         # threads · waiting approvals · spend by connection
+solosquad runs -s ~/clients/moa --status running
+solosquad agents watch -s ~/clients/moa   # what the agents are doing, live (needs serve)</code></pre>
 
-  <h3 id="s7-3">7.3 Multiple Businesses &amp; Repositories</h3>
-  <p>A single workspace can hold several organizations (= businesses/products), and each organization's memory, workflows, and channels are fully isolated.</p>
-  <pre><code>solosquad add org my-side                          # add a new organization (interactive)
-solosquad add repo https://github.com/foo/bar.git  # clone + register
-solosquad add repo ./local-repo                    # register a local one
-solosquad sync                                      # reconcile repositories/ ↔ .org.yaml</code></pre>
-  <p>How the organization is chosen: an explicit <code>--org</code> wins → if there's only one org it's automatic → if the cwd is inside an org folder, that org → otherwise an interactive picker. Cross-repo work, targeting a different repository at each stage within a single workflow, is also possible.</p>
-  <p>If you need <strong>persona separation</strong> (main job vs. side project), create multiple workspaces &mdash; each has its own independent bot, token, and memory. The CLI update is done once, but migration is run separately in each workspace.</p>
+  <h3 id="s7-4">7.4 Backups · snapshots · retention</h3>
+  <pre><code>solosquad backup --to ~/backups/moa -s ~/clients/moa   # every database at one moment (safe while serving)
+solosquad snapshot set … -s ~/clients/moa              # the customer's target (s3-compatible or a folder)
+solosquad snapshot run -s ~/clients/moa                # once now (normally daily in serve)
+solosquad snapshot restore … -s ~/clients/moa
+solosquad maintenance -s ~/clients/moa                 # apply the retention rules now (normally daily)</code></pre>
+  <p>Retention is in the workspace's <code>workspace.yaml</code> <code>retention</code> — business records 1095 days · uploads 90 days · audit 365 days by default.</p>
 
-  <h3 id="s7-4">7.4 Security &amp; Backup</h3>
+  <h3 id="s7-5">7.5 Customising · security</h3>
   <ul>
-    <li><strong>Protect your tokens.</strong> <code>.env</code> is gitignored automatically. Rotate the bot token periodically (e.g. every 90 days).</li>
-    <li><strong>Least privilege.</strong> Don't grant more than the recommended permissions on the invite URL. Use the owner-only gate so only you can issue commands.</li>
-    <li><strong>Review outputs.</strong> Always review AI-generated results before applying them to production. Sensitive commands (such as <code>git push</code>) go through a confirmation gate.</li>
-    <li><strong>Backups.</strong> List migration backups with <code>solosquad backup list</code> and prune old ones with <code>solosquad backup purge --keep-recent 3</code>. Create a full workspace archive with <code>solosquad uninstall --mode archive-only</code>, and before storing it externally, check its integrity and PII with <code>solosquad archive verify</code>.</li>
-    <li><strong>Cloud operations.</strong> Allow only SSH key authentication and configure the firewall around outbound traffic.</li>
-    <li><strong>Logs.</strong> Watch in real time with <code>solosquad logs --follow</code>. Cost, spawn, and confirmation-gate logs are all in one place.</li>
+    <li><strong>Editing agents and skills</strong> — copy them into the org's <code>team/agents/</code> · <code>team/skills/</code> and keep <code>derived_from</code> (→ <a href="#s3-1">3.1</a>). Engine updates do not erase a customer's changes.</li>
+    <li><strong>Extending the engine</strong> — <code>core/custom/</code>: <code>policies/</code> (guard · routing) · <code>hooks/</code> · <code>tools/</code> · <code>config/</code> · <code>patches/</code>.</li>
+    <li><strong>Secrets</strong> — API keys never go in the repository (<code>set-secret</code>). Keep the customer repository private.</li>
+    <li><strong>Checking</strong> — after editing definitions, run <code>solosquad validate</code> before starting the engine (→ <a href="#s9-1">9.1</a>).</li>
   </ul>
 </section>
 
 <!-- ========================== SECTION 8 ========================== -->
 <section id="s8">
   <h2><span class="num">8.</span>Glossary</h2>
-  <p>This section explains every term and filename a newcomer to AI / dev might hit while reading these docs or the code.</p>
 
-  <h3 id="s8-1">8.1 Core Terms</h3>
+  <h3 id="s8-1">8.1 Key terms</h3>
   <dl class="terms">
-    <dt>Workspace</dt>
-    <dd>SoloSquad user's top-level folder, typically <code>~/solosquad-workspace</code>. Holds 1+ organizations. A workspace is one user's "AI assistant HQ."</dd>
-
-    <dt>Organization (org)</dt>
-    <dd>A business / product unit inside the workspace. e.g. day-job, side project. Each has isolated memory / workflows / messenger channels. The folder name is <code>&lt;slug&gt;</code> (e.g. <code>my-startup</code>).</dd>
-
-    <dt>Repository (repo)</dt>
-    <dd>Actual code in a git repo. One org may hold multiple repos. Location: <code>&lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;/</code>.</dd>
-
-    <dt>Agent</dt>
-    <dd>An AI worker performing one role (e.g. Business Strategist). SoloSquad has 25 specialists + 1 PM (v0.3+).</dd>
-
-    <dt>Specialist</dt>
-    <dd>Domain-specific expert agent. 25 of them. Distinct from PM (orchestrator).</dd>
-
-    <dt>PM / Orchestrator</dt>
-    <dd>The persistent agent talking directly with the user. Introduced in v0.3. Spawns specialists to drive multi-stage workflows.</dd>
-
-    <dt>SKILL.md</dt>
-    <dd>Manual file describing one agent's identity and operation. Anthropic Agent Skills official format.</dd>
-
-    <dt>KNOWLEDGE.md (v0.6)</dt>
-    <dd>Per-team (= domain) shared craft / definitions / anti-patterns. Located at <code>agents/{team}/KNOWLEDGE.md</code> (v0.6 co-location). Auto-injected as 8-layer assemble [2] when any agent in the team spawns.</dd>
-
-    <dt>Org Layer (v0.6)</dt>
-    <dd>Three new assets absorbing org-specific flavor: <code>&lt;org&gt;/core/{PRINCIPLES,VOICE}.md</code> (org philosophy/tone) + <code>&lt;org&gt;/agent-profile.yaml</code> (25-agent modifier + budget) + <code>&lt;org&gt;/domain/</code> (org domain knowledge). Workspace SKILLs stay unchanged; org color comes solely from these 3 assets.</dd>
-
-    <dt>Workspace Knowledge (v0.6)</dt>
-    <dd><code>.solosquad/knowledge/</code> — accumulated shared user knowledge (decision frameworks, domain glossary). Keeps agent SKILL.md short by separating craft / domain. Selective inject on keyword match.</dd>
-
-    <dt>8-layer JIT inject (v0.6)</dt>
-    <dd>At spawn time, context is assembled in order: workspace knowledge → team KNOWLEDGE → agent SKILL → org core → agent-profile → org domain → memory/handoff → repo. When <code>max_context_tokens</code> is hit, lower-priority layers drop first. See §2.5.</dd>
-
-    <dt>Budget envelope (v0.5 author + v0.6 agent)</dt>
-    <dd>Paperclip-style LLM call cap. v0.5 applied it to author loop only; v0.6 generalizes per (org × agent). Configured via <code>agent-profile.yaml</code>'s <code>budget.daily_usd / weekly_usd / on_cap_action</code>. On cap → spawn refused + PM response. Accumulator: <code>&lt;org&gt;/memory/agent-costs.jsonl</code>.</dd>
-
-    <dt>FTS5 cold archive (v0.6)</dt>
-    <dd><code>&lt;org&gt;/memory/archive.sqlite</code> — JSONL older than 8 days moved into a SQLite FTS5 virtual table, kept searchable. Nightly <code>archive-rotate</code> at 00:00 (v0.8.5: merged into <code>system-housekeeping</code>). 4 event_types indexed (<code>route_hit / route_miss / author_turn / spawn_decision</code>) + existing <code>routine_log</code>. Fallback recall on router miss.</dd>
-
-    <dt>Trajectory extraction (v0.6)</dt>
-    <dd>Same (agent sequence + workflow template) occurring 3+ times in 30 days → auto SKILL draft suggestion. Nighttime <code>pm-compaction</code> step. Reuses v0.5 <code>applyDraft()</code> directly (0 code duplication). No auto-registration — human gate retained.</dd>
-
-    <dt>Freq miner (v0.6)</dt>
-    <dd>Analyzes FTS5 <code>route_miss</code> + author-draft clarification N-grams → suggests additions to existing SKILL's <code>triggers.keyword</code>. Body untouched + frontmatter patched via <code>applyDraft({ mode: "frontmatter-only" })</code>.</dd>
-
-    <dt>Stop-hook DSL (v0.6)</dt>
-    <dd>v0.5's <code>loop_mode.spec-gate</code> actually runs via Anthropic 2025-12 stop-hook plugin. 3 forms: <code>command</code> (exit 0) · <code>metric</code> (results.tsv threshold) · <code>natural</code> (LLM fallback + budget cap). 5-second timeout; on failure, conservatively continue.</dd>
-
-    <dt>collab_pattern (v0.6)</dt>
-    <dd>Formal frontmatter field in SKILL.md (was <code>extra</code> bag in v0.5). <code>hierarchical | graph | dynamic</code>. 25-agent split: 22 hierarchical · 2 graph (data-analyst, feature-planner) · 1 dynamic (content-writer). Spawn auto-applies the matching handoff variant template.</dd>
-
-    <dt>Hot-reload (chokidar, v0.6)</dt>
-    <dd><code>fs.watch</code>-based router auto-rebuild. 3-tier watch (workspace · org · user-global) + 300ms debounce + atomic swap. <code>workspace.yaml.fs_watch.mode</code>: auto / prompt (default) / manual. <code>git_only</code> safety mode allows only HEAD ≡ upstream + clean tree.</dd>
-
-    <dt>schema_version: 1 (v0.6)</dt>
-    <dd>Forward-compat flag on v0.6 new assets (<code>.org.yaml</code> · <code>agent-profile.yaml</code> · v0.6 ledger). v0.7 migration branches by version check.</dd>
-
-    <dt>cron (SoloSquad job)</dt>
-    <dd>Task that runs automatically at scheduled times. The single noun unifying the former routine (built-in jobs) and schedule (user-authored jobs). SoloSquad ships 4 (v0.8.5): Morning Brief, Evening Brief, PM Compaction, System Housekeeping.</dd>
-
-    <dt>Workflow</dt>
-    <dd>A multi-stage project. 4 defaults: PMF Discovery, Feature Expansion, Rebranding, Rapid Prototype. Each workflow lives at <code>&lt;org&gt;/workflows/&lt;id&gt;/</code>.</dd>
-
-    <dt>Stage</dt>
-    <dd>One step inside a workflow. Stored in folders like <code>stage-1-research/</code>.</dd>
-
-    <dt>Handoff</dt>
-    <dd>Artifact passed from one stage to the next agent at stage end. <code>_handoff.md</code> with standard sections: Summary, Artifacts, Decisions, etc.</dd>
-
-    <dt>Brief</dt>
-    <dd>Morning/evening summary from the bot. Morning = overnight events + today's plan. Evening = today's events + tonight's plan.</dd>
-
-    <dt>Agent Router</dt>
-    <dd>Module that decides which specialist to invoke based on user message. v0.5 evolved to 4-channel triggers (slash &gt; explicit &gt; keyword &gt; freq) + 3-tier search + atomic-swap hot-reload. <code>AGENT_ROUTES</code> hardcode removed; trigger info now lives in each SKILL.md's <code>triggers</code> frontmatter.</dd>
-
-    <dt>Spawn</dt>
-    <dd>Action of PM (or router) starting a specialist agent in a fresh session. Each spawn is independent; state lives in external files. v0.3+ uses the PM's built-in Task tool with <code>[stage:&lt;id&gt; wf:&lt;id&gt;]</code> markers in the prompt.</dd>
-
-    <dt>4-channel routing (v0.5)</dt>
-    <dd>SKILL match channels: <code>slash</code> (explicit intent) &gt; <code>explicit</code> (PM direct call) &gt; <code>keyword</code> (single-turn match) &gt; <code>freq</code> (accumulated frequency over N turns). Each SKILL.md frontmatter's <code>triggers</code> collected as router index at boot.</dd>
-
-    <dt>Freq cooldown (v0.5)</dt>
-    <dd>Once a SKILL auto-loads via freq, it's blocked from re-firing for <code>cooldown_turns</code> (default 6) (hysteresis). Prevents noise when conversations linger on one topic. State stored in <code>&lt;org&gt;/.solosquad/sessions/&lt;user&gt;.json</code> <code>freqCooldowns</code> field, decayed per turn.</dd>
-
-    <dt>Hot-reload / Atomic swap (v0.5)</dt>
-    <dd>On new SKILL.md save, the router index is rebuilt in background → ref swapped. Messages in flight see the old index. No bot restart needed.</dd>
-
-    <dt>Author loop (v0.5)</dt>
-    <dd>5-stage state machine for creating a new SKILL.md via 1-2 PM messenger turns (CLARIFY → DRAFT → SANDBOX_PROMPT → AWAIT_CONFIRM → APPLIED). <code>assets/agents/_meta/workflow-maker/SKILL.md</code> meta-skill serves as the system prompt.</dd>
-
-    <dt>Spec-gate / Loop mode (v0.5)</dt>
-    <dd>SKILL.md <code>loop_mode.kind: spec-gate</code> means Ralph-loop mode (stop_when condition). Author loop auto-emits <code>&lt;org&gt;/goals/&lt;goal-id&gt;/goal.md</code> as well → registers an autonomous cycle in v0.4 goal-runner.</dd>
-
-    <dt>3-tier SKILL search (v0.5)</dt>
-    <dd>Same-name SKILL priority: <code>&lt;org&gt;/.agents/</code> &gt; <code>~/.solosquad/agents/</code> &gt; <code>&lt;workspace&gt;/.solosquad/agents/</code> (bundled). Higher tier overrides.</dd>
-
-    <dt>Stateless / Stateful</dt>
-    <dd>Stateless = each call independent; Stateful = retains state across calls. SoloSquad specialists are stateless; the PM session is stateful.</dd>
-
-    <dt>JIT (Just-in-Time) Injection</dt>
-    <dd>Principle of not pre-loading all context but injecting <em>only what this call needs</em> at the moment. Prevents token-cost blowup.</dd>
-
-    <dt>Memory</dt>
-    <dd>Persistent store for cron / decision / signal results. v0.6 layout: JSONL append-only (signals / experiments / decisions / author-costs / agent-costs / spawn-decisions / stop-hook-events / migration-costs) + PM compaction externalization (<code>memory/pm-skills/</code>) + per-org snapshot.git + FTS5 cold archive (<code>archive.sqlite</code> — 8d+ auto-move, 4 event_type indexing).</dd>
-
-    <dt>P/E/T (Persistent / Episodic / Transient)</dt>
-    <dd>Vocabulary classifying memory into 3 layers. SoloSquad's SKILL = Persistent, workflows = Episodic, Claude session prompt = Transient.</dd>
-
-    <dt>3-Layer Context</dt>
-    <dd>Workspace (Layer 0) / Organization (Layer 1) / Repository (Layer 2). Basic data-isolation units.</dd>
-
-    <dt>PRD (Product Requirements Document)</dt>
-    <dd>Product spec doc. Authored by PM, handed to specialists.</dd>
-
-    <dt>PMF (Product-Market Fit)</dt>
-    <dd>Whether the market truly needs this product.</dd>
-
-    <dt>GTM (Go-To-Market)</dt>
-    <dd>Strategy for entering the market — channels, message, pricing, first users.</dd>
-
-    <dt>Anthropic / Claude</dt>
-    <dd>Anthropic is the company behind Claude AI. Claude Code is Anthropic's coding CLI. SoloSquad uses Claude Code as its backend engine.</dd>
-
-    <dt>Claude Code</dt>
-    <dd>Anthropic's general-purpose coding CLI tool. SoloSquad calls <code>claude</code> to get AI responses. Separate install: <code>npm install -g @anthropic-ai/claude-code</code>.</dd>
-
-    <dt>npm (Node Package Manager)</dt>
-    <dd>Node.js package installer. <code>npm install -g solosquad</code> installs SoloSquad.</dd>
-
-    <dt>CLI (Command Line Interface)</dt>
-    <dd>Terminal-driven program. <code>solosquad</code> is a CLI.</dd>
-
-    <dt>cron (format)</dt>
-    <dd>Standard schedule format for repeated tasks. SoloSquad crons are based on this format.</dd>
-
-    <dt>JSONL (JSON Lines)</dt>
-    <dd>Text format where one line = one JSON object. Useful for append-only event logs. SoloSquad memory's default format.</dd>
-
-    <dt>FTS5 (Full-Text Search v5)</dt>
-    <dd>SQLite's built-in full-text search extension. Fast keyword search. Adopted in v0.6 as the memory archive index (depends on <code>better-sqlite3</code> ^12.10.0).</dd>
-
-    <dt>MCP (Model Context Protocol)</dt>
-    <dd>Standard protocol connecting AI agents to external tools / data. Announced by Anthropic in 2024. SoloSquad can use MCP for external integrations (Notion, Figma, etc.).</dd>
-
-    <dt>IANA tz (Timezone Database)</dt>
-    <dd>International standard timezone names (e.g. <code>Asia/Seoul</code>, <code>America/Los_Angeles</code>). Used in <code>workspace.yaml.timezone</code>.</dd>
-
-    <dt>YAML</dt>
-    <dd>Human-readable config file format. SoloSquad uses YAML in <code>workspace.yaml</code>, <code>.org.yaml</code>, <code>_status.yaml</code>, etc. Structure via indentation.</dd>
-
-    <dt>Frontmatter</dt>
-    <dd>YAML metadata block at top of a Markdown file, wrapped in <code>---</code>. SKILL.md's <code>name</code> / <code>description</code> / <code>triggers</code> etc. are frontmatter.</dd>
-
-    <dt>Docker / docker-compose</dt>
-    <dd>Container virtualization tool. Useful when you want SoloSquad bot/scheduler running in background with auto-restart. Optional.</dd>
-
-    <dt>VPS (Virtual Private Server)</dt>
-    <dd>Cloud virtual server. For 24/7 ops when you can't keep a PC on. ~$4-6/month.</dd>
-
-    <dt>Slug</dt>
-    <dd>URL/folder-friendly name. Lowercase + hyphens. e.g. "My Startup" → <code>my-startup</code>.</dd>
+    <dt>customer (solution)</dt><dd>One customer's private git repository: <code>core/</code> + <code>orgs/</code>.</dd>
+    <dt>org (business)</dt><dd>One company the owner runs: team · knowledge · workflows · crons.</dd>
+    <dt>workspace (office)</dt><dd>A business unit in an org; the unit of execution policy, timezone, retention and database.</dd>
+    <dt>Chief</dt><dd>The default agent. Talks with people, hands work on, and owns the resource policy (<code>policy.yaml</code>).</dd>
+    <dt>swarm · handoff</dt><dd>The active agent passes control to the next, which keeps reading the same conversation.</dd>
+    <dt>thread · run</dt><dd>One conversation and one execution on it.</dd>
+    <dt>checkpoint</dt><dd>Graph state saved at every step — what resuming after a restart relies on.</dd>
+    <dt>connection</dt><dd>One right to use an LLM — subscription · API key · local LLM.</dd>
+    <dt>harness</dt><dd>What runs an agent on a connection — claude-code · codex · opencode · lite.</dd>
+    <dt>guard</dt><dd>Rules that stop a risky tool call and ask for approval.</dd>
+    <dt>ledger</dt><dd>Tokens and cost by task, agent and connection.</dd>
   </dl>
 
-  <h3 id="s8-2">8.2 File Dictionary</h3>
-  <p>Meaning of every file you'll encounter in a workspace or the code.</p>
+  <h3 id="s8-2">8.2 Files</h3>
+  <table>
+    <tr><th>File</th><th>What</th></tr>
+    <tr><td><code>core/engine.lock</code></td><td>the engine version the customer runs</td></tr>
+    <tr><td><code>core/server.yaml</code></td><td>server type · country · snapshot target · access default</td></tr>
+    <tr><td><code>core/connections.yaml</code></td><td>the owner's LLM connections (no secrets)</td></tr>
+    <tr><td><code>core/custom/policies/guard.yaml</code></td><td>guard rules</td></tr>
+    <tr><td><code>core/custom/policies/routing.yaml</code></td><td>owner-wide routing defaults</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/org.yaml</code></td><td>business details · budget</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/policy.yaml</code></td><td>Chief's resource policy</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/team/teams.yaml</code></td><td>team membership (data)</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/crons/*.md</code></td><td>crons — <code>schedule:</code> + prompt</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/workspaces/&lt;ws&gt;/workspace.yaml</code></td><td>execution policy · timezone · retention · access limits</td></tr>
+    <tr><td><code>~/.solosquad/v2/data/…/office.db</code></td><td>runs · checkpoints · ledger · artifacts</td></tr>
+  </table>
 
-  <dl class="terms">
-    <dt>.env</dt>
-    <dd>File holding secrets (API tokens, etc.) such as <code>SLACK_BOT_TOKEN</code> / <code>DISCORD_TOKEN</code>. <strong>Never commit to git.</strong></dd>
-
-    <dt>.env.example</dt>
-    <dd>Template for <code>.env</code>, with empty values to show what to fill in. OK to commit.</dd>
-
-    <dt>.gitignore</dt>
-    <dd>Patterns git ignores. SoloSquad ignores .env, node_modules, dist, repos, etc.</dd>
-
-    <dt>.npmignore</dt>
-    <dd>Patterns excluded from npm package publish (dev-only files).</dd>
-
-    <dt>package.json</dt>
-    <dd>npm package manifest. Name, version, dependencies, scripts. SoloSquad's <code>solosquad</code> CLI entry point declared here.</dd>
-
-    <dt>package-lock.json</dt>
-    <dd>Auto-generated file pinning exact dependency versions. Do not edit by hand.</dd>
-
-    <dt>tsconfig.json</dt>
-    <dd>TypeScript compile config. ES2022 / strict, etc.</dd>
-
-    <dt>workspace.yaml</dt>
-    <dd>Workspace-wide config at <code>.solosquad/workspace.yaml</code>. timezone / briefings / background_routines schedule, messenger type, etc.</dd>
-
-    <dt>.org.yaml</dt>
-    <dd>Per-org config at <code>&lt;org&gt;/.org.yaml</code>. Org name / messenger / registered repos.</dd>
-
-    <dt>repo.yaml</dt>
-    <dd>Per-repo config at <code>&lt;repo&gt;/.solosquad/repo.yaml</code>. Repo slug / role (main/sub) / target_org.</dd>
-
-    <dt>SKILL.md</dt>
-    <dd>Agent identity manual in Anthropic Agent Skills format. See §3.1.</dd>
-
-    <dt>KNOWLEDGE.md (v0.6)</dt>
-    <dd>Team (= domain) shared knowledge at <code>agents/{team}/KNOWLEDGE.md</code>. See §3.2.</dd>
-
-    <dt>TEAM_KNOWLEDGE.md (v0.2.4, removed in v0.6)</dt>
-    <dd>Renamed &amp; relocated to <code>agents/{team}/KNOWLEDGE.md</code> in v0.6. <code>_teams/</code> parallel hierarchy fully removed.</dd>
-
-    <dt>agent-profile.yaml (v0.6)</dt>
-    <dd>At <code>&lt;org&gt;/agent-profile.yaml</code>. Org-specific modifiers for 25 agents (tone, emphasis, voice, ban_phrases, budget). defaults + per-agent + <code>schema_version: 1</code>.</dd>
-
-    <dt>archive.sqlite (v0.6)</dt>
-    <dd>At <code>&lt;org&gt;/memory/archive.sqlite</code>. FTS5 cold archive. JSONL ≥8d → moved here + 4 event_type indexing + 365d retention.</dd>
-
-    <dt>CLAUDE.md</dt>
-    <dd>Project guide auto-loaded by Claude Code each session. See §3.3.</dd>
-
-    <dt>OWNER.md</dt>
-    <dd>Your profile / interests / work pattern. Every agent reads it each session. <code>assets/core/OWNER.md</code>.</dd>
-
-    <dt>PRINCIPLES.md</dt>
-    <dd>Your decision-making principles. Guide every agent should follow. <code>assets/core/PRINCIPLES.md</code>.</dd>
-
-    <dt>VOICE.md</dt>
-    <dd>Your writing tone / voice. Guides agents that produce text (Content Writer, etc.). <code>assets/core/VOICE.md</code>.</dd>
-
-    <dt>_status.yaml</dt>
-    <dd>Workflow progress. State per stage: <code>pending → in_progress → completed</code>.</dd>
-
-    <dt>_handoff.md</dt>
-    <dd>Context passed to the next agent when a stage completes. Standard sections: Summary, Artifacts, Decisions, Open Questions.</dd>
-
-    <dt>_events.jsonl (v0.3+)</dt>
-    <dd>All PM session event logs. PM messages, spawns, subagent completions.</dd>
-
-    <dt>signals.jsonl</dt>
-    <dd>Results from Signal Scan cron (deprecated default in v0.8.5).</dd>
-
-    <dt>experiments.jsonl</dt>
-    <dd>Results from Experiment Check cron (deprecated default in v0.8.5).</dd>
-
-    <dt>decisions.jsonl</dt>
-    <dd>Decisions accumulated from Evening Brief / Weekly Review.</dd>
-
-    <dt>cron-logs/*.jsonl</dt>
-    <dd>Full execution logs for crons. Used for debugging / retro.</dd>
-
-    <dt>Dockerfile (workspace root)</dt>
-    <dd>Docker image build recipe. For containerizing SoloSquad bot/scheduler. Since v1.2.10, <code>solosquad init</code> copies it to the workspace root (source template lives in <code>docker/</code> at the repo root).</dd>
-
-    <dt>docker-compose.yml (workspace root)</dt>
-    <dd>Settings for running multiple containers (bot + scheduler) together. Run <code>docker compose up -d --build</code> from the workspace root. Also mounts <code>~/.solosquad/</code> + <code>~/.solosquad-backups/</code> — user-global SKILL override and backups compatible. v1.2.10: removed the maintainer-only <code>deploy/docker/</code> repo-self-hosting stack and consolidated user Docker assets into a single home (now <code>docker/</code> at the repo root).</dd>
-
-    <dt>README.md</dt>
-    <dd>First-impression document. Shown on npm/GitHub. SoloSquad's README covers install + quick start.</dd>
-
-    <dt>LICENSE</dt>
-    <dd>License file. SoloSquad is MIT.</dd>
-
-    <dt>CONTRIBUTING.md</dt>
-    <dd>Guide for contributing (developer-facing).</dd>
-  </dl>
-
-  <h3 id="s8-3">8.3 Abbreviation Dictionary</h3>
-  <dl class="terms">
-    <dt>API</dt>
-    <dd>Application Programming Interface. Inter-software protocol. Slack API, Claude API, etc.</dd>
-    <dt>CAC</dt>
-    <dd>Customer Acquisition Cost. Marketing metric.</dd>
-    <dt>CLI</dt>
-    <dd>Command Line Interface.</dd>
-    <dt>CRUD</dt>
-    <dd>Create / Read / Update / Delete. The 4 basic data ops.</dd>
-    <dt>DAG</dt>
-    <dd>Directed Acyclic Graph. Used to express workflow stage dependencies.</dd>
-    <dt>E2E</dt>
-    <dd>End-to-End. Full user-flow testing.</dd>
-    <dt>ESM</dt>
-    <dd>ECMAScript Module. JS module standard (Node16+).</dd>
-    <dt>FDE</dt>
-    <dd>Forward Deployed Engineer. Customer-on-site engineer. One agent in SoloSquad engineering team.</dd>
-    <dt>FTS5</dt>
-    <dd>Full-Text Search v5. SQLite built-in full-text search.</dd>
-    <dt>GTM</dt>
-    <dd>Go-To-Market.</dd>
-    <dt>IANA</dt>
-    <dd>Internet Assigned Numbers Authority. SoloSquad uses IANA timezone names (<code>Asia/Seoul</code> etc.).</dd>
-    <dt>JIT</dt>
-    <dd>Just-in-Time. Load/run only when needed. Context-management principle.</dd>
-    <dt>LTV</dt>
-    <dd>Lifetime Value. Total revenue from one customer. LTV:CAC ≥ 3:1 is the typical SaaS health metric.</dd>
-    <dt>MCP</dt>
-    <dd>Model Context Protocol. AI ↔ external tools standard.</dd>
-    <dt>npm</dt>
-    <dd>Node Package Manager.</dd>
-    <dt>PaaS</dt>
-    <dd>Platform-as-a-Service. Cloud without server management. Railway, Fly.io.</dd>
-    <dt>PMF</dt>
-    <dd>Product-Market Fit.</dd>
-    <dt>PRD</dt>
-    <dd>Product Requirements Document.</dd>
-    <dt>QA</dt>
-    <dd>Quality Assurance.</dd>
-    <dt>SaaS</dt>
-    <dd>Software-as-a-Service.</dd>
-    <dt>SDK</dt>
-    <dd>Software Development Kit.</dd>
-    <dt>SQL</dt>
-    <dd>Structured Query Language.</dd>
-    <dt>SSH</dt>
-    <dd>Secure Shell. Remote-server access protocol. Used for VPS ops.</dd>
-    <dt>TS</dt>
-    <dd>TypeScript. JavaScript with static types. SoloSquad's implementation language.</dd>
-    <dt>TTL</dt>
-    <dd>Time-To-Live.</dd>
-    <dt>tz</dt>
-    <dd>timezone (abbreviation).</dd>
-    <dt>UI / UX</dt>
-    <dd>User Interface / User Experience.</dd>
-    <dt>VPS</dt>
-    <dd>Virtual Private Server.</dd>
-    <dt>YAML</dt>
-    <dd>YAML Ain't Markup Language.</dd>
-  </dl>
+  <h3 id="s8-3">8.3 Commands at a glance</h3>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>init</code> · <code>add org</code> · <code>add workspace</code> · <code>layout</code></td><td>create a customer · add orgs and workspaces · show the structure</td></tr>
+    <tr><td><code>company</code> · <code>server</code></td><td>show and edit the company and the server</td></tr>
+    <tr><td><code>connections</code></td><td>add LLM connections · store keys · check · enable · disable</td></tr>
+    <tr><td><code>chat</code> · <code>approve</code></td><td>talk · approve</td></tr>
+    <tr><td><code>serve</code> · <code>service</code></td><td>run 24/7 · register as an OS service</td></tr>
+    <tr><td><code>status</code> · <code>runs</code> · <code>agents watch</code></td><td>status · runs · watch live</td></tr>
+    <tr><td><code>cron</code> · <code>workflows</code> · <code>calendar</code></td><td>list and fire crons, workflow templates, the calendar</td></tr>
+    <tr><td><code>accounts</code></td><td>web logins · what each person is given · one-time codes · passkeys</td></tr>
+    <tr><td><code>backup</code> · <code>snapshot</code> · <code>maintenance</code></td><td>backups · snapshots · retention</td></tr>
+    <tr><td><code>validate</code> · <code>doctor</code> · <code>assets</code> · <code>version</code></td><td>check definitions · check the environment · list the bundle · version</td></tr>
+  </table>
 </section>
 
-<!-- ========================== SECTION 10 ========================== -->
+<!-- ========================== SECTION 9 ========================== -->
 <section id="s9">
   <h2><span class="num">9.</span>Troubleshooting &amp; FAQ</h2>
 
-  <h3 id="s9-1">9.1 Install / Run Issues</h3>
+  <h3 id="s9-1">9.1 Run these first — <code>doctor</code> · <code>validate</code></h3>
+  <pre><code>solosquad doctor -s ~/clients/moa             # Python · bundle · layout · CLIs · data folders
+solosquad validate -s ~/clients/moa           # agents · skills · teams · crons · policies · connections
+solosquad validate --strict -s ~/clients/moa  # treat warnings as failures</code></pre>
+  <p><code>validate</code> reports a bad crontab, a missing handoff target or an unreadable agent definition before the engine starts. Its verdict on a single definition file is the same as v1.4.3's.</p>
 
-  <h4>"solosquad: command not found"</h4>
-  <ul>
-    <li>Verify install: <code>npm install -g solosquad</code></li>
-    <li>Verify Node.js 20+: <code>node --version</code></li>
-    <li>On Linux permission errors: <code>sudo npm install -g solosquad</code> or set up <code>~/.npm-global</code></li>
-  </ul>
-
-  <h4>"claude: command not found"</h4>
-  <pre><code>npm install -g @anthropic-ai/claude-code
-claude login
-solosquad doctor       # final check</code></pre>
-
-  <h4>Bot doesn't respond on messenger</h4>
-  <p>First check for environment mismatch:</p>
-  <pre><code>solosquad doctor                    # base diagnosis
-solosquad doctor --messenger-check  # live API token verification</code></pre>
-  <p>If you see <code>.env vs process.env mismatch</code>, update to latest solosquad (the .env-load bug was fixed in v0.1.3).</p>
-
-  <p><strong>Slack checklist</strong> (re-verify §5.1 Step 9):</p>
-  <ul>
-    <li>Event Subscriptions enabled + <code>message.channels</code> subscribed</li>
-    <li>After scope changes, performed Reinstall to Workspace</li>
-    <li>Bot invited to <code>#owner-command</code></li>
-  </ul>
-
-  <p><strong>Discord checklist</strong> (final list in §5.2):</p>
-  <ul>
-    <li><strong>Message Content Intent</strong> ON</li>
-    <li>Bot has <strong>Create Public Threads</strong> permission (v0.2.4+, for system thread creation)</li>
-    <li>Server name contains product slug</li>
-  </ul>
-
-  <p><strong>Existing Telegram users</strong>: removed in v0.2.4. Change <code>MESSENGER=telegram</code> to <code>discord</code> or <code>slack</code> in <code>.solosquad/.env</code> and complete fresh setup (see §4.4).</p>
-
-  <h4>Crons don't run</h4>
-  <ul>
-    <li>Verify <code>solosquad cron start</code> is running (<code>ps</code> or <code>docker compose ps</code>)</li>
-    <li>Manual test: <code>solosquad cron run morning-brief</code></li>
-  </ul>
-
-  <h4>Docker: <code>claude: command not found</code> inside container</h4>
-  <ul>
-    <li>Verify <code>CLAUDE_AUTH_DIR</code> volume mount</li>
-    <li>Auth directly inside container: <code>docker exec -it solosquad-bot claude login</code></li>
-  </ul>
-
-  <h4>Strange behavior after update</h4>
-  <pre><code>solosquad doctor
-solosquad update                    # if already latest, only announces
-docker compose up -d --build        # if Docker, rebuild image</code></pre>
-
-  <h4>git push authentication failed (when using agent dev_capability)</h4>
-  <p>If the agent committed but failed at push with <code>fatal: Authentication failed</code> or <code>Permission denied (publickey)</code>:</p>
-  <pre><code>cd &lt;repo&gt;
-git push --dry-run    # reproduce the same error directly</code></pre>
-  <ul>
-    <li><strong>Windows</strong>: Git for Windows installer auto-enables Git Credential Manager. Reinstall (<code>winget install Git.Git</code>), then verify first push opens browser OAuth</li>
-    <li><strong>macOS</strong>: Set <code>git config --global credential.helper osxkeychain</code>, then first push prompts for GitHub PAT → permanently stored in Keychain</li>
-    <li><strong>Linux</strong>: Set up SSH key (<code>ssh-keygen</code> + register public key in GitHub) or PAT + <code>credential.helper store</code> manually</li>
-  </ul>
-  <p>Authentication itself is outside SoloSquad's scope. For detailed procedures, see the <a href="https://docs.github.com/authentication/keeping-your-account-and-data-secure/about-authentication-to-github">GitHub official docs</a>.</p>
-
-  <h3 id="s9-2">9.2 Migration Troubleshooting</h3>
-
-  <h4>"Cannot find package.json" type errors</h4>
-  <pre><code>npm cache clean --force
-npm uninstall -g solosquad
-npm install -g solosquad@latest</code></pre>
-
-  <h4>Migration aborted</h4>
-  <pre><code>solosquad migrate --rollback   # restore most recent backup</code></pre>
-  <p>Then report to GitHub Issues with logs.</p>
-
-  <h4>Bot doesn't start after migration</h4>
-  <pre><code>solosquad doctor</code></pre>
-  <p>Check output. Missing tokens / wrong <code>.env</code> location are common causes.</p>
-
-  <h4>Claude Code auth lost</h4>
-  <pre><code>claude login
-docker compose restart    # if Docker</code></pre>
-
-  <h4>Not sure which version to upgrade to</h4>
-  <p>Check release notes first:</p>
-  <ul>
-    <li>GitHub Releases: https://github.com/Adelie-Squad/solosquad/releases</li>
-    <li><code>docs/product-roadmap.md</code></li>
-  </ul>
-  <p>For minor updates containing breaking changes in important projects, <strong>observing for about a week</strong> before upgrading is reasonable.</p>
-
-  <h3 id="s9-3">9.3 Uninstall · Reinstall · Migration Workaround<span class="badge now">v0.8.5</span></h3>
-
-  <h4>Safe uninstall sequence</h4>
-  <p>Because npm v7+ does not invoke the <code>preuninstall</code> hook on global packages (<a href="https://github.com/npm/cli/issues/3042">npm/cli#3042</a>), <strong>you must follow the order yourself</strong> for the farewell archive and REVOKE-CHECKLIST to be generated.</p>
-  <ol>
-    <li><strong>Stop bot · scheduler (required)</strong> — if still running, the archive snapshot SHA will mismatch.
-      <pre><code># macOS / Linux
-docker compose down              # if using Docker
-# or Ctrl+C in bot/scheduler terminals
-
-# Windows (PowerShell)
-docker compose down
-# or Ctrl+C in terminals
-# or force-stop by PID:
-Stop-Process -Id &lt;pid1&gt;,&lt;pid2&gt; -Force</code></pre>
-      <code>solosquad doctor</code>'s "solosquad bot/cron processes alive (pid ...)" warning shows remaining PIDs. The <code>solosquad uninstall</code> precheck also refuses entry without <code>--force</code> when live PIDs are detected.
-      <div class="callout" style="margin-top:8px"><strong>v0.9.2 hotfix</strong> — On Windows with v0.9.1 or earlier, the precheck blocked uninstall with <em>phantom PIDs</em> even when no bot was running (the WMI query self-matched its own powershell.exe process). The workaround was <code>--force</code>; v0.9.2 adds a <code>$_.Name -eq 'node.exe'</code> guard so the precheck behaves correctly. See <code>CHANGELOG.md</code> §[0.9.2].</div>
-    </li>
-    <li><strong>Preview with uninstall dry-run</strong>
-      <pre><code>solosquad uninstall --dry-run
-# Output: archive zip path, what gets archived / deleted / preserved,
-#         REVOKE targets (Discord/Slack/Anthropic tokens), disk free space</code></pre>
-    </li>
-    <li><strong>Execute uninstall — 3 modes</strong>
-      <pre><code>solosquad uninstall                          # default --mode full (complete cleanup)
-solosquad uninstall --mode keep              # preserve workflows/memory/knowledge (for reinstall)
-solosquad uninstall --mode archive-only      # archive zip only, skip cleanup</code></pre>
-      <strong>User code at <code>repositories/&lt;repo&gt;/</code> is never modified or deleted under any mode/flag</strong> (v0.7 class A inviolability).
-    </li>
-    <li><strong>Store archive zip safely</strong> — <code>~/solosquad-archive-&lt;workspace&gt;-&lt;ts&gt;.zip</code> auto-created. Recommended: copy to external disk / cloud drive. Verify:
-      <pre><code>solosquad archive verify ~/solosquad-archive-...zip
-# manifest.tsv SHA256 + PII-NOTICE scan</code></pre>
-    </li>
-    <li><strong>Clean up external resources — REVOKE-CHECKLIST.md</strong> — copy in both workspace root and archive zip. Guides you through:
-      <ul>
-        <li>Discord Application ID — delete bot or reset token in Developer Portal</li>
-        <li>Slack workspace ID — remove bot or revoke OAuth in App management</li>
-        <li>Anthropic Claude — estimated <code>~/.claude/projects/&lt;path-hash&gt;/</code> path (manual cleanup at user discretion)</li>
-        <li>pm2 / systemctl / crontab — if external automation is registered, unregister commands auto-extracted</li>
-      </ul>
-    </li>
-    <li><strong>Remove npm package (optional)</strong>
-      <pre><code>npm uninstall -g solosquad</code></pre>
-      Skip this if reinstalling — <code>npm install -g solosquad@latest</code> overwrites.
-    </li>
-  </ol>
-
-  <h4>uninstall + reinstall to bypass migration</h4>
-  <p>When you want to start the workspace fresh, or skip a large migration chain:</p>
-  <pre><code># 1. Uninstall via safe sequence (can use --mode archive-only to only create a data backup zip)
-solosquad uninstall --mode archive-only
-
-# 2. Update CLI (skip if already latest)
-npm install -g solosquad@latest
-
-# 3. New workspace init (v0.8.5 wizard — workspace.yaml.version is 0.8.5 from start)
-mkdir new-workspace
-cd new-workspace
-solosquad init
-
-# 4. (Optional) Import previous data — restore workflows/memory/knowledge
-solosquad import ~/solosquad-archive-&lt;old&gt;-&lt;ts&gt;.zip --mode merge
-# or --mode replace (workspace must be empty)</code></pre>
-  <p>This is the <strong>shortcut path that skips the migration chain in one go</strong>. Instead of running 9 migrations from v0.4 → v0.8.5, archive → re-init → import jumps straight to the new format. Caveat: archive zip uses v0.7 format, so some pre-v0.6 raw assets are preserved but may not be re-placed into v0.8 multi-user structure (user verification needed).</p>
-
-  <h4>Getting to 0 doctor warnings after fresh install</h4>
-  <p>Right after a new init, <code>solosquad doctor</code> warnings split into *always-shown info* vs *action-required*:</p>
+  <h3 id="s9-2">9.2 Common problems</h3>
   <table>
-    <thead><tr><th>Warning</th><th>Category</th><th>Action</th></tr></thead>
-    <tbody>
-      <tr><td><code>△ PowerShell 7+</code> (Windows only)</td><td>Recommended</td><td><code>winget install Microsoft.PowerShell</code> — works on 5.1 too, but 7+ has better UTF-8 / Get-CimInstance stability</td></tr>
-      <tr><td><code>△ gh CLI not found</code></td><td>Required only for dev_capability</td><td>Install from https://cli.github.com/ + <code>gh auth login</code></td></tr>
-      <tr><td><code>△ Docker (optional)</code></td><td>Optional</td><td>Recommended for 24/7 ops. Terminal-only <code>solosquad bot</code> also works without it</td></tr>
-      <tr><td><code>△ npm v7+ has no global uninstall hook</code></td><td>Always shown (informational)</td><td>Ignore. Purpose is to guide ordering at uninstall time</td></tr>
-      <tr><td><code>△ CLI vX.Y.Z &gt; workspace vA.B.C</code></td><td>Action required</td><td><code>solosquad migrate --apply</code> (v0.8.5 fresh init doesn't trigger this)</td></tr>
-      <tr><td><code>△ solosquad bot/cron processes alive (pid ...)</code></td><td>Shown when bot is running</td><td>Only needs stopping right before uninstall. Normal signal during regular operation</td></tr>
-      <tr><td><code>△ stale uninstall.lock</code></td><td>Previous uninstall ended abnormally</td><td>Manual delete: <code>rm &lt;workspace&gt;/.solosquad/uninstall.lock</code></td></tr>
-    </tbody>
+    <tr><th>Symptom</th><th>Check</th></tr>
+    <tr><td>Agents do not answer · runs fail</td><td><code>connections check</code> — for a subscription, whether the <code>claude</code> login on that machine is alive; for an API key, whether you ran <code>set-secret</code></td></tr>
+    <tr><td>A run seems stuck</td><td><code>status</code> — is it waiting for approval? → <code>approve</code></td></tr>
+    <tr><td>A cron does not fire</td><td>is <code>serve</code> running · enabled in <code>cron list</code> · the crontab in <code>validate</code> · the workspace timezone</td></tr>
+    <tr><td>A model is never used</td><td>its connection is disabled, the workspace's execution policy blocks that kind, or <code>policy.yaml</code> names another model</td></tr>
+    <tr><td>Budget warning</td><td>spend by connection in <code>status</code> · <code>budget</code> in <code>policy.yaml</code></td></tr>
+    <tr><td>Server settings disagree in two places</td><td>a <code>validate</code> error — server settings live only in <code>core/server.yaml</code></td></tr>
   </table>
 
-  <div class="callout warn">
-    <strong>Caution — stop PIDs right before uninstall</strong>
-    <code>solosquad uninstall</code> writes the manifest with streaming SHA256 over the jsonl files. If the bot is appending jsonl concurrently, the manifest SHA will mismatch → archive verification fails. <code>--force</code> bypasses, but you lose archive integrity.
-  </div>
+  <h3 id="s9-3">9.3 Coming from v1</h3>
+  <p>There is no migration from a v1.4.3 workspace to v2. Install v2 fresh (chapter 4) and, if you need them, move v1 agent definitions and knowledge files into the org's <code>team/</code> and <code>knowledge/</code> — the v2 parser reads the v1.4.3 bundled assets into the same values. v1 uses <code>~/.solosquad</code> and v2 <code>~/.solosquad/v2</code>, so both can stay. To remove v1, run <code>npm uninstall -g solosquad</code> and clear v1's files in <code>~/.solosquad</code> (keep <code>v2/</code>).</p>
 
-  <h3 id="s9-4">9.4 Bot · Scheduler · Agent git Operations<span class="badge now">v0.8.2~v0.8.6</span></h3>
-
-  <h4>Scheduler does not auto-start</h4>
-  <p>SoloSquad has no daemon / background auto-start. <code>solosquad init</code> does not register cron, and there is no OS-boot auto-start. You must <em>explicitly</em> start with:</p>
-  <pre><code>solosquad bot           # messenger bot (Socket Mode + fs.watch)
-solosquad cron start    # cron runner (morning/evening brief, system-housekeeping)</code></pre>
-  <p>These two are separate processes. For both to run 24/7, use two terminals or two Docker compose services. <code>solosquad doctor</code>'s <code>△ solosquad bot/cron processes alive (pid ...)</code> warning shows whenever *either one* is alive — on Windows it uses <code>Get-CimInstance Win32_Process</code> to find node.exe processes whose commandLine matches <code>solosquad</code> + <code>(bot|cron)</code>.</p>
-
-  <h4>Agent dev_capability — *up to git push* (v0.8.6 current scope)</h4>
-  <p>With v0.8.2's <code>dev_capability</code>, agents — through messenger conversation alone — *write code → commit → push*. <strong>PR creation, review, discussion, and merge happen in the GitHub web UI by the user</strong>. v0.8.6 scope statement:</p>
-
-  <table>
-    <thead><tr><th>Step</th><th>Owner</th><th>v0.8.6 support</th></tr></thead>
-    <tbody>
-      <tr><td>Code authoring · analysis</td><td>spawned agent</td><td>✓</td></tr>
-      <tr><td><code>git checkout -b &lt;branch&gt;</code></td><td>agent</td><td>✓</td></tr>
-      <tr><td><code>git add / commit</code></td><td>agent</td><td>✓</td></tr>
-      <tr><td><code>git push origin &lt;branch&gt;</code></td><td>agent (dev-confirm gate)</td><td>✓ 30-min timeout</td></tr>
-      <tr><td>"compare URL" reply (PR creation guidance)</td><td>agent posts to messenger</td><td>✓</td></tr>
-      <tr><td>PR creation</td><td><strong>user in GitHub web UI</strong></td><td>— (user responsibility)</td></tr>
-      <tr><td>PR review · comments</td><td><strong>user in GitHub web UI</strong></td><td>— (user responsibility)</td></tr>
-      <tr><td>Merge</td><td><strong>user in GitHub web UI</strong></td><td>— (user responsibility)</td></tr>
-    </tbody>
-  </table>
-
-  <h5>Prerequisites — all *user pre-setup* (not automated by SoloSquad)</h5>
-
-  <ol>
-    <li><strong>git installed + push auth working</strong> — §4.2 Step 1 prerequisites are enough. Windows/macOS handle this automatically on first push. Linux may need SSH key or PAT setup separately (git/GitHub docs). Verify:
-      <pre><code>cd &lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;
-git push --dry-run
-# "Everything up-to-date" or "To &lt;url&gt;..." → ✓ pass
-# "Authentication failed" → see troubleshooting §9.1</code></pre>
-    </li>
-    <li><strong>Register repo</strong>
-      <pre><code>solosquad add repo https://github.com/me/my-saas.git --org my-saas</code></pre>
-    </li>
-    <li><strong>Enable workspace.yaml dev_capability</strong>
-      <pre><code># &lt;workspace&gt;/.solosquad/workspace.yaml
-dev_capability:
-  enabled: true                      # master toggle (default true)
-  require_push_confirmation: true    # user confirmation on git push (permanently true, immutable)
-  bash_denylist:                     # workspace-strict blocked commands (optional)
-    - "rm -rf /"
-    - "shutdown"</code></pre>
-    </li>
-  </ol>
-
-  <h5>Agent push flow</h5>
-  <pre><code>User (command-&lt;handle&gt;): "Integrate Stripe payment module"
-                ↓
-PM classifies intent → spawn Backend Developer SKILL (dev_capability: true)
-                ↓
-BD enters repo cwd → analyzes code → adds src/payments/ → writes tests
-                ↓
-git checkout -b feat/stripe-payment
-git add src/payments/
-git commit -m "feat: Stripe payment integration"
-                ↓
-🛑 [dev-confirm gate] PM notifies user via messenger:
-   "git push origin feat/stripe-payment? (30-min timeout) [y/N]"
-                ↓
-User "y"  → push executed
-                ↓
-BD's final reply (works-&lt;handle&gt;):
-   "✓ Branch pushed.
-    Open this URL to create the PR:
-    https://github.com/me/my-saas/compare/main...feat/stripe-payment"
-                ↓
-[From here, user responsibility]
-User clicks URL → GitHub web UI to create PR → review code → merge</code></pre>
-  <p><code>git push</code> is pinned in <code>SENSITIVE_BASH_PREFIXES</code> and must pass a 30-min dev-confirmation gate (<code>src/bot/dev-confirm.ts</code>). If user doesn't respond within timeout, push auto-aborts + logged to <code>&lt;org&gt;/memory/dev-confirmations.jsonl</code>.</p>
-
-  <h5>Onboarding additions (for dev_capability users)</h5>
-  <p>Beyond the §4.2 9-step, additional setup for dev_capability users — *gh CLI install unnecessary in v0.8.6 scope*:</p>
-  <ul>
-    <li><strong>Step 1.5 — verify git push auth</strong> (optional, only if failing)
-      <pre><code>git push --dry-run    # in any of your own repos
-# If failing: see troubleshooting §9.1</code></pre>
-    </li>
-    <li><strong>Step 7.5 (right after doctor) — register repo + verify push</strong>
-      <pre><code>solosquad add repo &lt;url&gt; --org &lt;org&gt;
-cd &lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;
-git push --dry-run        # confirm auth works inside the workspace too</code></pre>
-    </li>
-    <li><strong>Step 7.7 — set workspace.yaml dev_capability explicitly</strong>
-      <pre><code>dev_capability:
-  enabled: true
-  require_push_confirmation: true  # immutable, pinned
-  bash_denylist: []</code></pre>
-    </li>
-    <li><strong>Step 8.5 (right after starting bot) — messenger first dry test</strong>
-      <pre><code>In command-&lt;handle&gt; channel:
-"Fix one typo in &lt;repo-name&gt;'s README and push it"
-→ Small change verifies the full flow (spawn → diff → commit → dev-confirm → push → compare URL)</code></pre>
-    </li>
-    <li><strong>(Optional) Step 8.7 — branch protection rules</strong> — In GitHub repo settings, enable <code>Require pull request before merging</code> + <code>Require approvals: 1</code> on the main branch. Forces explicit user approval for PR merges as a safety net.</li>
-  </ul>
-
-  <div class="callout info">
-    <strong>v1.x followup — PR API automation + multi-agent discussion</strong>
-    v0.8.6 limits agent responsibility to <em>git push</em>. Subsequent automation of PR creation, review, and merge belongs to the v1.x autonomous engine expansion slot:
-    <ul>
-      <li><strong>gh CLI track</strong> — <code>gh pr create</code> / <code>gh pr review</code> / <code>gh pr merge</code> called via bash. dev-confirm gate already matches <code>gh pr merge</code>. Requires <code>gh auth login</code> one-time + workflow definition with <code>auto_pr: true</code></li>
-      <li><strong>MCP track</strong> — Anthropic's official <code>@modelcontextprotocol/server-github</code> connected via Claude Code MCP config. PR lifecycle via native tool calls. Structured I/O is advantageous for multi-agent discussion</li>
-      <li><strong>Multi-agent PR discussion</strong> — workflow.yaml schema v2's <code>reviewers</code> section auto-spawns reviewers (QA · Security · BusinessStrategist) + PM aggregation. <code>discussion_rounds</code> cap + <code>auto_merge: false</code> permanently pinned</li>
-    </ul>
-    Design details: <code>docs/plan/v0.8.6-migrate-hotfix-pr-workflow.md</code> §3, <code>docs/plan/v1.x-workflow-goal-routine-evolution.md</code> (PR workflow §additions slot)
-  </div>
-  <h3 id="s9-5">9.5 FAQ</h3>
-
-  <p><strong>Q. How much does it cost?</strong><br>
-  A. Any Claude Code-capable subscription works (Max recommended). As of v0.9, SoloSquad uses *Claude Code via OAuth* as its single backend. Cloud ops add ~$4-6/month for VPS.</p>
-
-  <p><strong>Q. Is Slack supported in v1.0?</strong><br>
-  A. <strong>The v1.0 officially supported messenger is Discord.</strong> The Slack adapter ships in the codebase and continues to work for v0.9.x users, but it is <strong>not covered by the v1.0 SemVer promise</strong> (post-v1.0 slot). New users should start with Discord. For persona separation, run two Discord workspaces: <code>~/solopreneur/</code> + <code>~/elon-24-7/</code>, each with independent <code>.env</code> / tokens / bot accounts. This constraint exists since v0.2.0+ — the older <code>MESSENGER=discord,slack</code> multi-target syntax is not supported.</p>
-
-  <p><strong>Q. What if my timezone isn't Korea?</strong><br>
-  A. Change <code>TZ=</code> in <code>.env</code> (e.g. <code>TZ=America/Los_Angeles</code>). Same in Docker.</p>
-
-  <p><strong>Q. What if the AI gives a wrong answer?</strong><br>
-  A. AI is a tool. Always verify important decisions yourself. <code>solosquad rollback --workflow &lt;id&gt;</code> (v0.3+) can revert spawn results. v0.4 autonomous execution auto-protects via per-cycle git-snapshot keep/discard.</p>
-
-  <p><strong>Q. Can I run it on a Raspberry Pi instead of Mac Mini?</strong><br>
-  A. Possible if Node.js 20+ runs. But verify whether Claude Code CLI officially supports arm64 Linux first.</p>
-
-  <p><strong>Q. Can I use it fully offline?</strong><br>
-  A. No. Claude API and Slack/Discord server communication are required.</p>
-
-  <p><strong>Q. Anything I must do before updating?</strong><br>
-  A. If <code>solosquad bot</code> / <code>cron start</code> is running, stop it first. <code>docker compose down</code> or <code>Ctrl+C</code> in terminal.</p>
-
-  <p><strong>Q. Do I have to update every time?</strong><br>
-  A. No. If you're using it stably, there's no rush. But <strong>security hotfixes</strong> (e.g. v0.1.3 dotenv miss) should be applied quickly.</p>
-
-  <p><strong>Q. Can I automate updates?</strong><br>
-  A. With Docker, scheduling <code>docker compose up -d --build</code> in cron will refresh the image. But <strong>automation isn't possible when migration is required</strong> — human confirmation is the principle.</p>
-
-  <p><strong>Q. I want to pin an older version.</strong><br>
-  A. Install explicitly: <code>npm install -g solosquad@0.1.5</code>. Decline <code>solosquad update</code>'s upgrade prompts.</p>
-
-  <p><strong>Q. Multiple people use one machine.</strong><br>
-  A. Use different OS accounts. Each account's home directory holds an independent workspace. Run migration per account.</p>
-
-  <p><strong>Q. Are there beta / dev channels?</strong><br>
-  A. <code>solosquad update --channel dev</code> switches to beta (no stability guarantee). <code>--channel stable</code> is default.</p>
-
-  <p><strong>Q. How do I upgrade from v0.5 to v0.6?</strong><br>
-  A. <code>npm install -g solosquad@latest</code>, then from workspace root run <code>solosquad migrate --dry-run</code> → review report (<code>&lt;org&gt;/memory/migration-2026-XX-dryrun.md</code>) → if OK, <code>solosquad migrate --apply --confirm</code>. The <code>--confirm</code> flag is required (mistake prevention). After migration, <code>solosquad agent validate --all</code> auto-runs and reports failures to STDOUT.</p>
-
-  <p><strong>Q. Migration reported "human_review_required" items — now what?</strong><br>
-  A. Some v0.5 ledger assets use heuristic re-placement that can't be 100% accurate — e.g. "org flavor" extraction from a SKILL body with 0 matches. These items are marked <code>human_review_required: true</code> and refused for auto-application. Review the report, manually augment the relevant agent section in <code>&lt;org&gt;/agent-profile.yaml</code>, then re-run migration. Originals are never touched (non-destructive principle).</p>
-
-  <p><strong>Q. (v0.6) Auto-reload feels too aggressive — I want to trigger it manually.</strong><br>
-  A. Set <code>workspace.yaml.fs_watch.mode: manual</code> to disable auto-reload. After SKILL changes, call <code>solosquad agent reload</code> explicitly. <code>fs_watch.mode: prompt</code> (default) is an intermediate mode where the PM asks in messenger whether to apply.</p>
-
-  <p><strong>Q. (v0.8.3) What's the difference between <code>solosquad update</code> and <code>solosquad migrate</code>?</strong><br>
-  A. <code>update</code> refreshes the <strong>CLI binary</strong> (npm package). <code>migrate</code> converts the <strong>workspace</strong> schema / layout to match the new CLI. Typical flow: ① <code>solosquad doctor</code> to check CLI ↔ workspace mismatch → ② <code>npm install -g solosquad@latest</code> or <code>solosquad update</code> to refresh CLI → ③ <code>solosquad migrate --dry-run</code> preview → ④ <code>solosquad migrate --apply</code>. doctor explicitly tells you which command is needed (v0.8.3 §7.3).</p>
-
-  <p><strong>Q. (v0.8.3) How do I bring existing product code into a SoloSquad workspace?</strong><br>
-  A. ① <code>cd ~/projects/my-saas &amp;&amp; git status</code> to clean untracked + <code>git push</code> for safety → ② <code>mkdir ~/solosquad &amp;&amp; cd ~/solosquad &amp;&amp; solosquad init</code> → ③ <strong><code>solosquad add repo ~/projects/my-saas --dry-run</code></strong> to pre-check folder mapping / size / 5 risks (IDE lock · symlinks · external abs paths · slug collision · active processes) → ④ <code>solosquad add repo ~/projects/my-saas</code> to actually move (or <code>--keep-original</code> to copy). Your original files remain byte-identical (v0.7 class A rule). The only thing SoloSquad adds is one <code>&lt;repo&gt;/.solosquad/repo.yaml</code>.</p>
-
-  <p><strong>Q. (v0.8.3) After moving an existing repo, IDE paths broke.</strong><br>
-  A. If IDE configs like <code>.vscode/settings.json</code> / <code>.idea/workspace.xml</code> contain <strong>absolute paths</strong>, SoloSquad doesn't modify user files — you have to update them manually. The dry-run output flags IDE files with absolute-path settings. Same for cron jobs / aliases / CI runner paths — external systems pointing at old paths must be updated by the user.</p>
-
-  <p><strong>Q. (v0.8.3) I want to see what the bot is doing — where are the logs?</strong><br>
-  A. Set <code>SOLOSQUAD_LOG_FILE=1</code> for daily rolling at <code>&lt;workspace&gt;/.solosquad/logs/solosquad-YYYY-MM-DD.log</code>. Tail in real-time with <code>solosquad logs --tail 200 --follow</code>. Directly query 4 operational jsonl with <code>--type costs/spawn/stop-hook/dev-confirm/migration</code>. 14-day retention (system-housekeeping at 00:00 auto-cleans).</p>
-
-  <p><strong>Q. (v0.8.3) Where did <code>solosquad logout</code> go?</strong><br>
-  A. Added in v0.7, removed in v0.8.3. Judged value &lt; complexity. Replacement flow: pause bot via <strong>Ctrl+C</strong> to kill the process (restart with <code>solosquad bot</code>); .env secret masking / REVOKE checklist is provided by <code>solosquad uninstall --archive-only</code>; sessions preservation via direct file move under <code>&lt;org&gt;/.solosquad/sessions/</code> or <code>solosquad chief reset --user &lt;id&gt;</code>. Existing <code>logout.lock</code> files are inert as of v0.8.3 and can be deleted manually.</p>
-
-  <p><strong>Q. (v0.8.3) When does trajectory auto-registration activate?</strong><br>
-  A. When all 4 ROI metrics defined in v0.6 pass (① 30-day suggestions ≥ 5 ② adoption rate ≥ 60% ③ adopted SKILLs' 30-day usage rate ≥ average ④ reject cooldown &lt; 30%), <code>workspace.yaml.trajectory.auto_register: true</code> becomes default in v0.9. If any one fails, "suggestion-only forever" is locked. The v0.8.3 patch only pins the measured values in CHANGELOG; auto-registration code lands in v0.9.</p>
-
+  <h3 id="s9-4">9.4 FAQ</h3>
+  <p><strong>Q. What about messengers (Discord · Slack)?</strong><br>Not in v2 yet; they return in v2.4. Use the CLI and the customer web for now.</p>
+  <p><strong>Q. Can one machine run several customers?</strong><br>Yes. Every path is passed in, so customers can even run different engine versions side by side. Run each customer's <code>serve</code> on its own port.</p>
+  <p><strong>Q. Where do I see costs?</strong><br>Spend by connection in <code>solosquad status</code> and on the web's connections page. Monthly caps are a connection's <code>--budget</code> and <code>budget</code> in <code>policy.yaml</code>.</p>
+  <p><strong>Q. When is the one-line install?</strong><br>With v2.3's install and update flow (<code>curl</code> / <code>irm</code>).</p>
 </section>
 
 </main>
@@ -1527,7 +718,7 @@ git push --dry-run        # confirm auth works inside the workspace too</code></
     });
   });
 
-  document.querySelectorAll('nav .sub li a').forEach(sublink => {
+  document.querySelectorAll('nav .sub li a, main a[href^="#s"]').forEach(sublink => {
     sublink.addEventListener('click', e => {
       e.preventDefault();
       const hash = sublink.getAttribute('href');
