@@ -1,6 +1,11 @@
 #!/usr/bin/env tsx
 /**
- * Keep the manual's sidebar version badge in sync with `package.json`.
+ * Keep the manual's sidebar version badge in sync with the engine it documents.
+ *
+ * Since v2 the manual documents the Python engine, so the version comes from
+ * `python/pyproject.toml` with any pre-release suffix dropped (`2.0.0.dev0` →
+ * `2.0.0`). The v1 npm package (`package.json`, 1.4.x) keeps its own manual on
+ * `release/v1`. Without `python/pyproject.toml` it falls back to `package.json`.
  *
  * Why this exists: `check-docs-freshness.ts` passes when a doc mentions the
  * version *anywhere*. The manual's §"현재 버전" paragraph satisfied that while
@@ -9,7 +14,7 @@
  * gate.
  *
  * Modes:
- *   (default)  rewrite the badge to package.json's version, report what changed
+ *   (default)  rewrite the badge to the engine version, report what changed
  *   --check    verify only; exit 1 on drift (for CI / non-publish paths)
  *
  * Wired into `prepublishOnly` ahead of `docs-check` so every publish ships a
@@ -34,6 +39,13 @@ const BADGE_RE =
   /(<h1>SoloSquad\s*<span\b[^>]*>)v\d+\.\d+\.\d+(<\/span><\/h1>)/;
 
 export function readVersion(root = repoRoot): string {
+  const py = path.join(root, "python", "pyproject.toml");
+  if (fs.existsSync(py)) {
+    const m = /^version\s*=\s*"(\d+\.\d+\.\d+)[^"]*"/m.exec(
+      fs.readFileSync(py, "utf-8"),
+    );
+    if (m) return m[1];
+  }
   const pkg = JSON.parse(
     fs.readFileSync(path.join(root, "package.json"), "utf-8"),
   ) as { version: string };
@@ -79,7 +91,7 @@ function main(): void {
     } else if (res.status === "ok") {
       console.log(`✓ ${rel} badge is v${want}`);
     } else if (checkOnly) {
-      console.error(`✗ ${rel} badge is v${res.found}, package.json is v${want}`);
+      console.error(`✗ ${rel} badge is v${res.found}, engine is v${want}`);
       failed++;
     } else {
       fs.writeFileSync(abs, rewrite(html, want), "utf-8");

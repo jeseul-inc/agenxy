@@ -67,7 +67,7 @@ describe('/docs — the product manual, one chapter a page', () => {
         expect(c.html).not.toMatch(/href="#s\d/);
       }
     }
-    expect(manualFor('ko').chapters[3].html).toContain('href="/docs/messenger#s5-1"');
+    expect(manualFor('ko').chapters[0].html).toContain('href="/docs/connections#s5-1"');
   });
 
   it('/docs opens the first chapter; a chapter page shows its contents, its sections and the next chapter', async () => {
@@ -87,10 +87,10 @@ describe('/docs — the product manual, one chapter a page', () => {
   });
 
   it('a link inside the manual moves to that chapter in place; an unknown chapter goes to the first', async () => {
-    site('/docs/onboarding');
+    site('/docs/getting-started');
     const doc = await screen.findByTestId('dev-docs');
-    fireEvent.click(doc.querySelector('a[href="/docs/messenger#s5-1"]')!);
-    expect((await screen.findByTestId('dev-docs')).getAttribute('data-chapter')).toBe('messenger');
+    fireEvent.click(doc.querySelector('a[href="/docs/connections#s5-1"]')!);
+    expect((await screen.findByTestId('dev-docs')).getAttribute('data-chapter')).toBe('connections');
     cleanup();
     site('/docs/nope');
     expect((await screen.findByTestId('dev-docs')).getAttribute('data-chapter')).toBe('getting-started');

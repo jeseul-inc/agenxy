@@ -48,9 +48,9 @@ test("rewrite is idempotent", () => {
   assert.equal(rewrite(once, "1.4.3"), once);
 });
 
-// The real gate: the shipped manuals must match package.json. This is what
+// The real gate: the shipped manuals must match the engine version (python/pyproject.toml since v2). This is what
 // went stale for eleven releases behind a passing docs-check.
-test("shipped manuals carry the current package.json version", () => {
+test("shipped manuals carry the current engine version", () => {
   const want = readVersion(repoRoot);
   for (const rel of [
     "manual/master-guide_ko.html",

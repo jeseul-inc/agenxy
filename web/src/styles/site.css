@@ -1447,6 +1447,10 @@
   vertical-align: top;
 }
 
+.dev-doc-body td code {
+  white-space: nowrap;
+}
+
 .dev-doc-body th {
   background: var(--surface-2);
   color: var(--ink);

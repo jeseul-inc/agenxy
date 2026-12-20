@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SoloSquad 종합 개념서</title>
+<title>SoloSquad v2 종합 개념서</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -211,87 +211,89 @@
 <body>
 
 <aside class="sidebar">
-  <h1>SoloSquad <span style="font-size: 0.6em; color: #64748b; font-weight: 400;">v1.4.3</span></h1>
+  <h1>SoloSquad <span style="font-size: 0.6em; color: #64748b; font-weight: 400;">v2.0.0</span></h1>
 
   <nav>
     <ul>
       <li>
         <a data-target="s1" class="active">1. 시작하기</a>
         <ul class="sub">
-          <li><a href="#s1-1">1.1 SoloSquad 란</a></li>
-          <li><a href="#s1-2">1.2 핵심 컨셉</a></li>
-          <li><a href="#s1-3">1.3 무엇이 좋은가</a></li>
+          <li><a href="#s1-1">1.1 SoloSquad v2 란</a></li>
+          <li><a href="#s1-2">1.2 v1 과 달라진 점</a></li>
+          <li><a href="#s1-3">1.3 지금 상태</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s2">2. 작동 원리</a>
         <ul class="sub">
-          <li><a href="#s2-1">2.1 구성 요소</a></li>
-          <li><a href="#s2-2">2.2 메시지 처리 흐름</a></li>
-          <li><a href="#s2-3">2.3 폴더 구조</a></li>
-          <li><a href="#s2-4">2.4 컨텍스트 & 메모리</a></li>
+          <li><a href="#s2-1">2.1 층 구조</a></li>
+          <li><a href="#s2-2">2.2 한 요청이 처리되는 흐름</a></li>
+          <li><a href="#s2-3">2.3 상태와 재개</a></li>
+          <li><a href="#s2-4">2.4 컨텍스트와 이력</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s3">3. 개념 정리</a>
         <ul class="sub">
-          <li><a href="#s3-1">3.1 Chief · PM · 전문가</a></li>
-          <li><a href="#s3-2">3.2 3가지 작업 유형</a></li>
-          <li><a href="#s3-3">3.3 채널 구조</a></li>
-          <li><a href="#s3-4">3.4 SKILL.md · KNOWLEDGE.md</a></li>
+          <li><a href="#s3-1">3.1 고객사 · 사업 · 사무실</a></li>
+          <li><a href="#s3-2">3.2 에이전트 · 팀 · 스킬</a></li>
+          <li><a href="#s3-3">3.3 thread · run · cron · 워크플로우</a></li>
+          <li><a href="#s3-4">3.4 연결과 하네스</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s4">4. 온보딩</a>
+        <a data-target="s4">4. 설치와 시작</a>
         <ul class="sub">
-          <li><a href="#s4-1">4.1 내 상황 고르기</a></li>
-          <li><a href="#s4-2">4.2 신규 설치</a></li>
-          <li><a href="#s4-3">4.3 기존 리포 붙이기</a></li>
-          <li><a href="#s4-4">4.4 버전 업데이트</a></li>
+          <li><a href="#s4-1">4.1 준비물</a></li>
+          <li><a href="#s4-2">4.2 설치</a></li>
+          <li><a href="#s4-3">4.3 첫 고객사 만들기 — init</a></li>
+          <li><a href="#s4-4">4.4 사업 · 사무실 추가</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s5">5. 메신저 연결</a>
+        <a data-target="s5">5. LLM 연결</a>
         <ul class="sub">
-          <li><a href="#s5-1">5.1 사전 준비 (Developer Portal)</a></li>
-          <li><a href="#s5-2">5.2 init → 초대 → 채널 생성</a></li>
-          <li><a href="#s5-3">5.3 동작 검증</a></li>
+          <li><a href="#s5-1">5.1 구독 로그인</a></li>
+          <li><a href="#s5-2">5.2 API 키</a></li>
+          <li><a href="#s5-3">5.3 확인 · 켜고 끄기</a></li>
+          <li><a href="#s5-4">5.4 라우팅 · 예산</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s6">6. 사용법</a>
         <ul class="sub">
-          <li><a href="#s6-1">6.1 기본 대화 흐름</a></li>
-          <li><a href="#s6-2">6.2 명령어</a></li>
-          <li><a href="#s6-3">6.3 자동 cron</a></li>
-          <li><a href="#s6-4">6.4 추천 첫 작업</a></li>
+          <li><a href="#s6-1">6.1 대화 — chat</a></li>
+          <li><a href="#s6-2">6.2 승인</a></li>
+          <li><a href="#s6-3">6.3 cron</a></li>
+          <li><a href="#s6-4">6.4 워크플로우</a></li>
+          <li><a href="#s6-5">6.5 웹</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s7">7. 운영 가이드</a>
         <ul class="sub">
-          <li><a href="#s7-1">7.1 24/7 실행 방식</a></li>
-          <li><a href="#s7-2">7.2 업데이트 & 봇 재기동</a></li>
-          <li><a href="#s7-3">7.3 여러 사업 · 저장소</a></li>
-          <li><a href="#s7-4">7.4 보안 & 백업</a></li>
+          <li><a href="#s7-1">7.1 24시간 실행 — serve</a></li>
+          <li><a href="#s7-2">7.2 OS 서비스로 등록</a></li>
+          <li><a href="#s7-3">7.3 지켜보기</a></li>
+          <li><a href="#s7-4">7.4 백업 · 스냅샷 · 보존</a></li>
+          <li><a href="#s7-5">7.5 커스터마이즈 · 보안</a></li>
         </ul>
       </li>
       <li>
         <a data-target="s8">8. 용어 사전</a>
         <ul class="sub">
           <li><a href="#s8-1">8.1 핵심 용어</a></li>
-          <li><a href="#s8-2">8.2 파일명 사전</a></li>
-          <li><a href="#s8-3">8.3 약어 사전</a></li>
+          <li><a href="#s8-2">8.2 파일 사전</a></li>
+          <li><a href="#s8-3">8.3 명령어 요약</a></li>
         </ul>
       </li>
       <li>
-        <a data-target="s9">9. 트러블슈팅 &amp; FAQ</a>
+        <a data-target="s9">9. 문제 해결 &amp; FAQ</a>
         <ul class="sub">
-          <li><a href="#s9-1">9.1 설치·실행 문제</a></li>
-          <li><a href="#s9-2">9.2 마이그레이션 문제</a></li>
-          <li><a href="#s9-3">9.3 Uninstall · 재설치</a></li>
-          <li><a href="#s9-4">9.4 봇 · 스케줄러 · dev_capability</a></li>
-          <li><a href="#s9-5">9.5 FAQ</a></li>
+          <li><a href="#s9-1">9.1 먼저 돌려 볼 것 — doctor · validate</a></li>
+          <li><a href="#s9-2">9.2 자주 겪는 문제</a></li>
+          <li><a href="#s9-3">9.3 v1 에서 옮겨 오기</a></li>
+          <li><a href="#s9-4">9.4 FAQ</a></li>
         </ul>
       </li>
     </ul>
@@ -304,1237 +306,392 @@
 <section id="s1" class="active">
   <h2><span class="num">1.</span>시작하기</h2>
 
-  <h3 id="s1-1">1.1 SoloSquad 란</h3>
-  <p><strong>SoloSquad</strong> 는 1인 창업자를 위한 24/7 AI 팀입니다. 매일 쓰는 메신저(<strong>Discord</strong>)에서 <strong>Chief</strong> 라는 대표 에이전트와 대화하면, Chief 가 전문가 팀에게 일을 나눠 제품 기획·시장 분석·마케팅·개발을 대신 진행합니다. 웹 대시보드나 별도 앱 없이, <strong>메신저가 곧 작업 공간</strong>입니다.</p>
-  <pre><code>npm install -g solosquad
-solosquad init</code></pre>
-  <p>설치는 npm 한 줄, 설정은 마법사 한 번이면 됩니다 (→ 4장 온보딩). 모든 코드와 데이터는 본인 기기(또는 본인 서버)에 저장되고, 외부로 나가는 통신은 Claude API 와 메신저 서버뿐입니다.</p>
-
-  <h3 id="s1-2">1.2 핵심 컨셉</h3>
-
-  <h4>① 에이전트 팀 — Chief 한 명과 대화하면 팀 전체가 움직입니다</h4>
-  <p>당신은 <strong>Chief</strong> 한 명하고만 대화합니다. Chief 가 요청의 의도를 파악해 <strong>PM</strong>(오케스트레이터)에게 넘기고, PM 이 4개 팀의 전문가를 필요한 만큼 불러 결과를 모아 옵니다. 사용자가 20여 명을 일일이 호출할 필요가 없습니다.</p>
-  <p><strong>토폴로지 — 탈중앙 swarm 이 아니라 계층형 supervisor.</strong> Chief 가 동적으로 분해·위임하되 제어권을 끝까지 쥡니다(최종 SYNTHESIZE 를 Chief 가 소유). 3계층: <strong>Chief</strong>(조직 총괄) → <strong>4 팀장</strong>(pm · engineer · designer · marketer) → <strong>전문가</strong>(bounded worker). 위임 그래프는 <em>순수 트리가 아니라 DAG</em> — PM 이 engineer/designer/marketer 팀장도 호출(기획→전달)하므로 참조 무결성·순환을 검증합니다(<code>solosquad agent validate --graph</code>). spawn 마다 독립 컨텍스트 윈도우를 갖습니다.</p>
-  <div class="tree">                   당신 (솔로 파운더)
-                       │   Discord #command-&lt;handle&gt; 에서 대화
-                       ▼
-              ┌──────────────────┐
-              │       Chief       │   tier: leader · 당신과 대화하는 유일한 창구
-              │  (이름은 자유 —    │   의도 파악 → 분류 → DECOMPOSE → DISPATCH → SYNTHESIZE
-              │   예: 솔로스쿼드)   │
-              └─────────┬────────┘
-                        │  위임 (DAG)
-                        ▼
-              ┌──────────────────┐
-              │        PM         │   leader · product · 2차 오케스트레이터 (eng/des/mkt 도 호출)
-              └─────────┬────────┘
-          ┌─────────────┼─────────────┬──────────────┐
-          ▼             ▼             ▼              ▼
-       Product       Engineering   Design        Marketing
-       제품 팀       엔지니어링 팀  디자인 팀      마케팅 팀
-       PMF·기획·     프론트·백엔드· 리서치·        GTM·콘텐츠·
-       전략·분석     API·데이터·    UX·UI          브랜드·퍼포먼스
-                     품질·보안</div>
-
-  <h4>② 3가지 작업 유형 — 모든 요청은 셋 중 하나로 처리됩니다</h4>
-  <p>Chief 는 들어온 요청을 <strong>workflow · goal · cron</strong> 세 가지 중 하나로 분류합니다 (가벼운 대화는 그 자리에서 바로 답합니다). 이 세 가지가 SoloSquad 작업의 전부입니다.</p>
-  <div class="tree"> workflow   여러 단계를 거치는 1회성 프로젝트
-            예) "랜딩페이지 리뉴얼" → 리서치 → 기획 → 디자인 → 빌드
-            → #works-&lt;handle&gt; 에 작업 카드 + 진행 thread 로 기록
- ─────────────────────────────────────────────────────────────
- goal       지표를 걸어두고 자율로 반복하는 목표
-            예) "가입 전환율 개선" → 시도 → 측정 → 유지/폐기 를 cycle 반복
-            → solosquad goal new / run
- ─────────────────────────────────────────────────────────────
- cron       정해진 시각에 자동 반복되는 cron
-            예) 매일 08:00 모닝 브리프 · 18:00 이브닝 브리프
-            → solosquad cron start</div>
-
-  <h4>③ 3계층 격리 — 여러 사업을 섞이지 않게</h4>
-  <p>여러 사업을 동시에 운영해도 정보가 섞이지 않도록 3계층으로 분리합니다.</p>
-  <div class="tree">Layer 0  워크스페이스 (공통)    사용자 프로필 · 원칙 · 에이전트 정의 — 모든 작업이 공유
-   ▼
-Layer 1  조직 (사업/제품)       메모리 · 워크플로 · 메신저 채널 — 사업 단위로 격리
-   ▼
-Layer 2  저장소 (코드)          실제 제품 코드 — 리포별 분리</div>
-
-  <h4>④ 자기 호스팅</h4>
-  <p>본인의 PC · Mac Mini · VPS 에서 직접 실행됩니다. SoloSquad 운영자 서버로 데이터를 보내지 않으며, 외부 통신 상대는 Claude API 와 메신저 서버뿐입니다.</p>
-
-  <h3 id="s1-3">1.3 무엇이 좋은가</h3>
+  <h3 id="s1-1">1.1 SoloSquad v2 란</h3>
+  <p><strong>SoloSquad</strong> 는 소규모 비즈니스를 위한 <strong>AI 에이전트 회사</strong>입니다. 대표 에이전트 <strong>Chief</strong> 에게 일을 맡기면, Chief 가 기획 · 개발 · 데이터 · 영업 · 재무 · 마케팅 전문가 에이전트에게 일을 넘기며 끝까지 진행합니다. v2 는 이 회사를 <strong>고객사 자기 서버에서 24시간</strong> 돌리는 엔진입니다.</p>
   <ul>
-    <li><strong>혼자지만 혼자가 아닙니다</strong> — 4개 팀 20여 명의 전문 AI 가 항상 대기합니다.</li>
-    <li><strong>자는 동안에도 일합니다</strong> — cron 이 매일 정해진 시각에 브리프를 올리고, goal 은 지표를 향해 자율로 반복합니다.</li>
-    <li><strong>여러 사업이 섞이지 않습니다</strong> — 본업과 사이드 프로젝트를 조직별 메모리 · 채널로 격리합니다.</li>
-    <li><strong>코드와 데이터를 본인이 소유합니다</strong> — 외부 SaaS 의존성 없는 오픈 소스 npm 패키지입니다.</li>
+    <li><strong>여러 과제가 동시에</strong> 돌고, 컴퓨터가 꺼졌다 켜져도 <strong>멈춘 자리에서 이어서</strong> 합니다.</li>
+    <li>정해진 시각에 <strong>스스로 일을 만들고</strong>(cron), 위험한 명령 앞에서는 <strong>사람 승인을 기다립니다</strong>.</li>
+    <li>Claude · OpenAI 등 <strong>여러 구독과 API 키를 함께 연결</strong>하고, 한 계정이 한도에 걸려도 다른 연결로 이어 갑니다.</li>
+    <li>모든 데이터는 고객사 서버에 남고, 밖으로 나가는 통신은 고객사가 연결한 LLM 제공사뿐입니다.</li>
   </ul>
+  <pre><code>git clone https://github.com/jeseul-inc/agenxy.git
+cd agenxy/python &amp;&amp; uv sync
+uv run solosquad init ~/clients/moa --org moa
+uv run solosquad chat -s ~/clients/moa</code></pre>
+  <p>자세한 순서는 <a href="#s4-1">4장(설치와 시작)</a>과 <a href="#s5-1">5장(연결)</a>에 있습니다.</p>
+
+  <h3 id="s1-2">1.2 v1 과 달라진 점</h3>
+  <table>
+    <tr><th></th><th>v1 (1.4.3)</th><th>v2 (2.0.0)</th></tr>
+    <tr><td>언어 · 설치</td><td>TypeScript · <code>npm install -g solosquad</code></td><td>Python 3.12 · 저장소 + <code>uv</code></td></tr>
+    <tr><td>일하는 방식</td><td>Chief → PM → 전문가로 단계마다 새로 호출(위임)</td><td><strong>swarm</strong> — 일하는 에이전트가 다음 에이전트에게 제어권을 넘기고(handoff) 같은 대화 기록을 이어 읽음</td></tr>
+    <tr><td>대화 창구</td><td>Discord · Slack 봇</td><td>CLI(<code>solosquad chat</code>) · 고객사 웹(<code>solosquad serve</code>). 메신저는 v2.4 에서 다시 붙음</td></tr>
+    <tr><td>LLM</td><td>Claude Code 하나</td><td>하네스 4종(claude-code · codex · opencode · lite) · 여러 연결을 한도 · 예산에 따라 배분</td></tr>
+    <tr><td>단위</td><td>워크스페이스 → 조직 → 저장소</td><td>고객사 → 사업(org) → 사무실(workspace)</td></tr>
+    <tr><td>재개</td><td>세션 파일</td><td>그래프 체크포인트 — 끝난 단계는 다시 돌지 않음</td></tr>
+  </table>
+  <p>v1 워크스페이스를 v2 로 옮겨 주는 마이그레이션은 없습니다. v2 는 새로 설치합니다(→ <a href="#s9-3">9.3</a>).</p>
+
+  <h3 id="s1-3">1.3 지금 상태</h3>
   <div class="callout info">
-    <strong>이 문서의 버전</strong>
-    현재 버전은 <span class="badge now">v1.4.3</span> 입니다 (Research Workflow — 기능화 前 자율 가설검증 워크플로(확산→수렴 가설·blind 백테스트·수치 eval·Track2 검증) 내장(3번째 메인), goal 무인 8h+ 장기실행, 최종 산출물을 org-level <code>&lt;org&gt;/reports/</code> 로 이전. 1.4.2 핫픽스 — 1.4.1 의 <code>solosquad start</code> 가 스케줄러만 띄우고 봇이 안 뜨던 문제 수정(봇 동반 시 스케줄러 keep-alive 분리) + rate-limit 알림 도배 제거(<code>warning</code> 은 리셋 윈도우당 1회, <code>exceeded</code> 만 즉시). 1.4.1 = works-스레드 대화 — Chief 가 <code>works-&lt;handle&gt;</code> 과제 스레드의 메시지를 읽고 그 스레드 안에서 응답; 권한 추가 불필요(초대에 SendMessagesInThreads+MessageContent 이미 포함), 스레드↔과제 컨텍스트 주입, 단일 세션 공유. 또한 <code>solosquad start</code> 로 봇+cron+supervisor 단일 기동(<code>scheduler.pid</code> 싱글톤 lock 으로 이중발화 차단). v1.4.0 = 세션 오케스트레이션 재범위 서브셋(🆕 세션 시작 마커·S-1·S-2a·leading-indicator 프리셋·_log.md)). 본 문서의 1~7장은 v1.2.x 기준으로 작성되었습니다. 버전별 상세 변경 내역은 저장소 루트의 <code>CHANGELOG.md</code> 를 참고하세요 (변경 이력 단일 원천).
-    <br><strong>v2 (개발 중 · 미배포)</strong> Python 기반 v2 엔진은 리포지토리의 <code>python/</code> 에서 개발 중이며 npm 패키지에 포함되지 않습니다. 이 매뉴얼은 npm 배포판 v1.4.3 기준입니다.
+    <strong>v2.0.0 — 개발 중 · 저장소 설치</strong>
+    엔진 코어는 구현이 끝났고 출하 전 검증(24시간 연속 운전 · codex · opencode 실기 확인)이 남아 있습니다. 엔진이 출력하는 버전은 <code>2.0.0.dev0</code> 입니다. 한 줄 설치(<code>curl</code> / <code>irm</code>)와 업데이트 흐름은 v2.3, 클라우드 배포와 메신저는 v2.4 에서 옵니다. 그 전까지는 저장소를 받아 <code>uv run solosquad …</code> 로 실행합니다.
   </div>
+  <p>v1 npm 패키지(<code>solosquad@1.4.3</code>)는 그대로 남아 있고, v1 은 <code>release/v1</code> 에서 핫픽스만 받습니다. 두 버전은 데이터 폴더가 달라 한 컴퓨터에 함께 있어도 서로 건드리지 않습니다(v1 = <code>~/.solosquad</code>, v2 = <code>~/.solosquad/v2</code>).</p>
 </section>
 
 <!-- ========================== SECTION 2 ========================== -->
 <section id="s2">
   <h2><span class="num">2.</span>작동 원리</h2>
 
-  <h3 id="s2-1">2.1 구성 요소</h3>
-  <p>SoloSquad 는 2개의 상주 프로세스와 파일 기반 저장소로 동작합니다. 별도 DB 서버나 클라우드 백엔드가 없습니다.</p>
-  <table>
-    <thead><tr><th>구성 요소</th><th>역할</th><th>실행 방식</th></tr></thead>
-    <tbody>
-      <tr><td><code>solosquad bot</code></td><td>메신저 메시지 수신 → Chief 가 처리 → 응답 전송. 대화(workflow·goal 지시 포함)를 담당</td><td>24/7 상주 프로세스</td></tr>
-      <tr><td><code>solosquad cron start</code></td><td>정해진 시각에 cron 실행 (모닝/이브닝 브리프 등)</td><td>24/7 상주 프로세스</td></tr>
-      <tr><td>메신저 어댑터</td><td>Discord 어댑터 (Slack 은 post-v1.0 슬롯). bot·scheduler 가 공통 인터페이스로 사용</td><td>내부 모듈</td></tr>
-      <tr><td>파일 기반 저장소</td><td>JSONL 메모리 + 워크플로 산출물(Markdown). <code>&lt;org&gt;/memory/</code>, <code>&lt;org&gt;/workflows/</code></td><td>파일시스템</td></tr>
-    </tbody>
-  </table>
-  <p>두 프로세스 모두 내부적으로 <strong>Claude Code</strong> 를 호출해 에이전트를 실행합니다. 즉 실제 작업은 Claude 가 하고, SoloSquad 는 메신저 ↔ 에이전트 ↔ 파일 저장소를 잇는 오케스트레이션 layer 입니다.</p>
+  <h3 id="s2-1">2.1 층 구조</h3>
+  <div class="tree"> 표면      CLI ── 로컬 HTTP + SSE (127.0.0.1 · 토큰) ── 고객사 웹
+ 운영 층   thread · run · cron · 크래시 복구
+ 회사      swarm (Chief = 첫 진입) ⇄ 에이전트 노드 · handoff
+ 그래프    StateGraph · Pregel · Command/Send · interrupt
+ 라우팅    연결 풀 → 사무실 실행 정책 → Chief 정책 · 슬롯 · 폴백
+ 하네스    claude-code · codex · opencode · lite (+ 가드)
+ 저장      SQLite — 체크포인트 · run · 가계부 (데이터 폴더)</div>
+  <p>위 층만 아래 층을 부릅니다. 그래프 엔진은 LangGraph 와 같은 이름 · 동작으로 <strong>자체 구현</strong>했고(런타임 의존 없음, 원본은 골든 테스트 기준), 노드 안의 LLM 호출만 하네스가 맡습니다.</p>
 
-  <h3 id="s2-2">2.2 메시지 처리 흐름</h3>
-  <p>사용자가 <code>#command-&lt;handle&gt;</code> 에 메시지를 보내면 다음 순서로 처리됩니다.</p>
-  <pre><code>① 사용자 메시지  (#command-&lt;handle&gt;)
-       ▼
-② Chief 가 의도 분류  → chat │ workflow │ goal │ cron
-       ▼
-③ chat        → 그 자리에서 바로 답변 (#command 채널)
-   그 외        → #works-&lt;handle&gt; 에 작업 카드 + thread 생성, PM 에게 위임
-       ▼
-④ PM 이 단계 분해 → 필요한 전문가를 호출(Task)하여 작업 수행
-       ▼
-⑤ 결과를 모아 Chief 가 사용자에게 보고</code></pre>
-  <p>Chief 는 (사용자, 조직)별로 대화 세션을 유지하므로 봇을 재시작해도 "지난번에 하던 얘기"를 이어갑니다. workflow 단계 상태, goal cycle, 메모리는 모두 디스크에 저장되어 손실되지 않습니다.</p>
+  <h3 id="s2-2">2.2 한 요청이 처리되는 흐름</h3>
+  <div class="tree"> 사람: "이번 달 매출 정리해 줘"
+   │  thread 에 메시지 추가 · run 생성
+   ▼
+ Chief          기본 활성 에이전트 — 직접 답하거나 넘김
+   │  handoff(finance) · 같은 messages 를 이어 읽음
+   ▼
+ finance        일을 함 ── 위험 명령이면 멈추고 승인 요청
+   │  handoff(chief)
+   ▼
+ Chief          사람에게 보고</div>
+  <ol>
+    <li>요청은 <strong>thread</strong>(대화 한 줄기)에 들어가고 <strong>run</strong>(실행 한 번)이 생깁니다. 한 thread 안의 run 은 순서대로, 서로 다른 thread 는 동시에 돕니다.</li>
+    <li><strong>Chief</strong> 가 먼저 받습니다. 직접 답하거나, 맞는 전문가에게 <strong>handoff</strong> 합니다. handoff 는 에이전트가 쓰는 MCP 도구이고, 받은 에이전트는 지금까지의 대화 전체를 그대로 이어 읽습니다 — 요약해서 다시 넣는 단계가 없습니다.</li>
+    <li>각 에이전트가 움직일 때마다 <strong>라우터</strong>가 어떤 연결(구독 · API 키)과 모델로 돌릴지 규칙으로 고릅니다(→ <a href="#s5-4">5.4</a>).</li>
+    <li>에이전트가 가드 규칙에 걸리는 명령을 하려 하면 그래프가 <code>interrupt</code> 로 멈추고 사람 승인을 기다립니다(→ <a href="#s6-2">6.2</a>).</li>
+  </ol>
 
-  <h3 id="s2-3">2.3 폴더 구조</h3>
-  <p>워크스페이스 한 개 안에 여러 조직(사업/제품)이 들어가고, 각 조직 안에 저장소(코드)가 들어가는 3계층 구조입니다. 핵심만 추리면 다음과 같습니다.</p>
-  <div class="tree">~/my-workspace/                      워크스페이스 루트
-├── AGENTS.md                       단일 영속 가이드 (모든 AI 도구 공용)
-├── .solosquad/
-│   ├── workspace.yaml              timezone · 브리프 시각 등 워크스페이스 설정
-│   ├── .env                        메신저 토큰 · MESSENGER (gitignored)
-│   └── agents/                     번들 에이전트 정의 (SKILL.md)
-└── &lt;org&gt;/                          조직 = 사업/제품 (1개 이상)
-    ├── .org.yaml                   조직 메타 (chief_name 등)
-    ├── memory/                     JSONL 메모리 (signals · decisions · cron-logs …)
-    ├── workflows/&lt;wf-id&gt;/           workflow 진행 상태 + 단계별 산출물
-    ├── goals/&lt;goal-id&gt;/             goal 의도 + cycle 결과
-    ├── discord/                    채널 매핑 (guild_id · 채널 ID)
-    └── repositories/&lt;repo&gt;/         실제 제품 코드 (각자 .git · CLAUDE.md 유지)</div>
-  <p>조직별 색채(철학·톤·도메인 지식)는 <code>&lt;org&gt;/core/</code>·<code>&lt;org&gt;/domain/</code> 등에서 더해지며, 번들 에이전트 정의 자체는 건드리지 않습니다. 사용자가 직접 손댈 일이 가장 많은 파일은 <code>workspace.yaml</code>(브리프 시각·timezone)과 <code>.env</code>(토큰) 정도입니다.</p>
+  <h3 id="s2-3">2.3 상태와 재개</h3>
+  <p>그래프는 단계(super-step)마다 상태를 SQLite 에 <strong>체크포인트</strong>합니다. 프로세스가 죽거나 컴퓨터가 재부팅돼도 <code>serve</code> 가 다시 켜지면 <code>running</code> 이던 run 을 마지막 체크포인트에서 이어 가고, 이미 끝난 단계는 다시 돌지 않습니다. 에이전트가 활성화될 때마다 CLI 세션은 새로 열리고, <strong>그래프 상태가 유일한 진실</strong>입니다 — CLI 의 이어 하기 기능에 기대지 않습니다.</p>
 
-  <h3 id="s2-4">2.4 컨텍스트 & 메모리</h3>
-  <p>SoloSquad 는 매 호출마다 <em>필요한 컨텍스트만</em> 골라 주입합니다 (Just-in-Time). 전체 에이전트 정의를 항상 다 넣지 않으므로 비용과 혼선이 줄어듭니다. 메모리는 세 가지 성격으로 나뉩니다.</p>
-  <table>
-    <thead><tr><th>성격</th><th>위치</th><th>예</th><th>수명</th></tr></thead>
-    <tbody>
-      <tr><td><strong>영구</strong></td><td>SKILL.md · KNOWLEDGE.md · core/ · 원칙</td><td>역할 정의 · 노하우 · 정책</td><td>영구</td></tr>
-      <tr><td><strong>에피소드</strong></td><td><code>&lt;org&gt;/workflows/</code> · JSONL 메모리</td><td>특정 프로젝트·기간의 진행 기록</td><td>일~월</td></tr>
-      <tr><td><strong>일시</strong></td><td>현재 Claude 세션 컨텍스트</td><td>직전 호출의 작업 메모리</td><td>분 단위</td></tr>
-    </tbody>
-  </table>
-  <p>모든 cron·결정 기록은 JSONL(한 줄 = 한 이벤트)로 누적되고, 오래된 항목은 자동으로 검색용 아카이브(<code>archive.sqlite</code>)로 정리됩니다. 사용자가 메모리를 직접 관리할 일은 거의 없습니다 — 매일 자정 housekeeping cron 이 아카이빙과 로그 정리를 알아서 합니다.</p>
+  <h3 id="s2-4">2.4 컨텍스트와 이력</h3>
+  <p>에이전트 프롬프트는 한 진입점에서 조립됩니다: 오너 프로필 · 사업 지식 · 에이전트 정의(SKILL.md) · 팀 지식 · 대화 이력. 대화 기록은 전부 저장하되, 프롬프트에는 받는 모델의 컨텍스트 창의 <strong>60%</strong> 안에서 최근 것부터 넣습니다. 토큰과 비용은 과제 · 에이전트 · 연결별로 <strong>가계부</strong>에 쌓입니다(<code>solosquad status</code>).</p>
 </section>
 
 <!-- ========================== SECTION 3 ========================== -->
 <section id="s3">
   <h2><span class="num">3.</span>개념 정리</h2>
 
-  <h3 id="s3-1">3.1 Chief · PM · 전문가</h3>
-  <p>SoloSquad 의 에이전트는 세 층으로 나뉩니다. 사용자는 <strong>Chief</strong> 한 명하고만 대화하면 됩니다.</p>
-  <table>
-    <thead><tr><th>역할</th><th>하는 일</th><th>사용자와 대화?</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Chief</strong></td><td>조직 대표. 사용자 요청을 받아 의도를 분류하고, 작업을 PM 에게 위임한 뒤 결과를 사용자에게 보고합니다. 이름은 자유롭게 정합니다 (예: 솔로스쿼드, Hermes, Atlas).</td><td><strong>예</strong> — 유일한 창구</td></tr>
-      <tr><td><strong>PM</strong></td><td>오케스트레이터. Chief 가 넘긴 일을 단계로 분해하고, 어떤 전문가를 부를지 정해 실행을 조율합니다.</td><td>아니오 (내부)</td></tr>
-      <tr><td><strong>전문가 (4팀)</strong></td><td>실제 작업 수행. Product(PMF·기획·전략·분석) · Engineering(프론트·백엔드·API·데이터·인프라·품질·보안) · Design(리서치·UX·UI) · Marketing(GTM·콘텐츠·브랜드·퍼포먼스).</td><td>아니오 (PM 이 호출)</td></tr>
-    </tbody>
-  </table>
-  <p>각 전문가의 역할·작동 방식은 <code>SKILL.md</code> 라는 파일에 정의되어 있고(→ 3.4), 사용자가 일일이 호출할 필요 없이 Chief·PM 이 알아서 적합한 전문가를 붙입니다.</p>
+  <h3 id="s3-1">3.1 고객사 · 사업 · 사무실</h3>
+  <p>v2 는 세 층으로 나눕니다.</p>
+  <ul>
+    <li><strong>고객사(solution)</strong> — 한 고객 = 비공개 git 저장소 하나. 오너 정보 · 연결 · 서버 설정이 <code>core/</code> 에 있습니다.</li>
+    <li><strong>사업(org)</strong> — 오너가 운영하는 회사 하나. 에이전트 팀 · 지식 · 워크플로우 · cron 을 가집니다. 고객사 안에 여러 개 둘 수 있습니다(<code>solosquad add org</code>).</li>
+    <li><strong>사무실(workspace)</strong> — 사업 안의 사업 단위. 실행 정책 · 시간대 · 보존 기간이 여기 있고, 데이터베이스도 사무실마다 따로입니다(<code>solosquad add workspace</code>).</li>
+  </ul>
+  <p>에이전트 · 스킬을 찾을 때는 <strong>사무실 → 사업 팀 → 엔진 번들</strong> 순서로 먼저 찾은 것을 씁니다. 번들 정의를 고쳐 쓰려면 사업의 <code>team/</code> 에 복사하고 <code>derived_from: &lt;이름&gt;@&lt;버전&gt;</code> 을 적습니다 — 엔진이 업데이트되면 무엇이 바뀌었는지 알려 주기 위한 표시입니다.</p>
 
-  <h3 id="s3-2">3.2 3가지 작업 유형 — workflow · goal · cron</h3>
-  <p>Chief 는 모든 요청을 다음 세 가지 중 하나로 분류합니다 (가벼운 대화는 분류 없이 바로 답합니다).</p>
+  <h3 id="s3-2">3.2 에이전트 · 팀 · 스킬</h3>
+  <p>번들 기본값은 <strong>에이전트 15명 · 팀 5개 · 스킬 34개 · cron 7개</strong>입니다(<code>solosquad assets</code> 로 확인). 팀장은 없고, Chief 가 모든 에이전트에게 직접 일을 넘깁니다.</p>
   <table>
-    <thead><tr><th>유형</th><th>무엇</th><th>예</th><th>어떻게 다루나</th></tr></thead>
-    <tbody>
-      <tr><td><strong>workflow</strong></td><td>여러 단계를 거치는 1회성 프로젝트</td><td>"랜딩페이지 리뉴얼" → 리서치 → 기획 → 디자인 → 빌드</td><td><code>#works-&lt;handle&gt;</code> 에 작업 카드 + 진행 thread 로 기록. PM 이 단계별로 전문가 호출</td></tr>
-      <tr><td><strong>goal</strong></td><td>지표를 걸어두고 자율로 반복하는 목표</td><td>"가입 전환율 개선" → 시도 → 측정 → 유지/폐기 cycle</td><td><code>solosquad goal new / run</code>. 지표 기준으로 keep/discard 를 반복</td></tr>
-      <tr><td><strong>cron</strong></td><td>정해진 시각에 자동 반복되는 cron</td><td>매일 08:00 모닝 브리프, 18:00 이브닝 브리프</td><td><code>solosquad cron start</code> 가 cron 시각에 실행 (→ 6.3)</td></tr>
-    </tbody>
+    <tr><th>팀</th><th>에이전트</th></tr>
+    <tr><td>Core</td><td>chief — 사람과 대화하고 요청을 과제로 바꾸며 모든 에이전트에게 일을 넘김</td></tr>
+    <tr><td>Product</td><td>product-manager · product-designer · researcher · data-analyst</td></tr>
+    <tr><td>Engineering</td><td>frontend-engineer · backend-engineer · data-engineer · infra · quality-assurance</td></tr>
+    <tr><td>Business</td><td>business-strategy · sales · finance</td></tr>
+    <tr><td>Brand</td><td>marketer · creative</td></tr>
   </table>
-  <p>이 세 가지가 SoloSquad 가 일하는 방식의 전부입니다. "지금 한 번 해줘"는 workflow, "꾸준히 이 숫자를 올려줘"는 goal, "매일/매주 정해진 일을 해줘"는 cron 으로 생각하면 됩니다.</p>
+  <p>에이전트는 <code>SKILL.md</code> 하나로 정의됩니다(frontmatter + 본문). handoff 대상은 frontmatter 의 <code>handoffs:</code> 로 정하고, 없으면 팀 구성에서 정합니다. 팀 구성은 사업의 <code>team/teams.yaml</code> 에 데이터로 둡니다.</p>
 
-  <h3 id="s3-3">3.3 채널 구조 — command · works</h3>
-  <p>사용자마다 Discord 채널 두 개가 자동으로 만들어집니다. handle 은 본인 식별자입니다(온보딩에서 정함, → 5장).</p>
-  <table>
-    <thead><tr><th>채널</th><th>용도</th></tr></thead>
-    <tbody>
-      <tr><td><code>#command-&lt;handle&gt;</code></td><td><strong>지시 + 대화.</strong> 여기에 요청을 보내고 Chief 와 대화합니다.</td></tr>
-      <tr><td><code>#works-&lt;handle&gt;</code></td><td><strong>작업 기록.</strong> workflow · goal · cron 이 작업 카드 + 진행 thread 로 등록되어 진척을 추적합니다.</td></tr>
-    </tbody>
-  </table>
-  <p>채널명이 handle 기반이라, 여러 Discord 서버를 쓰거나 나중에 다른 메신저로 옮겨도 같은 채널 쌍이 그대로 재사용됩니다. 또한 owner-only 게이트가 켜져 있으면 본인(등록된 user ID)만 Chief 의 응답을 받습니다.</p>
+  <h3 id="s3-3">3.3 thread · run · cron · 워크플로우</h3>
+  <dl class="terms">
+    <dt>thread</dt><dd>대화 한 줄기. 메시지와 그래프 상태가 쌓입니다. <code>chat --thread &lt;id&gt;</code> 로 이어 갑니다.</dd>
+    <dt>run</dt><dd>thread 에 대한 실행 한 번. 상태는 대기 · 실행 · 승인 대기(interrupted) · 완료 · 실패입니다(<code>solosquad runs</code>).</dd>
+    <dt>cron</dt><dd>정해진 시각에 run 을 만드는 규칙. <code>orgs/&lt;org&gt;/crons/&lt;이름&gt;.md</code> — frontmatter <code>schedule:</code>(5칸 crontab, 사무실 시간대) + 본문이 프롬프트입니다. <code>thread:</code> 를 주면 늘 같은 thread 에서(장기 목표), 없으면 매번 새 thread 에서 돕니다.</dd>
+    <dt>워크플로우</dt><dd>단계와 승인 지점을 정해 둔 일. 엔진이 템플릿을 주고(<code>workflows templates</code>), 사업이 복사해 고쳐 씁니다(<code>workflows add</code>).</dd>
+  </dl>
 
-  <h3 id="s3-4">3.4 SKILL.md · KNOWLEDGE.md · AGENTS.md</h3>
-  <p>에이전트의 동작은 몇 가지 마크다운 파일로 정의됩니다. 평소엔 신경 쓸 필요 없지만, 동작을 커스터마이즈하려면 이 파일들을 알아두면 좋습니다.</p>
+  <h3 id="s3-4">3.4 연결과 하네스</h3>
+  <p><strong>연결(connection)</strong>은 LLM 을 쓸 자격 하나입니다 — 구독 로그인 · API 키 · 로컬 LLM. <strong>하네스</strong>는 그 연결로 에이전트를 실제로 돌리는 실행기입니다.</p>
   <table>
-    <thead><tr><th>파일</th><th>역할</th><th>편집 주체</th></tr></thead>
-    <tbody>
-      <tr><td><code>SKILL.md</code></td><td>개별 전문가 한 명의 정체성·작동 절차. 워크스페이스에 여러 개.</td><td>번들 제공 + 사용자가 보강 가능</td></tr>
-      <tr><td><code>KNOWLEDGE.md</code></td><td>한 팀 전체가 공유하는 노하우·용어·금기. 같은 팀 전문가를 부를 때 함께 주입.</td><td>번들 제공 + 사용자 보강</td></tr>
-      <tr><td><code>AGENTS.md</code></td><td>워크스페이스 단일 영속 가이드 — 모든 AI 도구가 따라야 할 규칙·금지 경로. 워크스페이스당 1개.</td><td><strong>사람만</strong> (AI 수정 금지)</td></tr>
-    </tbody>
+    <tr><th>하네스</th><th>무엇으로</th><th>도구 사용</th><th>가드</th></tr>
+    <tr><td><code>claude-code</code></td><td>Claude Code CLI (<code>claude</code> 로그인 = 구독)</td><td>전체</td><td>실행 전 차단(CLI 안 훅)</td></tr>
+    <tr><td><code>codex</code></td><td>OpenAI Codex CLI</td><td>전체</td><td>시작 즉시 중단</td></tr>
+    <tr><td><code>opencode</code></td><td>OpenCode CLI — OpenRouter · OpenAI 호환 · 로컬 서버 API 키</td><td>전체</td><td>시작 즉시 중단</td></tr>
+    <tr><td><code>lite</code></td><td>OpenAI 호환 엔드포인트를 직접 호출</td><td>없음(분류 · 요약 같은 짧은 일)</td><td>필요 없음</td></tr>
   </table>
-  <p>조직별 색채는 <code>SKILL.md</code> 를 건드리지 않고 <code>&lt;org&gt;/core/</code>(철학·톤)·<code>&lt;org&gt;/domain/</code>(시장·고객·제품 지식) 같은 별도 파일에서 더해집니다. 사용자 코드 리포 안의 <code>CLAUDE.md</code> 는 Claude Code 가 그 리포에서 작업할 때 자동으로 읽습니다.</p>
+  <div class="callout warn">
+    <strong>codex · opencode 의 가드</strong>
+    두 CLI 에는 실행 전 훅이 없어, 엔진이 도구 호출이 보고되는 즉시 프로세스를 멈춥니다. 보고와 같은 순간에 시작된 명령은 실행될 수 있습니다. codex · opencode 어댑터는 아직 실제 바이너리로 검증하기 전입니다(테스트 픽스처로만 확인).
+  </div>
 </section>
 
 <!-- ========================== SECTION 4 ========================== -->
 <section id="s4">
-  <h2><span class="num">4.</span>온보딩</h2>
+  <h2><span class="num">4.</span>설치와 시작</h2>
 
-  <h3 id="s4-1">4.1 내 상황 고르기</h3>
-  <p>상황에 따라 진행할 절차가 다릅니다. 본인 유형을 먼저 고르세요.</p>
-  <table>
-    <thead><tr><th>상황</th><th>유형</th><th>이동</th></tr></thead>
-    <tbody>
-      <tr><td>SoloSquad 를 처음 설치합니다 (빈 PC/Mac 에서 시작)</td><td><strong>A. 신규 설치</strong></td><td>§4.2</td></tr>
-      <tr><td>이미 운영 중인 코드 리포에 AI 팀을 붙이고 싶습니다</td><td><strong>B. 기존 리포 붙이기</strong></td><td>§4.3</td></tr>
-      <tr><td>예전 버전을 쓰고 있어 최신으로 올려야 합니다</td><td><strong>C. 버전 업데이트</strong></td><td>§4.4</td></tr>
-    </tbody>
-  </table>
+  <h3 id="s4-1">4.1 준비물</h3>
+  <ul>
+    <li><strong>Python 3.12</strong> 와 <strong><a href="https://docs.astral.sh/uv/">uv</a></strong></li>
+    <li><strong>git</strong></li>
+    <li>쓸 하네스의 CLI — 구독으로 쓰려면 <strong>Claude Code</strong>(<code>claude</code>, 한 번 로그인), API 키로 쓰려면 <strong>OpenCode</strong> 또는 <strong>Codex</strong></li>
+  </ul>
+  <pre><code># macOS
+brew install python@3.12 uv git
+npm install -g @anthropic-ai/claude-code   # 구독 연결을 쓸 때
+claude                                     # 한 번 로그인</code></pre>
 
-  <h3 id="s4-2">4.2 신규 설치 — 첫 워크스페이스 만들기</h3>
-  <p>전체 과정은 <strong>준비물 → 설치 → <code>init</code> 마법사 → 메신저 연결 → 봇 기동</strong> 순입니다. 마법사 중간에 Discord 봇 값을 입력하므로, <strong><a href="#s5-1">§5.1 의 사전 준비</a>(토큰 · Application ID · 본인 User ID)를 먼저 끝내두면</strong> 끊김 없이 한 번에 진행됩니다.</p>
+  <h3 id="s4-2">4.2 설치</h3>
+  <pre><code>git clone https://github.com/jeseul-inc/agenxy.git
+cd agenxy/python
+uv sync
+uv run solosquad version     # 2.0.0.dev0
+uv run solosquad doctor      # LLM 을 부르지 않는 환경 점검</code></pre>
+  <p>이 장의 명령은 모두 <code>agenxy/python</code> 에서 <code>uv run solosquad …</code> 로 실행합니다. 아래에서는 <code>solosquad …</code> 로 줄여 씁니다.</p>
 
-  <div class="step">
-    <div class="step-head">Step 1 — 준비물 설치 (Node.js · git · Claude Code)</div>
-    <p>OS 별로 한 묶음씩 설치합니다.</p>
-    <pre><code># macOS
-brew install node git
-npm install -g @anthropic-ai/claude-code
+  <h3 id="s4-3">4.3 첫 고객사 만들기 — <code>init</code></h3>
+  <pre><code>solosquad init ~/clients/moa --org moa --display "모아 리빙"</code></pre>
+  <p><code>core/</code> · 첫 사업 · 첫 사무실(기본 이름 <code>hq</code>)을 만들고, 서버가 어디서 도는지(로컬 · 사내망 · 클라우드)를 감지해 <code>core/server.yaml</code> 에 적습니다. 감지가 틀릴 때만 <code>--type</code> · <code>--cloud</code> · <code>--region</code> 으로 덮습니다.</p>
+  <div class="tree">~/clients/moa/                 고객사 = 비공개 git 저장소 하나
+├── core/
+│   ├── engine.lock            이 고객사가 쓰는 엔진 버전
+│   ├── solution.yaml          가명 고객사 id
+│   ├── server.yaml            서버: 종류 · 나라 · 스냅샷 대상 · 접속 기본값
+│   ├── connections.yaml       LLM 연결 (비밀값은 여기 없음)
+│   ├── owner/                 오너 프로필 · 말투 · 선호
+│   └── custom/{config,policies,hooks,tools,patches}/
+└── orgs/moa/
+    ├── org.yaml               사업 정보 · 예산
+    ├── team/{agents,skills}/  번들을 고쳐 쓴 정의 · teams.yaml
+    ├── knowledge/  workflows/  goals/  crons/
+    └── workspaces/hq/
+        ├── workspace.yaml     실행 정책 · 시간대 · 보존 기간 · 접속 제한
+        ├── local.yaml         분석해도 되는 폴더 · 앱
+        └── repositories/</div>
+  <p>데이터는 저장소 밖 <code>~/.solosquad/v2/data/&lt;고객사 id&gt;/</code> 에 따로 쌓입니다(<code>core.db</code> · 사업별 <code>org.db</code> · 사무실별 <code>office.db</code>). 위치는 <code>SOLOSQUAD_HOME</code> 으로 바꿀 수 있습니다.</p>
+  <p>다음으로 회사 정보를 채웁니다 — LLM 제공사 약관상 계정 주체가 되는 회사입니다.</p>
+  <pre><code>solosquad company set -s ~/clients/moa …     # 옵션은 solosquad company set --help
+solosquad company show -s ~/clients/moa</code></pre>
 
-# Windows (PowerShell)
-winget install OpenJS.NodeJS.LTS
-winget install Git.Git
-npm install -g @anthropic-ai/claude-code
-
-# Linux (Ubuntu)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs git
-npm install -g @anthropic-ai/claude-code</code></pre>
-    <p>확인: <code>node --version</code> (<strong>v20 이상</strong> — <code>package.json</code> 의 <code>engines</code> 요구) · <code>git --version</code> · <code>claude --version</code>. GitHub CLI(<code>gh</code>)는 선택이지만, 엔지니어링 에이전트가 PR 을 만들려면 있어야 합니다.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 2 — Claude 로그인</div>
-    <p>SoloSquad 는 Claude Code 를 백엔드로 사용합니다. <a href="https://claude.ai">claude.ai</a> 에서 Claude Code 가 포함된 플랜(Max 권장)을 <strong>먼저 구독</strong>해야 합니다. 로그인은 여기서 미리 해도 되고, 안 해두면 <code>init</code> 마법사의 <strong>Step 1.5</strong> 가 인증 상태를 감지해 같은 OAuth 흐름을 그 자리에서 띄웁니다 — 결과는 동일하므로 편한 쪽을 고르면 됩니다.</p>
-    <pre><code>claude login        # 브라우저 OAuth — 자격증명은 이 기기에 저장됩니다
-                    # (건너뛰면 init Step 1.5 가 같은 절차를 안내)</code></pre>
-    <p>SoloSquad 는 API 키를 직접 다루지 않고 Claude Code 의 로그인 상태에 위임합니다.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 3 — SoloSquad 설치</div>
-    <pre><code>npm install -g solosquad
-solosquad --version</code></pre>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 4 — 워크스페이스 만들고 <code>init</code></div>
-    <p>원하는 이름의 디렉터리를 만들고 그 안에서 <code>init</code> 을 실행하면, 그 디렉터리가 워크스페이스가 됩니다.</p>
-    <pre><code>mkdir my-saas
-cd my-saas
-solosquad init</code></pre>
-    <p>마법사가 순서대로 묻습니다 (대부분 Enter 로 기본값 수락 가능):</p>
-    <ol>
-      <li><strong>이름 · 역할</strong> — 에이전트가 사용자를 부르고 응답 톤을 맞추는 데 사용 (기본 역할 <code>founder</code>).</li>
-      <li><strong>메신저 선택</strong> — Discord (Slack 은 현재 비활성).</li>
-      <li><strong>Bot Token 입력</strong> — <a href="#s5-1">§5.1 ②</a> 에서 발급한 Discord 봇 토큰.</li>
-      <li><strong>handle 확인</strong> — 봇 username 에서 자동 추출된 값을 기본 제안. 이 handle 이 채널 이름(<code>command-&lt;handle&gt;</code>·<code>works-&lt;handle&gt;</code>)과 본인 식별자가 됩니다.</li>
-      <li><strong>Application ID 확인</strong> <span class="badge now">v1.2.9</span> — 봇 토큰에서 자동 감지된 값을 기본 제안 (Enter 수락). 초대 URL 생성에 쓰입니다. 감지 실패 시 <a href="#s5-1">§5.1 ④</a> 의 값을 붙여넣습니다.</li>
-      <li><strong>본인 Discord User ID</strong> <span class="badge now">v1.2.9</span> — 앱 소유자 ID 가 자동 감지되어 기본 제안됩니다 (Enter 수락). owner-only 게이트에 사용. 팀 소유 앱 등으로 감지가 안 되면 <a href="#s5-1">§5.1 ⑤</a> 의 개발자 모드 절차로 직접 확인해 입력합니다.</li>
-      <li><strong>timezone · 브리프 시각</strong> — 기본 Asia/Seoul · 08:00 / 18:00.</li>
-      <li><strong>첫 조직 + Chief 이름</strong> — 조직(사업/제품) 이름과 Chief 이름을 정합니다.</li>
-    </ol>
-    <p>입력이 끝나면 마법사가 <strong>Discord 초대 URL 을 자동 생성하고 브라우저로 엽니다</strong> (→ §5.2 로 이어집니다).</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 5 — 봇 + 스케줄러 기동</div>
-    <pre><code>solosquad doctor            # 환경 진단 — 모두 ✓ 인지 확인
-solosquad bot               # 메신저 봇 (별도 터미널)
-solosquad cron start        # 자동 cron (별도 터미널)</code></pre>
-    <p>24/7 로 띄우는 방법(Docker · 서비스화 · VPS)은 §7.1 을 참고하세요.</p>
-  </div>
-
-  <div class="step">
-    <div class="step-head">Step 6 — 첫 메시지</div>
-    <p>Discord <code>#command-&lt;handle&gt;</code> 채널에 <code>안녕</code> 을 보내 Chief 가 응답하면 성공입니다.</p>
-  </div>
-
-  <h3 id="s4-3">4.3 기존 리포 붙이기</h3>
-  <p>이미 코드 리포가 있다면 워크스페이스에 등록합니다. 이동은 1회성이라 실수 비용이 크므로 <strong>먼저 <code>--dry-run</code> 으로 미리보기</strong>하는 것을 권장합니다.</p>
-  <pre><code># 1) 기존 작업 정리
-cd ~/projects/my-saas
-git status && git push          # 안전망
-
-# 2) 워크스페이스에서 미리보기 → 실제 등록
-solosquad add repo ~/projects/my-saas --dry-run   # 위험 요소 점검 (디스크 변경 0)
-solosquad add repo ~/projects/my-saas             # 실제 등록
-#   또는 git URL 이면 clone:  solosquad add repo https://github.com/me/x.git
-
-# 3) 검증
-solosquad sync                  # repositories/ ↔ .org.yaml 정합</code></pre>
-  <p>리포는 <code>&lt;org&gt;/repositories/&lt;repo&gt;/</code> 로 들어가며, 리포 자체의 <code>.git</code>·<code>CLAUDE.md</code>·<code>.claude/skills/</code> 는 그대로 보존되어 작업 시 자동 로드됩니다. 조직이 여러 개면 어느 조직에 붙일지 묻고, 하나면 자동 배정합니다.</p>
-
-  <h3 id="s4-4">4.4 버전 업데이트</h3>
-  <p>두 가지가 별개입니다 — <strong>update</strong>(CLI 패키지 갱신)와 <strong>migrate</strong>(워크스페이스 구조 정합). <code>solosquad doctor</code> 가 둘 중 무엇이 필요한지 알려줍니다.</p>
-  <pre><code># 1) CLI 갱신
-solosquad update                 # 최신 비교 + 자동 설치
-#   또는: npm install -g solosquad@latest
-
-# 2) 구조 변경이 포함된 경우에만 — 워크스페이스 정합
-solosquad migrate --dry-run      # 미리보기 (변경 0)
-solosquad migrate --apply        # 적용 (자동 백업 → 적용 → 검증)
-solosquad migrate --rollback     # 직전 백업으로 복원 (필요 시)</code></pre>
-  <div class="callout info">
-    <strong>봇 재기동은 자동입니다</strong> <span class="badge now">v1.2.8</span>
-    <code>migrate --apply</code> 가 실행 중인 봇에 자동으로 재기동 신호를 보냅니다. 클라우드(systemd·PM2·Docker)는 자동 respawn 하고, 로컬은 <code>solosquad bot --supervise</code> 로 띄워두면 자동 재기동됩니다. 작업 중이면 현재 turn 응답까지 기다린 뒤(graceful drain) 깨끗하게 재시작합니다. 자세히는 §7.2.
-  </div>
-  <div class="callout warn">
-    <strong>apply 전 체크리스트</strong>
-    실행 중인 <code>bot</code>·<code>cron start</code> 종료(또는 supervise 의존), IDE 에서 워크스페이스 닫기(파일 lock 방지), 작업 중 코드 <code>git commit</code>/<code>stash</code>, 먼저 <code>--dry-run</code>. 멀티 워크스페이스는 각 워크스페이스에서 개별 실행합니다.
-  </div>
+  <h3 id="s4-4">4.4 사업 · 사무실 추가</h3>
+  <pre><code>solosquad add org shop -s ~/clients/moa                    # 번들 사업 패키지에서 새 사업
+solosquad add workspace store2 --org moa -s ~/clients/moa  # 사업 안에 사무실 하나 더
+solosquad layout ~/clients/moa                             # 구조 확인</code></pre>
+  <p>여러 사업 · 사무실이 있으면 명령마다 <code>--org</code> · <code>-w</code> 로 고릅니다. 하나뿐이면 생략해도 됩니다.</p>
 </section>
 
 <!-- ========================== SECTION 5 ========================== -->
 <section id="s5">
-  <h2><span class="num">5.</span>메신저 연결</h2>
-  <p>AI 가 메신저에서 대화하려면 <strong>봇 계정</strong>이 필요합니다. v1.0 의 공식 메신저는 <strong>Discord</strong> 한 종류입니다 (Slack 어댑터는 코드에 동봉되나 post-v1.0 슬롯). 한 워크스페이스당 메신저 하나를 씁니다.</p>
-  <p>전체 흐름은 <strong>① Developer Portal 사전 준비(§5.1) → ② <code>init</code> 마법사(§4.2 Step 4) → 자동 초대 URL → ③ 서버 추가 + 채널 자동 생성(§5.2)</strong> 입니다. 한 번 클릭으로 끝나도록 설계되어 있습니다.</p>
-  <div class="callout tip">
-    <strong>이 장과 §4.2 의 역할 분담</strong>
-    <strong>§5.1</strong> 이 Developer Portal 에서 <em>미리 준비할 값</em>의 정본이고, <strong>§4.2 Step 4</strong> 가 <code>init</code> <em>마법사 프롬프트 순서</em>의 정본입니다. 같은 절차를 두 곳에서 각각 설명하지 않으므로, 처음 설치할 때는 <strong>§5.1 → §4.2 → §5.2</strong> 순으로 읽으면 됩니다.
-  </div>
+  <h2><span class="num">5.</span>LLM 연결</h2>
 
-  <h3 id="s5-1">5.1 사전 준비 — Discord Developer Portal</h3>
-  <p><code>init</code> 을 실행하기 전에 봇을 하나 만들어 <strong>토큰 · Application ID · 본인 User ID</strong> 3 개를 손에 쥐어둡니다. ①~③ 은 필수, ④~⑤ 는 <code>init</code> 이 대개 자동 감지하지만 <strong>실패할 때 직접 넣어야 하므로 미리 복사해두길 권장</strong>합니다.</p>
-  <div class="step">
-    <div class="step-head">① Application 생성</div>
-    <p><a href="https://discord.com/developers/applications">discord.com/developers/applications</a> → <strong>New Application</strong> → 이름 입력 → Create.</p>
-    <div class="callout tip">
-      <strong>봇 이름</strong>
-      봇 이름은 자유롭게 정하면 됩니다 (예: Chief 이름 또는 <em>솔로스쿼드</em> 등). Developer Portal 의 봇 이름과 Chief 이름을 같게 맞추면 메신저에서 보이는 정체성이 일관돼 보기 좋습니다 — 다만 필수는 아닙니다.
-    </div>
-  </div>
-  <div class="step">
-    <div class="step-head">② 봇 토큰 발급</div>
-    <p>좌측 <strong>Bot</strong> → <strong>Reset Token</strong> → 즉시 복사 (한 번만 보여줍니다). 이 값이 <code>init</code> 에서 입력할 봇 토큰입니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">③ Message Content Intent 켜기 (필수)</div>
-    <p>같은 Bot 페이지 → <strong>Privileged Gateway Intents</strong> → <strong>Message Content Intent</strong> ON → Save. 끄면 메시지 본문이 빈 값으로 도착해 봇이 응답하지 못합니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">④ Application ID 복사</div>
-    <p>좌측 <strong>General Information</strong> → <strong>Application ID</strong> → <strong>Copy</strong>. 17~20 자리 숫자입니다 (예: <code>1234567890123456789</code>).</p>
-    <p><code>init</code> 은 이 값을 봇 토큰으로부터 <code>/oauth2/applications/@me</code> 를 조회해 자동 감지하므로 <span class="badge now">v1.2.9</span> 보통은 Enter 로 수락하면 됩니다. <strong>다만 자동 감지가 실패하면 직접 붙여넣어야 하므로 미리 복사해 두세요.</strong> 초대 URL 의 <code>client_id</code> 가 이 값이라, 틀리면 초대 링크가 열리지 않습니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">⑤ 본인 Discord User ID 복사 (개발자 모드)</div>
-    <p><strong>Application ID 와 다른 값입니다.</strong> Application ID 는 <em>봇</em>의 ID 이고, 이것은 <em>사람인 나</em>의 ID 로 <strong>owner-only 게이트</strong>(내 명령만 봇이 받도록 하는 장치)에 쓰입니다. Discord 앱에서 다음 순서로 확인합니다.</p>
-    <ol>
-      <li><strong>개발자 모드 켜기</strong> — Discord 앱 좌측 하단 <strong>톱니바퀴(사용자 설정)</strong> → <strong>고급(Advanced)</strong> → <strong>개발자 모드(Developer Mode)</strong> ON. 이걸 켜야 아래의 <em>ID 복사하기</em> 메뉴가 나타납니다.</li>
-      <li><strong>내 ID 복사</strong> — 아무 서버·DM 에서 <strong>자기 이름(또는 프로필 아이콘)을 우클릭</strong> → <strong>사용자 ID 복사하기(Copy User ID)</strong>. 모바일은 프로필 → 점 3개 → <em>사용자 ID 복사</em>. 17~20 자리 숫자입니다.</li>
-    </ol>
-    <p><code>init</code> 은 <strong>앱 소유자</strong> ID 를 자동 감지해 기본값으로 제안합니다 <span class="badge now">v1.2.9</span>. 아래 두 경우에는 자동 감지가 안 되거나 틀린 값이 잡히므로 <strong>위에서 복사한 값을 직접 입력</strong>하세요.</p>
-    <ul>
-      <li><strong>팀 소유 앱</strong> — Developer Portal 에서 앱을 Team 에 넣어두면 소유자가 개인이 아니라 팀이라 개인 ID 가 안 잡힙니다.</li>
-      <li><strong>봇을 만든 계정과 명령할 계정이 다를 때</strong> — 예: 회사 계정으로 앱을 만들고 개인 계정으로 대화하는 경우.</li>
-    </ul>
-    <div class="callout tip">
-      <strong>비워둬도 됩니다</strong>
-      Enter 로 건너뛰면 <code>#command-&lt;handle&gt;</code> 채널의 <strong>첫 메시지 작성자</strong>를 소유자로 자동 등록합니다. 다만 그 채널에 다른 사람이 먼저 말하면 그 사람이 등록되므로, 여럿이 있는 서버라면 직접 입력하는 편이 안전합니다.
-    </div>
-  </div>
+  <h3 id="s5-1">5.1 구독 로그인</h3>
+  <p>Claude 구독(Pro · Max)을 쓰려면 그 컴퓨터에서 <code>claude</code> 로 한 번 로그인한 뒤 연결을 등록합니다. 엔진은 키를 다루지 않고 Claude Code 의 로그인 상태를 씁니다.</p>
+  <pre><code>solosquad connections add claude-max --kind subscription \
+    --harness claude-code --models sonnet,haiku -s ~/clients/moa</code></pre>
 
-  <h3 id="s5-2">5.2 <code>init</code> → 초대 → 채널 자동 생성</h3>
-  <p>§4.2 의 <code>init</code> 마법사에서 위 봇 토큰을 입력하면, 나머지는 대부분 자동입니다.</p>
-  <div class="step">
-    <div class="step-head">① init 이 자동 감지 + 확인</div>
-    <p>봇 토큰만 넣으면 마법사가 <strong>handle · Application ID · 본인 User ID</strong> 를 자동으로 채워 제안합니다 <span class="badge now">v1.2.9</span>. 대부분 Enter 로 수락하면 됩니다. <strong>프롬프트 전체 순서는 <a href="#s4-2">§4.2 Step 4</a> 를 보세요</strong> (이 문서의 마법사 절차 정본입니다).</p>
-    <p>자동 감지가 실패했을 때 직접 넣을 값은 <a href="#s5-1">§5.1 ④·⑤</a> 에서 미리 복사해둔 <strong>Application ID</strong> 와 <strong>본인 User ID</strong> 입니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">② 초대 URL 자동 생성 + 브라우저 열기</div>
-    <p>입력이 끝나면 마법사가 권장 권한이 포함된 초대 URL 을 합성해 출력하고 브라우저로 엽니다 (실패 시 URL 을 복사해 직접 열면 됩니다). 나중에 다시 필요하면 <code>solosquad discord invite-url</code>.</p>
-    <p>권장 권한 10종(채널 보기·관리, 메시지 전송, 임베드·첨부, 히스토리 읽기, 스레드 생성·관리·전송, 슬래시 명령)만 포함되고, 검증을 유발하는 위험 권한(Administrator·Manage Guild·Manage Roles·Kick·Ban·Mention Everyone)은 의도적으로 제외됩니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">③ 서버 선택 + Authorize</div>
-    <p>열린 OAuth 페이지에서 본인이 소유한 서버를 고르고 <strong>Authorize</strong> 를 누르면 봇이 그 서버에 합류합니다.</p>
-  </div>
-  <div class="step">
-    <div class="step-head">④ 채널 자동 생성</div>
-    <p>봇이 서버에 들어가면 환영 임베드와 버튼 두 개(<strong>Auto-create channels</strong> / Manual)가 뜹니다. <strong>Auto-create</strong> 를 누르면 <code>#command-&lt;handle&gt;</code> · <code>#works-&lt;handle&gt;</code> 가 자동 생성되고 Chief 가 첫 인사를 남깁니다.</p>
-  </div>
+  <h3 id="s5-2">5.2 API 키</h3>
+  <pre><code>solosquad connections add router --kind api_key --harness opencode \
+    --provider openrouter --models openrouter/gpt-5 \
+    --secret-env OPENROUTER_API_KEY -s ~/clients/moa
+solosquad connections set-secret router -s ~/clients/moa    # 키를 묻고 저장</code></pre>
+  <p>키는 git 밖, 사무실마다의 데이터 폴더에 권한 <code>0600</code> 으로 저장됩니다. <code>connections.yaml</code> 에는 키가 들어가지 않습니다.</p>
+  <table>
+    <tr><th>옵션</th><th>뜻</th></tr>
+    <tr><td><code>--kind</code></td><td><code>subscription</code> · <code>api_key</code> · <code>local_llm</code></td></tr>
+    <tr><td><code>--harness</code></td><td><code>claude-code</code> · <code>codex</code> · <code>opencode</code> · <code>lite</code></td></tr>
+    <tr><td><code>--models</code></td><td>이 연결로 쓸 모델(쉼표로)</td></tr>
+    <tr><td><code>--slots</code></td><td>이 연결로 동시에 돌릴 수 있는 수(기본 2)</td></tr>
+    <tr><td><code>--budget</code></td><td>월 상한(USD)</td></tr>
+    <tr><td><code>--org</code></td><td>한 사업에만 붙이기(청구를 따로 할 때) — <code>orgs/&lt;org&gt;/connections.yaml</code></td></tr>
+  </table>
 
-  <h3 id="s5-3">5.3 동작 검증</h3>
-  <pre><code>solosquad bot                 # 봇 기동
-solosquad doctor --discord    # 5단계 진단 (다른 터미널)
-#  ✓ 토큰  ✓ /users/@me  ✓ bot_user_id 매칭  ✓ 길드 멤버십  ✓ 채널 등록</code></pre>
-  <p><code>#command-&lt;handle&gt;</code> 에 <code>안녕</code> → Chief 가 <code>**[이름]** ...</code> 형태로 답하면 전 구간 정상입니다. 문제가 있으면 <code>doctor --discord</code> 가 어느 단계에서 막혔는지와 다음 조치를 알려줍니다.</p>
+  <h3 id="s5-3">5.3 확인 · 켜고 끄기</h3>
+  <pre><code>solosquad connections list -s ~/clients/moa
+solosquad connections check -s ~/clients/moa       # 각 하네스에 지금 쓸 수 있는지 물음
+solosquad connections disable router -s ~/clients/moa
+solosquad connections enable router -s ~/clients/moa</code></pre>
+  <p>꺼진 연결의 모델은 라우팅 후보에서 빠집니다.</p>
+
+  <h3 id="s5-4">5.4 라우팅 · 예산</h3>
+  <p>에이전트가 움직일 때마다 라우터가 세 겹으로 거릅니다 — <strong>① 연결 풀</strong>(켜진 연결 · 남은 슬롯 · 한도) <strong>② 사무실 실행 정책</strong>(<code>workspace.yaml</code> 의 <code>execution</code> — 외부 API · 구독 CLI · 사내 LLM · 로컬 LLM 허용 여부) <strong>③ Chief 정책</strong>(<code>orgs/&lt;org&gt;/policy.yaml</code>). LLM 을 부르지 않고 규칙으로만 고르며, 예외만 Chief 에게 보고합니다. 한 연결이 한도에 걸리면 진행 중인 과제가 다른 연결로 이어집니다.</p>
+  <pre><code># orgs/moa/policy.yaml — Chief 가 고치는 파일
+budget:
+  monthly_usd: 200
+  warn_at: 0.8
+agents:
+  chief:            {models: [sonnet, gpt-5]}
+  backend-engineer: {models: [opus, sonnet], connections: [claude-max]}
+tags:
+  bulk-summary: {models: [haiku, gpt-5-mini]}</code></pre>
+  <p>오너 전체 기본값은 <code>core/custom/policies/routing.yaml</code> 에 둡니다.</p>
 </section>
 
 <!-- ========================== SECTION 6 ========================== -->
 <section id="s6">
   <h2><span class="num">6.</span>사용법</h2>
 
-  <h3 id="s6-1">6.1 기본 대화 흐름</h3>
-  <p>일하는 방식은 단순합니다. <code>#command-&lt;handle&gt;</code> 채널에서 평소 말하듯 요청하면, Chief 가 의도를 분류해 처리합니다 (→ 3.2 의 3가지 작업 유형).</p>
-  <ul>
-    <li><strong>가벼운 질문·대화</strong> → 그 자리에서 바로 답합니다.</li>
-    <li><strong>여러 단계가 필요한 일</strong> → workflow 로 잡아 <code>#works-&lt;handle&gt;</code> 에 작업 카드 + 진행 thread 를 만들고, 전문가들을 단계별로 호출합니다.</li>
-    <li><strong>의도를 명확히 하고 싶을 때</strong> → 슬래시 명령을 씁니다.</li>
-  </ul>
-  <pre><code>나: 랜딩페이지 히어로 카피 다시 써줘
-Chief: (Content Writer 호출) — 3개 버전 초안입니다. ...
+  <h3 id="s6-1">6.1 대화 — <code>chat</code></h3>
+  <pre><code>solosquad chat -s ~/clients/moa                      # 대화 (빈 줄 = 끝)
+solosquad chat -s ~/clients/moa -m "이번 주 할 일 정리"  # 한 번 보내고 끝
+solosquad chat -s ~/clients/moa --thread &lt;id&gt;        # 이전 thread 이어 가기</code></pre>
+  <p>Chief 가 먼저 받고, 필요하면 전문가에게 넘깁니다. 화면에는 말한 에이전트 이름이 함께 나옵니다. <code>serve</code> 가 켜져 있으면 그 서버에 붙고, 꺼져 있으면 그 자리에서 사무실 하나를 띄워 대화합니다.</p>
 
-나: /plan 가격 정책 개편
-Chief: PRD 작성 → 단계 분해 → #works 채널에 등록했습니다.</code></pre>
-  <table>
-    <thead><tr><th>슬래시</th><th>의미</th></tr></thead>
-    <tbody>
-      <tr><td><code>/think &lt;주제&gt;</code></td><td>가설·신호 정리 (기획 전 단계)</td></tr>
-      <tr><td><code>/plan &lt;주제&gt;</code></td><td>PRD 작성 + 단계 분해</td></tr>
-      <tr><td><code>/build</code></td><td>준비된 단계 실행</td></tr>
-      <tr><td><code>/review</code></td><td>완료 단계 종합 + 차단 이슈 보고</td></tr>
-      <tr><td><code>/ship</code></td><td>릴리스/배포 단계 트리거</td></tr>
-      <tr><td><code>/cancel</code> <span class="badge now">v1.2.9</span></td><td>진행 중인 작업을 즉시 중단</td></tr>
-      <tr><td><code>/grant</code> · <code>/revoke</code> <span class="badge now">v1.2.9</span></td><td>dev 권한(파일 쓰기·git, push 제외) 켜기 / 끄기</td></tr>
-    </tbody>
-  </table>
-  <p>요청에 <code>@&lt;repo&gt;</code> 를 붙이면 특정 저장소를 대상으로 지정할 수 있습니다 (예: "<code>@my-api</code> 회원가입 엔드포인트 추가해줘").</p>
+  <h3 id="s6-2">6.2 승인</h3>
+  <p>에이전트가 가드 규칙에 걸리는 명령을 하려 하면 run 이 <strong>승인 대기</strong>로 멈춥니다. <code>chat</code> 안에서는 그 자리에서 <code>approve?</code> 를 묻고, 다른 곳에서는 이렇게 답합니다.</p>
+  <pre><code>solosquad status -s ~/clients/moa                 # 승인 대기 중인 thread
+solosquad approve &lt;thread&gt; -s ~/clients/moa       # 승인
+solosquad approve &lt;thread&gt; --deny -s ~/clients/moa</code></pre>
+  <p>기본 규칙은 재귀 삭제(<code>rm -rf</code>) · 강제 푸시(<code>git push --force</code>) · <code>git reset --hard</code> 입니다. 사람이 승인한 <strong>같은 명령만</strong> 통과합니다. 규칙은 <code>core/custom/policies/guard.yaml</code> 에서 더하거나 바꿉니다.</p>
+  <pre><code># core/custom/policies/guard.yaml
+include_defaults: true
+rules:
+  - tool: "Bash"
+    command: "\\bdeploy\\b"
+    action: interrupt        # allow · interrupt · deny
+    reason: "운영 배포"</code></pre>
 
-  <h3 id="s6-2">6.2 명령어</h3>
-  <p>일상에서 가장 자주 쓰는 명령입니다 (전체는 <code>solosquad --help</code>).</p>
-  <table>
-    <thead><tr><th>명령</th><th>역할</th></tr></thead>
-    <tbody>
-      <tr><td><code>solosquad init</code></td><td>워크스페이스 초기화 마법사</td></tr>
-      <tr><td><code>solosquad bot</code> / <code>cron start</code></td><td>메신저 봇 / 자동 cron 기동</td></tr>
-      <tr><td><code>solosquad chat</code> <span class="badge now">v1.2.9</span></td><td>터미널에서 Chief 와 직접 대화 (메신저 없이)</td></tr>
-      <tr><td><code>solosquad status</code></td><td>대시보드 — 조직·워크플로·최근 활동</td></tr>
-      <tr><td><code>solosquad doctor</code> / <code>doctor --discord</code></td><td>환경 진단 / Discord 5단계 진단</td></tr>
-      <tr><td><code>solosquad update</code> / <code>migrate</code></td><td>CLI 갱신 / 워크스페이스 구조 정합</td></tr>
-      <tr><td><code>solosquad add org &lt;name&gt;</code> / <code>add repo &lt;url|path&gt;</code></td><td>조직 추가 / 저장소 등록 (→ 7.3)</td></tr>
-      <tr><td><code>solosquad goal new / run / list / status / stop</code></td><td>자율 goal 관리 + 실행 cycle</td></tr>
-      <tr><td><code>solosquad workflow list / show &lt;id&gt;</code></td><td>워크플로 목록·상세</td></tr>
-      <tr><td><code>solosquad discord invite-url</code></td><td>초대 URL 재생성</td></tr>
-      <tr><td><code>solosquad cron run [&lt;name&gt;|--all]</code></td><td>cron 수동 실행</td></tr>
-    </tbody>
-  </table>
+  <h3 id="s6-3">6.3 cron</h3>
+  <pre><code># orgs/moa/crons/weekly-report.md
+---
+schedule: "0 9 * * MON"
+---
+지난주 매출 · 문의 · 진행 중인 과제를 정리해 Chief 에게 보고해.</code></pre>
+  <pre><code>solosquad cron list --org moa -s ~/clients/moa
+solosquad cron run weekly-report --org moa -s ~/clients/moa   # 지금 한 번 돌려 보기</code></pre>
+  <p>cron 은 <code>serve</code> 가 켜져 있을 때 사무실 시간대(<code>workspace.yaml</code> 의 <code>timezone</code>, 기본 <code>Asia/Seoul</code>)로 돕니다. 번들 cron 프롬프트(아침 · 저녁 브리프 등)는 엔진 <code>crons/</code> 에 있습니다.</p>
 
-  <h3 id="s6-3">6.3 자동 cron</h3>
-  <p><code>solosquad cron start</code> 가 정해진 시각에 다음을 자동 실행합니다. 사용자가 보는 브리프는 <code>#works-&lt;handle&gt;</code> 에 올라옵니다.</p>
-  <table>
-    <thead><tr><th>기본 시각</th><th>cron</th><th>역할</th></tr></thead>
-    <tbody>
-      <tr><td>08:00 매일</td><td>Morning Brief</td><td>야간 진행 요약 (활성 goal · 진행 워크플로 · 결정)</td></tr>
-      <tr><td>18:00 매일</td><td>Evening Brief</td><td>오늘 결정·완료 + 내일 우선순위</td></tr>
-      <tr><td>23:00 매일</td><td>PM Compaction</td><td>완료 워크플로 외부화 (PM 컨텍스트 관리, 내부)</td></tr>
-      <tr><td>00:00 매일</td><td>System Housekeeping</td><td>메모리 아카이빙 + 로그 정리 (조용히, 내부)</td></tr>
-    </tbody>
-  </table>
-  <p>시각·활성화는 <code>.solosquad/workspace.yaml</code> 의 <code>timezone</code>·<code>briefings</code> 를 편집해 본인 생활 패턴에 맞춥니다. 특정 cron 을 즉시 돌려보려면 <code>solosquad cron run morning-brief</code>.</p>
+  <h3 id="s6-4">6.4 워크플로우</h3>
+  <pre><code>solosquad workflows templates                          # 엔진이 주는 템플릿 (예: monthly-pnl)
+solosquad workflows add monthly-pnl --org moa -s ~/clients/moa
+solosquad workflows list --org moa -s ~/clients/moa</code></pre>
+  <p>복사본은 사업이 갖고 고칩니다. 단계마다 승인 지점을 둘 수 있습니다.</p>
 
-  <h3 id="s6-4">6.4 추천 첫 작업</h3>
-  <ol>
-    <li><code>solosquad doctor</code> 가 모두 ✓ 인지 확인합니다.</li>
-    <li><code>#command-&lt;handle&gt;</code> 에 <code>안녕</code> → Chief 응답 확인.</li>
-    <li><strong>나를 소개합니다</strong> — Chief 에게 본인·사업·목표를 한 단락으로 알려주면, 이후 응답의 맥락이 잡힙니다 (원칙·톤은 <code>&lt;org&gt;/core/</code> 에 기록됩니다).</li>
-    <li><strong>작은 workflow 하나</strong> — 예: "이번 주 핵심 가설 1개와 검증 방법 정리해줘". <code>#works</code> 채널에 작업 카드가 생기는지 봅니다.</li>
-    <li><strong>브리프 시각 조정</strong> — <code>workspace.yaml</code> 의 morning/evening 시각을 본인 루틴에 맞춥니다.</li>
-  </ol>
+  <h3 id="s6-5">6.5 웹</h3>
+  <p><code>solosquad serve</code> 를 켜면 같은 주소(기본 <code>http://127.0.0.1:7420</code>)에서 로그인과 고객사 웹이 열립니다 — 사무실 · 과제 · 워크플로우 · 조직도 · 연결 · 일정 · 설정. 처음 한 번 오너 계정을 만듭니다.</p>
+  <pre><code>solosquad accounts create-owner owner -s ~/clients/moa    # 비밀번호 + 인증 앱 일회용 코드 등록
+solosquad accounts list -s ~/clients/moa
+solosquad accounts assign …                                # 사람에게 사업 · 사무실 맡기기</code></pre>
+  <p>로그인은 비밀번호와 일회용 코드(또는 패스키)입니다. 사무실마다 사설망 전용 · 허용 IP 를 <code>workspace.yaml</code> 의 <code>access</code> 로 정할 수 있습니다.</p>
 </section>
 
 <!-- ========================== SECTION 7 ========================== -->
 <section id="s7">
   <h2><span class="num">7.</span>운영 가이드</h2>
 
-  <h3 id="s7-1">7.1 24/7 실행 방식</h3>
-  <p>봇이 메신저 연결을 유지하려면 <code>solosquad bot</code> (그리고 <code>cron start</code>)이 계속 떠 있어야 합니다. 상황에 맞는 방식을 고르세요.</p>
-  <table>
-    <thead><tr><th>방식</th><th>대상</th><th>특징</th></tr></thead>
-    <tbody>
-      <tr><td><strong>로컬 터미널</strong></td><td>가장 간단히 시작</td><td>터미널이 열려 있는 동안만 동작. PC 슬립 시 끊김 (macOS <code>caffeinate -dims</code>, Windows 절전 끄기)</td></tr>
-      <tr><td><strong>Docker Compose</strong></td><td>백그라운드 + 자동 재시작</td><td><code>docker compose up -d --build</code>. <code>restart: unless-stopped</code> 로 재부팅 후 자동 복귀. 호스트의 <code>~/.claude</code> 를 마운트해 로그인 공유</td></tr>
-      <tr><td><strong>서비스화</strong></td><td>Docker 없이 자동 시작</td><td>macOS launchd · Windows NSSM 으로 로그인 시 자동 기동</td></tr>
-      <tr><td><strong>클라우드 VPS</strong></td><td>PC 를 꺼도 24/7</td><td>Hetzner·Vultr·Railway·Fly.io 등 월 $4~. systemd 등록. 자세히는 <code>manual/cloud-deployment.md</code></td></tr>
-    </tbody>
-  </table>
-  <pre><code># 로컬 — 터미널 두 개
-solosquad bot
-solosquad cron start
+  <h3 id="s7-1">7.1 24시간 실행 — <code>serve</code></h3>
+  <pre><code>solosquad serve -s ~/clients/moa                 # 모든 사무실
+solosquad serve -s ~/clients/moa --org moa -w hq # 한 사무실만</code></pre>
+  <p>서버 하나가 그 고객사의 모든 사무실을 돌립니다 — 사무실마다 run 관리자 · cron · 워크플로우, 그리고 로그인과 웹 하나, 매일 정리와 스냅샷. 기본은 <code>127.0.0.1:7420</code> 이고 <code>--host</code> · <code>--port</code> 로 바꿉니다. 한 사무실 안에서는 동시에 최대 4개의 run 이 돕니다.</p>
 
-# Docker — 워크스페이스에서
-docker compose up -d --build
-docker compose logs -f bot</code></pre>
+  <h3 id="s7-2">7.2 OS 서비스로 등록</h3>
+  <pre><code>solosquad service print -s ~/clients/moa      # 바꾸지 않고 서비스 파일만 보기
+solosquad service install -s ~/clients/moa    # 등록하고 시작
+solosquad service uninstall -s ~/clients/moa</code></pre>
+  <p>macOS 는 launchd(<code>~/Library/LaunchAgents</code>), Linux 는 systemd 사용자 서비스, Windows 는 로그인 작업으로 등록합니다. 실패하면 다시 켜지고, 재부팅 후 로그인하면 하던 과제를 이어 갑니다.</p>
 
-  <h3 id="s7-2">7.2 업데이트 & 봇 재기동 <span class="badge now">v1.2.8~9</span></h3>
-  <p>업데이트(§4.4) 시 봇을 수동으로 끄고 켤 필요가 없습니다. 환경별로 동작이 다릅니다.</p>
-  <table>
-    <thead><tr><th>환경</th><th>재기동 방식</th></tr></thead>
-    <tbody>
-      <tr><td><strong>클라우드</strong> (systemd·PM2·Docker)</td><td><code>migrate --apply</code> 가 봇에 SIGTERM → process manager 가 자동 respawn. 별도 입력 불필요.</td></tr>
-      <tr><td><strong>로컬 + supervise</strong></td><td><code>solosquad bot --supervise</code> 로 띄우면 종료 감지 후 자동 respawn.</td></tr>
-      <tr><td><strong>로컬 + 수동</strong></td><td>봇이 깨끗하게 종료되므로 <code>solosquad bot</code> 으로 다시 띄우면 됩니다.</td></tr>
-    </tbody>
-  </table>
-  <div class="callout info">
-    <strong>작업 중 재기동되면?</strong>
-    Chief 가 응답 생성 중이면 즉시 끊지 않고 현재 turn 완료까지 최대 120초 기다린 뒤(graceful drain) 재시작합니다. 사용자는 침묵 대신 정상 응답을 받습니다. 대화 세션·워크플로 단계·goal·메모리는 모두 디스크에 있어 재기동 후에도 이어집니다.
-  </div>
+  <h3 id="s7-3">7.3 지켜보기</h3>
+  <pre><code>solosquad status -s ~/clients/moa         # thread · 승인 대기 · 연결별 지출
+solosquad runs -s ~/clients/moa --status running
+solosquad agents watch -s ~/clients/moa   # 에이전트가 하는 일을 실시간으로 (serve 필요)</code></pre>
 
-  <h3 id="s7-3">7.3 여러 사업 · 저장소</h3>
-  <p>한 워크스페이스 안에 조직(=사업/제품)을 여러 개 둘 수 있고, 각 조직은 메모리·워크플로·채널이 완전히 격리됩니다.</p>
-  <pre><code>solosquad add org my-side                          # 새 조직 추가 (대화형)
-solosquad add repo https://github.com/foo/bar.git  # clone + 등록
-solosquad add repo ./local-repo                    # 로컬 등록
-solosquad sync                                      # repositories/ ↔ .org.yaml 정합</code></pre>
-  <p>조직 자동 판정: <code>--org</code> 명시 → 조직 하나면 자동 → cwd 가 조직 폴더 안이면 그 조직 → 그 외엔 대화형 선택. 하나의 workflow 안에서 단계마다 다른 저장소를 대상으로 지정하는 cross-repo 작업도 가능합니다.</p>
-  <p><strong>페르소나 분리</strong>가 필요하면(본업 vs 사이드) 워크스페이스 자체를 여러 개 만듭니다 — 각각 독립된 봇·토큰·메모리를 가집니다. CLI 업데이트는 한 번이지만 마이그레이션은 워크스페이스마다 개별 실행합니다.</p>
+  <h3 id="s7-4">7.4 백업 · 스냅샷 · 보존</h3>
+  <pre><code>solosquad backup --to ~/backups/moa -s ~/clients/moa   # 모든 DB 를 한 시점으로 (서버가 돌아도 안전)
+solosquad snapshot set …  -s ~/clients/moa             # 고객사 버킷 지정 (예: s3)
+solosquad snapshot run -s ~/clients/moa                # 지금 한 번 (평소엔 serve 가 매일)
+solosquad snapshot restore … -s ~/clients/moa
+solosquad maintenance -s ~/clients/moa                 # 보존 규칙을 지금 적용 (평소엔 매일)</code></pre>
+  <p>보존 기간은 사무실의 <code>workspace.yaml</code> <code>retention</code> 에 있습니다 — 업무 기록 1095일 · 업로드 90일 · 감사 기록 365일(기본값).</p>
 
-  <h3 id="s7-4">7.4 보안 & 백업</h3>
+  <h3 id="s7-5">7.5 커스터마이즈 · 보안</h3>
   <ul>
-    <li><strong>토큰 보호</strong> — <code>.env</code> 는 자동으로 gitignore 됩니다. 봇 토큰은 주기적으로(예: 90일) 교체하세요.</li>
-    <li><strong>최소 권한</strong> — 초대 URL 의 권장 권한 이상을 주지 않습니다. owner-only 게이트로 본인만 명령할 수 있게 합니다.</li>
-    <li><strong>출력 검토</strong> — AI 가 만든 결과를 프로덕션에 반영하기 전에 반드시 검토합니다. 민감한 명령(<code>git push</code> 등)은 확인 게이트를 거칩니다.</li>
-    <li><strong>백업</strong> — 마이그레이션 백업은 <code>solosquad backup list</code> 로 조회하고 오래된 것은 <code>solosquad backup purge --keep-recent 3</code> 로 정리합니다. 워크스페이스 전체 아카이브는 <code>solosquad uninstall --mode archive-only</code> 로 만들고, 외부 저장 전 <code>solosquad archive verify</code> 로 무결성·PII 를 점검합니다.</li>
-    <li><strong>클라우드 운영</strong> — SSH 키 인증만 허용하고 방화벽은 아웃바운드 위주로 설정합니다.</li>
-    <li><strong>로그</strong> — <code>solosquad logs --follow</code> 로 실시간 확인. 비용·spawn·확인 게이트 로그를 한곳에서 봅니다.</li>
+    <li><strong>에이전트 · 스킬 고쳐 쓰기</strong> — 사업의 <code>team/agents/</code> · <code>team/skills/</code> 에 복사하고 <code>derived_from</code> 을 남깁니다(→ <a href="#s3-1">3.1</a>). 엔진 업데이트가 고객사 커스텀을 지우지 않습니다.</li>
+    <li><strong>엔진 확장</strong> — <code>core/custom/</code> 의 <code>policies/</code>(가드 · 라우팅) · <code>hooks/</code> · <code>tools/</code> · <code>config/</code> · <code>patches/</code>.</li>
+    <li><strong>비밀값</strong> — API 키는 저장소에 넣지 않습니다(<code>set-secret</code>). 고객사 저장소는 비공개로 둡니다.</li>
+    <li><strong>점검</strong> — 정의를 고친 뒤에는 <code>solosquad validate</code> 로 엔진을 띄우기 전에 확인합니다(→ <a href="#s9-1">9.1</a>).</li>
   </ul>
 </section>
 
 <!-- ========================== SECTION 8 ========================== -->
 <section id="s8">
   <h2><span class="num">8.</span>용어 사전</h2>
-  <p>AI/개발 초보자가 이 문서나 코드를 읽다 막힐 만한 모든 용어와 파일명을 친절히 설명합니다.</p>
 
   <h3 id="s8-1">8.1 핵심 용어</h3>
   <dl class="terms">
-    <dt>Workspace (워크스페이스)</dt>
-    <dd>SoloSquad 사용자의 최상위 폴더. 보통 <code>~/solosquad-workspace</code>. 안에 1개 이상의 organization을 담는다. 워크스페이스는 사용자 한 명의 "AI 비서 본부".</dd>
-
-    <dt>Organization (조직, org)</dt>
-    <dd>워크스페이스 안의 사업/제품 단위. 예: 본업, 사이드 프로젝트. 각자 메모리·워크플로·메신저 채널이 분리된다. 폴더명이 <code>&lt;slug&gt;</code>가 됨 (예: <code>my-startup</code>).</dd>
-
-    <dt>Repository (리포지토리, repo)</dt>
-    <dd>실제 코드가 있는 git 저장소. 조직 1개에 여러 repo가 있을 수 있다. 위치: <code>&lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;/</code>.</dd>
-
-    <dt>Agent (에이전트)</dt>
-    <dd>한 역할(예: Business Strategist)을 수행하는 AI 일꾼. SoloSquad는 25명의 specialist + 1명의 PM(v0.3+)이 있음.</dd>
-
-    <dt>Specialist (스페셜리스트)</dt>
-    <dd>특정 도메인 전문가 agent. 25명. PM(orchestrator)과 구분.</dd>
-
-    <dt>PM / Orchestrator (PM, 오케스트레이터)</dt>
-    <dd>사용자와 직접 대화하는 영구 에이전트. v0.3에서 도입. specialist를 spawn해서 멀티 단계 워크플로를 진행.</dd>
-
-    <dt>SKILL.md</dt>
-    <dd>한 agent의 정체성·작동 방식을 적은 매뉴얼 파일. Anthropic Agent Skills 공식 포맷.</dd>
-
-    <dt>KNOWLEDGE.md (v0.6)</dt>
-    <dd>한 팀(=도메인)의 공유 craft·정의·anti-pattern을 모은 파일. <code>agents/{team}/KNOWLEDGE.md</code> 위치 (v0.6 co-location). 같은 팀 agent가 spawn될 때 8-layer assemble의 [2] layer로 자동 inject.</dd>
-
-    <dt>Org Layer (v0.6)</dt>
-    <dd>조직별 색채를 흡수하는 3 신설 자산. <code>&lt;org&gt;/core/{PRINCIPLES,VOICE}.md</code> (조직 철학·톤) + <code>&lt;org&gt;/agent-profile.yaml</code> (25 agent modifier + budget) + <code>&lt;org&gt;/domain/</code> (조직 도메인 지식). 워크스페이스 SKILL은 한 줄도 안 변경, 조직 색채는 이 3 자산에서만 들어옴.</dd>
-
-    <dt>Workspace Knowledge (v0.6)</dt>
-    <dd><code>.solosquad/knowledge/</code> — 사용자 누적 공용 지식 (의사결정 프레임워크·도메인 용어집). agent SKILL.md를 짧게 유지하기 위해 craft·도메인 지식을 분리. 키워드 매칭 시 selective inject.</dd>
-
-    <dt>8-layer JIT inject (v0.6)</dt>
-    <dd>spawn 시점에 workspace knowledge → team KNOWLEDGE → agent SKILL → org core → agent-profile → org domain → memory/handoff → repo 순으로 컨텍스트를 조립. <code>max_context_tokens</code> 도달 시 우선순위 낮은 layer부터 drop. §2.5 참조.</dd>
-
-    <dt>Budget envelope (v0.5 author + v0.6 agent)</dt>
-    <dd>paperclip 차용 LLM 호출 cap. v0.5에서 author 루프에만 적용, v0.6에서 org × agent 단위로 일반화. <code>agent-profile.yaml</code>의 <code>budget.daily_usd / weekly_usd / on_cap_action</code>. 도달 시 spawn 거부 + PM 응답. 누적은 <code>&lt;org&gt;/memory/agent-costs.jsonl</code>.</dd>
-
-    <dt>FTS5 cold archive (v0.6)</dt>
-    <dd><code>&lt;org&gt;/memory/archive.sqlite</code> — 8일 이상 된 JSONL을 SQLite FTS5 가상 테이블로 옮겨 검색 가능 형태로 보관. 매일 00:00 <code>archive-rotate</code> cron 자동 수행. 4 event_type 인덱싱(<code>route_hit / route_miss / author_turn / spawn_decision</code>) + 기존 <code>routine_log</code>. 라우터 미스 시 fallback 회상.</dd>
-
-    <dt>Trajectory 추출 (v0.6)</dt>
-    <dd>같은 (agent sequence + workflow template) 조합이 30일 내 3회+ 발생 시 자동 SKILL draft 제안. 야간 <code>pm-compaction</code> 단계. v0.5 <code>applyDraft()</code> 직접 재사용 (코드 중복 0). 자동 등록 없음 — 사람 게이트 유지.</dd>
-
-    <dt>Freq miner (v0.6)</dt>
-    <dd>FTS5 <code>route_miss</code> + author-draft 명확화 질문 N-gram → 기존 SKILL의 <code>triggers.keyword</code>에 추가 제안. <code>applyDraft({ mode: "frontmatter-only" })</code>로 본문 무변경 + frontmatter만 패치.</dd>
-
-    <dt>Stop-hook DSL (v0.6)</dt>
-    <dd>v0.5 <code>loop_mode.spec-gate</code>를 Anthropic 2025-12 stop-hook 플러그인으로 실 작동. 3 형식: <code>command</code> (exit 0) · <code>metric</code> (results.tsv 임계) · <code>natural</code> (LLM fallback + budget cap). 5초 timeout, 실패 시 보수적으로 계속.</dd>
-
-    <dt>collab_pattern (v0.6)</dt>
-    <dd>SKILL.md frontmatter 정식 필드 (v0.5에선 <code>extra</code> bag 처리). <code>hierarchical | graph | dynamic</code>. 25 agent 분배: 22 hierarchical · 2 graph (data-analyst, feature-planner) · 1 dynamic (content-writer). spawn 시 해당 변형 핸드오프 템플릿 자동 적용.</dd>
-
-    <dt>Hot-reload (chokidar, v0.6)</dt>
-    <dd><code>fs.watch</code> 기반 라우터 자동 재빌드. 3-tier watch (workspace · org · user-global) + 300ms debounce + atomic swap. <code>workspace.yaml.fs_watch.mode</code>: auto / prompt (기본) / manual. <code>git_only</code> 안전 모드는 HEAD ≡ upstream + clean tree만 허용.</dd>
-
-    <dt>schema_version: 1 (v0.6)</dt>
-    <dd>v0.6 신설 자산(<code>.org.yaml</code> · <code>agent-profile.yaml</code> · v0.6 ledger)에 부착된 forward-compat 플래그. v0.7 마이그레이션이 version 체크로 호환성 분기.</dd>
-
-    <dt>cron (SoloSquad 잡)</dt>
-    <dd>정해진 시각에 자동 실행되는 작업. 구 routine(빌트인 잡)·schedule(사용자 잡)을 통합한 단일 명사. SoloSquad에는 5종 (Morning Brief, Signal Scan, Experiment Check, Evening Brief, Weekly Review).</dd>
-
-    <dt>Workflow (워크플로)</dt>
-    <dd>여러 단계의 작업을 묶은 프로젝트. PMF Discovery·Feature Expansion·Rebranding·Rapid Prototype 4종 디폴트. 각 워크플로는 <code>&lt;org&gt;/workflows/&lt;id&gt;/</code> 폴더로 존재.</dd>
-
-    <dt>Stage (스테이지)</dt>
-    <dd>워크플로 안의 한 단계. <code>stage-1-research/</code> 같은 폴더로 산출물 저장.</dd>
-
-    <dt>Handoff (핸드오프)</dt>
-    <dd>한 stage가 끝날 때 다음 agent에게 컨텍스트를 넘기는 산출물. <code>_handoff.md</code> 파일에 Summary·Artifacts·Decisions 등 표준 섹션으로 작성.</dd>
-
-    <dt>Brief (브리프)</dt>
-    <dd>아침/저녁에 봇이 전달하는 요약 보고. Morning Brief = 야간 일과 + 오늘 예정. Evening Brief = 주간 일과 + 야간 예정.</dd>
-
-    <dt>Signal Scan (시그널 스캔)</dt>
-    <dd>시장에서 관련된 신호(트렌드·경쟁사 움직임·뉴스)를 자동으로 탐지하는 cron. 결과는 <code>signals.jsonl</code>에 누적.</dd>
-
-    <dt>Experiment Check (실험 점검)</dt>
-    <dd>진행 중인 가설/실험의 상태를 점검하는 cron. <code>experiments.jsonl</code>에 누적.</dd>
-
-    <dt>Agent Router (에이전트 라우터)</dt>
-    <dd>사용자 메시지를 보고 어떤 specialist를 호출할지 결정하는 모듈. v0.5에서 4채널 trigger(slash &gt; explicit &gt; keyword &gt; freq) + 3-tier 검색 + atomic swap hot-reload로 진화. <code>AGENT_ROUTES</code> 하드코딩은 제거되고 각 SKILL.md의 <code>triggers</code> frontmatter에 분산.</dd>
-
-    <dt>Spawn (스폰)</dt>
-    <dd>PM(또는 router)이 specialist agent를 새 fresh session으로 시작시키는 동작. 매번 독립 — state는 외부 파일에 보관. v0.3+는 PM이 내장 Task tool로 spawn하며 <code>[stage:&lt;id&gt; wf:&lt;id&gt;]</code> 마커를 프롬프트에 부착.</dd>
-
-    <dt>4채널 라우팅 (v0.5)</dt>
-    <dd>SKILL 매칭 4채널 — <code>slash</code>(명시 의도) &gt; <code>explicit</code>(PM 직접 호출) &gt; <code>keyword</code>(1턴 매칭) &gt; <code>freq</code>(N턴 누적 빈도 임계). 각 SKILL.md frontmatter의 <code>triggers</code> 필드가 부트 시 라우터 인덱스로 수집됨.</dd>
-
-    <dt>Freq cooldown (v0.5)</dt>
-    <dd>한 번 freq 채널로 자동 로드된 SKILL은 <code>cooldown_turns</code> (기본 6) 동안 재발화 금지 (hysteresis). 같은 주제 장기 대화 시 잡음 회피. 상태는 <code>&lt;org&gt;/.solosquad/sessions/&lt;user&gt;.json</code>의 <code>freqCooldowns</code> 필드에 매 턴 decay.</dd>
-
-    <dt>Hot-reload / Atomic swap (v0.5)</dt>
-    <dd>새 SKILL.md 저장 시 라우터 인덱스를 background로 재빌드 → ref 교체. 빌드 중 도착한 메시지는 이전 인덱스로 처리. 봇 재시작 불필요.</dd>
-
-    <dt>Author 루프 (v0.5)</dt>
-    <dd>메신저에서 PM과 1-2턴 대화로 새 SKILL.md를 만드는 5단계 상태기 (CLARIFY → DRAFT → SANDBOX_PROMPT → AWAIT_CONFIRM → APPLIED). <code>assets/agents/_meta/workflow-maker/SKILL.md</code> 메타-skill이 시스템 프롬프트.</dd>
-
-    <dt>Spec-gate / Loop mode (v0.5)</dt>
-    <dd>SKILL.md <code>loop_mode.kind: spec-gate</code>면 Ralph 루프(stop_when 조건) 모드. author 루프가 자동으로 <code>&lt;org&gt;/goals/&lt;goal-id&gt;/goal.md</code>도 emit → v0.4 goal-runner에 자율 cycle로 등록.</dd>
-
-    <dt>3-tier SKILL 검색 (v0.5)</dt>
-    <dd>같은 이름 SKILL이 있을 때 우선순위: <code>&lt;org&gt;/.agents/</code> &gt; <code>~/.solosquad/agents/</code> &gt; <code>&lt;workspace&gt;/.solosquad/agents/</code> (번들). 상위 계층이 override.</dd>
-
-    <dt>Stateless / Stateful (무상태/유상태)</dt>
-    <dd>매 호출이 독립이면 stateless, 호출 간에 state를 들고 있으면 stateful. SoloSquad의 specialist는 stateless, PM session은 stateful.</dd>
-
-    <dt>JIT (Just-in-Time) Injection</dt>
-    <dd>모든 컨텍스트를 미리 로드하지 않고 *그 호출에 필요한 것만* 그때그때 주입하는 원칙. 토큰 비용 폭증 방지.</dd>
-
-    <dt>Memory (메모리)</dt>
-    <dd>cron·결정·신호 결과를 영속 저장하는 곳. v0.6 기준 JSONL append-only(signals/experiments/decisions/author-costs/agent-costs/spawn-decisions/stop-hook-events/migration-costs) + PM compaction 외부화(<code>memory/pm-skills/</code>) + per-org snapshot.git + FTS5 cold archive(<code>archive.sqlite</code> — 8일+ 자동 이전, 4 event_type 인덱싱).</dd>
-
-    <dt>P/E/T (Persistent / Episodic / Transient)</dt>
-    <dd>메모리를 영속/에피소드/일시 3계층으로 분류하는 어휘. SoloSquad의 SKILL은 Persistent, workflows는 Episodic, Claude session prompt는 Transient.</dd>
-
-    <dt>3-Layer Context</dt>
-    <dd>워크스페이스(Layer 0) / 조직(Layer 1) / 리포(Layer 2) 3 계층. 데이터 격리의 기본 단위.</dd>
-
-    <dt>PRD (Product Requirements Document)</dt>
-    <dd>제품 요구사항 문서. PM이 작성하여 specialist들에게 전달.</dd>
-
-    <dt>PMF (Product-Market Fit)</dt>
-    <dd>제품-시장 적합도. 사업이 "이 제품이 정말 필요한 시장이 있는가"를 검증하는 단계.</dd>
-
-    <dt>GTM (Go-To-Market)</dt>
-    <dd>시장 진입 전략. 어떤 채널·메시지·가격으로 첫 사용자를 얻을지 계획.</dd>
-
-    <dt>Anthropic / Claude</dt>
-    <dd>Anthropic은 Claude AI 모델을 만든 회사. Claude Code는 Anthropic이 만든 코딩 CLI. SoloSquad는 Claude Code를 백엔드 엔진으로 사용.</dd>
-
-    <dt>Claude Code</dt>
-    <dd>Anthropic이 만든 범용 코딩 CLI 도구. SoloSquad는 이 도구의 <code>claude</code> 명령을 호출해 AI 응답을 받는다. 별도 설치 필요: <code>npm install -g @anthropic-ai/claude-code</code>.</dd>
-
-    <dt>npm (Node Package Manager)</dt>
-    <dd>Node.js 패키지(라이브러리·CLI) 설치 도구. <code>npm install -g solosquad</code>로 SoloSquad 설치.</dd>
-
-    <dt>CLI (Command Line Interface)</dt>
-    <dd>명령줄 인터페이스. 터미널에서 명령어를 쳐서 사용하는 프로그램. <code>solosquad</code>가 CLI.</dd>
-
-    <dt>cron (크론 형식)</dt>
-    <dd>정해진 시각에 작업을 반복 실행하는 표준 스케줄 형식. SoloSquad의 cron 잡은 이 형식 기반.</dd>
-
-    <dt>JSONL (JSON Lines)</dt>
-    <dd>한 줄 = 한 JSON 객체인 텍스트 파일 포맷. append-only로 이벤트를 누적할 때 유용. SoloSquad 메모리의 기본 포맷.</dd>
-
-    <dt>FTS5 (Full-Text Search version 5)</dt>
-    <dd>SQLite 내장 전문검색 확장. 키워드 기반으로 텍스트를 빠르게 찾는다. v0.6에서 메모리 archive 인덱스로 정식 도입 (<code>better-sqlite3</code> ^12.10.0 의존성).</dd>
-
-    <dt>MCP (Model Context Protocol)</dt>
-    <dd>AI 에이전트와 외부 도구·데이터를 잇는 표준 통신 규약. Anthropic이 2024년 발표. SoloSquad는 외부 연결(Notion·Figma 등)에 MCP 사용 가능.</dd>
-
-    <dt>IANA tz (시간대 데이터베이스)</dt>
-    <dd>국제 표준 시간대 이름 (예: <code>Asia/Seoul</code>, <code>America/Los_Angeles</code>). workspace.yaml의 <code>timezone</code> 값에 사용.</dd>
-
-    <dt>YAML</dt>
-    <dd>사람이 읽기 쉬운 설정 파일 포맷. SoloSquad는 <code>workspace.yaml</code>, <code>.org.yaml</code>, <code>_status.yaml</code> 등에 사용. JSON보다 들여쓰기로 구조를 표현.</dd>
-
-    <dt>Frontmatter (프론트매터)</dt>
-    <dd>Markdown 파일 맨 위에 <code>---</code>로 감싼 YAML 메타데이터. SKILL.md의 <code>name</code>·<code>description</code>·<code>triggers</code> 등이 frontmatter.</dd>
-
-    <dt>Docker / docker-compose</dt>
-    <dd>컨테이너 가상화 도구. SoloSquad 봇·스케줄러를 백그라운드로 자동 재시작하며 돌리고 싶을 때 사용. 선택 사항.</dd>
-
-    <dt>VPS (Virtual Private Server)</dt>
-    <dd>클라우드의 가상 서버. PC를 24/7 켜둘 수 없을 때 SoloSquad를 클라우드에서 실행. 월 $4~6.</dd>
-
-    <dt>Slug</dt>
-    <dd>URL/폴더 친화적 이름. 소문자·하이픈만 사용. 예: "My Startup" → <code>my-startup</code>.</dd>
+    <dt>고객사 (solution)</dt><dd>한 고객의 비공개 git 저장소. <code>core/</code> + <code>orgs/</code>.</dd>
+    <dt>사업 (org)</dt><dd>오너가 운영하는 회사 하나. 팀 · 지식 · 워크플로우 · cron.</dd>
+    <dt>사무실 (workspace)</dt><dd>사업 안의 사업 단위. 실행 정책 · 시간대 · 보존 · 데이터베이스 단위.</dd>
+    <dt>Chief</dt><dd>기본 활성 에이전트. 사람과 대화하고 일을 넘기며, 자원 정책(<code>policy.yaml</code>)을 소유합니다.</dd>
+    <dt>swarm · handoff</dt><dd>활성 에이전트가 다음 에이전트에게 제어권을 넘기는 방식. 받은 에이전트는 같은 대화 기록을 이어 읽습니다.</dd>
+    <dt>thread · run</dt><dd>대화 한 줄기와 그 위의 실행 한 번.</dd>
+    <dt>체크포인트</dt><dd>단계마다 저장되는 그래프 상태. 재시작 후 이어 가기의 근거.</dd>
+    <dt>연결 (connection)</dt><dd>LLM 을 쓸 자격 하나 — 구독 · API 키 · 로컬 LLM.</dd>
+    <dt>하네스</dt><dd>연결로 에이전트를 실제로 돌리는 실행기 — claude-code · codex · opencode · lite.</dd>
+    <dt>가드</dt><dd>위험한 도구 호출을 멈추고 승인을 묻는 규칙.</dd>
+    <dt>가계부 (ledger)</dt><dd>과제 · 에이전트 · 연결별 토큰과 비용 기록.</dd>
   </dl>
 
-  <h3 id="s8-2">8.2 파일명 사전</h3>
-  <p>워크스페이스나 코드에서 마주칠 모든 파일의 의미.</p>
+  <h3 id="s8-2">8.2 파일 사전</h3>
+  <table>
+    <tr><th>파일</th><th>무엇</th></tr>
+    <tr><td><code>core/engine.lock</code></td><td>고객사가 쓰는 엔진 버전</td></tr>
+    <tr><td><code>core/server.yaml</code></td><td>서버 종류 · 나라 · 스냅샷 대상 · 접속 기본값</td></tr>
+    <tr><td><code>core/connections.yaml</code></td><td>오너의 LLM 연결(비밀값 없음)</td></tr>
+    <tr><td><code>core/custom/policies/guard.yaml</code></td><td>가드 규칙</td></tr>
+    <tr><td><code>core/custom/policies/routing.yaml</code></td><td>오너 전체 라우팅 기본값</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/org.yaml</code></td><td>사업 정보 · 예산</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/policy.yaml</code></td><td>Chief 의 자원 정책</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/team/teams.yaml</code></td><td>팀 구성(데이터)</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/crons/*.md</code></td><td>cron — <code>schedule:</code> + 프롬프트</td></tr>
+    <tr><td><code>orgs/&lt;org&gt;/workspaces/&lt;ws&gt;/workspace.yaml</code></td><td>실행 정책 · 시간대 · 보존 · 접속 제한</td></tr>
+    <tr><td><code>~/.solosquad/v2/data/…/office.db</code></td><td>run · 체크포인트 · 가계부 · 결과물</td></tr>
+  </table>
 
-  <dl class="terms">
-    <dt>.env</dt>
-    <dd>환경 변수(API 토큰 등) 비밀 값을 담는 파일. <code>SLACK_BOT_TOKEN</code>·<code>DISCORD_TOKEN</code> 등. <strong>절대 git에 커밋하지 말 것</strong>.</dd>
-
-    <dt>.env.example</dt>
-    <dd>.env의 템플릿. 어떤 변수를 채워야 하는지 보여주는 샘플. 토큰 값은 비어 있음. git에 포함 OK.</dd>
-
-    <dt>.gitignore</dt>
-    <dd>git이 추적하지 않을 파일 패턴. SoloSquad에서 .env·node_modules·dist·repos 등이 무시됨.</dd>
-
-    <dt>.npmignore</dt>
-    <dd>npm 패키지 배포 시 제외할 파일 패턴. dev 전용 파일들.</dd>
-
-    <dt>package.json</dt>
-    <dd>npm 패키지의 설명서. 이름·버전·의존성·실행 스크립트 명세. SoloSquad의 <code>solosquad</code> 명령이 어디서 시작되는지도 여기에 적혀 있음.</dd>
-
-    <dt>package-lock.json</dt>
-    <dd>의존성 버전을 정확히 고정한 자동 생성 파일. 직접 편집 안 함.</dd>
-
-    <dt>tsconfig.json</dt>
-    <dd>TypeScript 컴파일 설정. ES2022·strict 모드 등.</dd>
-
-    <dt>workspace.yaml</dt>
-    <dd>워크스페이스 전역 설정. <code>.solosquad/workspace.yaml</code>. timezone·briefings·background_routines 시각, 메신저 종류 등.</dd>
-
-    <dt>.org.yaml</dt>
-    <dd>조직별 설정. <code>&lt;org&gt;/.org.yaml</code>. 조직 이름·메신저·등록된 repo 목록.</dd>
-
-    <dt>repo.yaml</dt>
-    <dd>리포별 설정. <code>&lt;repo&gt;/.solosquad/repo.yaml</code>. repo slug·역할(main/sub)·target_org.</dd>
-
-    <dt>SKILL.md</dt>
-    <dd>에이전트 정의 매뉴얼. Anthropic Agent Skills 포맷. §3.1 참조.</dd>
-
-    <dt>KNOWLEDGE.md (v0.6)</dt>
-    <dd>팀(=도메인) 공유 지식. <code>agents/{team}/KNOWLEDGE.md</code>. §3.2 참조.</dd>
-
-    <dt>TEAM_KNOWLEDGE.md (v0.2.4, v0.6에서 폐지)</dt>
-    <dd>v0.6에서 <code>agents/{team}/KNOWLEDGE.md</code>로 이름·위치 변경되었습니다. <code>_teams/</code> 평행 hierarchy는 완전 제거.</dd>
-
-    <dt>agent-profile.yaml (v0.6)</dt>
-    <dd><code>&lt;org&gt;/agent-profile.yaml</code>. 25 agent의 조직별 modifier (tone·emphasis·voice·ban_phrases·budget). defaults + agent별 섹션 + <code>schema_version: 1</code>.</dd>
-
-    <dt>archive.sqlite (v0.6)</dt>
-    <dd><code>&lt;org&gt;/memory/archive.sqlite</code>. FTS5 cold archive. 8일+ JSONL 이전 + 4 event_type 인덱싱 + retention 365일.</dd>
-
-    <dt>CLAUDE.md</dt>
-    <dd>Claude Code가 매 세션 자동 로드하는 프로젝트 지침. §3.3 참조.</dd>
-
-    <dt>OWNER.md</dt>
-    <dd>사용자 본인의 프로필·관심사·작업 패턴. 모든 agent가 매 세션 참조. <code>assets/core/OWNER.md</code>.</dd>
-
-    <dt>PRINCIPLES.md</dt>
-    <dd>본인의 의사결정 원칙. 모든 agent가 따라야 할 가이드. <code>assets/core/PRINCIPLES.md</code>.</dd>
-
-    <dt>VOICE.md</dt>
-    <dd>본인의 글쓰기 톤·문체. Content Writer 등 글을 쓰는 agent의 출력 톤 가이드. <code>assets/core/VOICE.md</code>.</dd>
-
-    <dt>_status.yaml</dt>
-    <dd>워크플로 진행 상태. 각 stage가 <code>pending → in_progress → completed</code> 어느 상태인지.</dd>
-
-    <dt>_handoff.md</dt>
-    <dd>stage 완료 시 다음 agent에게 전달하는 컨텍스트. Summary·Artifacts·Decisions·Open Questions 표준 섹션.</dd>
-
-    <dt>_events.jsonl (v0.3+)</dt>
-    <dd>PM session의 모든 이벤트 로그. PM 메시지·spawn·subagent 완료 등.</dd>
-
-    <dt>signals.jsonl</dt>
-    <dd>Signal Scan cron의 결과. 시장 신호를 한 줄씩 누적.</dd>
-
-    <dt>experiments.jsonl</dt>
-    <dd>Experiment Check cron의 결과. 진행 중 실험 상태.</dd>
-
-    <dt>decisions.jsonl</dt>
-    <dd>Evening Brief·Weekly Review에서 정한 결정 누적.</dd>
-
-    <dt>cron-logs/*.jsonl</dt>
-    <dd>cron 실행 전체 로그. 디버깅·회고에 사용.</dd>
-
-    <dt>Dockerfile (워크스페이스 루트)</dt>
-    <dd>Docker 이미지 빌드 레시피. SoloSquad 봇/스케줄러를 컨테이너로 만들 때. v1.2.10부터 <code>solosquad init</code> 이 워크스페이스 루트로 복사(소스 템플릿은 리포 최상위 <code>docker/</code>).</dd>
-
-    <dt>docker-compose.yml (워크스페이스 루트)</dt>
-    <dd>여러 컨테이너(bot + scheduler)를 한 번에 실행하는 설정. 워크스페이스 루트에서 <code>docker compose up -d --build</code> 로 기동. <code>~/.solosquad/</code> + <code>~/.solosquad-backups/</code> 도 마운트 — user-global SKILL override와 backup 호환. v1.2.10: 메인테이너용 <code>deploy/docker/</code> repo-self-hosting 스택 제거, 사용자 Docker 자산을 단일 홈으로 정리(현재 경로는 리포 최상위 <code>docker/</code>).</dd>
-
-    <dt>README.md</dt>
-    <dd>프로젝트 첫인상 문서. npm/GitHub에 표시되는 메인 설명. SoloSquad의 README는 설치·빠른 사용법.</dd>
-
-    <dt>LICENSE</dt>
-    <dd>라이선스 파일. SoloSquad는 MIT 라이선스.</dd>
-
-    <dt>CONTRIBUTING.md</dt>
-    <dd>이 프로젝트에 기여하는 방법 안내 (개발자용).</dd>
-  </dl>
-
-  <h3 id="s8-3">8.3 약어 사전</h3>
-  <dl class="terms">
-    <dt>API</dt>
-    <dd>Application Programming Interface. 소프트웨어 간 통신 규약. Slack API·Claude API 등.</dd>
-
-    <dt>CAC</dt>
-    <dd>Customer Acquisition Cost. 고객 1명을 얻는 데 드는 비용. 마케팅 지표.</dd>
-
-    <dt>CLI</dt>
-    <dd>Command Line Interface. 명령줄 도구.</dd>
-
-    <dt>CRUD</dt>
-    <dd>Create·Read·Update·Delete. 데이터의 기본 4 연산.</dd>
-
-    <dt>DAG</dt>
-    <dd>Directed Acyclic Graph. 방향성 있고 순환이 없는 그래프. 워크플로 단계 의존성 표현.</dd>
-
-    <dt>E2E</dt>
-    <dd>End-to-End. 전체 사용자 흐름을 테스트하는 방식.</dd>
-
-    <dt>ESM</dt>
-    <dd>ECMAScript Module. JavaScript 모듈 표준 (Node16+).</dd>
-
-    <dt>FDE</dt>
-    <dd>Forward Deployed Engineer. 고객 현장에 깊이 들어가는 엔지니어. SoloSquad 엔지니어링 팀의 한 agent.</dd>
-
-    <dt>FTS5</dt>
-    <dd>Full-Text Search v5. SQLite 내장 전문검색 확장.</dd>
-
-    <dt>GTM</dt>
-    <dd>Go-To-Market. 시장 진입 전략.</dd>
-
-    <dt>IANA</dt>
-    <dd>Internet Assigned Numbers Authority. 인터넷 표준 명명을 관리하는 기관. SoloSquad는 IANA의 시간대 이름(<code>Asia/Seoul</code> 등)을 사용.</dd>
-
-    <dt>JIT</dt>
-    <dd>Just-in-Time. 필요한 순간에만 로드/실행. 컨텍스트 관리 원칙.</dd>
-
-    <dt>LTV</dt>
-    <dd>Lifetime Value. 한 고객으로부터 얻는 전체 매출. LTV:CAC ≥ 3:1이 SaaS 통상 건강 지표.</dd>
-
-    <dt>MCP</dt>
-    <dd>Model Context Protocol. AI ↔ 외부 도구 표준.</dd>
-
-    <dt>npm</dt>
-    <dd>Node Package Manager. JavaScript 패키지 관리자.</dd>
-
-    <dt>PaaS</dt>
-    <dd>Platform-as-a-Service. 서버 관리 없이 앱만 올리면 되는 클라우드. Railway·Fly.io.</dd>
-
-    <dt>PMF</dt>
-    <dd>Product-Market Fit. 제품-시장 적합도.</dd>
-
-    <dt>PRD</dt>
-    <dd>Product Requirements Document. 제품 요구사항 문서.</dd>
-
-    <dt>QA</dt>
-    <dd>Quality Assurance. 품질 보증·테스트.</dd>
-
-    <dt>SaaS</dt>
-    <dd>Software-as-a-Service. 구독형 소프트웨어.</dd>
-
-    <dt>SDK</dt>
-    <dd>Software Development Kit. 특정 플랫폼에 앱 만들 때 쓰는 도구 모음.</dd>
-
-    <dt>SQL</dt>
-    <dd>Structured Query Language. 데이터베이스 질의 언어.</dd>
-
-    <dt>SSH</dt>
-    <dd>Secure Shell. 원격 서버 접속 프로토콜. VPS 운영 시 사용.</dd>
-
-    <dt>TS</dt>
-    <dd>TypeScript. JavaScript에 정적 타입을 더한 언어. SoloSquad의 구현 언어.</dd>
-
-    <dt>TTL</dt>
-    <dd>Time-To-Live. 데이터/캐시 유효 시간.</dd>
-
-    <dt>tz</dt>
-    <dd>timezone (시간대) 약어.</dd>
-
-    <dt>UI / UX</dt>
-    <dd>User Interface (사용자 인터페이스) / User Experience (사용자 경험).</dd>
-
-    <dt>VPS</dt>
-    <dd>Virtual Private Server. 가상 사설 서버. 클라우드.</dd>
-
-    <dt>YAML</dt>
-    <dd>YAML Ain't Markup Language. 사람이 읽기 쉬운 설정 파일 포맷.</dd>
-  </dl>
+  <h3 id="s8-3">8.3 명령어 요약</h3>
+  <table>
+    <tr><th>명령</th><th>하는 일</th></tr>
+    <tr><td><code>init</code> · <code>add org</code> · <code>add workspace</code> · <code>layout</code></td><td>고객사 만들기 · 사업 · 사무실 추가 · 구조 보기</td></tr>
+    <tr><td><code>company</code> · <code>server</code></td><td>회사 정보 · 서버 정보 보기 · 고치기</td></tr>
+    <tr><td><code>connections</code></td><td>LLM 연결 추가 · 키 저장 · 확인 · 켜고 끄기</td></tr>
+    <tr><td><code>chat</code> · <code>approve</code></td><td>대화 · 승인</td></tr>
+    <tr><td><code>serve</code> · <code>service</code></td><td>24시간 실행 · OS 서비스 등록</td></tr>
+    <tr><td><code>status</code> · <code>runs</code> · <code>agents watch</code></td><td>상태 · 실행 목록 · 실시간 관찰</td></tr>
+    <tr><td><code>cron</code> · <code>workflows</code> · <code>calendar</code></td><td>cron 목록 · 실행, 워크플로우 템플릿, 일정</td></tr>
+    <tr><td><code>accounts</code></td><td>웹 로그인 계정 · 맡길 사업 · 일회용 코드 · 패스키</td></tr>
+    <tr><td><code>backup</code> · <code>snapshot</code> · <code>maintenance</code></td><td>백업 · 스냅샷 · 보존 규칙 적용</td></tr>
+    <tr><td><code>validate</code> · <code>doctor</code> · <code>assets</code> · <code>version</code></td><td>정의 점검 · 환경 점검 · 번들 목록 · 버전</td></tr>
+  </table>
 </section>
 
-<!-- ========================== SECTION 10 ========================== -->
+<!-- ========================== SECTION 9 ========================== -->
 <section id="s9">
-  <h2><span class="num">9.</span>트러블슈팅 &amp; FAQ</h2>
+  <h2><span class="num">9.</span>문제 해결 &amp; FAQ</h2>
 
-  <h3 id="s9-1">9.1 설치·실행 문제</h3>
+  <h3 id="s9-1">9.1 먼저 돌려 볼 것 — <code>doctor</code> · <code>validate</code></h3>
+  <pre><code>solosquad doctor -s ~/clients/moa             # Python · 번들 · 폴더 구조 · CLI · 데이터 폴더
+solosquad validate -s ~/clients/moa           # 에이전트 · 스킬 · 팀 · cron · 정책 · 연결
+solosquad validate --strict -s ~/clients/moa  # 경고도 실패로</code></pre>
+  <p><code>validate</code> 는 잘못된 crontab · 없는 handoff 대상 · 읽히지 않는 에이전트 정의를 엔진을 띄우기 전에 오류로 알려 줍니다. 정의 파일 한 개의 판정은 v1.4.3 과 같습니다.</p>
 
-  <h4>"solosquad를 찾을 수 없습니다"</h4>
-  <ul>
-    <li><code>npm install -g solosquad</code>로 설치했는지 확인</li>
-    <li><code>node --version</code>으로 Node.js 20+ 확인</li>
-    <li>Linux에서 권한 오류 시: <code>sudo npm install -g solosquad</code> 또는 <code>~/.npm-global</code> 설정</li>
-  </ul>
-
-  <h4>"claude를 찾을 수 없습니다"</h4>
-  <pre><code>npm install -g @anthropic-ai/claude-code
-claude login
-solosquad doctor       # 최종 확인</code></pre>
-
-  <h4>메신저에서 봇이 응답하지 않음</h4>
-  <p>먼저 환경 불일치 확인:</p>
-  <pre><code>solosquad doctor                    # 기본 진단
-solosquad doctor --messenger-check  # 토큰 live API 검증</code></pre>
-  <p><code>.env vs process.env mismatch</code> 경고가 뜨면 solosquad 최신 버전으로 업데이트해야 합니다 (<code>.env</code> 로드 버그는 v0.1.3에서 수정).</p>
-
-  <p><strong>Slack 체크리스트</strong> (§5.1 Step 9 재확인):</p>
-  <ul>
-    <li>Event Subscriptions 활성화 + <code>message.channels</code> 구독</li>
-    <li>Scope 변경 후 Reinstall to Workspace 수행</li>
-    <li><code>#owner-command</code> 채널에 봇 초대</li>
-  </ul>
-
-  <p><strong>Discord 체크리스트</strong> (§5.2 마지막 체크리스트):</p>
-  <ul>
-    <li><strong>Message Content Intent</strong> ON</li>
-    <li>봇 권한 <strong>Create Public Threads</strong> (v0.2.4+, 시스템 스레드 생성용)</li>
-    <li>서버 이름에 제품 이름/slug 포함</li>
-  </ul>
-
-  <p><strong>기존 Telegram 사용자</strong>: v0.2.4부터 지원 제거. <code>.solosquad/.env</code>의 <code>MESSENGER=telegram</code>을 <code>discord</code> 또는 <code>slack</code>으로 변경하고 setup 새로 진행 (§4.4 참조).</p>
-
-  <h4>cron 이 실행되지 않음</h4>
-  <ul>
-    <li><code>solosquad cron start</code>가 실행 중인지 (<code>ps</code> 또는 <code>docker compose ps</code>)</li>
-    <li>수동 테스트: <code>solosquad cron run signal-scan</code></li>
-  </ul>
-
-  <h4>Docker: <code>claude: command not found</code> (컨테이너 내부)</h4>
-  <ul>
-    <li><code>CLAUDE_AUTH_DIR</code> 볼륨 마운트가 올바른지 확인</li>
-    <li>컨테이너 안에서 직접 인증: <code>docker exec -it solosquad-bot claude login</code></li>
-  </ul>
-
-  <h4>업데이트 후 동작 이상</h4>
-  <pre><code>solosquad doctor
-solosquad update                    # 이미 최신이면 안내만 출력
-docker compose up -d --build        # Docker 사용 시 이미지 재빌드</code></pre>
-
-  <h4>git push 인증 실패 (에이전트 dev_capability 사용 시)</h4>
-  <p>에이전트가 commit까지는 했는데 push 단계에서 <code>fatal: Authentication failed</code> 또는 <code>Permission denied (publickey)</code>로 실패한 경우:</p>
-  <pre><code>cd &lt;repo&gt;
-git push --dry-run    # 직접 실행해서 동일 에러 재현되는지 확인</code></pre>
-  <ul>
-    <li><strong>Windows</strong>: Git for Windows 설치 시 Git Credential Manager가 자동 활성되어야 함. 재설치 (<code>winget install Git.Git</code>) 후 첫 push가 브라우저 OAuth 띄우는지 확인</li>
-    <li><strong>macOS</strong>: <code>git config --global credential.helper osxkeychain</code> 설정 후 첫 push 시 GitHub PAT 입력 → Keychain 영구 저장</li>
-    <li><strong>Linux</strong>: SSH key (<code>ssh-keygen</code> + GitHub 공개키 등록) 또는 PAT + <code>credential.helper store</code> 직접 셋업</li>
-  </ul>
-  <p>인증 자체는 SoloSquad 외부 영역입니다. 자세한 절차는 <a href="https://docs.github.com/authentication/keeping-your-account-and-data-secure/about-authentication-to-github">GitHub 공식 docs</a> 참조.</p>
-
-  <h3 id="s9-2">9.2 마이그레이션 트러블슈팅</h3>
-
-  <h4>"Cannot find package.json" 류 에러</h4>
-  <pre><code>npm cache clean --force
-npm uninstall -g solosquad
-npm install -g solosquad@latest</code></pre>
-
-  <h4>마이그레이션 중단</h4>
-  <pre><code>solosquad migrate --rollback   # 가장 최근 백업으로 복원</code></pre>
-  <p>그 다음 GitHub Issues에 로그와 함께 보고.</p>
-
-  <h4>마이그레이션 후 <code>bot</code>이 안 뜸</h4>
-  <pre><code>solosquad doctor</code></pre>
-  <p>출력 확인. 토큰 누락·<code>.env</code> 위치 이상이 흔한 원인.</p>
-
-  <h4>Claude Code 인증 풀림</h4>
-  <pre><code>claude login
-docker compose restart    # Docker 사용 시</code></pre>
-
-  <h4>어떤 버전으로 업그레이드할지 모르겠음</h4>
-  <p>릴리스 노트를 먼저 확인:</p>
-  <ul>
-    <li>GitHub Releases: https://github.com/Adelie-Squad/solosquad/releases</li>
-    <li><code>docs/product-roadmap.md</code></li>
-  </ul>
-  <p>breaking change가 포함된 minor 업데이트는 중요 프로젝트용으로는 <strong>일주일 정도 관찰</strong> 후 올라가는 것도 합리적.</p>
-
-  <h3 id="s9-3">9.3 Uninstall · 재설치 · 마이그레이션 회피<span class="badge now">v0.8.5</span></h3>
-
-  <h4>안전한 uninstall 순서</h4>
-  <p>npm v7+가 <code>preuninstall</code> 훅을 글로벌 패키지에서 호출하지 않는 한계(<a href="https://github.com/npm/cli/issues/3042">npm/cli#3042</a>) 때문에, <strong>사용자가 직접 순서를 지켜야</strong> farewell archive와 REVOKE-CHECKLIST가 생성됩니다.</p>
-  <ol>
-    <li><strong>봇·스케줄러 정지 (필수)</strong> — 실행 중이면 archive snapshot SHA가 불일치합니다.
-      <pre><code># macOS / Linux
-docker compose down              # Docker 사용 시
-# 또는 봇/스케줄러 터미널에서 Ctrl+C
-
-# Windows (PowerShell)
-docker compose down
-# 또는 봇·스케줄러 터미널에서 Ctrl+C
-# 또는 PID 강제 종료:
-Stop-Process -Id &lt;pid1&gt;,&lt;pid2&gt; -Force</code></pre>
-      <code>solosquad doctor</code>의 "solosquad bot/cron processes alive (pid ...)" 경고로 잔존 PID 확인 가능. <code>solosquad uninstall</code> 자체 precheck도 live PID 감지 시 <code>--force</code> 없이는 진입을 거부합니다.
-      <div class="callout" style="margin-top:8px"><strong>v0.9.2 hotfix</strong> — v0.9.1 이하 Windows 사용자는 봇이 안 도는데도 precheck가 <em>phantom PID</em>로 차단하던 버그가 있었습니다 (WMI 쿼리가 자기 자신을 매칭). 회피책은 <code>--force</code>였고, v0.9.2부터는 <code>$_.Name -eq 'node.exe'</code> 가드로 정상 동작합니다. 자세히 <code>CHANGELOG.md</code> §[0.9.2].</div>
-    </li>
-    <li><strong>uninstall dry-run으로 미리보기</strong>
-      <pre><code>solosquad uninstall --dry-run
-# 출력: archive zip 경로, 무엇이 archive로 / 삭제 / 보존되는지,
-#       REVOKE 대상 외부 자원 (Discord/Slack/Anthropic 토큰), 디스크 free space</code></pre>
-    </li>
-    <li><strong>uninstall 실행 — mode 3종</strong>
-      <pre><code>solosquad uninstall                          # 기본 --mode full (완전 정리)
-solosquad uninstall --mode keep              # workflows·memory·knowledge 보존 (재설치용)
-solosquad uninstall --mode archive-only      # archive zip만 생성, cleanup 스킵</code></pre>
-      <strong>repositories/&lt;repo&gt;/ 사용자 코드는 어떤 mode·플래그로도 변경/삭제되지 않습니다</strong> (v0.7 class A 불가침).
-    </li>
-    <li><strong>archive zip 안전 보관</strong> — <code>~/solosquad-archive-&lt;workspace&gt;-&lt;ts&gt;.zip</code> 자동 생성. 외부 디스크·클라우드 드라이브로 별도 보관 권장. 검증:
-      <pre><code>solosquad archive verify ~/solosquad-archive-...zip
-# manifest.tsv SHA256 정합 + PII-NOTICE 스캔</code></pre>
-    </li>
-    <li><strong>외부 자원 정리 — REVOKE-CHECKLIST.md</strong> — 워크스페이스 루트와 archive zip 양쪽에 사본. 다음을 안내:
-      <ul>
-        <li>Discord Application ID — Developer Portal에서 봇 삭제 또는 token reset</li>
-        <li>Slack workspace ID — App management에서 봇 제거 또는 OAuth revoke</li>
-        <li>Anthropic Claude — <code>~/.claude/projects/&lt;path-hash&gt;/</code> 추정 경로 (수동 정리는 사용자 판단)</li>
-        <li>pm2 / systemctl / crontab — 외부 자동화 등록이 있으면 해제 명령 자동 추출</li>
-      </ul>
-    </li>
-    <li><strong>npm 패키지 제거 (선택)</strong>
-      <pre><code>npm uninstall -g solosquad</code></pre>
-      재설치 예정이면 이 단계는 건너뛰어도 OK — <code>npm install -g solosquad@latest</code>가 덮어쓰기.
-    </li>
-  </ol>
-
-  <h4>uninstall + 재설치로 마이그레이션 우회</h4>
-  <p>워크스페이스를 처음부터 다시 만들고 싶거나, 큰 마이그레이션 chain을 건너뛰고 싶을 때:</p>
-  <pre><code># 1. 위 안전 순서로 uninstall (--mode archive-only로 데이터 보존 zip만 만들기 가능)
-solosquad uninstall --mode archive-only
-
-# 2. CLI 최신화 (이미 됐으면 skip)
-npm install -g solosquad@latest
-
-# 3. 새 워크스페이스 init (v0.8.5 wizard — workspace.yaml.version이 처음부터 0.8.5)
-mkdir new-workspace
-cd new-workspace
-solosquad init
-
-# 4. (선택) 이전 데이터 import — workflows·memory·knowledge 복원
-solosquad import ~/solosquad-archive-&lt;old&gt;-&lt;ts&gt;.zip --mode merge
-# 또는 --mode replace (워크스페이스 비어 있어야)</code></pre>
-  <p>이 흐름은 <strong>마이그레이션 chain을 한 번에 건너뛰는 우회 경로</strong>입니다. v0.4 워크스페이스에서 v0.8.5까지 9개 migration 돌리는 대신 archive → re-init → import로 한 번에 새 포맷으로 점프. 단점: archive zip이 v0.7 포맷 기준이라 일부 v0.6 이전 raw 자산은 보존되지만 v0.8 멀티유저 구조로 재배치되지 않을 수 있음 (사용자 확인 필요).</p>
-
-  <h4>재설치 후 doctor 경고 0건 만들기</h4>
-  <p>새 init 직후 <code>solosquad doctor</code> 경고들이 *항상* 뜨는 정보성 항목 vs *조치 필요* 항목 구분:</p>
+  <h3 id="s9-2">9.2 자주 겪는 문제</h3>
   <table>
-    <thead><tr><th>경고</th><th>분류</th><th>조치</th></tr></thead>
-    <tbody>
-      <tr><td><code>△ PowerShell 7+</code> (Windows만)</td><td>선택 권장</td><td><code>winget install Microsoft.PowerShell</code> — Windows 5.1로도 동작하지만 일부 명령에서 UTF-8/Get-CimInstance 안정성 ↑</td></tr>
-      <tr><td><code>△ gh CLI not found</code></td><td>dev_capability 쓸 때만 필수</td><td>https://cli.github.com/ 설치 + <code>gh auth login</code></td></tr>
-      <tr><td><code>△ Docker (optional)</code></td><td>선택</td><td>24/7 운영 시 권장. 미설치도 <code>solosquad bot</code> 터미널 실행은 OK</td></tr>
-      <tr><td><code>△ npm v7+ has no global uninstall hook</code></td><td>항상 표시 (informational)</td><td>무시. uninstall 시점에 순서 안내 목적</td></tr>
-      <tr><td><code>△ CLI vX.Y.Z &gt; workspace vA.B.C</code></td><td>조치 필요</td><td><code>solosquad migrate --apply</code> (v0.8.5 신규 init은 발생 안 함)</td></tr>
-      <tr><td><code>△ solosquad bot/cron processes alive (pid ...)</code></td><td>봇 실행 중일 때 표시</td><td>uninstall 직전에만 정지 필요. 평소 운영엔 정상 신호</td></tr>
-      <tr><td><code>△ stale uninstall.lock</code></td><td>이전 uninstall 비정상 종료</td><td>수동 삭제: <code>rm &lt;workspace&gt;/.solosquad/uninstall.lock</code></td></tr>
-    </tbody>
+    <tr><th>증상</th><th>확인할 것</th></tr>
+    <tr><td>에이전트가 답하지 않음 · run 실패</td><td><code>connections check</code> — 구독이면 그 컴퓨터에서 <code>claude</code> 로그인이 살아 있는지, API 키면 <code>set-secret</code> 을 했는지</td></tr>
+    <tr><td>run 이 멈춰 있음</td><td><code>status</code> 에서 승인 대기인지 → <code>approve</code></td></tr>
+    <tr><td>cron 이 돌지 않음</td><td><code>serve</code> 가 켜져 있는지 · <code>cron list</code> 에서 enabled · <code>validate</code> 로 crontab 확인 · 사무실 시간대</td></tr>
+    <tr><td>특정 모델이 안 쓰임</td><td>연결이 꺼져 있거나, <code>workspace.yaml</code> 실행 정책이 그 종류를 막거나, <code>policy.yaml</code> 이 다른 모델을 정함</td></tr>
+    <tr><td>예산 경고</td><td><code>status</code> 의 연결별 지출 · <code>policy.yaml</code> 의 <code>budget</code></td></tr>
+    <tr><td>서버 설정이 두 곳에서 다름</td><td><code>validate</code> 오류 — 서버 성격 설정은 <code>core/server.yaml</code> 한 곳에만 둡니다</td></tr>
   </table>
 
-  <div class="callout warn">
-    <strong>주의 — uninstall 직전 PID 정지 필수</strong>
-    <code>solosquad uninstall</code>이 jsonl 파일들을 streaming SHA256으로 매니페스트 작성합니다. 봇이 동시에 jsonl append하면 매니페스트 SHA 불일치 → archive 검증 실패. <code>--force</code>로 우회 가능하지만 archive 무결성을 잃습니다.
-  </div>
+  <h3 id="s9-3">9.3 v1 에서 옮겨 오기</h3>
+  <p>v1.4.3 워크스페이스를 v2 로 바꿔 주는 마이그레이션은 없습니다. v2 를 새로 설치하고(4장), 필요하면 v1 의 에이전트 정의 · 지식 파일을 사업의 <code>team/</code> · <code>knowledge/</code> 로 옮깁니다 — v2 파서는 v1.4.3 번들 자산을 값까지 같게 읽습니다. v1 은 <code>~/.solosquad</code>, v2 는 <code>~/.solosquad/v2</code> 를 써서 둘을 함께 둘 수 있습니다. v1 을 지우려면 <code>npm uninstall -g solosquad</code> 후 <code>~/.solosquad</code> 의 v1 파일을 정리합니다(<code>v2/</code> 는 남깁니다).</p>
 
-  <h3 id="s9-4">9.4 봇 · 스케줄러 · 에이전트 git 작업<span class="badge now">v0.8.2~v0.8.6</span></h3>
-
-  <h4>스케줄러는 디폴트 실행되지 않음</h4>
-  <p>SoloSquad는 데몬 / 백그라운드 자동 시작이 없습니다. <code>solosquad init</code>이 cron 등록을 하지 않으며, OS 부팅 시 자동 실행도 없음. 다음 명령으로 *명시적으로* 시작해야 합니다:</p>
-  <pre><code>solosquad bot           # 메신저 봇 (Socket Mode + fs.watch)
-solosquad cron start    # cron 실행기 (morning/evening brief, system-housekeeping)</code></pre>
-  <p>두 명령은 별개 프로세스. 둘 다 24/7 동작이 필요하면 각각 다른 터미널 또는 Docker compose 서비스로 실행. <code>solosquad doctor</code>의 <code>△ solosquad bot/cron processes alive (pid ...)</code> 경고는 *둘 중 하나라도* 살아 있을 때 표시 — Windows에서는 <code>Get-CimInstance Win32_Process</code>로 commandLine이 <code>solosquad</code> + <code>(bot|cron)</code> 패턴인 node.exe 프로세스를 찾습니다.</p>
-
-  <h4>에이전트의 dev_capability — *git push까지* (v0.8.6 현재 범위)</h4>
-  <p>v0.8.2 <code>dev_capability</code> 기능을 활용하면 메신저 대화만으로 에이전트가 *코드 작성 → 커밋 → push*까지 자동 수행합니다. **PR 생성·리뷰·토론·머지는 사용자가 GitHub 웹 UI에서** 직접 진행. v0.8.6 기준 *범위 명시*:</p>
-
-  <table>
-    <thead><tr><th>단계</th><th>주체</th><th>v0.8.6 지원</th></tr></thead>
-    <tbody>
-      <tr><td>코드 작성·분석</td><td>spawn된 에이전트</td><td>✓</td></tr>
-      <tr><td><code>git checkout -b &lt;branch&gt;</code></td><td>에이전트</td><td>✓</td></tr>
-      <tr><td><code>git add / commit</code></td><td>에이전트</td><td>✓</td></tr>
-      <tr><td><code>git push origin &lt;branch&gt;</code></td><td>에이전트 (dev-confirm gate)</td><td>✓ 30분 timeout</td></tr>
-      <tr><td>"compare URL" 회신 (PR 생성 가이드)</td><td>에이전트가 메신저에 회신</td><td>✓</td></tr>
-      <tr><td>PR 생성</td><td><strong>사용자가 GitHub 웹 UI</strong></td><td>— (사용자 책임)</td></tr>
-      <tr><td>PR 리뷰·코멘트</td><td><strong>사용자가 GitHub 웹 UI</strong></td><td>— (사용자 책임)</td></tr>
-      <tr><td>머지</td><td><strong>사용자가 GitHub 웹 UI</strong></td><td>— (사용자 책임)</td></tr>
-    </tbody>
-  </table>
-
-  <h5>전제 조건 — 모두 *사용자 사전 셋업* (SoloSquad가 자동화하지 않음)</h5>
-
-  <ol>
-    <li><strong>git 설치 + push 인증</strong> — §4.2 Step 1 준비물 설치만 따라가면 OK. Windows·macOS는 첫 push 시 OS가 자동 처리. Linux는 SSH key 또는 PAT 별도 셋업 필요할 수 있음 (git/GitHub docs). 검증:
-      <pre><code>cd &lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;
-git push --dry-run
-# "Everything up-to-date" 또는 "To &lt;url&gt;..." → ✓ 통과
-# "Authentication failed" → 트러블슈팅 §9.1 참조</code></pre>
-    </li>
-    <li><strong>repo 등록</strong>
-      <pre><code>solosquad add repo https://github.com/me/my-saas.git --org my-saas</code></pre>
-    </li>
-    <li><strong>workspace.yaml dev_capability 활성</strong>
-      <pre><code># &lt;workspace&gt;/.solosquad/workspace.yaml
-dev_capability:
-  enabled: true                      # 마스터 토글 (기본 true)
-  require_push_confirmation: true    # git push 시 사용자 확인 (영구 true, 변경 불가)
-  bash_denylist:                     # workspace-strict 차단 명령 (선택)
-    - "rm -rf /"
-    - "shutdown"</code></pre>
-    </li>
-  </ol>
-
-  <h5>에이전트의 push 흐름</h5>
-  <pre><code>사용자 (command-&lt;handle&gt;):  "결제 모듈 Stripe 통합해줘"
-                ↓
-PM이 의도 분류 → Backend Developer SKILL spawn (dev_capability: true)
-                ↓
-BD가 repo cwd로 이동 → 코드 분석 → src/payments/ 추가 → 테스트
-                ↓
-git checkout -b feat/stripe-payment
-git add src/payments/
-git commit -m "feat: Stripe payment integration"
-                ↓
-🛑 [dev-confirm gate] PM이 사용자에게 메신저로 통지:
-   "git push origin feat/stripe-payment? (30분 timeout) [y/N]"
-                ↓
-사용자 "y"  → push 실행
-                ↓
-BD의 마지막 회신 (works-&lt;handle&gt;):
-   "✓ Branch pushed.
-    PR 생성하려면 아래 URL 클릭:
-    https://github.com/me/my-saas/compare/main...feat/stripe-payment"
-                ↓
-[여기서부터 사용자 책임]
-사용자가 URL 클릭 → GitHub 웹 UI에서 PR 생성 → 코드 검토 → 머지</code></pre>
-  <p><code>git push</code>는 <code>SENSITIVE_BASH_PREFIXES</code>에 박혀 있어 30분 timeout dev-confirmation 게이트를 통과해야 실행 (<code>src/bot/dev-confirm.ts</code>). 사용자가 timeout 내 응답 안 하면 push 자동 abort + <code>&lt;org&gt;/memory/dev-confirmations.jsonl</code>에 기록.</p>
-
-  <h5>온보딩에 추가할 항목 (dev_capability 사용자용)</h5>
-  <p>§4.2 9-step 외 dev_capability 사용자가 추가로 챙겨야 할 것 — *gh CLI 설치는 v0.8.6 범위에서 불필요*:</p>
-  <ul>
-    <li><strong>Step 1.5 — git push 인증 확인</strong> (선택, 실패 시만)
-      <pre><code>git push --dry-run    # 임의의 본인 repo에서
-# 실패 시 트러블슈팅 §9.1 참조</code></pre>
-    </li>
-    <li><strong>Step 7.5 (doctor 직후) — repo 등록 + push 검증</strong>
-      <pre><code>solosquad add repo &lt;url&gt; --org &lt;org&gt;
-cd &lt;workspace&gt;/&lt;org&gt;/repositories/&lt;repo&gt;
-git push --dry-run        # 워크스페이스 안에서도 인증 동작 확인</code></pre>
-    </li>
-    <li><strong>Step 7.7 — workspace.yaml dev_capability 명시</strong>
-      <pre><code>dev_capability:
-  enabled: true
-  require_push_confirmation: true  # 변경 불가, 박제
-  bash_denylist: []</code></pre>
-    </li>
-    <li><strong>Step 8.5 (봇 실행 직후) — 메신저 첫 dry test</strong>
-      <pre><code>command-&lt;handle&gt; 채널에:
-"&lt;repo-name&gt;에서 README의 오타 하나 고쳐서 push해줘"
-→ 작은 변경으로 전체 흐름(spawn → diff → commit → dev-confirm → push → compare URL) 검증</code></pre>
-    </li>
-    <li><strong>(선택) Step 8.7 — branch 보호 규칙</strong> — GitHub repo settings에서 main branch에 <code>Require pull request before merging</code> + <code>Require approvals: 1</code> 활성. PR 머지를 사용자가 명시적으로 승인하게 강제하는 안전망.</li>
-  </ul>
-
-  <div class="callout info">
-    <strong>v1.x 후속 — PR API 자동화 + 다중 에이전트 토론</strong>
-    v0.8.6은 *git push까지*가 에이전트 책임 경계입니다. 이후 PR 생성·리뷰·머지를 자동화하는 방향은 v1.x autonomous engine 확장 슬롯:
-    <ul>
-      <li><strong>gh CLI 트랙</strong> — <code>gh pr create</code>·<code>gh pr review</code>·<code>gh pr merge</code>를 bash로 호출. dev-confirm gate가 이미 <code>gh pr merge</code> 매칭. 사용자가 <code>gh auth login</code> 1회 + 워크플로 정의에 <code>auto_pr: true</code> 명시</li>
-      <li><strong>MCP 트랙</strong> — Anthropic 공식 <code>@modelcontextprotocol/server-github</code>를 Claude Code MCP config로 연결. native tool call로 PR 라이프사이클 다룸. structured 입출력으로 다중 에이전트 토론에 유리</li>
-      <li><strong>다중 에이전트 PR 토론</strong> — workflow.yaml schema v2의 <code>reviewers</code> 섹션 기반 자동 spawn (QA·Security·BusinessStrategist 등) + PM aggregation. <code>discussion_rounds</code> cap + <code>auto_merge: false</code> 영구 박제</li>
-    </ul>
-    상세 설계: <code>docs/plan/v0.8.6-migrate-hotfix-pr-workflow.md</code> §3, <code>docs/plan/v1.x-workflow-goal-routine-evolution.md</code> (PR workflow §추가 슬롯)
-  </div>
-  <h3 id="s9-5">9.5 자주 묻는 질문 (FAQ)</h3>
-
-  <p><strong>Q. 비용이 얼마나 드나요?</strong><br>
-  A. Claude Code 사용 가능한 플랜 구독료만 있으면 시작 가능 (Max 권장). SoloSquad는 v0.9 기준 *Claude Code via OAuth* 단일 백엔드. 클라우드 운영 시 VPS 월 $4~6 추가.</p>
-
-  <p><strong>Q. v1.0에서 Slack은 지원되나요?</strong><br>
-  A. <strong>v1.0 공식 지원 메신저는 Discord</strong> 한 종류. Slack 어댑터는 코드상 동봉되어 v0.9.x에서 사용하던 사용자는 계속 동작하지만, <strong>v1.0 SemVer 약속 대상이 아닙니다</strong> (post-v1.0 슬롯). 새로 시작하면 Discord 사용을 권장합니다. 페르소나를 분리하고 싶으면 Discord 워크스페이스 2개로 분리: <code>~/solopreneur/</code> + <code>~/elon-24-7/</code> 각자 독립된 <code>.env</code>·토큰·봇 계정. 이 제약은 v0.2.0+ — 이전 <code>MESSENGER=discord,slack</code> multi-target 문법은 미지원.</p>
-
-  <p><strong>Q. 시간대가 한국이 아니면?</strong><br>
-  A. <code>.env</code>의 <code>TZ=</code>를 변경 (예: <code>TZ=America/Los_Angeles</code>). Docker도 동일.</p>
-
-  <p><strong>Q. AI가 틀린 답을 하면?</strong><br>
-  A. AI는 도구입니다. 중요한 결정은 반드시 본인이 직접 확인. <code>solosquad rollback --workflow &lt;id&gt;</code> (v0.3+)로 spawn 결과 revert 가능. v0.4 자율 실행은 per-cycle git-snapshot keep/discard로 자동 보호.</p>
-
-  <p><strong>Q. Mac Mini 대신 Raspberry Pi로 돌릴 수 있나요?</strong><br>
-  A. Node.js 20+이 돌면 가능. 단, Claude Code CLI는 arm64 기반 리눅스를 공식 지원하는지 먼저 확인 필요.</p>
-
-  <p><strong>Q. 완전 오프라인에서 쓸 수 있나요?</strong><br>
-  A. 불가. Claude API와 Slack/Discord 서버 통신이 필수.</p>
-
-  <p><strong>Q. 업데이트 전에 꼭 해야 할 일이 있나요?</strong><br>
-  A. <code>solosquad bot</code> / <code>cron start</code>가 실행 중이면 먼저 정지. <code>docker compose down</code> 또는 터미널 <code>Ctrl+C</code>.</p>
-
-  <p><strong>Q. 매번 업데이트해야 하나요?</strong><br>
-  A. 아닙니다. 안정적으로 쓰고 있다면 급할 이유는 없음. 다만 <strong>보안 hotfix</strong>(예: v0.1.3 dotenv 누락)는 빠르게 적용 권장.</p>
-
-  <p><strong>Q. 업데이트 자동화가 가능한가요?</strong><br>
-  A. Docker 환경이면 <code>docker compose up -d --build</code>를 cron에 걸면 이미지 최신화됩니다. 단 <strong>마이그레이션 필요 시엔 자동화 불가</strong> — 사람의 확인이 들어가는 게 원칙.</p>
-
-  <p><strong>Q. 예전 버전으로 고정하고 싶어요.</strong><br>
-  A. <code>npm install -g solosquad@0.1.5</code>처럼 명시적 버전으로 설치. <code>solosquad update</code>가 업그레이드 제안해도 거절하면 됨.</p>
-
-  <p><strong>Q. 여러 사람이 한 머신에서 씁니다.</strong><br>
-  A. 각자 OS 계정을 다르게 쓰고, 각 계정의 홈 디렉토리에 독립된 워크스페이스를 두세요. 마이그레이션도 계정별로 따로 진행.</p>
-
-  <p><strong>Q. 베타·개발 채널이 있나요?</strong><br>
-  A. <code>solosquad update --channel dev</code>로 전환 가능 (단, 안정성 보장 없음). <code>--channel stable</code>이 기본.</p>
-
-  <p><strong>Q. v0.5에서 v0.6으로 업그레이드는 어떻게 하나요?</strong><br>
-  A. <code>npm install -g solosquad@latest</code> 후 워크스페이스 루트에서 <code>solosquad migrate --dry-run</code> 실행 → 보고서(<code>&lt;org&gt;/memory/migration-2026-XX-dryrun.md</code>) 검토 → 문제 없으면 <code>solosquad migrate --apply --confirm</code>. <code>--confirm</code> 플래그 없으면 거부됩니다 (실수 방지). 마이그레이션 후 <code>solosquad agent validate --all</code>이 자동 실행되어 실패 항목을 STDOUT에 보고합니다.</p>
-
-  <p><strong>Q. 마이그레이션이 "human_review_required" 항목을 보고하면?</strong><br>
-  A. v0.5 ledger의 일부 자산은 휴리스틱 기반 재배치라 100% 정확 불가 — <code>SKILL</code> 본문에서 "조직 색채" 추출 매칭 0건 케이스 등이 해당. 해당 항목은 <code>human_review_required: true</code> 마킹되어 자동 적용이 거부됩니다. 사용자가 보고서를 보고 수동으로 <code>&lt;org&gt;/agent-profile.yaml</code>의 해당 agent 섹션을 보강한 후 마이그레이션을 재실행하세요. 비파괴 원칙으로 원본은 손대지 않습니다.</p>
-
-  <p><strong>Q. v0.6 자율 reload가 너무 적극적이에요. 직접 트리거하고 싶어요.</strong><br>
-  A. <code>workspace.yaml.fs_watch.mode: manual</code>로 설정하면 자동 reload가 꺼집니다. SKILL 변경 후 <code>solosquad agent reload</code>로 명시 호출. <code>fs_watch.mode: prompt</code>(기본)는 PM이 메신저에서 적용 여부를 묻는 중간 모드입니다.</p>
-
-  <p><strong>Q. (v0.8.3) <code>solosquad update</code>와 <code>solosquad migrate</code>의 차이는?</strong><br>
-  A. <code>update</code>는 <strong>CLI 바이너리</strong>(npm 패키지) 자체를 갱신, <code>migrate</code>는 <strong>워크스페이스</strong> 스키마/레이아웃을 새 CLI 버전에 맞게 변환. 일반적인 흐름: ① <code>solosquad doctor</code>로 CLI ↔ workspace mismatch 확인 → ② <code>npm install -g solosquad@latest</code> 또는 <code>solosquad update</code>로 CLI 갱신 → ③ <code>solosquad migrate --dry-run</code> 미리보기 → ④ <code>solosquad migrate --apply</code>로 적용. doctor가 어느 명령이 필요한지 명시적으로 안내합니다 (v0.8.3 §7.3).</p>
-
-  <p><strong>Q. (v0.8.3) 기존 product code를 SoloSquad 워크스페이스 안으로 어떻게 옮기나요?</strong><br>
-  A. ① <code>cd ~/projects/my-saas &amp;&amp; git status</code>로 untracked 정리·<code>git push</code>로 안전망 확보 → ② <code>mkdir ~/solosquad &amp;&amp; cd ~/solosquad &amp;&amp; solosquad init</code> → ③ <strong><code>solosquad add repo ~/projects/my-saas --dry-run</code></strong>으로 폴더 매핑·사이즈·위험 5종(IDE lock·심링크·외부 절대경로·slug 충돌·활성 프로세스) 미리 확인 → ④ <code>solosquad add repo ~/projects/my-saas</code>로 실제 이동(또는 <code>--keep-original</code>로 복사). 원본 사용자 파일은 byte-identical (v0.7 클래스 A 룰). SoloSquad가 추가하는 건 <code>&lt;repo&gt;/.solosquad/repo.yaml</code> 1개뿐.</p>
-
-  <p><strong>Q. (v0.8.3) 기존 리포 이동 후 IDE 경로가 깨졌어요.</strong><br>
-  A. <code>.vscode/settings.json</code>·<code>.idea/workspace.xml</code> 같은 IDE 설정에 <strong>절대경로</strong>가 들어있는 경우 SoloSquad는 사용자 파일을 변형하지 않으므로 사용자가 수동으로 갱신해야 합니다. <code>solosquad add repo &lt;path&gt; --dry-run</code> 출력에 절대경로 설정이 감지된 IDE 파일 경고가 표시됩니다. cron 작업·alias·CI runner 경로도 동일 — 외부 시스템이 옛 경로를 가리키면 사용자가 갱신.</p>
-
-  <p><strong>Q. (v0.8.3) 봇이 무엇을 하고 있는지 보고 싶어요 — 로그가 어디 있나요?</strong><br>
-  A. 환경변수 <code>SOLOSQUAD_LOG_FILE=1</code>을 설정하면 <code>&lt;workspace&gt;/.solosquad/logs/solosquad-YYYY-MM-DD.log</code>에 일별 rolling. <code>solosquad logs --tail 200 --follow</code>로 실시간 tail. <code>--type costs/spawn/stop-hook/dev-confirm/migration</code>로 4 operational jsonl 직접 조회. 보존은 14일(매일 00:30 log-rotate routine이 자동 정리).</p>
-
-  <p><strong>Q. (v0.8.3) <code>solosquad logout</code>은 어디로 갔나요?</strong><br>
-  A. v0.7에서 추가됐다가 v0.8.3에서 제거됐습니다. 사용 가치 < 구현 복잡도 판정. 대체 흐름: 봇 일시 중지는 <strong>Ctrl+C</strong>로 프로세스 종료(다시 시작은 <code>solosquad bot</code>), .env 시크릿 마스킹/REVOKE 체크리스트는 <code>solosquad uninstall --archive-only</code>가 동일하게 제공, sessions 보관은 <code>&lt;org&gt;/.solosquad/sessions/</code>에서 직접 이동 또는 <code>solosquad chief reset --user &lt;id&gt;</code>. 기존 <code>logout.lock</code> 파일은 v0.8.3에서 inert가 되었으므로 수동 삭제 가능.</p>
-
-  <p><strong>Q. (v0.8.3) trajectory 자동 등록은 언제 활성화되나요?</strong><br>
-  A. v0.6에서 정의한 ROI 4지표(① 30일 제안 ≥ 5건 ② 채택률 ≥ 60% ③ 채택 SKILL의 30일 사용률 ≥ 평균 ④ reject cooldown < 30%) 중 모두 통과 시 v0.9에서 <code>workspace.yaml.trajectory.auto_register: true</code>가 기본값이 됩니다. 1개라도 fail이면 "제안만 영구" 잠금. v0.8.3 패치는 측정값을 CHANGELOG에 박제만 합니다 (자동 등록 코드는 v0.9에서 추가).</p>
-
+  <h3 id="s9-4">9.4 FAQ</h3>
+  <p><strong>Q. 메신저(Discord · Slack)는?</strong><br>v2 에는 아직 없습니다. v2.4 에서 다시 붙습니다. 지금은 CLI 와 고객사 웹을 씁니다.</p>
+  <p><strong>Q. 한 컴퓨터에서 여러 고객사를 돌릴 수 있나요?</strong><br>네. 모든 경로를 인자로 받아서 고객사마다 다른 엔진 버전도 나란히 돌 수 있습니다. 고객사마다 <code>serve</code> 를 다른 포트로 띄웁니다.</p>
+  <p><strong>Q. 비용은 어디서 보나요?</strong><br><code>solosquad status</code> 의 연결별 지출, 웹의 연결 화면. 월 상한은 연결의 <code>--budget</code> 과 <code>policy.yaml</code> 의 <code>budget</code>.</p>
+  <p><strong>Q. 한 줄 설치는 언제?</strong><br>v2.3 의 설치 · 업데이트 흐름과 함께 옵니다(<code>curl</code> / <code>irm</code>).</p>
 </section>
 
 </main>
@@ -1563,7 +720,7 @@ git push --dry-run        # 워크스페이스 안에서도 인증 동작 확인
   });
 
   // Sub-link click: switch to parent section first, then scroll to anchor
-  document.querySelectorAll('nav .sub li a').forEach(sublink => {
+  document.querySelectorAll('nav .sub li a, main a[href^="#s"]').forEach(sublink => {
     sublink.addEventListener('click', e => {
       e.preventDefault();
       const hash = sublink.getAttribute('href');           // "#s1-2"
