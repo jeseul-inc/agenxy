@@ -1418,12 +1418,12 @@ describe('the entrance: a clay ball that becomes the penguin', () => {
 describe('the site footer (2026-11-14)', () => {
   const check = (footer: HTMLElement, owner: string, policy: string, locale: 'ko' | 'en' = 'ko') => {
     expect(within(footer).getByText(owner)).toBeTruthy();
-    expect(within(footer).getByRole('link', { name: 'contact@toronchul.app' }).getAttribute('href')).toBe('mailto:contact@toronchul.app');
+    expect(within(footer).getByRole('link', { name: 'contact@agenxy.app' }).getAttribute('href')).toBe('mailto:contact@agenxy.app');
     expect(within(footer).getByRole('link', { name: policy }).getAttribute('href')).toBe('/privacy');
     // 이용약관 before 개인정보처리방침 (2026-12-05)
     const links = within(footer).getAllByRole('link').map((a) => a.getAttribute('href'));
     // the company name goes to the company page (2026-12-05)
-    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@toronchul.app', 'https://github.com/jeseul-inc/agenxy']);
+    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@agenxy.app', 'https://github.com/jeseul-inc/agenxy']);
     expect(footer.textContent).not.toContain('©'); // removed 2026-12-05
     expect(footer.textContent).not.toMatch(/주소|Address/); // the address alone, no label
     // the legal name and address in the page's language, and the registration number (2026-12-20)

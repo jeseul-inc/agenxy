@@ -26,7 +26,8 @@ export const SITE = {
   } as Record<Locale, string>,
   /** 대표자 = 개인정보 보호책임자 · English "Jung Seungwon" (2026-12-20, family name first — the user's order) */
   owner: { ko: '정승원', en: 'Jung Seungwon', 'zh-CN': 'Jung Seungwon' } as Record<Locale, string>,
-  email: 'contact@toronchul.app',
+  /** the public contact address (2026-12-20 — user: contact@agenxy.app) */
+  email: 'contact@agenxy.app',
   /**
    * The company page's partners (2026-12-05 — user: "파트너는 클로베어, 부르르에이아이, Outstanding Pros 3곳"),
    * their names as they write them, in every language (no logos yet — names in text). Clients are on hold.
