@@ -1423,7 +1423,7 @@ describe('the site footer (2026-11-14)', () => {
     // 이용약관 before 개인정보처리방침 (2026-12-05)
     const links = within(footer).getAllByRole('link').map((a) => a.getAttribute('href'));
     // the company name goes to the company page (2026-12-05)
-    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@toronchul.app']);
+    expect(links).toEqual(['/company', '/terms', '/privacy', 'mailto:contact@toronchul.app', 'https://github.com/jeseul-inc/agenxy']);
     expect(footer.textContent).not.toContain('©'); // removed 2026-12-05
     expect(footer.textContent).not.toMatch(/주소|Address/); // the address alone, no label
     // the legal name and address in the page's language, and the registration number (2026-12-20)

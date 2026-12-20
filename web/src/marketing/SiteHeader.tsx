@@ -1,5 +1,5 @@
 // The one top bar of every marketing page (2026-12-05 — user: "gnb도 모든 페이지 통일"): the agenxy logo
-// with the family sites (FamilyMenu), 상담/데모 문의 (the request modal) and 로그인 (the login modal); the language floats in the right margin
+// with the family sites (FamilyMenu), the 개발자 menu (DevMenu, 2026-12-20), 상담/데모 문의 (the request modal) and 로그인 (the login modal); the language floats in the right margin
 // (LocaleFloat). Fixed, see-through, its
 // hairline from the top of the page (landing.css `.landing-top`). The logo reloads `/` at its top.
 // `SitePage` is the frame of every page but the landing: this bar, the page's two edge lines (the same
@@ -8,6 +8,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
+import { DevMenu } from './DevMenu';
 import { FamilyMenu } from './FamilyMenu';
 import { useInquiry } from './Inquiry';
 import { useLogin } from './LoginModal';
@@ -41,6 +42,10 @@ export function SiteHeader() {
             </a>
           </FamilyMenu>
         </p>
+        {/* 2026-12-20 (user: "로고 오른쪽에 개발자/Developers 메뉴"): the docs and the changelog */}
+        <nav className="landing-nav" aria-label={t('dev.nav')}>
+          <DevMenu />
+        </nav>
         <div className="landing-top-actions">
           {/* 2026-12-07 (user: "데모 체험 버튼 라벨 '상담/데모 문의'로 바꾸고, 버튼 클릭하면 문의하기 모달 띄워. 로그인
               버튼 클릭하면 로그인 모달"): both open a modal over the page */}

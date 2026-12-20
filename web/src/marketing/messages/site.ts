@@ -42,4 +42,12 @@ export const SITE = {
   /** The company page (제슬) and the family site 토론철 (2026-12-05). */
   companyPath: '/company',
   toronchul: 'https://toronchul.app',
+  /**
+   * The footer's icons on the right (2026-12-20 — user: "푸터 오른쪽에 깃허브 아이콘 추가하고 링크 … 나중에 sns
+   * 만들면 아이콘 추가할거임"): one entry per channel, in order. Add an SNS here and its mark in SiteFooter's MARKS.
+   */
+  socials: [{ id: 'github', href: 'https://github.com/jeseul-inc/agenxy' }],
+  /** The developer pages (2026-12-20): the manual and the changelog */
+  docsPath: '/docs',
+  changelogPath: '/changelog',
 } as const;

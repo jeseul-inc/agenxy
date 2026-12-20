@@ -59,7 +59,7 @@ describe('/privacy', () => {
     const h2 = screen.getAllByRole('heading', { level: 2 });
     expect(h2).toHaveLength(12);
     expect(h2[0].textContent).toBe(first);
-    const toc = screen.getByRole('navigation');
+    const toc = container.querySelector<HTMLElement>('.site-policy-toc')!;
     expect(within(toc).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(POLICY_SECTIONS.map((id) => `#policy-${id}`));
     expect(container.textContent).toContain(SITE.policyEffective);
     // the translations say the Korean text prevails; the Korean page does not need to

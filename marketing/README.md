@@ -16,7 +16,7 @@ or example data (C62).
 
 - **Static pages**: the marketing build of `web/` (`npm --prefix ../web run build:marketing` →
   `marketing/public/`), served by Workers Static Assets. `/login`, `/login/help`, `/demo`,
-  `/privacy` (the privacy policy) and `/demo/app/…` are client routes (SPA fallback). `/policy`
+  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) and `/demo/app/…` are client routes (SPA fallback). `/policy`
   gets a **301 to `/privacy`** from the Worker (it runs first for that path).
 - **The demo** (`/demo/app/…`, 2026-11-13): the customer web's own screens running in the
   browser against an in-memory engine (`web/src/demo/`) — the example company 모아 리빙 and its
