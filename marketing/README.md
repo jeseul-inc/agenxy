@@ -280,7 +280,13 @@ them):
 Clarity keeps recordings 30 days and heatmaps 13 months (its own retention, as the policy says).
 
 
-## Deploy (you run these; this repo never deploys)
+## Deploy
+
+**Routine deploys are Claude's (2026-12-20 — user: "니가 배포해").** Once a PR is merged to main
+and main's CI is green, Claude deploys from an up-to-date `main`: `cd marketing && npm run deploy`
+(step 7), then checks agenxy.app serves the new build. Never from a feature branch.
+
+The one-time setup below (Cloudflare login, D1, secrets, the domain) stays with the owner:
 
 1. `cd marketing && npm ci`
 2. `npx wrangler login`
