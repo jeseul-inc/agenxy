@@ -136,6 +136,7 @@ export const en: Record<MarketingKey, string> = {
   'demo.login.lead': 'Look around a sample company’s office with the demo account you received.',
   'demo.login.note': 'The demo runs on sample data.',
   'demo.login.failed': "Please check your email and password. If your demo has ended, let us know.",
+  'demo.login.passwordAscii': "Passwords use English letters and numbers only. Check your keyboard language.",
   'demo.login.submit': 'Start the demo',
   'demo.login.customer': "Log in with a company account",
   'terms.title': 'Terms of use',

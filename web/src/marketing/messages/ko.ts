@@ -134,6 +134,7 @@ export const ko = {
   'demo.login.lead': '받으신 데모 계정으로 예시 회사의 사무실을 둘러보세요.',
   'demo.login.note': '데모는 예시 데이터로 움직여요.',
   'demo.login.failed': "이메일과 비밀번호를 다시 확인해 주세요. 데모 기간이 끝났다면 담당자에게 알려 주세요.",
+  'demo.login.passwordAscii': "비밀번호는 영문·숫자로만 입력해요. 한/영 키를 확인해 주세요.",
   'demo.login.submit': '데모 시작하기',
   'demo.login.customer': "회사 계정으로 로그인",
   'terms.title': '이용약관',

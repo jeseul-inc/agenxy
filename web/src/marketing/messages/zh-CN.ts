@@ -136,6 +136,7 @@ export const zhCN: Record<MarketingKey, string> = {
   'demo.login.lead': '用收到的演示账号，看看示例公司的办公室。',
   'demo.login.note': '演示使用示例数据运行。',
   'demo.login.failed': "请再次确认邮箱和密码。如果演示期限已结束，请联系我们。",
+  'demo.login.passwordAscii': "密码只能输入英文字母和数字。请检查输入法。",
   'demo.login.submit': '开始演示',
   'demo.login.customer': "使用公司账号登录",
   'terms.title': '使用条款',

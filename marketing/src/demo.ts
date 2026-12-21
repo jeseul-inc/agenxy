@@ -18,7 +18,7 @@ import { num, type Env } from './env';
 import { hmac, ipHash, iso, json, sameSecret, sleep, withinLimit } from './http';
 import type { Inquiry } from './validate';
 import { demoPassword } from '../scripts/lib/demo-password.mjs';
-import { DUMMY_HASH, hashPassword, verifyPassword } from '../scripts/lib/password.mjs';
+import { DUMMY_HASH, hashPassword, isPasswordShape, verifyPassword } from '../scripts/lib/password.mjs';
 
 export const COOKIE = 'ss_demo';
 export const DEMO_LOGIN = '/demo';
@@ -138,7 +138,7 @@ async function loginFields(req: Request): Promise<{ username: string; password: 
   const body = await req.text();
   if (body.length > 2048) return null;
   const f = new URLSearchParams(body);
-  return { username: (f.get('username') ?? '').normalize('NFKC').trim(), password: f.get('password') ?? '' };
+  return { username: (f.get('username') ?? '').normalize('NFKC').trim(), password: (f.get('password') ?? '').trim() };
 }
 
 export async function postLogin(req: Request, env: Env): Promise<Response> {
@@ -155,7 +155,8 @@ export async function postLogin(req: Request, env: Env): Promise<Response> {
   const perId = id ? await withinLimit(env.DB, `demo-login-id:${id.toLowerCase()}`, 3600, num(env.DEMO_LOGIN_LIMIT_PER_ID_HOUR, 20)) : true;
   const row = id ? await account(env, id) : null;
   // the hash is checked whatever came in, so every answer costs the same
-  const passwordOk = await verifyPassword(fields?.password ?? '', row?.password_hash ?? DUMMY_HASH);
+  // the hash is checked even for a password outside the rule (English letters, digits, symbols), so it answers in the same time
+  const passwordOk = (await verifyPassword(fields?.password ?? '', row?.password_hash ?? DUMMY_HASH)) && isPasswordShape(fields?.password);
   // no registration number any more (2026-12-07 — user: "데모 로그인에서도 국가 선택이랑 같이 빼"): the email and the password
   const now = Date.now();
   const ok = perMin && perHour && perId && !!secret(env) && passwordOk && usable(row, now);

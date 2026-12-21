@@ -129,6 +129,21 @@ describe('the demo login (/demo)', () => {
     expect(calls).toEqual([]);
   });
 
+  it('a password is English letters and numbers only (2026-12-21): Korean typed by mistake is said at once and stops the form', () => {
+    stubSite();
+    site('/demo');
+    const form = screen.getByTestId('demo-form') as HTMLFormElement;
+    const password = within(form).getByLabelText('비밀번호') as HTMLInputElement;
+    fireEvent.change(password, { target: { value: 'ㅂㅕㄷㄷㅜ5678' } });
+    expect(screen.getByTestId('demo-password-ascii').textContent).toBe('비밀번호는 영문·숫자로만 입력해요. 한/영 키를 확인해 주세요.');
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+    expect(password.validity.valid).toBe(false);
+    fireEvent.change(password, { target: { value: 'queen5678' } });
+    expect(screen.queryByTestId('demo-password-ascii')).toBeNull();
+    expect(password.validity.valid).toBe(true);
+    expect(password.getAttribute('aria-invalid')).toBeNull();
+  });
+
   it('?error=1 (every failure the same): one sentence, no hint at which field was wrong', () => {
     stubSite();
     site('/demo?error=1&u=samsungDemo');

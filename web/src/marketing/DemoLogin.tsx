@@ -6,12 +6,13 @@
 // 아이디 말고 이메일이라고 하고 서브 텍스트 빼"). `?u=` fills the email (the login router sends the code
 // `demo` here); the request modal's completion screen fills it too (router state, else sessionStorage —
 // never the password, never in the address). The request line opens the request modal.
-import { useEffect, useMemo } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Mascot } from '../characters/PenguinIcon';
 import { useI18n } from '../i18n';
 import { ICON } from '../icons';
 import { SitePage } from './SiteHeader';
+import { isPasswordShape } from '../../../marketing/scripts/lib/password.mjs';
 import { DEMO_PREFILL_KEY, useInquiry, type DemoPrefill } from './Inquiry';
 
 export const DEMO_LOGIN_ACTION = '/api/demo/login';
@@ -38,6 +39,15 @@ export function DemoLoginForm({ prefill, inModal = false }: { prefill: Partial<D
   const [params] = useSearchParams();
   const failed = params.get('error') === '1';
   const id = prefill.id ?? (params.get('u') ?? '').slice(0, MAX_ID);
+  // English letters, digits and symbols only (2026-12-21): Korean typed with the keyboard left on is said
+  // at once and stops the form, instead of coming back as a wrong password
+  const [notAscii, setNotAscii] = useState(false);
+  const hintId = useId();
+  const checkPassword = (input: HTMLInputElement) => {
+    const bad = input.value.trim() !== '' && !isPasswordShape(input.value.trim());
+    input.setCustomValidity(bad ? t('demo.login.passwordAscii') : '');
+    setNotAscii(bad);
+  };
 
   return (
     <form className={inModal ? 'site-login-form' : 'auth-card'} method="post" action={DEMO_LOGIN_ACTION} data-testid="demo-form">
@@ -61,7 +71,23 @@ export function DemoLoginForm({ prefill, inModal = false }: { prefill: Partial<D
       </label>
       <label className="field">
         <span>{t('auth.password')}</span>
-        <input name="password" type="password" autoComplete="current-password" required autoFocus={!inModal && !!id} />
+        <input
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          autoFocus={!inModal && !!id}
+          onChange={(e) => checkPassword(e.currentTarget)}
+          aria-invalid={notAscii || undefined}
+          aria-describedby={notAscii ? hintId : undefined}
+        />
+        {notAscii && (
+          <small className="inquiry-error" id={hintId} role="alert" data-testid="demo-password-ascii">
+            {t('demo.login.passwordAscii')}
+          </small>
+        )}
       </label>
       <button className="btn is-primary is-block">{t('demo.login.submit')}</button>
       {/* above the request line (2026-12-07 — user: "'데모는 예시 데이터로 움직여요.' 문의 신청 텍스트 위에") */}
