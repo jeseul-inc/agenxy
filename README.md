@@ -1,5 +1,6 @@
 <h1 align="center">
   <a href="https://agenxy.app">
+    <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/character/landing-penguin.webp" height="76" alt="">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink-dark.svg">
       <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink.svg" width="280" alt="agenxy">
@@ -27,6 +28,15 @@
 ## What is agenxy?
 
 **agenxy** is an open-source virtual office for solo founders and small businesses. Open it in your browser to assign work to your AI agents, see who’s doing what, approve important decisions and review the team’s reports.
+
+<p align="center">
+  <a href="https://agenxy.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png">
+      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png" width="640" alt="The agenxy AI team in its virtual office">
+    </picture>
+  </a>
+</p>
 
 ## Try a task
 
