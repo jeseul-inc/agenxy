@@ -40,6 +40,7 @@ export type ErrorCode =
   | 'username_invalid'
   | 'username_taken'
   | 'password_too_short'
+  | 'password_characters'
   | 'last_owner'
   | 'assignment_invalid'
   | 'assignment_duplicate'

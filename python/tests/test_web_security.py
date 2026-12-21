@@ -57,7 +57,7 @@ CUST, ORG, WS = "/api", "/api/o/{org}", "/api/o/{org}/w/{ws}"
 KEYS: dict[str, tuple[str, str, dict[str, Any] | None]] = {
     # customer
     "users.list": ("GET", f"{CUST}/users", None),
-    "users.create": ("POST", f"{CUST}/users", {"username": "x", "password": "long enough pw"}),
+    "users.create": ("POST", f"{CUST}/users", {"username": "x", "password": "long-enough-pw"}),
     "users.update": ("PATCH", f"{CUST}/users/{{uid}}", {"role": "owner"}),
     "access.get": ("GET", f"{CUST}/access", None),
     "access.update": ("PUT", f"{CUST}/access", {"allowed_networks": []}),

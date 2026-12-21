@@ -151,7 +151,7 @@ async def test_retention_removes_only_what_has_aged_out(tmp_path: Path) -> None:
     up = inst.workflows.save_upload("원장.csv", b"a,b\n1,2\n")  # type: ignore[union-attr]
     meta = inst.workflows.uploads / f"{up['id']}.json"  # type: ignore[union-attr]
     meta.write_text(json.dumps({**up, "created": now - 100 * DAY}), encoding="utf-8")
-    user = accounts.create_user("kim", "correct horse battery", Role.STAFF)
+    user = accounts.create_user("kim", "correct-horse-battery", Role.STAFF)
     accounts.audit(user.id, "ancient", "")
     accounts._q("UPDATE audit SET ts = ? WHERE action = 'ancient'", (now - 400 * DAY,))
 
@@ -167,7 +167,7 @@ def test_backup_copies_every_database_of_the_customer(tmp_path: Path) -> None:
     sol = _solution(tmp_path)
     assert CliRunner().invoke(app, ["add", "workspace", "busan", "--org", "moa", "-s", str(sol)])
     engine = build_engine(sol)
-    engine.accounts.create_user("boss", "correct horse battery", Role.OWNER)
+    engine.accounts.create_user("boss", "correct-horse-battery", Role.OWNER)
     engine.runtimes[("moa", "hq")].manager.store.create_thread("t")
     manifest = backup_customer(engine, tmp_path / "bk")
     assert [f["name"] for f in manifest["files"]] == [

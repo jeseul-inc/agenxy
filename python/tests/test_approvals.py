@@ -69,7 +69,7 @@ async def test_org_chart_shows_agents_and_people(tmp_path: Path) -> None:
         async with o.client() as boss:
             h = await o.login(boss, "boss", Role.OWNER)
             kim = o.accounts.create_user(
-                "kim", "correct horse battery", Role.STAFF, display="김대리",
+                "kim", "correct-horse-battery", Role.STAFF, display="김대리",
                 assignments=[Assignment("tesla", None, Role.STAFF)],
             )  # fmt: skip
             # a title and teams are per org since decision 57: the org's people, not the account
@@ -231,7 +231,7 @@ async def test_workflow_review_is_approved_by_its_team(tmp_path: Path) -> None:
     try:
         async with o.client() as boss, o.client("203.0.113.9") as lee:
             hb = await o.login(boss, "boss", Role.OWNER)
-            lee_user = o.web.staff("lee", "correct horse battery")
+            lee_user = o.web.staff("lee", "correct-horse-battery")
             o.web.org.set_member(lee_user.id, teams=["business"])
             hl = await o.login_existing(lee, "lee")
             up = wf.save_upload("원장.csv", LEDGER_CSV.encode())

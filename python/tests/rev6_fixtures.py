@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 from solosquad.web_api import totp
 from solosquad.web_api.accounts import AccountStore, Role, SessionStage
 
-PASSWORD = "correct horse battery"
+PASSWORD = "correct-horse-battery"
 
 
 @dataclass

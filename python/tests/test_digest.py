@@ -61,7 +61,7 @@ def _away_since(accounts: AccountStore, uid: str, t: float) -> None:
 
 def test_presence_visits_and_acknowledge(tmp_path: Path) -> None:
     store = AccountStore(tmp_path / "core.db")
-    uid = store.create_user("boss", "correct horse battery", Role.OWNER).id
+    uid = store.create_user("boss", "correct-horse-battery", Role.OWNER).id
     assert store.presence(uid) is None
     t0 = 1_000_000.0
     first = store.touch(uid, t0)
@@ -88,7 +88,7 @@ def test_presence_visits_and_acknowledge(tmp_path: Path) -> None:
 def test_people_already_here_start_from_their_newest_audited_action(tmp_path: Path) -> None:
     path = tmp_path / "core.db"
     store = AccountStore(path)
-    uid = store.create_user("boss", "correct horse battery", Role.OWNER).id
+    uid = store.create_user("boss", "correct-horse-battery", Role.OWNER).id
     store.audit(uid, "login", "203.0.113.5")
     when = store.audit_log()[0]["ts"]
     db = store.connection()

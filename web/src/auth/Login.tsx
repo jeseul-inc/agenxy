@@ -6,6 +6,7 @@ import { errorCode, errorKey } from '../api/errors';
 import { keys, useHealth } from '../api/queries';
 import type { Me } from '../api/types.gen';
 import { LocalePicker } from '../components/LocalePicker';
+import { PasswordRuleHint, passwordOffRule } from '../components/PasswordRule';
 import { Mascot } from '../characters/PenguinIcon';
 import { ICON } from '../icons';
 import { useI18n, type MessageKey } from '../i18n';
@@ -72,6 +73,7 @@ export function Login() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (passwordOffRule(password)) return; // the hint under the field already says why
     setBusy(true);
     setError(null);
     try {
@@ -103,7 +105,18 @@ export function Login() {
         </label>
         <label className="field">
           <span>{t('auth.password')}</span>
-          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input
+            type="password"
+            autoComplete="current-password"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            aria-invalid={passwordOffRule(password) || undefined}
+            aria-describedby={passwordOffRule(password) ? 'login-password-rule' : undefined}
+          />
+          <PasswordRuleHint value={password} id="login-password-rule" />
         </label>
         {askCode && (
           <label className="field">
