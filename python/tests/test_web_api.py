@@ -25,7 +25,7 @@ from solosquad.web_api import totp
 from solosquad.web_api.accounts import Role
 from solosquad.web_api.app import CSP, CSRF_HEADER, SESSION_COOKIE
 
-PASSWORD = "correct horse battery"
+PASSWORD = "correct-horse-battery"
 TOKEN = "local-cli-token"
 
 
@@ -161,6 +161,11 @@ async def test_roles_owner_manages_staff_works(office: Office) -> None:
         r = await boss.post("/api/users", json=short, headers=h)
         assert r.status_code == 400 and r.json()["code"] == "password_too_short"
         assert r.json()["params"] == {"min": 10}
+        # the demo login's rule (2026-12-22): English letters, digits and symbols — no Korean, no spaces
+        for bad_pw in ["비밀번호비밀번호12", "correct horse battery", "x" * 129]:
+            bad_body = {**kim_body, "username": "lee", "password": bad_pw}
+            r = await boss.post("/api/users", json=bad_body, headers=h)
+            assert r.status_code == 400 and r.json()["code"] == "password_characters", bad_pw
         r = await boss.post("/api/users", json=kim_body, headers=h)
         assert r.status_code == 400 and r.json()["code"] == "username_taken"
         assert r.json()["params"] == {"username": "kim"}

@@ -14,6 +14,7 @@ import { AgentAccessPanel } from './calendar/common';
 import { ScopeEyebrow } from '../components/ScopeEyebrow';
 import { ScrollLock } from '../components/scrollLock';
 import { Modal } from '../components/Modal';
+import { PasswordRuleHint, passwordOffRule } from '../components/PasswordRule';
 import { ICON } from '../icons';
 import { workspaceName } from '../lib/names';
 import { AssignmentChips, AssignmentsDialog, AssignmentsEditor, type Assignment } from './settings/Assignments';
@@ -198,11 +199,20 @@ function AccountSettings() {
       </p>
       <label className="field">
         <span>{t('settings.newPassword')}</span>
-        <input type="password" autoComplete="new-password" minLength={10} value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <input
+          type="password"
+          autoComplete="new-password"
+          minLength={10}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          aria-invalid={passwordOffRule(password) || undefined}
+        />
+        <PasswordRuleHint value={password} id="own-password-rule" />
         <small className="dash-hint">{t('settings.passwordHint')}</small>
       </label>
       {error && <p className="form-error">{error}</p>}
-      <button className="btn is-primary" disabled={change.isPending || password.length < 10}>
+      <button className="btn is-primary" disabled={change.isPending || password.length < 10 || passwordOffRule(password)}>
         {t('settings.changePassword')}
       </button>
     </form>
@@ -624,6 +634,7 @@ function AddMemberModal({ onClose, onAdded }: { onClose: () => void; onAdded: (u
     const found: Partial<Record<Field, string>> = {};
     if (!form.username.trim()) found.username = t('users.usernameRequired');
     if (form.password.length < MIN_PASSWORD) found.password = t('users.passwordShort', { n: MIN_PASSWORD });
+    else if (passwordOffRule(form.password)) found.password = t('error.password_characters');
     if (form.role === 'staff' && !assignments.length) found.assignments = t('users.assignRequired');
     setProblems(found);
     return !Object.keys(found).length;
@@ -646,7 +657,7 @@ function AddMemberModal({ onClose, onAdded }: { onClose: () => void; onAdded: (u
             onError: (err) => {
               const code = errorCode(err);
               if (code === 'username_taken' || code === 'username_invalid') setProblems({ username: errorText(err, t) });
-              else if (code === 'password_too_short') setProblems({ password: errorText(err, t) });
+              else if (code === 'password_too_short' || code === 'password_characters') setProblems({ password: errorText(err, t) });
               else setError(errorText(err, t));
             },
           });
@@ -684,9 +695,10 @@ function AddMemberModal({ onClose, onAdded }: { onClose: () => void; onAdded: (u
               autoComplete="new-password"
               value={form.password}
               onChange={(e) => set('password', e.target.value)}
-              aria-invalid={!!problems.password}
+              aria-invalid={!!problems.password || passwordOffRule(form.password)}
               aria-describedby={describe('password')}
             />
+            {!problems.password && <PasswordRuleHint value={form.password} id="member-password-rule" />}
             {problems.password && (
               <small id="member-password-error" className="form-error">
                 {problems.password}

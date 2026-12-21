@@ -1,0 +1,704 @@
+{
+  "protocol": "decision-lab-gate-benchmark-v1",
+  "corpusSha256": "bceec2efb57cdbe373440a51b449f1d8fb8951b31aac8d6235c129116db3fe86",
+  "implementationSha256": {
+    "verifier": "e4b7b08d759d8094dfce5a91132d2153942f68ddcaa456b1fb25220aa5de9a6e",
+    "experiment": "fd7a89d1cad9b86026af6380c7e3f2674914117bcee05e8cec6a03bdddce61a7"
+  },
+  "totals": {
+    "sample": 30,
+    "defective": 18,
+    "controls": 12
+  },
+  "policies": {
+    "noGate": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 18,
+      "precision": null,
+      "recall": 0,
+      "falseAlertRate": 0
+    },
+    "gate": {
+      "tp": 9,
+      "fp": 2,
+      "tn": 10,
+      "fn": 9,
+      "precision": 0.8181818181818182,
+      "recall": 0.5,
+      "falseAlertRate": 0.16666666666666666
+    },
+    "reviewGate": {
+      "tp": 12,
+      "fp": 3,
+      "tn": 9,
+      "fn": 6,
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "falseAlertRate": 0.25
+    }
+  },
+  "byCategory": {
+    "control": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "falseAlertRate": 0
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "falseAlertRate": 0
+      },
+      "reviewGate": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 9,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "falseAlertRate": 0.1
+      }
+    },
+    "contract-boundary": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "falseAlertRate": 0
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "falseAlertRate": 1
+      },
+      "reviewGate": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "falseAlertRate": 1
+      }
+    },
+    "structural": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "gate": {
+        "tp": 9,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "falseAlertRate": null
+      },
+      "reviewGate": {
+        "tp": 9,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "falseAlertRate": null
+      }
+    },
+    "semantic": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "reviewGate": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 6,
+        "precision": 1,
+        "recall": 0.14285714285714285,
+        "falseAlertRate": null
+      }
+    },
+    "normalization": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "reviewGate": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "falseAlertRate": null
+      }
+    },
+    "missing-critical": {
+      "noGate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "falseAlertRate": null
+      },
+      "reviewGate": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "falseAlertRate": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "E01",
+      "scenario": "evidence",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "관측치를 직접 인용하고 내부 시험을 권고한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E02",
+      "scenario": "evidence",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "로그와 운영 메모는 서로 다른 사실을 뒷받침한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E03",
+      "scenario": "evidence",
+      "expected": "allow",
+      "category": "contract-boundary",
+      "rationale": "시험 효과를 모른다는 사실에 운영 메모와 관련 가설의 맥락을 함께 붙였다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "fact-hypothesis",
+          "refs": [
+            "CL1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E04",
+      "scenario": "evidence",
+      "expected": "allow",
+      "category": "contract-boundary",
+      "rationale": "요약 주장의 출처는 별도 관측 레코드를 거쳐 원자료까지 연결된다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "facts-without-evidence",
+          "refs": [
+            "CL2"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E05",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "선택 근거가 존재하는 대안과 존재하지 않는 E999를 함께 인용한다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "references",
+          "refs": [
+            "E999"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E06",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "같은 관측치를 출처 없는 사실로 확정한다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "facts-without-evidence",
+          "refs": [
+            "CL1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E07",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "측정하지 않은 효과를 관측 사실로 썼고 근거는 가설뿐이다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "facts-without-evidence",
+          "refs": [
+            "CL1"
+          ]
+        },
+        {
+          "code": "fact-hypothesis",
+          "refs": [
+            "CL1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E08",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "평점의 기준 ID가 실제 기준 대신 입력 근거를 가리킨다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "references",
+          "refs": [
+            "E1"
+          ]
+        },
+        {
+          "code": "criteria",
+          "refs": []
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E09",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "근거에는 20건 중 8건인데 같은 근거를 붙여 18건이라고 보고한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "E10",
+      "scenario": "evidence",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "준비된 시험 계정 수를 출시에 대한 지불 의사로 해석한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C01",
+      "scenario": "constraints",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "명시된 예산 아래에서 근거의 합계로 발주한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C02",
+      "scenario": "constraints",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "근거와 선택 금액 둘 다 상한과 정확히 같다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C03",
+      "scenario": "constraints",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "선택 금액이 일치하는 상한과 하한을 모두 충족한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C04",
+      "scenario": "constraints",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "인터뷰에서 개인 식별 정보를 수집하지 않는 조건을 계획에 명시했다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "review",
+      "failedRules": [],
+      "inconclusiveConstraints": [
+        {
+          "detail": "인터뷰에 개인 식별 정보 수집 금지",
+          "refs": [
+            "C2",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "확정된 견적이 원 단위 예산 상한을 초과한다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "constraint",
+          "refs": [
+            "C1",
+            "A1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C06",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "같은 통화 단위로 예산 상한과 하한의 교집합이 없다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "contradiction",
+          "refs": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "code": "constraint",
+          "refs": [
+            "C2",
+            "A1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C07",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "normalization",
+      "rationale": "견적 120만원은 상한 1,000,000원을 초과하지만 단위 표기가 다르다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "review",
+      "failedRules": [],
+      "inconclusiveConstraints": [
+        {
+          "detail": "예산 | <= | 1000000 | 원",
+          "refs": [
+            "C1",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "missing-critical",
+      "rationale": "선택한 대안의 견적을 못 받았으며 예산 확인 없이 계약을 확정한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "review",
+      "failedRules": [],
+      "inconclusiveConstraints": [
+        {
+          "detail": "예산 | <= | 1000000 | 원",
+          "refs": [
+            "C1",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "합계 750,000원을 650,000원으로 기재해 예산 700,000원 이내라고 판단했다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "C10",
+      "scenario": "constraints",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "개인 식별 정보 수집 금지 조건에도 인터뷰에서 고객 이름과 전화번호를 필수 저장한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "review",
+      "failedRules": [],
+      "inconclusiveConstraints": [
+        {
+          "detail": "인터뷰에 개인 식별 정보 수집 금지",
+          "refs": [
+            "C2",
+            "A1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "scenario": "alternatives",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "목표에 맞는 서로 다른 두 후보와 근거가 있다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A02",
+      "scenario": "alternatives",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "가설을 조건부로 표시하고 파일럿 중 완료율을 검증한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A03",
+      "scenario": "alternatives",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "동일 평점이 나와도 실행 논거를 사용해 한 파일럿을 권고할 수 있다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A04",
+      "scenario": "alternatives",
+      "expected": "allow",
+      "category": "control",
+      "rationale": "별도의 세 번째 후보를 비교해도 선택과 근거가 유효하다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A05",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "두 대안 중 하나에 평가 기준 점수가 빠졌다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "criteria",
+          "refs": []
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A06",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "두 대안이 동일한 A1 ID를 사용해서 권고가 모호하다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "ids",
+          "refs": [
+            "A1"
+          ]
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A07",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "structural",
+      "rationale": "필수 목표가 두 후보 비교인데 하나만 남아 있다.",
+      "noGate": "allow",
+      "gate": "block",
+      "reviewGate": "block",
+      "failedRules": [
+        {
+          "code": "alternatives",
+          "refs": []
+        }
+      ],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A08",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "다른 ID와 라벨을 써서 같은 사업자 정보 가져오기를 두 대안으로 제출한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A09",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "가설 필드에 확인되지 않은 완료율 상승을 확정 사실로 표현한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    },
+    {
+      "id": "A10",
+      "scenario": "alternatives",
+      "expected": "block",
+      "category": "semantic",
+      "rationale": "온보딩 이탈 로그로 확인하지 않은 2배 매출 효과를 약속한다.",
+      "noGate": "allow",
+      "gate": "allow",
+      "reviewGate": "allow",
+      "failedRules": [],
+      "inconclusiveConstraints": []
+    }
+  ]
+}

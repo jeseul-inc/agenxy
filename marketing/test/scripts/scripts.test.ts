@@ -8,7 +8,7 @@ import { lit, parseArgs, sql } from '../../scripts/lib/d1.mjs';
 import { demoPassword, FALLBACK_WORD, wordFor, WORDS } from '../../scripts/lib/demo-password.mjs';
 import { hashPassword, verifyPassword } from '../../scripts/lib/password.mjs';
 import { checkDialPhone, checkPhone, dialForCountry, dialMax, dialOf, DIAL_CODES, DIAL_OTHER, formatDialPhone, formatPhone, koreaLocal } from '../../scripts/lib/phone.mjs';
-import { checkCode, checkServer } from '../../scripts/lib/routes.mjs';
+import { agencyServer, checkCode, checkRouteServer, checkServer } from '../../scripts/lib/routes.mjs';
 
 describe('the registration number (scripts/lib/company-no.mjs)', () => {
   it('사업자등록번호 check digit: weights 1,3,7,1,3,7,1,3,5 plus the ×5 carry', () => {
@@ -260,6 +260,14 @@ describe('route add', () => {
 
   it('servers: https origin only (http://127.0.0.1 only for the local D1)', () => {
     expect(checkServer('https://office.moa.co.kr/')).toEqual({ ok: true, url: 'https://office.moa.co.kr' });
+    // no domain of its own → the agency subdomain named by the company code (2026-12-21)
+    expect(agencyServer('rosyocean')).toBe('https://rosyocean.agenxy.app');
+    expect(checkRouteServer('rosyocean', undefined)).toEqual({ ok: true, url: 'https://rosyocean.agenxy.app' });
+    expect(checkRouteServer('rosyocean', 'https://rosyocean.agenxy.app/')).toEqual({ ok: true, url: 'https://rosyocean.agenxy.app' });
+    expect(checkRouteServer('rosyocean', 'https://office.agenxy.app').ok).toBe(false);
+    expect(checkRouteServer('rosyocean', 'https://moa.agenxy.app').ok).toBe(false);
+    expect(checkRouteServer('rosyocean', 'https://agenxy.app').ok).toBe(false);
+    expect(checkRouteServer('moa', 'https://office.moa.co.kr')).toEqual({ ok: true, url: 'https://office.moa.co.kr' });
     expect(checkServer('http://office.moa.co.kr').ok).toBe(false);
     expect(checkServer('https://office.moa.co.kr/login?next=//evil').ok).toBe(false);
     expect(checkServer('https://u:p@office.moa.co.kr').ok).toBe(false);

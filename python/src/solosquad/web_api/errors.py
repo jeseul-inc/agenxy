@@ -57,6 +57,7 @@ class ErrorCode(StrEnum):
     USERNAME_INVALID = "username_invalid"
     USERNAME_TAKEN = "username_taken"
     PASSWORD_TOO_SHORT = "password_too_short"
+    PASSWORD_CHARACTERS = "password_characters"
     LAST_OWNER = "last_owner"
     ASSIGNMENT_INVALID = "assignment_invalid"
     ASSIGNMENT_DUPLICATE = "assignment_duplicate"

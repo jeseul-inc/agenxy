@@ -22,7 +22,7 @@ from solosquad.maintenance import run_snapshot
 from solosquad.runtime import RunStatus
 from solosquad.web_api.accounts import Role
 
-PASSWORD = "correct horse battery"
+PASSWORD = "correct-horse-battery"
 TABLES = ("threads", "runs", "ledger", "artifacts")
 
 

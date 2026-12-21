@@ -6,7 +6,7 @@
 import { env, SELF } from 'cloudflare:test';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readSession, signSession, sweepDemo } from '../../src/demo';
-import { DUMMY_HASH, hashPassword, newPassword, verifyPassword } from '../../scripts/lib/password.mjs';
+import { DUMMY_HASH, hashPassword, isPasswordShape, newPassword, verifyPassword } from '../../scripts/lib/password.mjs';
 
 const ORIGIN = 'https://marketing.test';
 let n = 0;
@@ -62,6 +62,12 @@ describe('passwords (scripts/lib/password.mjs — the Worker and the CLI share i
     expect(await verifyPassword('x', 'garbage')).toBe(false);
   });
 
+  it('a password is English letters, digits and symbols only — no Korean, no spaces, at most 128 (2026-12-21)', () => {
+    for (const ok of ['queen5678', PASSWORD, 'a!#$%&*+-./:;<=>?@[]^_{|}~9', 'x'.repeat(128)]) expect(isPasswordShape(ok), ok).toBe(true);
+    for (const bad of ['', 'ㅂㅕㄷㄷㅜ5678', '비밀번호', 'queen 5678', 'queen5678\t', 'ｑｕｅｅｎ5678', 'x'.repeat(129), null, 5678]) expect(isPasswordShape(bad), String(bad)).toBe(false);
+    for (let i = 0; i < 20; i++) expect(isPasswordShape(newPassword())).toBe(true);
+  });
+
   it('16 characters without look-alikes', () => {
     for (let i = 0; i < 20; i++) expect(newPassword()).toMatch(/^[A-HJ-NP-Za-km-z2-9]{16}$/);
   });
@@ -96,6 +102,13 @@ describe('POST /api/demo/login', () => {
       expect(r.headers.get('location')).toBe(`${ORIGIN}/demo?error=1`);
       expect(r.headers.get('set-cookie')).toBeNull();
     }
+  });
+
+  it('spaces around the password are ignored; a password outside the rule (Korean typed by mistake) is the same failure (2026-12-21)', async () => {
+    expect((await login({ username: 'samsungDemo', password: `  ${PASSWORD} ` })).headers.get('location')).toBe(`${ORIGIN}/demo/app`);
+    const r = await login({ username: 'samsungDemo', password: 'ㅂㅕㄷㄷㅜ5678' });
+    expect(r.headers.get('location')).toBe(`${ORIGIN}/demo?error=1`);
+    expect(r.headers.get('set-cookie')).toBeNull();
   });
 
   it('no registration number (2026-12-07): the email and the password alone; a number sent by an older page changes nothing', async () => {

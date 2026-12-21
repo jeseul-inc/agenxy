@@ -34,7 +34,7 @@ import { Writable } from 'node:stream';
 import { execute, handle, iso, parseArgs, sql } from './lib/d1.mjs';
 import { displayCompanyNo } from './lib/company-no.mjs';
 import { demoPassword } from './lib/demo-password.mjs';
-import { hashPassword, newPassword } from './lib/password.mjs';
+import { hashPassword, isPasswordShape, newPassword, PASSWORD_MAX } from './lib/password.mjs';
 import { phoneDigits } from './lib/phone.mjs';
 import { workflowRunsLine } from './lib/usage.mjs';
 
@@ -152,12 +152,18 @@ function revokeDemo(acct) {
   console.log(`${acct.id} revoked — its session ends now`);
 }
 
+/** A demo password holds English letters, digits and symbols only — no spaces, no Korean (2026-12-21). */
+function checkedPassword(password) {
+  if (!isPasswordShape(password)) die(`the password must be English letters, digits and symbols only, no spaces, 1–${PASSWORD_MAX} characters`);
+  return password;
+}
+
 /** The password for `demo create`: piped on stdin (one line), or typed twice without echo. */
 async function readPassword() {
   if (!process.stdin.isTTY) {
     let text = '';
     for await (const chunk of process.stdin) text += chunk;
-    return text.replace(/\r?\n$/, '');
+    return checkedPassword(text.replace(/\r?\n$/, ''));
   }
   let muted = false;
   const output = new Writable({
@@ -179,7 +185,7 @@ async function readPassword() {
   const again = await ask('again: ');
   rl.close();
   if (first !== again) die('the two passwords differ');
-  return first;
+  return checkedPassword(first);
 }
 
 /** The agency's own account (internal): any ID, any 4–20 digit number (no check digit), maybe no end. */

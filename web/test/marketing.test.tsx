@@ -58,14 +58,14 @@ afterEach(() => {
 });
 
 describe('the login router (/login)', () => {
-  it('a plain form posting company code and ID to /api/login/route — works without JS, no password', () => {
+  it('a plain form posting the company code alone to /api/login/route (2026-12-22) — works without JS, no ID, no password', () => {
     stubSite();
     site('/login');
     const form = screen.getByTestId('router-form') as HTMLFormElement;
     expect(form.getAttribute('method')).toBe('post');
     expect(form.getAttribute('action')).toBe('/api/login/route');
     expect((screen.getByLabelText(/회사 코드/) as HTMLInputElement).name).toBe('code');
-    expect((screen.getByLabelText('아이디') as HTMLInputElement).name).toBe('id');
+    expect([...form.querySelectorAll('input')].map((i) => i.name)).toEqual(['code']);
     expect(screen.getByText('사무실을 만들 때 받은 회사 코드예요.')).toBeTruthy();
     expect(screen.getByText('회사 코드를 모르세요? 사무실을 만든 담당자에게 물어봐 주세요.')).toBeTruthy();
     expect(form.querySelector('input[type="password"]')).toBeNull();
@@ -76,7 +76,6 @@ describe('the login router (/login)', () => {
     stubSite();
     site('/login');
     fireEvent.change(screen.getByLabelText(/회사 코드/), { target: { value: ' MOA ' } });
-    fireEvent.change(screen.getByLabelText('아이디'), { target: { value: 'kim' } });
     const form = screen.getByTestId('router-form') as HTMLFormElement;
     form.addEventListener('submit', (e) => e.preventDefault()); // jsdom cannot navigate
     fireEvent.submit(form);
@@ -127,6 +126,21 @@ describe('the demo login (/demo)', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     // nothing to ask the site before the form works
     expect(calls).toEqual([]);
+  });
+
+  it('a password is English letters and numbers only (2026-12-21): Korean typed by mistake is said at once and stops the form', () => {
+    stubSite();
+    site('/demo');
+    const form = screen.getByTestId('demo-form') as HTMLFormElement;
+    const password = within(form).getByLabelText('비밀번호') as HTMLInputElement;
+    fireEvent.change(password, { target: { value: 'ㅂㅕㄷㄷㅜ5678' } });
+    expect(screen.getByTestId('demo-password-ascii').textContent).toBe('비밀번호는 영문·숫자로만 입력해요. 한/영 키를 확인해 주세요.');
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+    expect(password.validity.valid).toBe(false);
+    fireEvent.change(password, { target: { value: 'queen5678' } });
+    expect(screen.queryByTestId('demo-password-ascii')).toBeNull();
+    expect(password.validity.valid).toBe(true);
+    expect(password.getAttribute('aria-invalid')).toBeNull();
   });
 
   it('?error=1 (every failure the same): one sentence, no hint at which field was wrong', () => {

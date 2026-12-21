@@ -3,14 +3,15 @@
 // The last step of setting up a customer (I28) is `route add`.
 //
 //   node scripts/route.mjs list                                   [--remote]
-//   node scripts/route.mjs add <code> <https://server> [--note …]  [--remote]
+//   node scripts/route.mjs add <code> [https://server] [--note …]  [--remote]
+//     (no server = the agency subdomain https://<code>.agenxy.app — the subdomain is the company code)
 //   node scripts/route.mjs suspend <code>                         [--remote]
 //   node scripts/route.mjs resume <code>                          [--remote]
 //
 // --remote = the deployed D1; without it, the local one `wrangler dev` uses. The agency handle
 // is $SOLOSQUAD_HANDLE (else $USER). Notes are pseudonymous — no names or contact details.
 import { execute, handle, iso, parseArgs, sql } from './lib/d1.mjs';
-import { checkCode, checkServer } from './lib/routes.mjs';
+import { checkCode, checkRouteServer } from './lib/routes.mjs';
 
 const { pos, opts } = parseArgs(process.argv.slice(2));
 const remote = opts.remote === true;
@@ -20,7 +21,7 @@ const die = (msg) => {
   console.error(msg);
   process.exit(1);
 };
-const usage = () => die('usage: route.mjs list | add <code> <https://server> [--note …] | suspend <code> | resume <code>   [--remote]');
+const usage = () => die('usage: route.mjs list | add <code> [https://server] [--note …] | suspend <code> | resume <code>   [--remote]');
 
 function main() {
   if (verb === 'list') {
@@ -29,10 +30,10 @@ function main() {
     return;
   }
   if (verb === 'add') {
-    if (!a || !b) usage();
+    if (!a) usage();
     const code = checkCode(a);
     if (!code.ok) die(code.error);
-    const server = checkServer(b, { allowLocal: !remote });
+    const server = checkRouteServer(code.code, b, { allowLocal: !remote });
     if (!server.ok) die(server.error);
     const note = typeof opts.note === 'string' ? opts.note.slice(0, 200) : null;
     execute(

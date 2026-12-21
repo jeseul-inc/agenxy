@@ -42,7 +42,7 @@ from solosquad.web_api.app import (
 )
 from solosquad.web_api.org_store import org_path
 
-PASSWORD = "correct horse battery"
+PASSWORD = "correct-horse-battery"
 SCOPED = ("org", "workspace")
 
 

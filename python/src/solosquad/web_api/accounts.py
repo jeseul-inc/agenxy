@@ -18,6 +18,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import secrets
 import sqlite3
 import threading
@@ -49,6 +50,11 @@ SCRYPT_R = 8
 SCRYPT_P = 1
 SCRYPT_MAXMEM = 64 * 1024 * 1024
 MIN_PASSWORD = 10
+MAX_PASSWORD = 128
+_PASSWORD_CHARS = re.compile(r"[\x21-\x7e]+")
+"""English letters, digits and symbols, no spaces (2026-12-22 — user: "서비스 비밀번호도
+데모랑 똑같은 기준"): the demo login's rule (marketing/scripts/lib/password.mjs
+`isPasswordShape`), so a Korean keyboard left on is caught as that, not as a wrong password."""
 
 
 class Role(StrEnum):
@@ -76,6 +82,13 @@ def _check_password(password: str) -> None:
             ErrorCode.PASSWORD_TOO_SHORT,
             f"password must be at least {MIN_PASSWORD} characters",
             min=MIN_PASSWORD,
+        )
+    if len(password) > MAX_PASSWORD or not _PASSWORD_CHARS.fullmatch(password):
+        raise CodedError(
+            ErrorCode.PASSWORD_CHARACTERS,
+            "password must be English letters, digits and symbols only, no spaces, "
+            f"at most {MAX_PASSWORD}",
+            max=MAX_PASSWORD,
         )
 
 

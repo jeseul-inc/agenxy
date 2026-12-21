@@ -115,7 +115,7 @@ describe('구성원 — the list and one 구성원 추가 button', () => {
     // a 팀원 needs somewhere to work
     fireEvent.click(within(dialog).getByRole('button', { name: t('common.remove') }));
     fireEvent.change(within(dialog).getByLabelText(t('users.username')), { target: { value: 'lee' } });
-    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long enough pw' } });
+    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long-enough-pw' } });
     fireEvent.click(within(dialog).getByRole('button', { name: t('users.submitAdd') }));
     expect(within(dialog).getByText(t('users.assignRequired'))).toBeTruthy();
     // Esc closes it and hands focus back to the button
@@ -131,7 +131,7 @@ describe('구성원 — the list and one 구성원 추가 button', () => {
     fireEvent.click(screen.getByRole('button', { name: t('users.add') }));
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText(t('users.username')), { target: { value: 'kim' } });
-    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long enough pw' } });
+    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long-enough-pw' } });
     fireEvent.click(within(dialog).getByRole('button', { name: t('users.submitAdd') }));
     await waitFor(() => expect(within(dialog).getByText(t('error.username_taken', { username: 'kim' }))).toBeTruthy());
     expect(screen.getByRole('dialog')).toBe(dialog);
@@ -143,14 +143,14 @@ describe('구성원 — the list and one 구성원 추가 button', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText(t('users.username')), { target: { value: 'lee' } });
     fireEvent.change(within(dialog).getByLabelText(t('users.display')), { target: { value: 'Lee' } });
-    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long enough pw' } });
+    fireEvent.change(within(dialog).getByLabelText(t('users.initialPassword')), { target: { value: 'long-enough-pw' } });
     fireEvent.change(within(dialog).getByLabelText(t('settings.myLanguage')), { target: { value: 'en' } });
     await act(async () => fireEvent.click(within(dialog).getByRole('button', { name: t('users.submitAdd') })));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(api.calls.find((c) => c.method === 'POST')?.body).toEqual({
       username: 'lee',
       display: 'Lee',
-      password: 'long enough pw',
+      password: 'long-enough-pw',
       role: 'staff',
       locale: 'en',
       assignments: [{ org: 'tesla', workspace: null, role: 'staff' }],

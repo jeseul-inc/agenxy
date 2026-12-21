@@ -40,6 +40,7 @@ export const ERROR_KEYS: Record<ErrorCode, MessageKey> = {
   username_invalid: 'error.username_invalid',
   username_taken: 'error.username_taken',
   password_too_short: 'error.password_too_short',
+  password_characters: 'error.password_characters',
   last_owner: 'error.last_owner',
   assignment_invalid: 'error.assignment_invalid',
   assignment_duplicate: 'error.assignment_duplicate',

@@ -402,7 +402,7 @@ async def test_c26_people_never_reach_the_solution_repo(desk: Desk) -> None:
         hb = await o.login(boss, "boss", Role.OWNER)
         made = await boss.post(
             "/api/users",
-            json={"username": "minji", "display": "한민지", "password": "correct horse battery",
+            json={"username": "minji", "display": "한민지", "password": "correct-horse-battery",
                   "role": "staff", "assignments": [{"org": "tesla", "workspace": None,
                                                     "role": "staff"}]},
             headers=hb,
@@ -455,7 +455,7 @@ async def test_c1_one_customers_account_never_reaches_another_customers_server(
         secret_a = _secret(a.accounts.begin_totp(boss_a.id))
         assert a.accounts.confirm_totp(boss_a.id, totp.code_at(secret_a, totp.current_step()))
         b.accounts.create_user(
-            "boss", "B's own long password", Role.OWNER,
+            "boss", "B-own-long-password", Role.OWNER,
             assignments=[Assignment("tesla", None, Role.OWNER)],
         )  # fmt: skip
         a.company.ledger.record(

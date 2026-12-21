@@ -55,7 +55,7 @@ def test_both_sides_of_every_default_boundary(tmp_path: Path) -> None:
     young = _upload(inst, "89일.csv", 89, now)  # uploads: 90 days
     aged = _upload(inst, "91일.csv", 91, now)
     accounts = AccountStore(tmp_path / "core.db")
-    uid = accounts.create_user("kim", "correct horse battery", Role.STAFF).id
+    uid = accounts.create_user("kim", "correct-horse-battery", Role.STAFF).id
     live, _ = accounts.open_session(uid, SessionStage.FULL)
     gone, _ = accounts.open_session(uid, SessionStage.FULL)
     accounts._q(  # one session ran out a minute ago

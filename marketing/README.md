@@ -158,7 +158,7 @@ recorded on every change is `$SOLOSQUAD_HANDLE` (else `$USER`).
 ```bash
 # login routes (the last step of setting up a customer, I28)
 node scripts/route.mjs list
-node scripts/route.mjs add <code> https://office.<customer>.com [--note …]
+node scripts/route.mjs add <code> [https://office.<customer>.com] [--note …]   # no server = https://<code>.agenxy.app
 node scripts/route.mjs suspend <code>          # → the neutral page
 node scripts/route.mjs resume <code>
 
@@ -305,4 +305,4 @@ The one-time setup below (Cloudflare login, D1, secrets, the domain) stays with 
    Cloudflare, 2026-12-03), so `npm run deploy` attaches it and makes its DNS record.
    `www.agenxy.app` is its own one-line Worker that answers every request with a 301 to the apex:
    `npx wrangler deploy -c www/wrangler.toml` (once; again only if `www/` changes).
-9. For each customer: `node scripts/route.mjs add <code> https://office.<customer>.com --remote`
+9. For each customer: `node scripts/route.mjs add <code> https://office.<customer>.com --remote` — a customer without its own domain gets `https://<code>.agenxy.app` (leave the server out; the subdomain is always the company code)

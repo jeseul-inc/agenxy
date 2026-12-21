@@ -50,6 +50,16 @@ export async function verifyPassword(password, stored) {
  * wrong ID costs the same as a wrong password. */
 export const DUMMY_HASH = 'pbkdf2-sha256$100000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
+/**
+ * What a demo password may hold (2026-12-21 — user: "비밀번호에는 한글이 들어가면 안 되는 거 아니야? 영어만
+ * 들어갈 수 있게 통일돼야"): printable ASCII without spaces — English letters, digits and symbols, at
+ * most 128. Every issued password (a word + four digits, or 16 random characters) already is; the login
+ * form, the Worker and `demo create` hold to the same rule, so a Korean keyboard left on is caught as
+ * that and not as a wrong password.
+ */
+export const PASSWORD_MAX = 128;
+export const isPasswordShape = (password) => typeof password === 'string' && /^[\x21-\x7E]+$/.test(password) && password.length <= PASSWORD_MAX;
+
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 
 /** 16 characters without look-alikes (0 O 1 l I) — printed once by the CLI, only its hash is kept. */
