@@ -1,8 +1,4 @@
-"""Penguin v3 draft: the stitched-leather keychain draft (identity/character/reference/draft_*.webp)
-rebuilt as a 3D plush with real thickness and structural joints.
-
-DRAFT ONLY. This does not replace penguin.py / export/penguin.glb. identity_v3_renders.py renders
-it for identity/_drafts/penguin-v3/ so the user can judge it.
+"""Confirmed v3 source geometry for penguin_prod.py and the 2D icon.
 
 How it is built
 ---------------

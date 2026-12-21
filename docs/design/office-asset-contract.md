@@ -9,7 +9,7 @@
 ```
 assets/office/
   scripts/build_kit.py        Blender Python — 방 조각 · 책상 세트 · 소품 · 조명을 빈 장면에서 만들어 .blend 로 저장
-  scripts/build_penguin.py    Blender Python — (v2 펭귄, 기록용) 펭귄 몸 · 리그 · 동작 · 역할 소품을 만들어 .blend 로 저장
+  scripts/build_penguin.py    Blender Python — (운영 v3) 펭귄 몸 · 리그 · 동작 · 역할 소품을 만들어 .blend 로 저장
   scripts/penguin_v3.py       Blender Python — v3 펭귄 원본(확정 디자인, 12차 — SDF · 경첩 날개 · 필렛)
   scripts/penguin_prod.py     Blender Python — v3 를 웹 에셋으로: 메시 · 색 영역 · 구운 텍스처 · 필렛 모프 · 리그 · 소품 · 클립
   scripts/penguin_prod_qa.py  Blender Python — 동작 게이트(간격 · 궤적 · 관절 한계, 모든 클립) → qa/penguin-gate.md

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Placeholder office GLBs — the same node, material, bone, socket and clip names as the asset
 // contract (docs/design/office-asset-contract.md), drawn with rounded boxes and a cylinder-ish
-// penguin. The web runs on these until the Blender session delivers assets/office/export/;
-// swapping them is a file drop. Deterministic: same input, same bytes.
+// test rig. Only the furniture can appear in the app. The rig is a texture-free Node test fixture.
 //
 //   node scripts/make-office-placeholder.mjs [out-dir]     (default: web/office-placeholder)
 //
@@ -113,13 +112,13 @@ const quat = (x = 0, y = 0, z = 0) => {
   return [q.x, q.y, q.z, q.w];
 };
 
-async function write(d, file) {
-  mkdirSync(out, { recursive: true });
+async function write(d, file, directory = out) {
+  mkdirSync(directory, { recursive: true });
   // quantized attributes (KHR_mesh_quantization — three reads it natively, no decoder, no wasm)
   await d.transform(quantize({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12, quantizeWeight: 8 }));
   const bytes = await new NodeIO().registerExtensions([KHRMeshQuantization]).writeBinary(d);
-  writeFileSync(join(out, file), bytes);
-  console.log(`${join(out, file)}  ${(bytes.byteLength / 1024).toFixed(1)} kB`);
+  writeFileSync(join(directory, file), bytes);
+  console.log(`${join(directory, file)}  ${(bytes.byteLength / 1024).toFixed(1)} kB`);
 }
 
 // ------------------------------------------------------------------ office-kit.glb
@@ -409,7 +408,7 @@ async function penguin() {
     ['wing.R', 'rotation', () => quat(0, 0, 0.1)],
   ]);
   if (d.getRoot().listAnimations().length !== CLIPS.length) throw new Error('clip list out of step with the contract');
-  await write(d, 'penguin.glb');
+  await write(d, 'rig-test.glb', process.argv[2] ? out : join(here, '..', 'test', 'fixtures', 'office'));
 }
 
 await kit();

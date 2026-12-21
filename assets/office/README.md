@@ -27,10 +27,9 @@ inspection.
 |---|---|
 | `lib.py` | Palette (material name = palette key), matte clay materials, bmesh helpers |
 | `kit.py` | `room.*` · `desk.set` · `desk.chief` · `lamp.desk` (+ `lamp.desk.light`) · `prop.plant/shelf/whiteboard/sofa/coffee_bar` |
-| `penguin.py` | Mesh `penguin` (tall body · white felt front wrapping under the bottom · black stitch · round eyes · round cheeks · white diamond beak with its own stitch · wings · black feet), rig `penguin_rig`, state key poses `POSES`. Front-view numbers (`FRONT` · `EYES` · `CHEEKS` · `BEAK`) are shared with `web/src/characters/penguinShape.ts` |
+| `penguin_prod.py` | Production v3 character, role props, rig and 11 clips shared by export and preview renders |
 | `props.py` | 19 role-prop meshes `prop.<agent-id>.<part>` + `prop.scarf`, with custom property `socket` |
 | `frames.py` | Style frames: 2×2-tile room, 4 penguins, ortho 30°/45°, light and evening, Cycles |
-| `anim.py` | The 7 state clips as actions + NLA tracks (sums of whole-cycle sines, so frame 0 = last frame) |
 | `export.py` | Per-module materials `<key>#<module>`, `uv_main` + `uv_ao`, AO bake, GLB export, meshopt |
 | `check_glb.py` | Checks names, sockets, clips, materials (metallic 0, roughness ≥ 0.8), AO texCoord 1, WebP, 5 MB |
 

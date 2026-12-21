@@ -13,15 +13,16 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-import penguin as P
+from types import SimpleNamespace
 from lib import box, cylinder, ellipsoid, join, material, mesh_object, set_auto_smooth
 
 ACC = 'team_accent'
 
-# Socket anchors in penguin space (rest pose)
-HEAD_TOP = Vector((0, 0, P.H - 0.005))
-RIM_R = P.EYE_R * P._S + 0.008   # glasses rim round the (larger) round eye
-HAND_R = Vector((-P.WING_TIP.x, P.WING_TIP.y - 0.05, P.WING_TIP.z + 0.03))  # just in front of the right wing tip
+# Supplied by penguin_prod.build_props from the production wing and face geometry.
+P: SimpleNamespace
+HEAD_TOP: Vector
+RIM_R: float
+HAND_R: Vector
 
 
 def M(name):
