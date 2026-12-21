@@ -19,7 +19,7 @@ import { DAY, EVENING } from '../src/office/palette';
 
 const dir = join(process.cwd(), 'office-placeholder');
 const kitBytes = new Uint8Array(readFileSync(join(dir, 'office-kit.glb')));
-const penguinBytes = new Uint8Array(readFileSync(join(dir, 'penguin.glb')));
+const penguinBytes = new Uint8Array(readFileSync(join(process.cwd(), 'test/fixtures/office/rig-test.glb')));
 
 function load(bytes: Uint8Array): Promise<GLTF> {
   const loader = new GLTFLoader().setMeshoptDecoder(lazyMeshopt as never);

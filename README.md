@@ -32,8 +32,8 @@
 <p align="center">
   <a href="https://agenxy.app">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png">
-      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png" width="640" alt="The agenxy AI team in its virtual office">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png?v=3">
+      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png?v=3" width="640" alt="The agenxy AI team in its virtual office">
     </picture>
   </a>
 </p>

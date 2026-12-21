@@ -8,19 +8,20 @@ import os
 import sys
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit  # noqa: E402
 import lib  # noqa: E402
-import penguin  # noqa: E402
+import penguin_prod  # noqa: E402
+import penguin_v3  # noqa: E402
 import props  # noqa: E402
 
 BACKDROP = {'light': '#EEE9DF', 'evening': '#15161B'}
 EVENING_SKY = 0.9    # ambient #3A4566 strength
 EVENING_RIM = 2.5    # moon rim sun strength
 
-# Room = 3 x 3 tiles. Blender axes: walls on -X (left) and +Y (back), open to -Y.
+# Room = 2 x 2 tiles. Blender axes: walls on -X (left) and +Y (back), open to -Y.
 COLS, ROWS = 2, 2
 
 # (agent, team, desk module, (x, y), state)
@@ -74,9 +75,7 @@ def build_scene():
     kitcol = lib.collection('kit')
     mods = kit.build_all(kitcol)
     pgcol = lib.collection('penguin_src')
-    pg = penguin.build(pgcol)
-    prop_src = props.build_all(pgcol, pg)
-    rig = penguin.rig(pgcol, pg)
+    _, _, rig, _ = penguin_prod.build_all(pgcol, clips=False)
 
     room = lib.collection('room')
     T = kit.TILE
@@ -112,7 +111,7 @@ def build_scene():
         w = 1.30 if desk == 'desk.chief' else 0.96
         lamp = instance(mods['lamp.desk'], f'lamp:{agent}', agents, (x - w / 2 + 0.12, y - 0.02, kit.DESK_TOP),
                         data_copy=True)
-        r = make_agent(pg, rig, prop_src, agent, team, agents, (x, y + 0.27, 0.42))
+        r = make_agent(rig, agent, team, agents, (x, y + 0.27, 0.42))
         seats.append(dict(agent=agent, team=team, state=state, desk=d, lamp=lamp, rig=r))
     for c in (kitcol, pgcol):
         c.hide_render = True
@@ -120,37 +119,37 @@ def build_scene():
     return seats
 
 
-def make_agent(mesh_src, rig_src, prop_src, agent, team, col, loc):
-    """One agent = rig copy + mesh copy + its role props on the socket bones."""
-    r = rig_src.copy()
-    r.name = f'rig:{agent}'
-    r.location = loc
-    col.objects.link(r)
-    m = mesh_src.copy()
-    m.name = f'penguin:{agent}'
-    col.objects.link(m)
-    m.parent = r
-    m.matrix_parent_inverse = Matrix.Identity(4)
-    m.matrix_basis = Matrix.Identity(4)
-    m.modifiers['rig'].object = r
-    bpy.context.view_layer.update()
-    for name in props.AGENT_PROPS.get(agent, ['prop.scarf']):
-        src = prop_src[name]
-        q = src.copy()
-        q.data = src.data.copy()
-        q.name = f'{name}:{agent}'
-        col.objects.link(q)
-        for k, slot in enumerate(q.material_slots):
+def make_agent(rig_src, agent, team, col, loc):
+    """Preserve production bone parenting and independent wing morphs for each seat."""
+    rig = rig_src.copy()
+    rig.name = f'rig:{agent}'
+    rig.location = loc
+    col.objects.link(rig)
+    selected = props.AGENT_PROPS.get(agent, ['prop.scarf'])
+    for src in rig_src.children:
+        if src.name.startswith('prop.') and src.name not in selected:
+            continue
+        obj = src.copy()
+        obj.data = src.data.copy()
+        obj.name = f'{src.name}:{agent}'
+        obj.parent = rig
+        col.objects.link(obj)
+        for modifier in obj.modifiers:
+            if modifier.type == 'ARMATURE':
+                modifier.object = rig
+        for slot in obj.material_slots:
             if slot.material and slot.material.name == 'team_accent':
-                q.data.materials[k] = team_material('team_accent', team)
-        q.matrix_world = r.matrix_world @ src.matrix_world
-        props.attach(q, r)
-    return r
+                slot.material = team_material('team_accent', team)
+    return rig
 
 
 def pose_all(seats, states=None):
-    for st in seats:
-        penguin.apply_pose(st['rig'], (states or {}).get(st['agent'], st['state']))
+    for seat in seats:
+        rig = seat['rig']
+        state = (states or {}).get(seat['agent'], seat['state'])
+        _, pose, _ = penguin_prod.CLIPS[state]
+        pose(rig, penguin_v3._bone_rest(rig), 0)
+        penguin_v3.update_welt(rig)
     bpy.context.view_layer.update()
 
 

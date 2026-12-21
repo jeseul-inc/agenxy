@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
-import penguinStill from '../characters/landing-penguin.webp';
+import penguinStill from '../../../identity/character/landing-penguin.webp';
 import { scrollLocked } from '../components/scrollLock';
 import { useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';

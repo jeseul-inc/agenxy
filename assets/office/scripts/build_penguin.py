@@ -10,21 +10,17 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib  # noqa: E402
-import penguin  # noqa: E402
-import props  # noqa: E402
+import penguin_prod  # noqa: E402
 
 
 def main(argv):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     col = lib.collection('penguin')
-    mesh = penguin.build(col)
-    prop_obs = props.build_all(col, mesh)
-    rig = penguin.rig(col, mesh)
-    for ob in prop_obs.values():
-        props.attach(ob, rig)
+    penguin_prod.build_all(col)
     if '--save' in argv:
         path = os.path.abspath(argv[argv.index('--save') + 1])
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=path)
         print('saved', path)
 

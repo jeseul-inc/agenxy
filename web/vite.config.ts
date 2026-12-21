@@ -7,18 +7,14 @@ import react from '@vitejs/plugin-react';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-/**
- * `import url from 'office-asset:office-kit.glb'` → a hashed asset URL. The file comes from the
- * Blender session's export (`assets/office/export/`, asset contract §1) when it is there, else
- * from the placeholder kit (`web/office-placeholder/`, same names) — so delivering the real GLBs
- * is a file drop, no code change. `OFFICE_ASSETS=placeholder` forces the placeholder.
- */
+// The character always comes from the production export. Only furniture has a fallback.
 function officeAssets(): Plugin {
   const real = join(here, '..', 'assets', 'office', 'export');
   const stand = join(here, 'office-placeholder');
   const PREFIX = 'office-asset:';
   const pick = (file: string) => {
     const r = join(real, file);
+    if (file === 'penguin.glb') return r;
     return process.env.OFFICE_ASSETS !== 'placeholder' && existsSync(r) ? r : join(stand, file);
   };
   return {
