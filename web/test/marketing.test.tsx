@@ -58,14 +58,14 @@ afterEach(() => {
 });
 
 describe('the login router (/login)', () => {
-  it('a plain form posting company code and ID to /api/login/route — works without JS, no password', () => {
+  it('a plain form posting the company code alone to /api/login/route (2026-12-22) — works without JS, no ID, no password', () => {
     stubSite();
     site('/login');
     const form = screen.getByTestId('router-form') as HTMLFormElement;
     expect(form.getAttribute('method')).toBe('post');
     expect(form.getAttribute('action')).toBe('/api/login/route');
     expect((screen.getByLabelText(/회사 코드/) as HTMLInputElement).name).toBe('code');
-    expect((screen.getByLabelText('아이디') as HTMLInputElement).name).toBe('id');
+    expect([...form.querySelectorAll('input')].map((i) => i.name)).toEqual(['code']);
     expect(screen.getByText('사무실을 만들 때 받은 회사 코드예요.')).toBeTruthy();
     expect(screen.getByText('회사 코드를 모르세요? 사무실을 만든 담당자에게 물어봐 주세요.')).toBeTruthy();
     expect(form.querySelector('input[type="password"]')).toBeNull();
@@ -76,7 +76,6 @@ describe('the login router (/login)', () => {
     stubSite();
     site('/login');
     fireEvent.change(screen.getByLabelText(/회사 코드/), { target: { value: ' MOA ' } });
-    fireEvent.change(screen.getByLabelText('아이디'), { target: { value: 'kim' } });
     const form = screen.getByTestId('router-form') as HTMLFormElement;
     form.addEventListener('submit', (e) => e.preventDefault()); // jsdom cannot navigate
     fireEvent.submit(form);

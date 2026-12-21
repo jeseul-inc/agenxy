@@ -1,4 +1,5 @@
-// The marketing login (`/login`, PRD §3.6.2 · DM5): company code + ID → 다음. A plain form post to
+// The marketing login (`/login`, PRD §3.6.2): the company code → 다음 (2026-12-22 — user: "서비스 로그인 할 때는
+// 회사 코드만"; the ID is asked on the company server, with the password and the second factor). A plain form post to
 // `POST /api/login/route` — it works without JavaScript — answered with a 303 to that company
 // server's login (the ID filled in), to the demo login for the code `demo`, or to the neutral
 // `/login/help`. No password here. The company code is remembered on this device (local storage).
@@ -56,12 +57,8 @@ export function RouterForm({ inModal = false }: { inModal?: boolean }) {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             required
-            autoFocus={!code}
+            autoFocus={!inModal}
           />
-        </label>
-        <label className="field">
-          <span>{t('login.router.id')}</span>
-          <input name="id" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={120} required autoFocus={!!code} />
         </label>
         <button className="btn is-primary is-block">{t('login.router.next')}</button>
         <p className="auth-hint">{t('login.router.code.help')}</p>

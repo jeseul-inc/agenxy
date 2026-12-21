@@ -48,14 +48,21 @@ describe('POST /api/login/route', () => {
     }
   });
 
+  it('the company code alone (2026-12-22): 303 to that server’s login, where the ID and password are asked; a malformed ID from an older page is dropped', async () => {
+    for (const fields of [{ code: 'moa' }, { code: ' MOA ' }, { code: 'moa', id: '' }, { code: 'moa', id: '<script>' }] as Record<string, string>[]) {
+      const r = await route(fields);
+      expect(r.status).toBe(303);
+      expect(r.headers.get('location')).toBe('https://office.moa.co.kr/login');
+    }
+    expect((await route({ code: 'demo' })).headers.get('location')).toBe('https://marketing.test/demo');
+  });
+
   it('unknown · suspended · empty · malformed: the same 303 to /login/help — same status, headers and body', async () => {
     const tries = [
       { code: 'zzz', id: 'kim' },
       { code: 'old', id: 'kim' },
       { code: '', id: 'kim' },
-      { code: 'moa', id: '' },
       { code: '<script>', id: 'kim' },
-      { code: 'moa', id: '<script>' },
       { code: 'mo', id: 'kim' },
       { code: 'acmedemo', id: 'kim' },
       { id: 'kim' },

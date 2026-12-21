@@ -1,8 +1,10 @@
-// POST /api/login/route — the marketing login router (PRD §3.6.2, decision 62 · DM5). A plain
-// form post {code, id}, so it works without JavaScript; the answer is always a 303:
-//   a known active customer code → https://<company server>/login?u=<id> (the ID as typed — never
-//     prefixed with the code, never looked at beyond length and characters, never stored)
-//   the reserved code "demo"      → /demo?u=<id>
+// POST /api/login/route — the marketing login router (PRD §3.6.2, decision 62). A plain form post
+// {code}, so it works without JavaScript; the answer is always a 303:
+//   a known active customer code → https://<company server>/login, where the ID, the password and the
+//     second factor are asked together (2026-12-22 — user: "서비스 로그인 할 때는 회사 코드만"; DM5's
+//     second field, the ID, is gone). An ID still sent by an older page rides along as ?u=<id> (as
+//     typed, never prefixed with the code, never stored); a malformed one is dropped
+//   the reserved code "demo"      → /demo
 //   anything else (unknown · suspended · malformed · over the limit) → /login/help, the neutral page
 // Every answer runs the same D1 lookup and is padded to the same time. No password ever comes here.
 import { num, type Env } from './env';
@@ -39,12 +41,14 @@ interface RouteRow {
   status: 'active' | 'suspended';
 }
 
-export const customerLogin = (server: string, id: string) => `${server.replace(/\/+$/, '')}/login?u=${encodeURIComponent(id)}`;
+const withId = (path: string, id: string | null) => (id ? `${path}?u=${encodeURIComponent(id)}` : path);
 
-/** Where a {code, id} pair goes (a path on this site or a company server's login). */
-export function destination(row: RouteRow | null, code: string | null, id: string | null): string {
-  if (!row || !code || !id || row.status !== 'active') return HELP;
-  if (row.kind === 'demo') return code === 'demo' ? `${DEMO}?u=${encodeURIComponent(id)}` : HELP;
+export const customerLogin = (server: string, id: string | null = null) => withId(`${server.replace(/\/+$/, '')}/login`, id);
+
+/** Where a company code goes (a path on this site or a company server's login); an ID, if one came, is passed on. */
+export function destination(row: RouteRow | null, code: string | null, id: string | null = null): string {
+  if (!row || !code || row.status !== 'active') return HELP;
+  if (row.kind === 'demo') return code === 'demo' ? withId(DEMO, id) : HELP;
   if (reservedCode(code)) return HELP;
   return customerLogin(row.server_url, id);
 }
