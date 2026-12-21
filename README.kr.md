@@ -1,5 +1,6 @@
 <h1 align="center">
   <a href="https://agenxy.app">
+    <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/character/landing-penguin.webp" height="76" alt="">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink-dark.svg">
       <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink.svg" width="280" alt="agenxy">
@@ -27,6 +28,15 @@
 ## agenxy란?
 
 **agenxy**는 1인 창업자와 소규모 기업을 위한 오픈소스 웹 사무실입니다. 브라우저에서 AI 팀에 일을 맡기고, 누가 어떤 일을 하고 있는지 확인하세요. 중요한 결정은 대표가 직접 승인하고, 팀이 완성한 보고서도 같은 사무실에서 받아볼 수 있습니다.
+
+<p align="center">
+  <a href="https://agenxy.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png">
+      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png" width="640" alt="웹 사무실에서 일하는 agenxy 펭귄 에이전트 팀">
+    </picture>
+  </a>
+</p>
 
 ## 이렇게 일을 맡겨 보세요
 

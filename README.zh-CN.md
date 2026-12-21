@@ -1,5 +1,6 @@
 <h1 align="center">
   <a href="https://agenxy.app">
+    <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/character/landing-penguin.webp" height="76" alt="">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink-dark.svg">
       <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink.svg" width="280" alt="agenxy">
@@ -27,6 +28,15 @@
 ## 什么是 agenxy？
 
 **agenxy** 是面向独立创业者和小型企业的开源虚拟办公室。打开浏览器即可向 AI 团队分配任务，查看每位智能体的工作进度，审批重要事项并阅读团队报告。
+
+<p align="center">
+  <a href="https://agenxy.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png">
+      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png" width="640" alt="在虚拟办公室工作的 agenxy 企鹅智能体团队">
+    </picture>
+  </a>
+</p>
 
 ## 试试这个任务
 

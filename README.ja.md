@@ -1,5 +1,6 @@
 <h1 align="center">
   <a href="https://agenxy.app">
+    <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/character/landing-penguin.webp" height="76" alt="">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink-dark.svg">
       <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/identity/logo/agenxy/svg/agenxy-wordmark-pink.svg" width="280" alt="agenxy">
@@ -27,6 +28,15 @@
 ## agenxy とは
 
 **agenxy** は個人起業家と小規模事業者のためのオープンソースの仮想オフィスです。ブラウザーから AI チームに仕事を依頼し、担当と進捗を確認できます。重要な判断の承認も、チームからの報告の確認も同じ画面で行えます。
+
+<p align="center">
+  <a href="https://agenxy.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-evening.png">
+      <img src="https://raw.githubusercontent.com/jeseul-inc/agenxy/main/assets/office/frames/style-light.png" width="640" alt="バーチャルオフィスで働く agenxy のペンギンチーム">
+    </picture>
+  </a>
+</p>
 
 ## 依頼の例
 
