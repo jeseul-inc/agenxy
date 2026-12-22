@@ -254,17 +254,14 @@ async def test_a_company_server_is_never_indexed(tmp_path: Path, repo_root: Path
         ("/api/health", 200),
         ("/api/me", 401),
         ("/api/no-such-route", 404),
-        ("/robots.txt", 200),
+        (
+            "/robots.txt",
+            404,
+        ),  # nothing closes the server: a crawler must be able to read the header
     ):
         r = await _get(o.web.app, path)
         assert r.status_code == status, path
         assert r.headers["x-robots-tag"] == "noindex, nofollow, noarchive", path
-    robots = await _get(o.web.app, "/robots.txt")
-    assert robots.headers["content-type"].startswith("text/plain")
-    assert robots.text == "User-agent: *\nDisallow: /\n"
-    # without the web build too (the API alone)
-    o.web.rebuild(static_dir=None)
-    assert (await _get(o.web.app, "/robots.txt")).text == robots.text
     # the page itself says it, and its title names no company
     html = (repo_root / "web" / "index.html").read_text(encoding="utf-8")
     assert '<meta name="robots" content="noindex, nofollow" />' in html
