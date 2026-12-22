@@ -57,7 +57,7 @@ function list(el: Element, base: string, depth: number): string {
 }
 
 function table(el: Element, base: string): string {
-  const rows = [...el.querySelectorAll('tr')].map((tr) => [...tr.children].map((c) => inline(c, base).trim().replace(/\|/g, '\\|')));
+  const rows = [...el.querySelectorAll('tr')].map((tr) => [...tr.children].map((c) => inline(c, base).trim().replace(/[\\|]/g, '\\$&')));
   if (!rows.length) return '';
   const [head, ...body] = rows;
   const line = (cells: string[]) => `| ${cells.join(' | ')} |`;
