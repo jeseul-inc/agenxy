@@ -66,14 +66,14 @@ export function MascotStage({
   const wrap = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
-  const [hidden, setHidden] = useState(() => document.visibilityState === 'hidden');
+  const [hidden, setHidden] = useState(() => typeof document !== 'undefined' && document.visibilityState === 'hidden');
   const [offScreen, setOffScreen] = useState(false);
   const onReady = useCallback(() => {
     setReady(true);
     ready3d?.();
   }, [ready3d]);
   // `?landing-debug`: frames per second at `window.__landing.fps`
-  const [stats] = useState<LandingStats | undefined>(() => (new URLSearchParams(window.location.search).has('landing-debug') ? { fps: 0, calls: 0 } : undefined));
+  const [stats] = useState<LandingStats | undefined>(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('landing-debug') ? { fps: 0, calls: 0 } : undefined));
   useEffect(() => {
     if (stats) (window as unknown as { __landing?: unknown }).__landing = stats;
   }, [stats]);

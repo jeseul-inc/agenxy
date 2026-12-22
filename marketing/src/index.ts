@@ -1,6 +1,6 @@
 // The SoloSquad marketing site Worker (decision 62, PRD §3.6). Static pages come from Workers
-// Static Assets (the marketing build of web/, SPA fallback for /login · /login/help · /demo ·
-// /privacy · /demo/app/…); this answers /api/*, sends /policy on to /privacy (301), lets
+// Static Assets (the marketing build of web/, one file per page and language; any other address is a
+// 404); this answers /api/*, sends /policy on to /privacy and /docs to its first chapter (301), lets
 // /demo/app/… through only with a demo session, and runs the daily retention sweep. There is no admin HTTP API — the agency works through
 // wrangler (`scripts/route.mjs` · `scripts/inquiry.mjs`).
 import { demoPage, DEMO_APP, getMe, postEvent, postLogin, postLogout, sweepDemo } from './demo';
@@ -12,6 +12,16 @@ import { postRoute } from './route';
 /** the privacy policy's page — the user keeps /privacy (2026-11-14); /policy is sent there */
 const POLICY = '/privacy';
 const OTHER_POLICY = '/policy';
+/** `/docs`, `/en/docs`, `/zh/docs` → the manual's first chapter (web/src/marketing/routes.ts CHAPTER_SLUGS) */
+const DOCS = /^((?:\/(?:en|zh))?\/docs)\/?$/;
+const FIRST_CHAPTER = 'getting-started';
+
+/** Answers and the demo are not search results (PRD v2.1.2 §3.1 ③); the login pages' header is in `_headers`. */
+function noindex(res: Response): Response {
+  const out = new Response(res.body, res);
+  out.headers.set('x-robots-tag', 'noindex');
+  return out;
+}
 
 /** What the pages need to know (no secrets). */
 export const siteConfig = (env: Env) => ({
@@ -41,9 +51,11 @@ export default {
     const path = url.pathname;
     // /policy (a link that was out for a day, 2026-11-14) lands on the privacy policy
     if (path === OTHER_POLICY || path === `${OTHER_POLICY}/`) return Response.redirect(new URL(`${POLICY}${url.search}`, url).toString(), 301);
+    const docs = DOCS.exec(path);
+    if (docs) return Response.redirect(new URL(`${docs[1]}/${FIRST_CHAPTER}${url.search}`, url).toString(), 301);
     if (path.startsWith('/api/')) {
       try {
-        return await api(req, env, ctx, path);
+        return noindex(await api(req, env, ctx, path));
       } catch (err) {
         console.error('marketing api', path, err instanceof Error ? err.message : 'error');
         return json({ error: 'server_error' }, 500);
@@ -51,7 +63,7 @@ export default {
     }
     if (path === DEMO_APP || path.startsWith(`${DEMO_APP}/`)) {
       try {
-        return await demoPage(req, env);
+        return noindex(await demoPage(req, env));
       } catch (err) {
         console.error('demo page', err instanceof Error ? err.message : 'error');
         return json({ error: 'server_error' }, 500);

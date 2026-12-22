@@ -47,16 +47,26 @@ export function isLocale(v: unknown): v is Locale {
 
 const STORE_KEY = 'solosquad.locale';
 
-/** The language before anyone has logged in — last one used on this device, else ko. */
-function initial(): Locale {
+/** The language chosen on this device, if any. */
+export function rememberedLocale(): Locale | null {
   try {
     const saved = localStorage.getItem(STORE_KEY);
-    if (isLocale(saved)) return saved;
+    return isLocale(saved) ? saved : null;
   } catch {
-    // storage may be blocked; fall through
+    return null; // storage may be blocked
   }
-  return DEFAULT_LOCALE;
 }
+
+export function rememberLocale(l: Locale) {
+  try {
+    localStorage.setItem(STORE_KEY, l);
+  } catch {
+    // not remembered on this device; the server keeps the person's choice anyway
+  }
+}
+
+/** The language before anyone has logged in — last one used on this device, else ko. */
+const initial = (): Locale => rememberedLocale() ?? DEFAULT_LOCALE;
 
 interface I18n {
   locale: Locale;
@@ -120,11 +130,7 @@ export function I18nProvider({ children, locale: forced }: { children: ReactNode
   }, [locale]);
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
-    try {
-      localStorage.setItem(STORE_KEY, l);
-    } catch {
-      // not remembered on this device; the server keeps the person's choice anyway
-    }
+    rememberLocale(l);
   }, []);
   const value = useMemo<I18n>(
     () => ({ locale, setLocale, t: (k, v) => translate(locale, k, v), fmt: formatters(locale) }),

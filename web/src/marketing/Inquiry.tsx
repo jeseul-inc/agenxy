@@ -270,7 +270,7 @@ function Issued({ demo, form, onClose }: { demo: IssuedDemo; form: Form; onClose
     }
     onClose();
     // the marketing pages share one router; the demo app (/demo/app) has its own
-    if (root === '/') navigate('/demo', { state: prefill });
+    if (!root.startsWith('/demo/app')) navigate('/demo', { state: prefill });
     else window.location.assign('/demo');
   };
   return (

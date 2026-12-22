@@ -4,7 +4,7 @@
 // versions on the left (changelog.ts). Both in the site's frame (SitePage). Loaded on their own (MarketingApp):
 // the landing never downloads the manual.
 import { type MouseEvent, useEffect, useLayoutEffect } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useHref, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n';
 import { SITE } from '../messages/site';
 import { SitePage } from '../SiteHeader';
@@ -26,6 +26,8 @@ export function Docs() {
   const { t, locale } = useI18n();
   const { slug } = useParams();
   const navigate = useNavigate();
+  // the manual's links carry no language; the page's address does (/en/docs/…)
+  const docs = useHref(SITE.docsPath);
   const manual = manualFor(locale);
   const index = manual.chapters.findIndex((c) => c.slug === slug);
   const chapter = manual.chapters[index];
@@ -40,9 +42,9 @@ export function Docs() {
   const follow = (e: MouseEvent<HTMLElement>) => {
     const a = (e.target as HTMLElement).closest('a');
     const href = a?.getAttribute('href');
-    if (!a || !href?.startsWith(SITE.docsPath) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (!a || !href?.startsWith(`${docs}/`) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    navigate(href);
+    navigate(`${SITE.docsPath}${href.slice(docs.length)}`);
   };
   return (
     <SitePage className="dev-page-frame">
@@ -79,7 +81,7 @@ export function Docs() {
               <span className="dev-doc-num">{chapter.num}.</span> {chapter.title}
             </h1>
             {/* the manual's own HTML, from the repository, cleaned in manual.ts */}
-            <div className="dev-doc-body" onClick={follow} dangerouslySetInnerHTML={{ __html: chapter.html }} />
+            <div className="dev-doc-body" onClick={follow} dangerouslySetInnerHTML={{ __html: chapter.html.replaceAll(`href="${SITE.docsPath}/`, `href="${docs}/`) }} />
             <nav className="dev-pager" aria-label={t('dev.docs.pager')}>
               {prev ? (
                 <Link to={chapterPath(prev.slug)} className="dev-pager-prev">

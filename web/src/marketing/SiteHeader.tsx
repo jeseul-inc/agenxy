@@ -6,6 +6,7 @@
 // `--landing-w` as the landing's grid — "레이아웃 나누는 선들도 모든 페이지 통일"; down to the footer, whose line
 // runs the whole width), the page, the footer.
 import type { MouseEvent, ReactNode } from 'react';
+import { useHref } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
 import { DevMenu } from './DevMenu';
@@ -21,14 +22,17 @@ export function toTop(e: MouseEvent<HTMLAnchorElement>) {
   e.preventDefault();
   if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
-  if (window.location.pathname === '/' && !window.location.hash) window.location.reload();
-  else window.location.assign('/');
+  // the link's own address: `/`, or the language's home (`/en`)
+  const home = e.currentTarget.getAttribute('href') ?? '/';
+  if (window.location.pathname === home && !window.location.hash) window.location.reload();
+  else window.location.assign(home);
 }
 
 export function SiteHeader() {
   const { t } = useI18n();
   const openInquiry = useInquiry();
   const openLogin = useLogin();
+  const home = useHref('/');
   return (
     <>
     <header className="landing-top" data-testid="site-header">
@@ -37,7 +41,7 @@ export function SiteHeader() {
           {/* 2026-12-05 (user: "gnb에서 로고 클릭하면 새로고침해서 맨 위로 이동"): a real reload of `/`, landing at
               the top — the hash goes and the browser's scroll restore is switched off for it */}
           <FamilyMenu>
-            <a href="/" onClick={toTop} data-testid="landing-home">
+            <a href={home} onClick={toTop} data-testid="landing-home">
               <BrandMark />
             </a>
           </FamilyMenu>
