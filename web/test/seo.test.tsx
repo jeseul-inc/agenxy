@@ -86,6 +86,8 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
         // what the data says is on the page, word for word
         const shown = page(url).querySelector('#faq')!.textContent!;
         for (const f of FAQ[locale]) expect(shown).toContain(f.a);
+        // folded on arrival, one <details> per question — the answers above are in the HTML all the same
+        expect([...page(url).querySelectorAll('#faq details')].map((d) => d.hasAttribute('open'))).toEqual(FAQ[locale].map(() => false));
         expect(graph[3].mainEntity).toHaveLength(FAQ[locale].length);
       }
       if (path.startsWith('/docs/')) {

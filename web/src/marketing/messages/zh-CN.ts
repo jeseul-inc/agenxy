@@ -150,7 +150,7 @@ export const zhCN: Record<MarketingKey, string> = {
   'footer.registration': '营业登记号码 {no}',
   'footer.social': '频道',
   // PRD v2.1.2: the questions under the landing, the 404 page, the other-language strip
-  'landing.faq.title': "常见问题",
+  'landing.faq.title': "FAQ",
   'notFound.title': "找不到页面",
   'notFound.body': "地址可能已更改或输入有误。",
   'notFound.home': "返回首页",

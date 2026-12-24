@@ -148,7 +148,7 @@ export const ko = {
   'footer.registration': '사업자등록번호 {no}',
   'footer.social': '채널',
   // PRD v2.1.2: the questions under the landing, the 404 page, the other-language strip
-  'landing.faq.title': "자주 묻는 질문",
+  'landing.faq.title': "FAQ",
   'notFound.title': "페이지를 찾을 수 없어요",
   'notFound.body': "주소가 바뀌었거나 잘못 적혔어요.",
   'notFound.home': "처음으로 가기",

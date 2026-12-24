@@ -1050,11 +1050,7 @@
   margin: 0;
 }
 
-.landing-faq-item {
-  padding: var(--space-5) 0;
-}
-
-.landing-faq-item:first-child {
+.landing-faq-item:first-child summary {
   padding-top: 0;
 }
 
@@ -1062,14 +1058,42 @@
   border-top: 1px solid var(--line);
 }
 
+/* folded: the whole row opens it, the mark at its end says which way */
+.landing-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.landing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq-item summary::after {
+  content: '+';
+  flex: none;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.landing-faq-item[open] summary::after {
+  content: '\2212';
+}
+
 .landing-faq-item h3 {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-size: 17px;
 }
 
 .landing-faq-item p {
   max-width: 46em;
   margin: 0;
+  padding-bottom: var(--space-5);
   color: var(--ink-2);
   font-size: 15px;
   line-height: 1.7;

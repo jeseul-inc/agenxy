@@ -150,7 +150,7 @@ export const en: Record<MarketingKey, string> = {
   'footer.registration': 'Business registration no. {no}',
   'footer.social': 'Channels',
   // PRD v2.1.2: the questions under the landing, the 404 page, the other-language strip
-  'landing.faq.title': "Frequently asked questions",
+  'landing.faq.title': "FAQ",
   'notFound.title': "Page not found",
   'notFound.body': "The address may have changed or been mistyped.",
   'notFound.home': "Go to the home page",

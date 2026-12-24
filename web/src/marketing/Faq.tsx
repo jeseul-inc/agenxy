@@ -1,5 +1,6 @@
 // The questions between the landing's last section and the footer (PRD v2.1.2 §3.1 ⑤): plain page flow
-// after the pinned stage, every answer in the HTML and open — nothing to click before it can be read.
+// after the pinned stage. Each answer is folded under its question (the owner, 2026-12-24) in a native
+// <details>: it opens without JavaScript, and the text is in the HTML for a crawler either way.
 import { useI18n } from '../i18n';
 import { FAQ } from './messages/faq';
 
@@ -12,10 +13,12 @@ export function Faq() {
       </h2>
       <div className="landing-faq-list">
         {FAQ[locale].map((f) => (
-          <div key={f.id} className="landing-faq-item">
-            <h3>{f.q}</h3>
+          <details key={f.id} className="landing-faq-item">
+            <summary>
+              <h3>{f.q}</h3>
+            </summary>
             <p>{f.a}</p>
-          </div>
+          </details>
         ))}
       </div>
     </section>
