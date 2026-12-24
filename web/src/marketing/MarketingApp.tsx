@@ -1,3 +1,4 @@
+import { observeNavigation } from '../marketing/analytics';
 // The marketing site's pages (decision 62 — the landing and the logins are for outside visitors):
 // `/` the landing · `/login` the login router (company code + ID → that company's server) ·
 // `/login/help` its neutral page · `/demo` the demo login · `/company` the company page and `/terms` the terms of use (2026-12-05) · `/docs/<chapter>` the manual and `/changelog` (2026-12-20) · `/privacy` the privacy policy (`/policy`
@@ -7,6 +8,8 @@ import { type ComponentType, lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Landing } from '../landing/Landing';
+import { catalogPaths } from './messages/catalog';
+import { CatalogPage } from './CatalogPage';
 import { Company } from './Company';
 import { DemoLogin } from './DemoLogin';
 import { InquiryProvider } from './Inquiry';
@@ -53,12 +56,14 @@ function PageTitle() {
 }
 
 export function MarketingApp() {
+  useEffect(observeNavigation, []);
   return (
     <InquiryProvider>
       <LoginProvider>
       <PageTitle />
       <Routes>
         <Route index element={<Landing />} />
+        {catalogPaths.map(path => <Route key={path} path={path.slice(1)} element={<CatalogPage path={path} />} />)}
         <Route path="login" element={<LoginRouter />} />
         <Route path="login/help" element={<LoginHelp />} />
         <Route path="demo" element={<DemoLogin />} />

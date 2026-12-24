@@ -5,6 +5,15 @@
 import type { Locale } from '../../i18n';
 import type { ChapterSlug, MainPage } from '../routes';
 
+import { catalog, catalogPaths, type CatalogPath } from './catalog';
+
+function catalogWords(locale: Locale) {
+  return Object.fromEntries(catalogPaths.map(path => {
+    const [label, summary, detail] = catalog[path][locale];
+    return [path, { title: label + ' | agenxy', description: summary.length <= 20 ? summary + ' ' + detail : summary }];
+  })) as Record<CatalogPath, PageWords>;
+}
+
 export interface PageWords {
   title: string;
   description: string;
@@ -12,10 +21,10 @@ export interface PageWords {
 
 export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
   ko: {
+    ...catalogWords('ko'),
     '/': {
-      title: 'agenxy — 소규모 비즈니스 AX 솔루션',
-      description:
-        'agenxy는 제슬이 만든 소규모 비즈니스용 AX 솔루션이에요. 회사에 맞춘 AI 에이전트 팀이 재무 정리, 상품 소싱, SNS 마케팅 같은 일을 나눠 처리하고, 중요한 결정은 대표가 승인해요.',
+      title: '소규모 비즈니스를 위한 맞춤형 AI 에이전트 구축 | agenxy',
+      description: '회사 업무에 맞춰 AI 팀을 구축합니다. 상품 소싱, 월 손익 정리, SNS 마케팅을 웹 사무실에서 관리하고 중요한 결정을 직접 승인하세요.',
     },
     '/company': {
       title: '제슬 회사 소개 · agenxy',
@@ -35,10 +44,10 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
     },
   },
   en: {
+    ...catalogWords('en'),
     '/': {
-      title: 'agenxy — the AX solution for small businesses',
-      description:
-        'agenxy is an AI transformation (AX) solution for small businesses, made by Jeseul. An AI agent team built around your company handles finance, product sourcing and social media work, and you approve the important decisions.',
+      title: 'Custom AI agents for small businesses | agenxy',
+      description: 'Build an AI team for your small business. Manage sourcing, financial reporting and social media in a web office and approve key decisions.',
     },
     '/company': {
       title: 'About Jeseul · agenxy',
@@ -58,10 +67,10 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
     },
   },
   'zh-CN': {
+    ...catalogWords('zh-CN'),
     '/': {
-      title: 'agenxy — 小企业 AX 解决方案',
-      description:
-        'agenxy 是 Jeseul 为小企业打造的 AX（AI 转型）解决方案。按你公司情况组建的 AI 代理团队分工处理财务整理、商品采购、社交媒体营销等工作，重要的决定由你审批。',
+      title: '为小微企业定制 AI 智能体 | agenxy',
+      description: '为小微企业定制 AI 团队。在网页办公室管理采购、月度损益和社交媒体营销，亲自审批关键决策。',
     },
     '/company': {
       title: 'Jeseul 公司介绍 · agenxy',

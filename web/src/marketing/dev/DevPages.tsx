@@ -56,7 +56,7 @@ export function Docs() {
             <ol className="dev-toc">
               {manual.chapters.map((c) => (
                 <li key={c.slug}>
-                  <Link to={chapterPath(c.slug)} aria-current={c.slug === chapter.slug ? 'page' : undefined}>
+                  <Link reloadDocument to={chapterPath(c.slug)} aria-current={c.slug === chapter.slug ? 'page' : undefined}>
                     <span className="dev-toc-num">{c.num}</span>
                     {c.title}
                   </Link>
@@ -84,7 +84,7 @@ export function Docs() {
             <div className="dev-doc-body" onClick={follow} dangerouslySetInnerHTML={{ __html: chapter.html.replaceAll(`href="${SITE.docsPath}/`, `href="${docs}/`) }} />
             <nav className="dev-pager" aria-label={t('dev.docs.pager')}>
               {prev ? (
-                <Link to={chapterPath(prev.slug)} className="dev-pager-prev">
+                <Link reloadDocument to={chapterPath(prev.slug)} className="dev-pager-prev">
                   <span>{t('dev.docs.prev')}</span>
                   {prev.num}. {prev.title}
                 </Link>
@@ -92,7 +92,7 @@ export function Docs() {
                 <span />
               )}
               {next && (
-                <Link to={chapterPath(next.slug)} className="dev-pager-next">
+                <Link reloadDocument to={chapterPath(next.slug)} className="dev-pager-next">
                   <span>{t('dev.docs.next')}</span>
                   {next.num}. {next.title}
                 </Link>

@@ -1,14 +1,18 @@
-// The top bar's 개발자 / Developers menu, right of the logo (2026-12-20 — user: "로고 오른쪽에 개발자/Developers
-// 메뉴 만들고 호버하면 문서/Documentation, 변경사항/Changelog 뜨도록"). It opens like the family sites
-// (FamilyMenu): on hover, focus or a click, a second bar under the top bar with the two pages side by side.
 import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { ICON } from '../icons';
 import { SITE } from './messages/site';
 
-export function DevMenu() {
-  const { t } = useI18n();
+import { catalog, catalogPaths } from './messages/catalog';
+
+export function DevMenu({ group = 'developers' }: { group?: 'products' | 'solutions' | 'developers' }) {
+  const { t, locale } = useI18n();
+  const label = group === 'developers' ? t('dev.label') : t(group === 'products' ? 'nav.products' : 'nav.solutions');
+  const links = group === 'developers'
+    ? [['/manual', catalog['/manual'][locale][0]], [SITE.docsPath, t('dev.docs')],
+       [SITE.changelogPath, t('dev.changelog')], ['/open-source', catalog['/open-source'][locale][0]]]
+    : catalogPaths.filter(path => path.startsWith('/' + group + '/')).map(path => [path, catalog[path][locale][0]]);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const list = useId();
@@ -40,22 +44,17 @@ export function DevMenu() {
     };
   }, [open]);
   return (
-    <div ref={ref} className={`dev-menu${open ? ' is-open' : ''}`} data-testid="dev-menu" onMouseLeave={() => setOpen(false)}>
+    <div ref={ref} className={`dev-menu${open ? ' is-open' : ''}`} data-testid={group === 'developers' ? 'dev-menu' : group} data-group={group} onMouseLeave={() => setOpen(false)}>
       <button type="button" className="dev-menu-toggle" aria-expanded={open} aria-controls={list} onClick={() => setOpen((v) => !v)}>
-        {t('dev.label')}
+        {label}
         <ICON.expand size={14} aria-hidden="true" />
       </button>
-      <ul id={list} className="dev-menu-list" aria-label={t('dev.label')} style={{ '--dev-x': `${x}px` } as CSSProperties}>
-        <li>
-          <Link className="dev-menu-item" to={SITE.docsPath} onClick={() => setOpen(false)}>
-            {t('dev.docs')}
-          </Link>
-        </li>
-        <li>
-          <Link className="dev-menu-item" to={SITE.changelogPath} onClick={() => setOpen(false)}>
-            {t('dev.changelog')}
-          </Link>
-        </li>
+      <ul id={list} className="dev-menu-list" aria-label={label} style={{ '--dev-x': `${x}px` } as CSSProperties}>
+        {links.map(([path, name]) => (
+          <li key={path}>
+            <Link reloadDocument className="dev-menu-item" to={path} onClick={() => setOpen(false)}>{name}</Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

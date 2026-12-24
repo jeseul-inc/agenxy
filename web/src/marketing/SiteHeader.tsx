@@ -6,11 +6,12 @@
 // `--landing-w` as the landing's grid — "레이아웃 나누는 선들도 모든 페이지 통일"; down to the footer, whose line
 // runs the whole width), the page, the footer.
 import type { MouseEvent, ReactNode } from 'react';
-import { useHref } from 'react-router-dom';
+import { Link, useHref } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
 import { DevMenu } from './DevMenu';
 import { FamilyMenu } from './FamilyMenu';
+import { catalog } from './messages/catalog';
 import { useInquiry } from './Inquiry';
 import { useLogin } from './LoginModal';
 import { LocaleFloat } from './LocaleFloat';
@@ -29,7 +30,7 @@ export function toTop(e: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function SiteHeader() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const openInquiry = useInquiry();
   const openLogin = useLogin();
   const home = useHref('/');
@@ -48,6 +49,9 @@ export function SiteHeader() {
         </p>
         {/* 2026-12-20 (user: "로고 오른쪽에 개발자/Developers 메뉴"): the docs and the changelog */}
         <nav className="landing-nav" aria-label={t('dev.nav')}>
+          <DevMenu group="products" />
+          <DevMenu group="solutions" />
+          <Link reloadDocument className="dev-menu-toggle" to="/pricing">{catalog['/pricing'][locale][0]}</Link>
           <DevMenu />
         </nav>
         <div className="landing-top-actions">

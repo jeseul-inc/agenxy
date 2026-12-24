@@ -76,7 +76,7 @@ export function Policy() {
             </section>
           ))}
           <div className="site-policy-foot">
-            <Link to="/">{t('policy.back')}</Link>
+            <Link reloadDocument to="/">{t('policy.back')}</Link>
           </div>
         </article>
       </main>

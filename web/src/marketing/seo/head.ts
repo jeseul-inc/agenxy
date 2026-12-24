@@ -135,7 +135,9 @@ export const noindexHead = (title: string) => [`<title>${esc(title)}</title>`, '
 
 /** Put a head, a language and a body into the built index.html (vite.config.ts marketingHtml). */
 export function fillTemplate(template: string, o: { locale: Locale; head: string; body?: string }): string {
-  const html = template
+  const html = (o.head.includes('content="noindex"')
+    ? template.replace(/<!-- analytics:start -->[\s\S]*?<!-- analytics:end -->/, '')
+    : template)
     .replace(/<html lang="[^"]*">/, () => `<html lang="${o.locale}">`)
     .replace(/\s*<meta (?:name="description"|property="og:[^"]*")[^>]*>/g, '')
     .replace(/<title>[^<]*<\/title>/, () => o.head)

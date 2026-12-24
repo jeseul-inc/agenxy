@@ -365,7 +365,7 @@ describe('stepping the slides', () => {
   it('every heading is plain HTML, the section number above it is gone', () => {
     live();
     landing();
-    expect(screen.getByRole('heading', { level: 1, name: 'Make your company an AI agent company' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'An AI team that works by your company’s rules' })).toBeTruthy();
     for (const name of [
       'You pay for AI. Is the work still the same?',
       'The companies that start now pull ahead',
@@ -1688,8 +1688,8 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
 
   it('the copy the user gave (2026-11-25 ②): the hero line, no "(워크플로우)", AI 에이전트가', () => {
     landing('ko');
-    expect(screen.getByText('소규모 비즈니스 AX 솔루션').closest('[data-slide="hero"]')).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사를 AI 에이전트 회사로');
+    expect(screen.getByText('소규모 비즈니스를 위한 맞춤형 AI 에이전트 구축').closest('[data-slide="hero"]')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 팀');
     expect(document.querySelector('.landing')!.textContent).not.toContain('(워크플로우)');
     expect(document.querySelector('.landing')!.textContent).not.toMatch(/AI 가 /);
   });
@@ -1866,7 +1866,7 @@ describe('section 1: the penguin alone (2026-11-24 — "첫번째 섹션은 인�
     expect(standSpot(box)).toEqual({ x: 950, y: 640, h: 440, lean: 0, turn: 0 });
     expect(standSpot(box).h).toBeGreaterThan(penguinHeight({ width: 720, height: 836 }, false));
     expect(SECTIONS[0].act).toBe('wave');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사를 AI 에이전트 회사로');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 팀');
     expect(TEAMS.length).toBe(5);
   });
 
