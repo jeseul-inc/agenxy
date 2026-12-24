@@ -8,11 +8,11 @@ import { CHAPTER_SLUGS, HREFLANG, localePath, ORIGIN, PRIVATE_PATHS, PUBLIC_PATH
 import { absolute } from './head';
 
 /**
- * PRD v2.1.2 S3: may crawlers that collect training data read the site? `true` = the PRD's
- * recommendation (ⓑ); `false` = option ⓐ, search and answer crawlers only. What a model has already
+ * PRD v2.1.2 S3: may crawlers that collect training data read the site? `false` = option ⓐ, search
+ * and answer crawlers only (the owner's decision, 2026-12-24); `true` = ⓑ. What a model has already
  * learned stays learned. Cloudflare's own AI Crawl Control and managed robots.txt must agree.
  */
-export const ALLOW_AI_TRAINING = true;
+export const ALLOW_AI_TRAINING: boolean = false;
 
 /** Search and AI answers — always allowed (S3), Baidu too (S5). */
 export const SEARCH_BOTS = [

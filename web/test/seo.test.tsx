@@ -133,6 +133,8 @@ describe('sitemap · robots · llms (C2 · C4 · C7)', () => {
     const closed = groups(robotsTxt(false));
     for (const b of ['*', ...SEARCH_BOTS]) expect([open.get(b), closed.get(b)], b).toEqual([true, true]);
     for (const b of TRAINING_BOTS) expect([open.get(b), closed.get(b)], b).toEqual([true, false]);
+    // S3, decided 2026-12-24: the published file closes the site to training crawlers
+    expect(files.get('robots.txt')).toBe(robotsTxt(false));
     expect(files.get('robots.txt')).toMatch(/^Sitemap: https:\/\/agenxy\.app\/sitemap\.xml$/m);
   });
 

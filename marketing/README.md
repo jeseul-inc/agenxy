@@ -112,8 +112,9 @@ crawler that runs no JavaScript reads the whole page.
 - **Files**: `robots.txt` · `sitemap.xml` · `llms.txt` · `llms-full.txt` (`.ko.txt`) ·
   `/docs/<chapter>.md` (ko, `/en/…`) · `_headers` — `web/src/marketing/seo/files.ts`. `lastmod` is the
   day of the last commit to the page's words, so build from a full clone (a shallow one leaves it out).
-- **AI training crawlers**: `ALLOW_AI_TRAINING` in `seo/files.ts` (S3). Cloudflare's dashboard must
-  agree: managed robots.txt **off**, AI Crawl Control allowing the same crawlers — otherwise Cloudflare
+- **AI training crawlers**: `ALLOW_AI_TRAINING` in `seo/files.ts` (S3) — `false`: closed to them, open to
+  search and answer crawlers. Cloudflare's dashboard must agree: managed robots.txt **off**, AI Crawl
+  Control allowing the same crawlers — otherwise Cloudflare
   replaces the file or answers them with a 403.
 - **Not indexed**: `/login`, `/login/help`, `/demo` (each language), `/demo/app/…`, `/api/…`.
 - **Preview images**: `web/src/marketing/brand/og/`, redrawn by hand with `web/scripts/og-images.mjs`.
