@@ -1,0 +1,32 @@
+# Findings reviewed on 2026-12-24 that are not secrets. One fingerprint per line
+# (commit:file:rule:line). Never add a real secret here: revoke it first.
+
+# a record key in prototype data
+e50be33c99d3f3d9e7a95ac5d16afb2a417b6b80:prototype/agenxy/data/hanwi-trading/pipeline/validate-llm/review.json:generic-api-key:47
+
+# test password
+74dc8e272a615187b8a4b9f67995e36c25efac07:marketing/test/worker/demo.test.ts:generic-api-key:14
+
+# test password
+005c8ff01a358808d47203ca6df3af2fedc2a507:python/tests/test_demo.py:generic-api-key:546
+
+# the public RFC 6238 test seed
+b9e4d0a465eb99d9c1cc2f4122653af5d722d076:python/tests/test_web_api.py:generic-api-key:82
+
+# made-up token in a test
+dbb8cca0fb6aa67cbb4d50b1eb3ec7ad99dfcc28:test/lifecycle-secrets.test.ts:generic-api-key:35
+
+# xoxb- placeholder in a guide
+525fc1b7b4c1c9c9845fde359851dfbfa4c0c7f4:docs/manual/master-guide_en.html:generic-api-key:1470
+
+# the name of a ledger field
+b9f25fc2f8201f6eb67c7e44cc32cc557d363722:src/analyze/ledger.ts:generic-api-key:23
+
+# xoxb- placeholder in a guide
+86f1f3175975137e41ca525d77b5568b918a6a4b:docs/manual/master-guide.html:generic-api-key:1059
+
+# xoxb- placeholder in a guide
+7b662b07519b0706ee1e402777c7312671dd3d84:docs/manual/concept-guide.html:generic-api-key:880
+
+# xoxb- placeholder in a guide
+f6da62a79088174e8500add6dc1cecd966316e79:docs/setup-guide.md:generic-api-key:239
