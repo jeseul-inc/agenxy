@@ -113,11 +113,14 @@ crawler that runs no JavaScript reads the whole page.
   `/docs/<chapter>.md` (ko, `/en/…`) · `_headers` — `web/src/marketing/seo/files.ts`. `lastmod` is the
   day of the last commit to the page's words, so build from a full clone (a shallow one leaves it out).
 - **AI training crawlers**: `ALLOW_AI_TRAINING` in `seo/files.ts` (S3) — `false`: closed to them, open to
-  search and answer crawlers. Cloudflare's dashboard must agree: Bot Preference Sync (formerly
-  managed robots.txt) **off**, and under Security → Settings → AI Crawler and Agent access policies
-  Search and Agents **Allow**, Training **Disallow**. Never Training **Block**: since 2026-09-15 it also
-  blocks Googlebot, Bingbot and Applebot, which crawl for search and training alike — otherwise Cloudflare
-  replaces the file or answers them with a 403.
+  search and answer crawlers. Cloudflare's dashboard must agree:
+  - Security → Settings → *AI Crawler and Agent access policies*: Search and Agents **Allow**, Training
+    **Disallow**. Never **Block**: since 2026-09-15 it also blocks Googlebot, Bingbot and Applebot, which
+    crawl for search and training alike.
+  - *Bot Preference Sync* (formerly managed robots.txt) **off** once the site serves its own
+    `robots.txt`: it puts Cloudflare's list on top of ours, and that list closes the site to Baiduspider.
+  - With the sync off, Disallow is only a request, so block the training-only crawlers one by one under
+    AI Crawl Control → Security (Amazonbot, Bytespider, CCBot, ClaudeBot, GPTBot, Meta-ExternalAgent).
 - **Not indexed**: `/login`, `/login/help`, `/demo` (each language), `/demo/app/…`, `/api/…`.
 - **Preview images**: `web/src/marketing/brand/og/`, redrawn by hand with `web/scripts/og-images.mjs`.
 
