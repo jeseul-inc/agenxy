@@ -10,6 +10,7 @@ import time
 from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 import pytest
@@ -111,7 +112,7 @@ def test_eligibility_rules() -> None:
     # unknown entity or server: allowed (validate/doctor surface it)
     assert judge("anthropic", "claude-code", [], None, None).ok
     blocked = judge("anthropic", "claude-code", [], cn, None)
-    assert "anthropic.com" in blocked.source and "CN" in blocked.reason
+    assert urlsplit(blocked.source).hostname == "www.anthropic.com" and "CN" in blocked.reason
 
 
 def test_router_skips_an_ineligible_connection(tmp_path: Path) -> None:
@@ -219,10 +220,12 @@ async def test_connections_are_judged_on_the_company_and_the_server(office: Offi
               "country": "KR", "controlled_by": "CN"}  # fmt: skip
         assert (await web.put("/api/company", json=cn, headers=h)).status_code == 200
         r = await web.post("/api/connections", json=conn, headers=h)
-        assert r.status_code == 422 and "anthropic.com" in r.json()["error"]
+        source = r.json()["params"]["source"]
+        assert r.status_code == 422 and source in r.json()["error"]
+        assert urlsplit(source).hostname == "www.anthropic.com"
         assert r.json()["code"] == "connection_ineligible_company"
         assert r.json()["params"] == {
-            "provider": "anthropic", "country": "CN", "source": r.json()["params"]["source"],
+            "provider": "anthropic", "country": "CN", "source": source,
             "entity": "Moa Seoul",
         }  # fmt: skip
         # a per-connection entity is no longer read: sending one changes nothing

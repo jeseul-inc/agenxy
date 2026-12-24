@@ -224,9 +224,9 @@ export function buildAgentFile(team: string, agent: string, skillSrc: string): s
   return frontmatter + "\n" + normalizeLine(skillSrc) + "\n";
 }
 
-function escapeYamlScalar(s: string): string {
+export function escapeYamlScalar(s: string): string {
   if (/[:#]|^[\s-]/.test(s)) {
-    return `"${s.replace(/"/g, '\\"')}"`;
+    return `"${s.replace(/[\\"]/g, "\\$&")}"`;
   }
   return s;
 }

@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   buildArgs,
   inputLineToText,
+  quoteWindowsArg,
   singleUserMessage,
   type ClaudeInvocation,
 } from "../src/bot/claude-process.js";
@@ -85,4 +86,11 @@ test("inputLineToText concatenates text blocks for array content", () => {
     },
   });
   assert.equal(text, "ab");
+});
+
+test("quoteWindowsArg keeps backslashes next to a quote from ending the argument", () => {
+  assert.equal(quoteWindowsArg("C:\\ws\\org"), "C:\\ws\\org");
+  assert.equal(quoteWindowsArg('say "hi"'), '"say \\"hi\\""');
+  assert.equal(quoteWindowsArg("C:\\my dir\\"), '"C:\\my dir\\\\"');
+  assert.equal(quoteWindowsArg('a\\"b'), '"a\\\\\\"b"');
 });

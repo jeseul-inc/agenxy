@@ -147,7 +147,7 @@ function countLabels(entries: LedgerEntry[]): Record<ClassificationLabel, number
 }
 
 function escapeCell(s: string): string {
-  return s.replace(/\|/g, "\\|");
+  return s.replace(/[\\|]/g, "\\$&");
 }
 
 // ---------------------------------------------------------------------------

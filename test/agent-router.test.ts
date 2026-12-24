@@ -366,3 +366,20 @@ test("installRoutes replaces the module-level ref directly (for tests)", () => {
   installRoutes(idx);
   assert.equal(getCurrentRoutes(), idx);
 });
+
+test("resolve reads an explicit marker after a run of unclosed ones, in linear time", () => {
+  const root = makeFixture();
+  writeSkill(
+    root,
+    "strategy",
+    "pmf-planner",
+    `name: "pmf-planner"
+description: "PMF Planner"
+triggers:
+  explicit: true`,
+  );
+  const idx = buildRoutes({ agents_root: root, user_root: "/__nope__" });
+  const hit = resolve(`${"[explicit:".repeat(50_000)}[explicit:pmf-planner]`, idx);
+  assert.equal(hit?.channel, "explicit");
+  assert.equal(hit?.matched, "pmf-planner");
+});

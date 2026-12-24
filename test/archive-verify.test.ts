@@ -112,13 +112,13 @@ test("verifyArchive returns ok=true on pristine archive", async () => {
 test("verifyArchive flags SHA mismatch when manifest declares wrong SHA", async () => {
   // Build a tiny archive from scratch using archiver so we can inject a
   // wrong SHA into manifest.tsv without touching central-directory bytes.
-  const archiver = (await import("archiver")).default;
+  const { ZipArchive } = await import("archiver");
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "ss-verify-tamper-"));
   const archivePath = path.join(workspace, "tampered.zip");
   try {
     await new Promise<void>((resolve, reject) => {
       const out = fs.createWriteStream(archivePath);
-      const zip = archiver("zip", { zlib: { level: 0 } });
+      const zip = new ZipArchive({ zlib: { level: 0 } });
       out.on("close", () => resolve());
       out.on("error", reject);
       zip.on("error", reject);

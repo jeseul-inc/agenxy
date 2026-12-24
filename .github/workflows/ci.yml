@@ -7,6 +7,10 @@ on:
     # release/v1 = v1 hotfix line after the npm retirement (decision 42)
     branches: [main, release/v1]
 
+# Every job only reads the repo.
+permissions:
+  contents: read
+
 jobs:
   build:
     strategy:

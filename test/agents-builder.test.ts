@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import yaml from "js-yaml";
 
 import {
   buildAgentFile,
+  escapeYamlScalar,
   extractDescription,
   listSourceAgents,
   syncAgentsToOrg,
@@ -225,4 +227,9 @@ description: "v1.1"
   assert.equal(byAgent.get("legacy-planner"), "strategy");
   assert.equal(byAgent.get("new-planner"), "product");
   assert.equal(found.length, 2);
+});
+
+test("escapeYamlScalar round-trips quotes and backslashes", () => {
+  const text = 'paths: C:\\data and "quoted" \\d+';
+  assert.equal(yaml.load(escapeYamlScalar(text)), text);
 });

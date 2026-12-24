@@ -166,7 +166,7 @@ export function resolve(
   }
 
   // 2. explicit — marker `[explicit:<name>]` inside message text.
-  const explicitMatch = message.match(/\[explicit:([^\]]+)\]/);
+  const explicitMatch = message.match(/\[explicit:([^[\]]+)\]/);
   if (explicitMatch) {
     const ref = idx.explicit[explicitMatch[1].trim()];
     if (ref) return { ref, channel: "explicit", matched: explicitMatch[1].trim() };
