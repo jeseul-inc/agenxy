@@ -223,7 +223,8 @@ class CompiledStateGraph:
     def get_state_history(
         self, config: Config, *, limit: int | None = None
     ) -> Iterator[StateSnapshot]:
-        return iter(_run_sync(self.aget_state_history(config, limit=limit)))
+        history: list[StateSnapshot] = _run_sync(self.aget_state_history(config, limit=limit))
+        return iter(history)
 
     def update_state(
         self, config: Config, values: dict[str, Any] | None, as_node: str | None = None
