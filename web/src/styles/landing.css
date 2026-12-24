@@ -1029,6 +1029,84 @@
   z-index: 1;
 }
 
+/* ── the questions between the last section and the footer (marketing/Faq.tsx, PRD v2.1.2) ──
+   ordinary page flow after the pinned stage, inside the page's two edge lines */
+.landing-faq {
+  scroll-margin-top: var(--landing-gnb);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-8) var(--space-12);
+  width: var(--landing-w);
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-8);
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.landing-faq .landing-title {
+  margin: 0;
+}
+
+.landing-faq-item:first-child summary {
+  padding-top: 0;
+}
+
+.landing-faq-item + .landing-faq-item {
+  border-top: 1px solid var(--line);
+}
+
+/* folded: the whole row opens it, the mark at its end says which way */
+.landing-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.landing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq-item summary::after {
+  content: '+';
+  flex: none;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.landing-faq-item[open] summary::after {
+  content: '\2212';
+}
+
+.landing-faq-item h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.landing-faq-item p {
+  max-width: 46em;
+  margin: 0;
+  padding-bottom: var(--space-5);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .landing-faq {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-10) var(--space-5);
+  }
+}
+
 /* ── the six sections' own parts (PRD v2.1.0 §3.5 — decision 61) ─────── */
 /* the workflows' three stops: three small dots under its name */
 .landing-progress .landing-progress-stops {

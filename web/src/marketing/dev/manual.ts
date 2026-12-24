@@ -7,19 +7,9 @@ import en from '../../../../manual/master-guide_en.html?raw';
 import ko from '../../../../manual/master-guide_ko.html?raw';
 import type { Locale } from '../../i18n';
 import { SITE } from '../messages/site';
+import { CHAPTER_SLUGS } from '../routes';
 
-/** The chapters' addresses, in the manual's order (s1 … s9). */
-export const CHAPTER_SLUGS = [
-  'getting-started',
-  'how-it-works',
-  'concepts',
-  'install',
-  'connections',
-  'usage',
-  'operations',
-  'glossary',
-  'troubleshooting',
-] as const;
+export { CHAPTER_SLUGS };
 
 export interface Chapter {
   slug: string;

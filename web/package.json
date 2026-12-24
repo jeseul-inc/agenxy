@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:marketing": "vite build --mode marketing",
+    "build:marketing": "vite build --mode marketing && node scripts/prerender.mjs",
     "dev:marketing": "vite --mode marketing",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",

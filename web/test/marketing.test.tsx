@@ -547,6 +547,6 @@ describe('the other pages and the build', () => {
     expect(cfg).toMatch(/outDir: join\(here, '\.\.', 'marketing', 'public'\)/);
     expect(cfg).toContain("outDir: 'dist'");
     const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')) as { scripts: Record<string, string> };
-    expect(pkg.scripts['build:marketing']).toBe('vite build --mode marketing');
+    expect(pkg.scripts['build:marketing']).toBe('vite build --mode marketing && node scripts/prerender.mjs');
   });
 });

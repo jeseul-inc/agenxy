@@ -217,7 +217,8 @@ export async function postLogout(req: Request, env: Env): Promise<Response> {
 /** The demo app's pages: only with a session — else the demo login. */
 export async function demoPage(req: Request, env: Env): Promise<Response> {
   if (!(await currentDemo(req, env))) return seeOther(DEMO_LOGIN, new URL(req.url));
-  const res = await env.ASSETS.fetch(req);
+  // every address of the demo app is the one page; its own router reads the address
+  const res = await env.ASSETS.fetch(new Request(new URL(DEMO_APP, req.url), req));
   const out = new Response(res.body, res);
   out.headers.set('cache-control', 'no-store');
   return out;

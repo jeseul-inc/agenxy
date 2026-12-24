@@ -141,3 +141,26 @@ describe('the privacy policy’s other address (2026-11-14)', () => {
     }
   });
 });
+
+describe('search engines (PRD v2.1.2 §3.1 ② ③)', () => {
+  it('/docs in each language → 301 to its first chapter', async () => {
+    for (const [from, to] of [
+      ['/docs', '/docs/getting-started'],
+      ['/docs/', '/docs/getting-started'],
+      ['/en/docs', '/en/docs/getting-started'],
+      ['/zh/docs/?a=1', '/zh/docs/getting-started?a=1'],
+    ]) {
+      const r = await SELF.fetch(`https://marketing.test${from}`, { redirect: 'manual' });
+      expect(r.status).toBe(301);
+      expect(r.headers.get('location')).toBe(`https://marketing.test${to}`);
+    }
+  });
+
+  it('the API and the demo are noindex, refusals and redirects too; an unknown address is a 404', async () => {
+    for (const path of ['/api/config', '/api/nope', '/demo/app', '/demo/app/dashboard']) {
+      const r = await SELF.fetch(`https://marketing.test${path}`, { redirect: 'manual' });
+      expect(r.headers.get('x-robots-tag'), path).toBe('noindex');
+    }
+    expect((await SELF.fetch('https://marketing.test/this-page-does-not-exist')).status).toBe(404);
+  });
+});

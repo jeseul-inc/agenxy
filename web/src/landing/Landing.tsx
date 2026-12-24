@@ -7,6 +7,7 @@ import { hasWebGL, isMobile, prefersReducedMotion, webglForcedOff } from '../off
 import { useTheme } from '../theme';
 import { AskAct, DOMAIN_ICON, GapAct, PricingAct, ScrollAct, SignAct, StandAct, WorkflowAct } from './Acts';
 import { SmoothScroll, wheelPixels } from './smooth';
+import { Faq } from '../marketing/Faq';
 import { useInquiry } from '../marketing/Inquiry';
 import { useLogin } from '../marketing/LoginModal';
 import { SiteFooter } from '../marketing/SiteFooter';
@@ -30,7 +31,11 @@ export const DEMO = '/demo';
 /** Desktop minimum. Compact phones have a separate layout in landing.css. */
 export const MIN_STAGE_HEIGHT = 600;
 
+/** The pre-render (PRD v2.1.2 S1) has no window: it draws the page most visitors get, the live one. */
+const SERVER = typeof window === 'undefined';
+
 function viewportFits(mobile: boolean) {
+  if (SERVER) return true;
   const { innerWidth: width, innerHeight: height } = window;
   return height >= MIN_STAGE_HEIGHT || (mobile && height >= (width >= 560 ? 320 : 480));
 }
@@ -209,12 +214,12 @@ export function Landing() {
   const openLogin = useLogin();
   const { theme } = useTheme();
   const [{ mobile, fits, reduced }, setViewport] = useState(viewport);
-  const [graphics, setGraphics] = useState(() => !webglForcedOff() && hasWebGL());
+  const [graphics, setGraphics] = useState(() => SERVER || (!webglForcedOff() && hasWebGL()));
   const live = fits && !reduced && (mobile || graphics);
   const mode: LandingMode = live ? 'live' : 'static';
   const render3d = live && graphics;
   const [ready, setReady] = useState(false);
-  const [touch] = useState(() => !!window.matchMedia?.('(hover: none)').matches);
+  const [touch] = useState(() => !SERVER && !!window.matchMedia?.('(hover: none)').matches);
   const acting = render3d && ready;
   const { step } = useStep(live);
   const stop = live ? STOPS[step] : STOPS[0];
@@ -514,6 +519,7 @@ export function Landing() {
       ) : (
         <div className="landing-stack">{slides}</div>
       )}
+      <Faq />
       <SiteFooter className="landing-footer" />
       {team.modal}
     </main>

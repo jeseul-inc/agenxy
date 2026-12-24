@@ -242,6 +242,32 @@ async def test_the_engine_serves_the_web_and_the_api_same_origin(tmp_path: Path)
     assert (await _get(app, "/api/me")).status_code == 401
 
 
+async def test_a_company_server_is_never_indexed(tmp_path: Path, repo_root: Path) -> None:
+    """PRD v2.1.2 S6 · C5: the page, a client route, a file, the API and every refusal."""
+    o = Office(tmp_path)
+    o.web.rebuild(static_dir=_spa(tmp_path))
+    for path, status in (
+        ("/", 200),
+        ("/login", 200),
+        ("/assets/app.js", 200),
+        ("/assets/missing.js", 404),
+        ("/api/health", 200),
+        ("/api/me", 401),
+        ("/api/no-such-route", 404),
+        (
+            "/robots.txt",
+            404,
+        ),  # nothing closes the server: a crawler must be able to read the header
+    ):
+        r = await _get(o.web.app, path)
+        assert r.status_code == status, path
+        assert r.headers["x-robots-tag"] == "noindex, nofollow, noarchive", path
+    # the page itself says it, and its title names no company
+    html = (repo_root / "web" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, nofollow" />' in html
+    assert "<title>SoloSquad</title>" in html
+
+
 async def test_the_built_web_when_present(tmp_path: Path) -> None:
     dist = _web_dist()
     if dist is None or not (dist / "index.html").is_file():

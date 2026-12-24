@@ -143,6 +143,8 @@ export function marketingHtml(html: string): string {
     .replace('/src/main.tsx', '/src/marketing/main.tsx')
     // the app's web manifest names the product (SoloSquad, installable office) — not this site
     .replace(/\s*<link rel="manifest"[^>]*>/, '')
+    // a company server's page is never indexed (PRD v2.1.2 S6); this site is
+    .replace(/\s*<meta name="robots"[^>]*>/, '')
     // the app's icons are the product's; the site has its own
     .replace(/\s*<link rel="(icon|apple-touch-icon)"[^>]*>/g, '')
     .replace(/<title>[^<]*<\/title>/, `${icons}\n    <title>${title}</title>\n    ${meta}`);

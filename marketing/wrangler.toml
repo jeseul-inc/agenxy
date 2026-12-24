@@ -8,15 +8,20 @@ compatibility_date = "2026-10-01"
 # the public site (2026-12-03). www.agenxy.app is a separate one-line Worker (www/) that sends
 # every request on to this apex with a 301
 routes = [{ pattern = "agenxy.app", custom_domain = true }]
+# one public address: no *.workers.dev copy of the site for a search engine to find (PRD v2.1.2 §3.1 ③)
+workers_dev = false
+preview_urls = false
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
-# /login · /login/help · /demo · /privacy · /demo/app/… are client routes of one page; the Worker
-# sees /demo/app first and lets it through only with a demo session, and /policy first to send it
-# on to /privacy with a 301
-not_found_handling = "single-page-application"
-run_worker_first = ["/api/*", "/demo/app", "/demo/app/*", "/policy", "/policy/"]
+# the build draws every page to its own file (web/scripts/prerender.mjs, PRD v2.1.2): /docs/install is
+# docs/install.html, /en is en.html. An address with no file is a real 404 with the nearest 404.html. The
+# Worker sees /demo/app first and lets it through only with a demo session (all of /demo/app/… is one
+# page, demo/app.html), /policy first to send it on to /privacy, and /docs to send it to its first chapter
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/demo/app", "/demo/app/*", "/policy", "/policy/", "/docs", "/docs/", "/en/docs", "/en/docs/", "/zh/docs", "/zh/docs/"]
 
 [[d1_databases]]
 binding = "DB"

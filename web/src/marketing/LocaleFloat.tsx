@@ -2,10 +2,13 @@
 // 버튼으로 만들고, 흰색 단색 국기 아이콘으로 변경"): a floating button in the page's right margin (the
 // left one holds the landing's section names), showing the flag of the language in use — a one-colour
 // rectangular icon (the ink, white on the dark page), all three the same size (2026-12-06). It opens a short list above it: each language, its flag and its
-// own name. Chosen here, kept on this device (i18n). On a phone the margin is a sliver, so the button
+// own name. Each is a link to this page in that language (PRD v2.1.2 S2 — the language is in the address);
+// the choice is also kept on this device (i18n), for the login and the demo. On a phone the margin is a sliver, so the button
 // sits in the bottom right corner.
 import { useEffect, useId, useRef, useState } from 'react';
-import { LOCALE_NAMES, LOCALES, useI18n, type Locale } from '../i18n';
+import { useLocation } from 'react-router-dom';
+import { LOCALE_NAMES, LOCALES, rememberLocale, useI18n, type Locale } from '../i18n';
+import { localePath } from './routes';
 
 const star = (cx: number, cy: number, r: number, turn = 0) =>
   Array.from({ length: 10 }, (_, i) => {
@@ -98,7 +101,8 @@ export function FlagIcon({ locale, height = 16 }: { locale: Locale; height?: num
 }
 
 export function LocaleFloat() {
-  const { locale, setLocale, t } = useI18n();
+  const { locale, t } = useI18n();
+  const { pathname, search } = useLocation();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const list = useId();
@@ -123,19 +127,20 @@ export function LocaleFloat() {
         <ul id={list} className="locale-float-list" aria-label={t('settings.language')}>
           {LOCALES.map((l) => (
             <li key={l}>
-              <button
-                type="button"
+              <a
+                href={`${localePath(pathname, l)}${search}`}
+                hrefLang={l}
                 className="locale-float-item"
                 lang={l}
                 aria-current={l === locale ? 'true' : undefined}
                 onClick={() => {
-                  setLocale(l);
+                  rememberLocale(l);
                   setOpen(false);
                 }}
               >
                 <FlagIcon locale={l} height={14} />
                 {LOCALE_NAMES[l]}
-              </button>
+              </a>
             </li>
           ))}
         </ul>

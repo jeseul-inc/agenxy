@@ -1443,7 +1443,10 @@ describe('the site footer (2026-11-14)', () => {
     const footer = screen.getByTestId('site-footer');
     check(footer, '대표 정승원', '개인정보처리방침');
     expect(footer.className).not.toContain('is-compact');
-    expect(footer.previousElementSibling!.classList.contains('landing-flow')).toBe(true);
+    // the questions stand between the two (PRD v2.1.2)
+    const faq = footer.previousElementSibling!;
+    expect(faq.id).toBe('faq');
+    expect(faq.previousElementSibling!.classList.contains('landing-flow')).toBe(true);
     expect(footer.closest('.landing-flow')).toBeNull();
     for (const st of STOPS) expect(container.querySelector(`#${st.anchor}`), st.anchor).toBeTruthy();
     expect(container.querySelector('.landing-pin')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
@@ -1454,7 +1457,10 @@ describe('the site footer (2026-11-14)', () => {
     const { container } = landing('en');
     const footer = screen.getByTestId('site-footer');
     check(footer, 'CEO Jung Seungwon', 'Privacy policy', 'en');
-    expect(footer.previousElementSibling!.classList.contains('landing-stack')).toBe(true);
+    // the questions stand between the two (PRD v2.1.2)
+    const faq = footer.previousElementSibling!;
+    expect(faq.id).toBe('faq');
+    expect(faq.previousElementSibling!.classList.contains('landing-stack')).toBe(true);
     expect(container.querySelector('.landing-stack')!.lastElementChild!.getAttribute('data-slide')).toBe('contact');
   });
 });
@@ -1887,7 +1893,7 @@ describe('the buttons', () => {
     expect(flag.getAttribute('viewBox')).toBe('0 0 30 20');
     expect(Number(flag.getAttribute('width')) / Number(flag.getAttribute('height'))).toBe(1.5);
     fireEvent.click(button);
-    const items = within(within(float).getByRole('list', { name: '언어' })).getAllByRole('button');
+    const items = within(within(float).getByRole('list', { name: '언어' })).getAllByRole('link');
     expect(items.map((b) => b.textContent)).toEqual(['한국어', 'English', '简体中文']);
     expect(items[0].getAttribute('aria-current')).toBe('true');
     // 2026-12-07: 상담/데모 문의 · 로그인 are buttons that open their modals
@@ -1896,8 +1902,12 @@ describe('the buttons', () => {
     expect(demo.className).toContain('is-primary');
     expect(login.className).not.toContain('is-primary');
     for (const a of [demo, login]) expect(a.querySelector('svg')).toBeNull();
+    // each language is this page's own address in it (PRD v2.1.2 S2), and the choice is kept on the device
+    expect(items.map((a) => a.getAttribute('href'))).toEqual(['/', '/en', '/zh']);
+    items[1].addEventListener('click', (e) => e.preventDefault()); // jsdom cannot navigate
     fireEvent.click(items[1]);
-    expect(within(screen.getByTestId('locale-float')).getByRole('button', { name: 'Language · English' })).toBeTruthy();
+    expect(localStorage.getItem('solosquad.locale')).toBe('en');
+    localStorage.removeItem('solosquad.locale');
   });
 
   it('데모 체험 · 로그인 in the last slide (the first has none since 2026-12-05); the last also opens the request modal (PRD §3.5.2 rev10)', async () => {

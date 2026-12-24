@@ -155,6 +155,12 @@ loader as blob URLs (an `<img>` or a `fetch`, depending on the browser); `data:`
 is for GLTFLoader's WebP support probe, a 1-pixel `data:image/webp` image — without it the probe
 fails and the loader refuses the file ("WebP required by asset but unsupported")."""
 
+NOINDEX = "noindex, nofollow, noarchive"
+"""On every answer (PRD v2.1.2 S6): a company's server is a private work screen, wherever it runs —
+`<code>.agenxy.app` or the company's own domain. There is no setting to turn it off.
+There is no robots.txt on purpose: a crawler it keeps out never reads this header, and may then
+list the bare address, which names the company."""
+
 OWNER = frozenset({Role.OWNER})
 EVERYONE = frozenset({Role.OWNER, Role.STAFF})
 
@@ -436,6 +442,7 @@ class SecurityHeaders:
                     (b"referrer-policy", b"same-origin"),
                     (b"x-frame-options", b"DENY"),
                     (b"content-security-policy", CSP.encode()),
+                    (b"x-robots-tag", NOINDEX.encode()),
                 ]
                 if self.hsts:
                     headers.append((b"strict-transport-security", b"max-age=31536000"))
@@ -3125,8 +3132,9 @@ def create_app(cfg: AppConfig) -> Starlette:
     org_gate = ScopeGate(
         Router(routes=[*table(org), Mount("/w/{ws}", app=ws_gate)]), check_org, "org"
     )
+
     routes: list[BaseRoute] = [
-        Mount("/api", routes=[*table(customer), Mount("/o/{org}", app=org_gate)])
+        Mount("/api", routes=[*table(customer), Mount("/o/{org}", app=org_gate)]),
     ]
     if cfg.static_dir is not None and cfg.static_dir.is_dir():
         routes.append(Mount("/", app=SpaFiles(directory=cfg.static_dir, html=True)))
