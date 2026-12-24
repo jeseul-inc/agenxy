@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import type { ClassifyResult, AssetEntry } from "./classify.js";
 import type { RepoMetaExtraction } from "./repo-meta.js";
 import { ManifestBuilder, sha256OfBuffer } from "./manifest.js";
@@ -62,7 +62,7 @@ export async function buildArchive(opts: ArchiveOptions): Promise<ArchiveResult>
   const nowIso = opts.nowIso ?? new Date().toISOString();
 
   const out = fs.createWriteStream(opts.archivePath);
-  const zip = archiver("zip", { zlib: { level: 6 }, store: false });
+  const zip = new ZipArchive({ zlib: { level: 6 }, store: false });
   zip.pipe(out);
 
   const manifest = new ManifestBuilder();
@@ -170,7 +170,7 @@ function addFile(
   absPath: string,
   archiveRel: string,
   cls: string,
-  zip: archiver.Archiver,
+  zip: ZipArchive,
   manifest: ManifestBuilder,
 ): void {
   const buf = fs.readFileSync(absPath);
@@ -188,7 +188,7 @@ function addBuffer(
   buf: Buffer,
   archiveRel: string,
   cls: string,
-  zip: archiver.Archiver,
+  zip: ZipArchive,
   manifest: ManifestBuilder,
   notes?: string,
 ): void {

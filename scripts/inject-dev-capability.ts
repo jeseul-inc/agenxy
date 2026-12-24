@@ -126,7 +126,7 @@ function renderTrueBlock(): string {
 function quote(s: string): string {
   // YAML-quote when the value would otherwise be ambiguous (slashes, leading
   // whitespace, `*`, etc.). The handful of denied patterns all need quoting.
-  return `"${s.replace(/"/g, '\\"')}"`;
+  return `"${s.replace(/[\\"]/g, "\\$&")}"`;
 }
 
 function keyFor(team: string, agent: string): string {

@@ -599,11 +599,23 @@ function spawnClaude(
   return spawn("claude", args, env ? { cwd, env } : { cwd });
 }
 
-function quoteWindowsArg(a: string): string {
+export function quoteWindowsArg(a: string): string {
   if (a === "" || /[ \t"]/.test(a)) {
-    return `"${a.replace(/"/g, '\\"')}"`;
+    // CommandLineToArgvW reads backslashes literally except before a quote, where
+    // each pair is one backslash — so double the runs that end at a quote.
+    const body = a
+      .split('"')
+      .map((part) => part + "\\".repeat(trailingBackslashes(part)))
+      .join('\\"');
+    return `"${body}"`;
   }
   return a;
+}
+
+function trailingBackslashes(s: string): number {
+  let n = 0;
+  while (n < s.length && s[s.length - 1 - n] === "\\") n++;
+  return n;
 }
 
 /** Extract the plain-text body of a user input line. v1.3.10: we feed claude

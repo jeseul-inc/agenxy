@@ -11,7 +11,7 @@ from solosquad.web_api.app import CSP, THEME_SCRIPT_HASH
 
 
 def _inline_scripts(html: str) -> list[str]:
-    return re.findall(r"<script>(.*?)</script>", html, re.S)
+    return re.findall(r"<script>(.*?)</script>", html, re.S | re.I)
 
 
 def test_the_csp_hash_matches_the_inline_theme_script(repo_root: Path) -> None:
