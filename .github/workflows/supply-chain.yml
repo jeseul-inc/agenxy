@@ -1,0 +1,39 @@
+name: Supply chain
+
+# PRD v2.1.3 P1-5 and P1-7 — keep known-vulnerable packages and unsafe workflow changes out of main.
+
+on:
+  pull_request:
+  push:
+    branches: [main, release/v1]
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Block packages with a known high or critical vulnerability
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: false
+      - name: actionlint (syntax, expressions, shell)
+        run: uvx --from actionlint-py==1.7.12.25 actionlint
+      - name: zizmor (permissions, injection, unpinned actions)
+        run: uvx zizmor==1.33.1 .github
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,6 @@
+rules:
+  cache-poisoning:
+    ignore:
+      # Pushes to release/v1 make zizmor treat CI as a release workflow. It publishes nothing:
+      # npm publish and the site deploy both run outside Actions.
+      - ci.yml
