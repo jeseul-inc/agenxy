@@ -1,3 +1,4 @@
+import { stories, labels } from './messages/stories';
 import { scenarios, preview } from './messages/scenarios';
 import { selectContent } from './analytics';
 import { Link } from 'react-router-dom';
@@ -14,7 +15,9 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
   const [name, summary, detail] = catalog[path][locale];
   const example = scenarios[path];
   const related = example.next;
-  const showOffice = path === '/products/office' || path === '/manual';
+  const showOffice = path === '/products/office';
+  const [audience, problem, approach, value, check] = stories[path][locale];
+  const [who, why, how, results, measure, next] = labels[locale];
   return (
     <SitePage>
       <main className="catalog-page" key={path}>
@@ -28,7 +31,11 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           <article>
             <h1>{name}</h1>
             <p className="catalog-summary">{summary}</p>
-            <p>{detail}</p>
+            {path === '/pricing' && <p>{detail}</p>}
+            <p className="catalog-audience">
+              <b>{who}</b>
+              {audience}
+            </p>
           </article>
           {showOffice && (
             <figure>
@@ -40,6 +47,20 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
             </figure>
           )}
         </div>
+        <section className="story-section">
+          <h2>
+            <span>01</span>
+            {why}
+          </h2>
+          <p>{problem}</p>
+        </section>
+        <section className="story-section">
+          <h2>
+            <span>02</span>
+            {how}
+          </h2>
+          <p>{approach}</p>
+        </section>
         <section className="catalog-example">
           <h2>{example.heading[locale]}</h2>
           <ol>
@@ -54,6 +75,19 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
             })}
           </ol>
         </section>
+        <section className="story-section">
+          <h2>
+            <span>03</span>
+            {results}
+          </h2>
+          <div>
+            <p>{value}</p>
+            <p className="catalog-check">
+              <strong>{measure}</strong>
+              {check}
+            </p>
+          </div>
+        </section>
         <details
           className="catalog-question"
           onToggle={(e) => {
@@ -63,28 +97,31 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           <summary>{example.question[locale]}</summary>
           <p>{example.answer[locale]}</p>
         </details>
-        <div className="landing-ctas">
-          {path === '/open-source' ? (
-            <a href="https://github.com/jeseul-inc/agenxy" className="btn is-primary">
-              GitHub
-            </a>
-          ) : (
-            <button
-              className="btn is-primary"
-              onClick={() =>
-                inquire({
-                  source: path === '/pricing' ? 'pricing' : 'landing_start',
-                  section: path === '/pricing' ? 'pricing_table' : 'detail',
-                })
-              }
-            >
-              {path === '/pricing' ? t('landing.pricing.cta') : t('landing.cta.demo')}
-            </button>
-          )}
-          <Link reloadDocument className="btn" to={related}>
-            {related === '/docs/getting-started' ? t('dev.docs') : catalog[related][locale][0]}
-          </Link>
-        </div>
+        <section className="catalog-next">
+          <h2>{next}</h2>
+          <div className="landing-ctas">
+            {path === '/open-source' ? (
+              <a href="https://github.com/jeseul-inc/agenxy" className="btn is-primary">
+                GitHub
+              </a>
+            ) : (
+              <button
+                className="btn is-primary"
+                onClick={() =>
+                  inquire({
+                    source: path === '/pricing' ? 'pricing' : 'landing_start',
+                    section: path === '/pricing' ? 'pricing_table' : 'detail',
+                  })
+                }
+              >
+                {path === '/pricing' ? t('landing.pricing.cta') : t('landing.cta.demo')}
+              </button>
+            )}
+            <Link reloadDocument className="btn" to={related}>
+              {related === '/docs/getting-started' ? t('dev.docs') : catalog[related][locale][0]}
+            </Link>
+          </div>
+        </section>
       </main>
     </SitePage>
   );

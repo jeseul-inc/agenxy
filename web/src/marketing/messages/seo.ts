@@ -39,7 +39,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
       description: '주식회사 제슬(Jeseul)은 소규모 비즈니스용 AX 솔루션 agenxy를 만드는 서울의 회사예요. 제슬의 핵심 가치와 파트너를 소개해요.',
     },
     '/changelog': {
-      title: '변경사항 · agenxy',
+      title: '변경 로그 | agenxy',
       description: 'agenxy 엔진의 버전별 변경사항이에요. 새로 생긴 기능과 고친 문제를 출시 날짜와 함께 최신순으로 볼 수 있어요. 내용은 영어로 제공돼요.',
     },
     '/privacy': {

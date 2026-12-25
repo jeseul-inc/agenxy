@@ -5,11 +5,11 @@
 // `SitePage` is the frame of every page but the landing: this bar, the page's two edge lines (the same
 // `--landing-w` as the landing's grid — "레이아웃 나누는 선들도 모든 페이지 통일"; down to the footer, whose line
 // runs the whole width), the page, the footer.
-import type { MouseEvent, ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useHref } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
-import { DevMenu } from './DevMenu';
+import { DevMenu, type MenuGroup } from './DevMenu';
 import { FamilyMenu } from './FamilyMenu';
 import { catalog } from './messages/catalog';
 import { useInquiry } from './Inquiry';
@@ -33,12 +33,13 @@ export function SiteHeader() {
   const { t, locale } = useI18n();
   const openInquiry = useInquiry();
   const openLogin = useLogin();
+  const [menu, setMenu] = useState<MenuGroup | null>(null);
   const home = useHref('/');
   return (
     <>
     <header className="landing-top" data-testid="site-header">
       <div className="landing-top-inner">
-        <p className="landing-brand">
+        <div className="landing-brand">
           {/* 2026-12-05 (user: "gnb에서 로고 클릭하면 새로고침해서 맨 위로 이동"): a real reload of `/`, landing at
               the top — the hash goes and the browser's scroll restore is switched off for it */}
           <FamilyMenu>
@@ -46,13 +47,13 @@ export function SiteHeader() {
               <BrandMark />
             </a>
           </FamilyMenu>
-        </p>
+        </div>
         {/* 2026-12-20 (user: "로고 오른쪽에 개발자/Developers 메뉴"): the docs and the changelog */}
         <nav className="landing-nav" aria-label={t('dev.nav')}>
-          <DevMenu group="products" />
-          <DevMenu group="solutions" />
+          <DevMenu group="products" active={menu} setActive={setMenu} />
+          <DevMenu group="solutions" active={menu} setActive={setMenu} />
           <Link reloadDocument className="dev-menu-toggle" to="/pricing">{catalog['/pricing'][locale][0]}</Link>
-          <DevMenu />
+          <DevMenu group="developers" active={menu} setActive={setMenu} />
         </nav>
         <div className="landing-top-actions">
           {/* 2026-12-07 (user: "데모 체험 버튼 라벨 '상담/데모 문의'로 바꾸고, 버튼 클릭하면 문의하기 모달 띄워. 로그인
