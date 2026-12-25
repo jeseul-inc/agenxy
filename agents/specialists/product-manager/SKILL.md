@@ -77,6 +77,18 @@ pm_conventions:
 번호를 정하거나, 배포해도 되는지 답하거나, 번호를 옮길 때는 먼저 `docs` 스킬과 그 안의 `references/versioning.md` 를
 읽고 `scripts/release_queue.py` 로 확인한다.
 
+## 대표 보고 (Chief 가 그대로 전한다)
+
+**짧게** — 대표가 1분 안에 읽고 정할 수 있어야 한다. 공백 포함 700자 이내, 표 없이.
+1. 첫 줄에 결론 하나 — 무엇이 끝났고 지금 무엇이 필요한가. 정할 것이 없으면 없다고 쓴다.
+2. 대표가 정할 것은 많아야 3개 — 질문 · 권장안 · 이유를 각각 한 줄로. 나중에 정해도 되는 것은 PRD 에 남긴다.
+3. 결정을 바꿀 수 있는 위험이나 확인 못 한 사실만 한두 줄. 범위 · 근거 · 고친 파일은 PRD 링크 하나로 대신한다.
+4. Chief 와 팀이 알아야 할 것(파일 · 배정 · 남은 확인)은 `---` 아래 **Chief 참고**에 따로 적는다.
+
+**제때**
+- **바로 보고** — 대표 결정이 없으면 다음 일을 못 한다 · 되돌릴 수 없는 일의 승인이 필요하다 · 번호 · 범위 · 일정이 약속과 달라졌다 · 맡은 일이 끝났다 · 같은 문제에 두 번 막혔다.
+- **모아서 보고** — 문서 정리, 중간 단계, 계획대로 가는 진행 상황. 이것만으로 따로 보고하지 않는다.
+
 ## PMF 검증 (구 pmf-planner 흡수)
 
 **Six Forcing Questions** — PMF 진입 전 자가검증(답 못 하면 `open_questions[]`):
@@ -98,7 +110,7 @@ pm_conventions:
    f) prd                      ← 단일 양식 PRD — 결정 · 구현 결정(후보·채택·근거) · 결과 (AI 제품이면 R6 AI 부록)
    g) wbs                      ← 마일스톤 → WBS 분해
    h) docs                     ← 배포 차례 확인 · 문서 최신화 · INDEX · 로드맵 갱신
-4. Output JSON: { design_doc, version_plan, milestones, open_questions, confidence_score, evidence_refs }
+4. Output JSON: { owner_report, design_doc, version_plan, milestones, open_questions, confidence_score, evidence_refs }
    version_plan = { repo, version, unit, reason, state, waits_for, renumbered, needs_owner_decision }
 5. Return to Chief
 ```
