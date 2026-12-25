@@ -51,6 +51,9 @@ try {
     build: { ssr: 'src/marketing/prerender.tsx', outDir: scratch, emptyOutDir: true, copyPublicDir: false },
   });
   const { renderSite } = await import(pathToFileURL(join(scratch, 'prerender.js')).href);
+  // Public IndexNow proof belongs to the marketing domain only.
+  const indexNowKey = '7991da13901244b9879cab5d900add2b';
+  writeFileSync(join(pub, `${indexNowKey}.txt`), indexNowKey);
   const files = await renderSite(readFileSync(join(pub, 'index.html'), 'utf8'), modified);
   for (const [rel, text] of files) {
     const to = join(pub, rel);

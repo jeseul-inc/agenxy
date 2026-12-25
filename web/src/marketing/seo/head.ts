@@ -111,6 +111,11 @@ export function headHtml(p: PageInfo): string {
   const description = esc(p.description);
   return [
     `<title>${title}</title>`,
+    ...(p.path === '/' && p.locale === 'ko' ? [
+      '<meta name="google-site-verification" content="pQyrReghicLqbkKHxGK6MlHqMP2_4m3C_jQdrVBY4rk" />',
+      '<meta name="naver-site-verification" content="8950da7384f6f7e28e857d172a5110046dd8bad3" />',
+      '<meta name="msvalidate.01" content="A318D886A93BE61B36CBEABC72D73BA5" />',
+    ] : []),
     `<meta name="description" content="${description}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...LOCALES.map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${absolute(p.path, l)}" />`),
