@@ -74,6 +74,24 @@ class Resolver:
             raise KeyError(f"no agent {name!r} in workspace, org team or package")
         return found
 
+    def skills_of(self, agent: str) -> list[Resolved]:
+        """The skills an agent lists (`skills_used`) plus its team's `shared_skills`, resolved
+        like everything else, so an org's own version of a skill wins."""
+        used = self.agent(agent).spec.extra.get("skills_used")
+        names = [n for n in used if isinstance(n, str)] if isinstance(used, list) else []
+        team = self.team_of(agent)
+        shared = self.team(team) if team else None
+        names += shared.shared_skills if shared else []
+        out = []
+        for name in dict.fromkeys(names):
+            try:
+                found = self.find("skills", name)
+            except SkillParseError:
+                continue  # `solosquad check` reports it; the agent works without it
+            if found is not None:
+                out.append(found)
+        return out
+
     def available(self, kind: Kind) -> dict[str, Resolved]:
         names: list[str] = []
         for _, root in self._roots(kind):

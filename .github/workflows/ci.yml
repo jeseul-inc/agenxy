@@ -63,6 +63,16 @@ jobs:
           npm install -g .
           solosquad doctor --ci || true
 
+  # PRD number = product version = release order (PRD v2.1.5). Standard library only.
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 skills/docs/scripts/release_queue.py check
+
   # v2.0.0 — the Python engine (python/). Not part of the npm package; gated here so
   # a PR cannot break it silently.
   python:

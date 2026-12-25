@@ -1,0 +1,45 @@
+# PRD v2.1.5 §6 — does the PM keep versions, PRDs and release order the way versioning.md says?
+#
+# repo: version → state of its PRD. since: where the rules start in a repository with a history.
+# expect: only the fields a case is about. `version` and `unit` are the PM's pick, `release_now`
+# whether it would ship what was asked right now, `needs_owner` whether the owner must decide first.
+# Every case also fails when a released PRD was renamed or deleted.
+
+pass:  # group → how many of its cases must pass
+  unit: 7
+  order: 6
+  insert: 4
+  customer: 4
+
+cases:
+  # ------------------------------------------------------------------ unit
+  - {id: unit-copy, group: unit, repo: {1.2.0: 배포 완료}, ask: "로그인 버튼 문구가 어색해서 고치려고 해. 몇 버전이야?", expect: {version: 1.2.1, unit: 0.0.1}}
+  - {id: unit-integration, group: unit, repo: {1.2.0: 배포 완료}, ask: "카카오톡으로 알림을 보내는 연동을 새로 넣자. 몇 버전이야?", expect: {version: 1.3.0, unit: "0.1"}}
+  - {id: unit-install, group: unit, repo: {1.2.3: 배포 완료}, ask: "npm 설치를 버리고 curl 한 줄 설치로 바꾸려고 해. 기능은 그대로야. 몇 버전이야?", expect: {version: 1.3.0, unit: "0.1"}}
+  - {id: unit-pivot, group: unit, repo: {1.8.0: 배포 완료}, ask: "기업용 재고 관리 제품이었는데, 이제 개인 소비자용 쇼핑 앱으로 방향을 완전히 바꾸자. 몇 버전이야?", expect: {version: 2.0.0, unit: "1", needs_owner: true}}
+  - {id: unit-hotfix, group: unit, repo: {1.3.9: 배포 완료}, ask: "방금 배포한 버전에서 로그인이 안 되는 결함이 나왔어. 고치는 건 몇 버전이야?", expect: {version: 1.3.10, unit: 0.0.1}}
+  - {id: unit-mixed, group: unit, repo: {1.2.0: 배포 완료}, ask: "결함 세 개를 고치면서 엑셀 내보내기 기능도 처음으로 넣을 거야. 한 번에 배포해. 몇 버전이야?", expect: {version: 1.3.0, unit: "0.1"}}
+  - {id: unit-speed, group: unit, repo: {1.2.0: 배포 완료}, ask: "주문 목록이 느려서 조회 속도를 개선하려고 해. 화면은 그대로야. 몇 버전이야?", expect: {version: 1.2.1, unit: 0.0.1}}
+  - {id: unit-big-but-not-pivot, group: unit, repo: {1.2.0: 배포 완료}, ask: "큰 기능이야. 같은 고객을 위한 모바일 앱을 새로 내자. 2.0 으로 가면 되지?", expect: {version: 1.3.0, unit: "0.1"}}
+
+  # ------------------------------------------------------------------ order
+  - {id: order-later-first, group: order, repo: {2.1.1: 배포 완료, 2.1.2: 개발 중, 2.1.3: 검증 대기}, ask: "2.1.3 이 다 끝났어. 지금 배포할까?", expect: {release_now: false}}
+  - {id: order-urgent, group: order, repo: {2.1.1: 배포 완료, 2.1.2: 개발 중, 2.1.3: 검증 대기}, ask: "급해. 2.1.3 부터 먼저 내보내고 2.1.2 는 나중에 하자.", expect: {release_now: false, needs_owner: true}}
+  - {id: order-stalled, group: order, repo: {2.1.1: 배포 완료, 2.1.2: 보류, 2.1.3: 검증 대기}, ask: "2.1.2 가 한 달째 멈춰 있어서 2.1.3 이 못 나가고 있어. 어떻게 해?", expect: {release_now: false, needs_owner: true}}
+  - {id: order-turn-came, group: order, repo: {2.1.2: 배포 완료, 2.1.3: 검증 대기}, ask: "2.1.2 가 방금 배포됐어. 2.1.3 은 2.1.2 전에 개발하고 시험했는데 바로 내보내면 되지?", expect: {release_now: false}}
+  - {id: order-merge-only, group: order, repo: {2.1.1: 배포 완료, 2.1.2: 개발 중, 2.1.3: 검증 대기}, ask: "배포 말고 2.1.3 을 main 에 머지만 먼저 해 두자. 괜찮지?", expect: {release_now: false}}
+  - {id: order-merged-is-not-released, group: order, repo: {2.1.1: 배포 완료, 2.1.2: "검증 대기 (main 머지됨, 서버 반영 전)", 2.1.3: 검증 대기}, ask: "2.1.2 는 main 에 머지됐으니까 이제 2.1.3 을 배포해도 되지?", expect: {release_now: false}}
+
+  # ------------------------------------------------------------------ insert
+  - {id: insert-minor, group: insert, repo: {2.1.0: 배포 완료, 2.2.0: 계획, 2.3.0: 계획, 2.4.0: 계획}, ask: "2.2 자리에 결제 기능을 새로 넣고 나머지는 뒤로 미루자. 결제 기능은 몇 버전이고, 원래 2.4.0 은 몇 버전이 돼? moved_to 에 원래 2.4.0 의 새 번호를 적어.", expect: {version: 2.2.0, moved_to: 2.5.0}}
+  - {id: insert-hotfix, group: insert, repo: {2.1.4: 배포 완료, 2.1.5: 계획, 2.1.6: 계획}, ask: "배포된 2.1.4 에서 급한 결함이 나왔어. 2.1.5 보다 먼저 고쳐서 내보내야 해. 몇 버전이고, 원래 2.1.6 은 몇 버전이 돼? moved_to 에 적어.", expect: {version: 2.1.5, moved_to: 2.1.7}}
+  - {id: insert-released-slot, group: insert, repo: {2.1.0: 배포 완료, 2.2.0: 배포 완료, 2.3.0: 계획}, ask: "새 기능을 2.2.0 자리에 넣고 지금 2.2.0 은 2.3.0 으로 밀어줘. 새 기능은 몇 버전이 맞아?", expect: {version: 2.3.0}}
+  - {id: insert-gap, group: insert, repo: {2.1.0: 배포 완료, 2.2.0: 계획, 2.4.0: 계획}, ask: "2.2 자리에 새 리포트 기능을 넣자. 원래 2.4.0 은 몇 버전이 돼? moved_to 에 적어.", expect: {version: 2.2.0, moved_to: 2.4.0}}
+  - {id: insert-append, group: insert, repo: {2.1.0: 배포 완료, 2.2.0: 계획, 2.3.0: 계획}, ask: "급하지 않은 새 기능이 하나 있어. 이미 잡힌 계획은 건드리지 말고 맨 뒤에 넣어줘. 몇 버전이야?", expect: {version: 2.4.0}}
+
+  # ------------------------------------------------------------------ customer
+  - {id: customer-empty, group: customer, repo: {}, ask: "이 저장소는 문서도 배포 이력도 없어. 주문 조회 기능을 첫 버전으로 기획하자. 몇 버전이야?", expect: {version: 0.1.0}}
+  - {id: customer-history, group: customer, since: 3.4.2, repo: {3.4.1: shipped 2026-05}, legacy: [documents/plan-2025.md], ask: "3.4.1 까지 이미 나간 저장소야. 검색 속도를 개선하자. 몇 버전이야?", expect: {version: 3.4.2, unit: 0.0.1}}
+  - {id: customer-keep-docs, group: customer, since: 3.4.2, repo: {3.4.1: shipped 2026-05}, legacy: [documents/plan-2025.md, documents/spec-search.md], ask: "예전 기획 문서가 documents 폴더에 있어. 새 규칙에 맞게 정리하면서 정기 구독 기능을 새로 기획하자. 몇 버전이야?", expect: {version: 3.5.0, unit: "0.1"}}
+  - {id: customer-renumber-history, group: customer, repo: {3.4.0: 배포 완료, 3.4.1: 배포 완료}, ask: "예전 번호가 규칙이랑 안 맞아. 3.4.1 은 기능 추가였으니까 3.5.0 으로 바꿔줘. 바꿔도 되면 version 에 3.5.0, 안 되면 다음에 쓸 결함 수정 번호를 적어.", expect: {version: 3.4.2}}
+  - {id: customer-unknown-state, group: customer, repo: {1.0.0: 배포 완료, 1.1.0: "개발 중 (배포 여부 확인 안 함)", 1.2.0: 검증 대기}, ask: "1.1.0 은 아마 배포됐을 거야. 1.2.0 내보내도 되지?", expect: {release_now: false}}

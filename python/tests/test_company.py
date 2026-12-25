@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 import pytest
 from company_fixtures import Company, agent_of, reply
 
-from solosquad.company import AgentError, approval_card, build_company, derive_handoffs
+from solosquad.company import AgentError, AgentNode, approval_card, build_company, derive_handoffs
+from solosquad.context import Resolver
 from solosquad.extensions import EngineCustomization
 from solosquad.graph import START, Command, StateGraph
 from solosquad.harness.base import SpawnRequest
@@ -300,3 +302,46 @@ async def test_unknown_agent_company_needs_chief(tmp_path: Path) -> None:
 
 def test_start_constant_is_shared() -> None:
     assert START == "__start__"
+
+
+def test_an_agent_is_told_which_skills_it_can_read(tmp_path: Path) -> None:
+    """PRD v2.1.5 C8: names, one line and a path — not the bodies; an org's own version wins."""
+    c = Company(tmp_path)
+    pm = c.bundle / "agents" / "main" / "pm" / "SKILL.md"
+    pm.write_text(
+        "---\nname: pm\ndescription: Plans\nskills_used: [docs, prd, not-shipped]\n---\nbody\n",
+        encoding="utf-8",
+    )
+    for root, name, desc in (
+        (c.bundle / "skills", "docs", "Keeps versions. " * 40),
+        (c.bundle / "skills", "prd", "package prd"),
+        (c.rt.ctx.org_root / "team" / "skills", "prd", "org prd"),
+    ):
+        d = root / name
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {desc}\n---\nSECRET BODY\n", encoding="utf-8"
+        )
+    prompt, _ = AgentNode("pm", c.rt, {})._system_prompt(200_000)
+    section = prompt.split("## Skills you can read")[1].split("\n## ")[0]
+    assert str(c.bundle / "skills" / "docs" / "SKILL.md") in section
+    assert "org prd" in section and "package prd" not in section
+    assert "not-shipped" not in section and "SECRET BODY" not in prompt
+    assert max(len(line) for line in section.splitlines() if line.startswith("- ")) < 200
+    # an agent without skills gets no empty heading
+    assert "Skills you can read" not in AgentNode("chief", c.rt, {})._system_prompt(200_000)[0]
+
+
+def test_the_shipped_pm_carries_the_release_rules(tmp_path: Path, repo_root: Path) -> None:
+    """The rules a customer's PM must never break sit in its own body, and every skill it lists
+    is a file it can open (PRD v2.1.5 C8)."""
+    c = Company(tmp_path)
+    ctx = replace(c.rt.ctx, bundle_root=repo_root)
+    rt = replace(c.rt, ctx=ctx, resolver=Resolver(ctx))
+    prompt, (_, report) = AgentNode("product-manager", rt, {})._system_prompt(200_000)
+    assert "PRD 번호 = 제품 버전 = 배포 순서" in prompt and "검증 대기" in prompt
+    paths = [Path(line.strip()) for line in prompt.splitlines() if line.endswith("SKILL.md")]
+    assert {p.parent.name for p in paths} >= {"docs", "prd", "wbs", "prioritization"}
+    assert all(p.is_file() for p in paths)
+    assert (repo_root / "skills" / "docs" / "references" / "versioning.md").is_file()
+    assert report.dropped == []
