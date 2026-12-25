@@ -242,9 +242,11 @@ describe('C22 — the P&L from the ledger is drawn as a table and bars', () => {
     const bars = Array.from(container.querySelectorAll('.pnl-bars .vbar'));
     expect(bars.map((b) => b.querySelector('.vbar-label')?.textContent)).toEqual(['2026-10', '2026-11']);
     const heights = bars.map((b) => Array.from(b.querySelectorAll<HTMLElement>('.vbar-fill')).map((f) => f.style.height));
+    // CSS serializes percentages to six significant digits, as browsers do.
+    const pct = (part: number) => `${Number(((part / 1_200_000) * 100).toPrecision(6))}%`;
     expect(heights).toEqual([
       ['100%', '37.5%'], // revenue 1.2 M is the tallest; expenses 450 k
-      [`${(800_000 / 1_200_000) * 100}%`, `${(100_000 / 1_200_000) * 100}%`],
+      [pct(800_000), pct(100_000)],
     ]);
     const accounts = screen.getByText(t('pnl.byAccount')).closest('section') as HTMLElement;
     expect(within(accounts).getAllByRole('row').map((r) => r.textContent)).toEqual([
