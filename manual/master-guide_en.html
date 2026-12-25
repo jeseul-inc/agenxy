@@ -325,7 +325,7 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
     <tr><th></th><th>v1 (1.4.3)</th><th>v2 (2.0.0)</th></tr>
     <tr><td>Language · install</td><td>TypeScript · <code>npm install -g solosquad</code></td><td>Python 3.12 · repository + <code>uv</code></td></tr>
     <tr><td>How work moves</td><td>Chief → PM → specialist, each step a fresh call (delegation)</td><td><strong>swarm</strong> — the working agent hands control to the next (handoff), which keeps reading the same conversation</td></tr>
-    <tr><td>Where you talk</td><td>Discord · Slack bot</td><td>CLI (<code>solosquad chat</code>) · customer web (<code>solosquad serve</code>). Messengers return in v2.4</td></tr>
+    <tr><td>Where you talk</td><td>Discord · Slack bot</td><td>CLI (<code>solosquad chat</code>) · customer web (<code>solosquad serve</code>). Messengers return in v2.5</td></tr>
     <tr><td>LLMs</td><td>Claude Code only</td><td>Four harnesses (claude-code · codex · opencode · lite) · many connections shared by limits and budgets</td></tr>
     <tr><td>Units</td><td>workspace → org → repository</td><td>customer → org (business) → workspace (office)</td></tr>
     <tr><td>Resuming</td><td>session files</td><td>graph checkpoints — finished steps never run again</td></tr>
@@ -335,7 +335,7 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
   <h3 id="s1-3">1.3 Current status</h3>
   <div class="callout info">
     <strong>v2.0.0 — in development · installed from the repository</strong>
-    The engine core is implemented; the pre-release checks (a 24-hour soak and live runs of codex and opencode) remain. The engine reports <code>2.0.0.dev0</code>. One-line install (<code>curl</code> / <code>irm</code>) and updates come in v2.2, messengers in v2.4 and cloud deployment in v2.6. Until then, clone the repository and run <code>uv run solosquad …</code>.
+    The engine core is implemented; the pre-release checks (a 24-hour soak and live runs of codex and opencode) remain. The engine reports <code>2.0.0.dev0</code>. One-line install (<code>curl</code> / <code>irm</code>) and updates come in v2.2, messengers in v2.5 and cloud deployment in v2.7. Until then, clone the repository and run <code>uv run solosquad …</code>.
   </div>
   <p>The v1 npm package (<code>solosquad@1.4.3</code>) stays; v1 only gets hotfixes on <code>release/v1</code>. The two use different data folders, so they can live on one machine without touching each other (v1 = <code>~/.solosquad</code>, v2 = <code>~/.solosquad/v2</code>).</p>
 </section>
@@ -688,7 +688,7 @@ solosquad validate --strict -s ~/clients/moa  # treat warnings as failures</code
   <p>There is no migration from a v1.4.3 workspace to v2. Install v2 fresh (chapter 4) and, if you need them, move v1 agent definitions and knowledge files into the org's <code>team/</code> and <code>knowledge/</code> — the v2 parser reads the v1.4.3 bundled assets into the same values. v1 uses <code>~/.solosquad</code> and v2 <code>~/.solosquad/v2</code>, so both can stay. To remove v1, run <code>npm uninstall -g solosquad</code> and clear v1's files in <code>~/.solosquad</code> (keep <code>v2/</code>).</p>
 
   <h3 id="s9-4">9.4 FAQ</h3>
-  <p><strong>Q. What about messengers (Discord · Slack)?</strong><br>Not in v2 yet; they return in v2.4. Use the CLI and the customer web for now.</p>
+  <p><strong>Q. What about messengers (Discord · Slack)?</strong><br>Not in v2 yet; they return in v2.5. Use the CLI and the customer web for now.</p>
   <p><strong>Q. Can one machine run several customers?</strong><br>Yes. Every path is passed in, so customers can even run different engine versions side by side. Run each customer's <code>serve</code> on its own port.</p>
   <p><strong>Q. Where do I see costs?</strong><br>Spend by connection in <code>solosquad status</code> and on the web's connections page. Monthly caps are a connection's <code>--budget</code> and <code>budget</code> in <code>policy.yaml</code>.</p>
   <p><strong>Q. When is the one-line install?</strong><br>With v2.2's install and update flow (<code>curl</code> / <code>irm</code>).</p>
