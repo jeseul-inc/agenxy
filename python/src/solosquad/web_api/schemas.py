@@ -1042,7 +1042,7 @@ class AgentBlock(Closed):
 
 
 class CalendarAgentView(Closed):
-    """`GET /api/calendar/agent-view` — the read path for an agent tool (v2.3)."""
+    """`GET /api/calendar/agent-view` — the read path for an agent tool (v2.4)."""
 
     user_id: str
     level: AgentAccessLevel
