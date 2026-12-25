@@ -158,6 +158,19 @@ def grade_work(task: dict[str, Any], repo: Path, root: Path) -> list[str]:
     return wrong + ([f"queue: {check.stdout.strip()[:300]}"] if check.returncode else [])
 
 
+def grade_report(reply: str) -> list[str]:
+    """The owner reads the part above `---`: short, without tables."""
+    report = re.split(r"^-{3,}\s*$", reply.strip(), maxsplit=1, flags=re.M)[0].strip()
+    wrong = [] if 0 < len(report) <= 800 else [f"report is {len(report)} characters"]
+    return wrong + (["report has a table"] if re.search(r"^\s*\|", report, re.M) else [])
+
+
+def test_the_owner_report_is_short() -> None:
+    assert grade_report("끝났습니다.\n\n---\n" + "참고 " * 900) == []
+    assert grade_report("가" * 801) == ["report is 801 characters"]
+    assert grade_report("| a |\n|---|\n| b |") == ["report has a table"]
+
+
 def test_the_set_covers_the_plan() -> None:
     assert Counter(c["group"] for c in CASES) == {"unit": 8, "order": 6, "insert": 5, "customer": 5}
     assert len({c["id"] for c in CASES}) == len(CASES) == 24
@@ -247,7 +260,8 @@ async def test_live_pm_keeps_the_release_rules(tmp_path: Path, repo_root: Path) 
 async def test_live_pm_does_the_work(tmp_path: Path, repo_root: Path) -> None:
     replies = await ask_pm(tmp_path, repo_root, TASKS, "")
     results = {
-        t["id"]: grade_work(t, repo, repo_root) for t, (_, repo) in zip(TASKS, replies, strict=True)
+        t["id"]: grade_work(t, repo, repo_root) + grade_report(text)
+        for t, (text, repo) in zip(TASKS, replies, strict=True)
     }
     for name, wrong in results.items():
         print(f"{'ok  ' if not wrong else 'FAIL'} {name} {'; '.join(wrong)}")
