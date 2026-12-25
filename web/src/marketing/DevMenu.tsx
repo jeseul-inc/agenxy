@@ -1,5 +1,5 @@
 import { groups } from './messages/scenarios';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, type Dispatch, type SetStateAction } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { ICON } from '../icons';
@@ -7,7 +7,16 @@ import { SITE } from './messages/site';
 
 import { catalog, catalogPaths } from './messages/catalog';
 
-export function DevMenu({ group = 'developers' }: { group?: 'products' | 'solutions' | 'developers' }) {
+export type MenuGroup = 'products' | 'solutions' | 'developers';
+export function DevMenu({
+  group,
+  active,
+  setActive,
+}: {
+  group: MenuGroup;
+  active: MenuGroup | null;
+  setActive: Dispatch<SetStateAction<MenuGroup | null>>;
+}) {
   const { t, locale } = useI18n();
   const label = group === 'developers' ? t('dev.label') : t(group === 'products' ? 'nav.products' : 'nav.solutions');
   const links =
@@ -19,17 +28,19 @@ export function DevMenu({ group = 'developers' }: { group?: 'products' | 'soluti
           ['/open-source', catalog['/open-source'][locale][0]],
         ]
       : catalogPaths.filter((path) => path.startsWith('/' + group + '/')).map((path) => [path, catalog[path][locale][0]]);
-  const [open, setOpen] = useState(false);
+  const open = active === group;
+  const close = () => setActive((current) => (current === group ? null : current));
+  const hoverOpened = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
   const list = useId();
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+      if (!ref.current?.contains(e.target as Node)) close();
     };
     const esc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        close();
         ref.current?.querySelector('button')?.focus();
       }
     };
@@ -46,8 +57,19 @@ export function DevMenu({ group = 'developers' }: { group?: 'products' | 'soluti
       className={`dev-menu${open ? ' is-open' : ''}`}
       data-testid={group === 'developers' ? 'dev-menu' : group}
       data-group={group}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse' || open) return;
+        hoverOpened.current = true;
+        setActive(group);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse' && !e.currentTarget.querySelector('a:focus-visible')) {
+          hoverOpened.current = false;
+          close();
+        }
+      }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
       }}
     >
       <button
@@ -55,7 +77,11 @@ export function DevMenu({ group = 'developers' }: { group?: 'products' | 'soluti
         className="dev-menu-toggle"
         aria-expanded={open}
         aria-controls={list}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          if (open && !(hoverOpened.current && e.detail > 0)) close();
+          else setActive(group);
+          hoverOpened.current = false;
+        }}
       >
         {label}
         <ICON.expand size={14} aria-hidden="true" />
@@ -70,7 +96,7 @@ export function DevMenu({ group = 'developers' }: { group?: 'products' | 'soluti
                     .filter(([path]) => (path === '/solutions/implementation') === (index === 0))
                     .map(([path, name]) => (
                       <li key={path}>
-                        <Link reloadDocument className="dev-menu-item" to={path} onClick={() => setOpen(false)}>
+                        <Link reloadDocument className="dev-menu-item" to={path} onClick={() => close()}>
                           {name}
                         </Link>
                       </li>
@@ -80,7 +106,7 @@ export function DevMenu({ group = 'developers' }: { group?: 'products' | 'soluti
             ))
           : links.map(([path, name]) => (
               <li key={path}>
-                <Link reloadDocument className="dev-menu-item" to={path} onClick={() => setOpen(false)}>
+                <Link reloadDocument className="dev-menu-item" to={path} onClick={() => close()}>
                   {name}
                 </Link>
               </li>

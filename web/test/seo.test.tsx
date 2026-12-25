@@ -84,6 +84,9 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
       const url = localePath(path, locale);
       const root = page(url);
       const scenario = scenarios[path];
+      expect(root.querySelectorAll('.story-section'), url).toHaveLength(3);
+      expect(root.querySelector('.catalog-check')?.textContent?.length, url).toBeGreaterThan(15);
+      expect(root.querySelector('.catalog-audience')?.textContent, url).toBeTruthy();
       const rows = root.querySelectorAll('.catalog-example li');
       expect(rows, url).toHaveLength(3);
       for (const row of rows) {

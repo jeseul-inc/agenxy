@@ -1,4 +1,4 @@
-// The developer pages (2026-12-20): the top bar's 개발자 menu (매뉴얼 · 기술 문서 · 업데이트 · 오픈소스), `/docs/<chapter>` read from
+// The developer pages (2026-12-20): the top bar's 개발자 menu (매뉴얼 · 기술 문서 · 변경 로그 · 오픈소스), `/docs/<chapter>` read from
 // the product manual and `/changelog` read from CHANGELOG.md, and the footer's GitHub icon.
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -34,6 +34,20 @@ afterEach(() => {
 });
 
 describe('the 개발자 menu right of the logo', () => {
+  it('keeps mouse hover open through the first click and closes when leaving the menu', () => {
+    site('/terms', 'ko');
+    const menu = screen.getByTestId('dev-menu');
+    const trigger = within(menu).getByRole('button');
+    fireEvent.pointerEnter(menu, { pointerType: 'mouse' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(trigger, { detail: 1 });
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.pointerLeave(menu, { pointerType: 'mouse' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.pointerEnter(menu, { pointerType: 'touch' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('groups solutions and returns focus to its toggle on Escape', () => {
     site('/terms', 'ko');
     const menu = screen.getByTestId('solutions');
@@ -48,9 +62,9 @@ describe('the 개발자 menu right of the logo', () => {
   });
 
   it.each([
-    ['ko', '개발자', '기술 문서', '업데이트'],
+    ['ko', '개발자', '기술 문서', '변경 로그'],
     ['en', 'Developers', 'Technical Docs', 'Changelog'],
-  ] as const)('%s: the button opens 매뉴얼 · 기술 문서 · 업데이트 · 오픈소스 → /docs · /changelog', (locale, label, docs, changelog) => {
+  ] as const)('%s: the button opens 매뉴얼 · 기술 문서 · 변경 로그 · 오픈소스 → /docs · /changelog', (locale, label, docs, changelog) => {
     site('/terms', locale);
     const menu = screen.getByTestId('dev-menu');
     const toggle = within(menu).getByRole('button', { name: label });
@@ -134,7 +148,7 @@ describe('/changelog — CHANGELOG.md, newest first', () => {
     expect(within(page).getByRole('heading', { level: 2, name: /v1\.4\.3/ })).toBeTruthy();
     const versions = screen.getByRole('navigation', { name: '버전' });
     expect(within(versions).getAllByRole('link')[0].getAttribute('href')).toBe('#unreleased');
-    expect(page.querySelector('.dev-note')?.textContent).toBe('변경사항은 영어로만 제공돼요.');
+    expect(page.querySelector('.dev-note')?.textContent).toBe('변경 로그는 영어로 제공돼요.');
   });
 
   it('the Markdown it needs: headings, paragraphs, nested lists, code and tables', () => {
