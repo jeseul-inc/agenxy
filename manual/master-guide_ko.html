@@ -325,7 +325,7 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
     <tr><th></th><th>v1 (1.4.3)</th><th>v2 (2.0.0)</th></tr>
     <tr><td>언어 · 설치</td><td>TypeScript · <code>npm install -g solosquad</code></td><td>Python 3.12 · 저장소 + <code>uv</code></td></tr>
     <tr><td>일하는 방식</td><td>Chief → PM → 전문가로 단계마다 새로 호출(위임)</td><td><strong>swarm</strong> — 일하는 에이전트가 다음 에이전트에게 제어권을 넘기고(handoff) 같은 대화 기록을 이어 읽음</td></tr>
-    <tr><td>대화 창구</td><td>Discord · Slack 봇</td><td>CLI(<code>solosquad chat</code>) · 고객사 웹(<code>solosquad serve</code>). 메신저는 v2.3 에서 다시 붙음</td></tr>
+    <tr><td>대화 창구</td><td>Discord · Slack 봇</td><td>CLI(<code>solosquad chat</code>) · 고객사 웹(<code>solosquad serve</code>). 메신저는 v2.4 에서 다시 붙음</td></tr>
     <tr><td>LLM</td><td>Claude Code 하나</td><td>하네스 4종(claude-code · codex · opencode · lite) · 여러 연결을 한도 · 예산에 따라 배분</td></tr>
     <tr><td>단위</td><td>워크스페이스 → 조직 → 저장소</td><td>고객사 → 사업(org) → 사무실(workspace)</td></tr>
     <tr><td>재개</td><td>세션 파일</td><td>그래프 체크포인트 — 끝난 단계는 다시 돌지 않음</td></tr>
@@ -335,7 +335,7 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
   <h3 id="s1-3">1.3 지금 상태</h3>
   <div class="callout info">
     <strong>v2.0.0 — 개발 중 · 저장소 설치</strong>
-    엔진 코어는 구현이 끝났고 출하 전 검증(24시간 연속 운전 · codex · opencode 실기 확인)이 남아 있습니다. 엔진이 출력하는 버전은 <code>2.0.0.dev0</code> 입니다. 한 줄 설치(<code>curl</code> / <code>irm</code>)와 업데이트 흐름은 v2.2, 메신저는 v2.3, 클라우드 배포는 v2.5 에서 옵니다. 그 전까지는 저장소를 받아 <code>uv run solosquad …</code> 로 실행합니다.
+    엔진 코어는 구현이 끝났고 출하 전 검증(24시간 연속 운전 · codex · opencode 실기 확인)이 남아 있습니다. 엔진이 출력하는 버전은 <code>2.0.0.dev0</code> 입니다. 한 줄 설치(<code>curl</code> / <code>irm</code>)와 업데이트 흐름은 v2.2, 메신저는 v2.4, 클라우드 배포는 v2.6 에서 옵니다. 그 전까지는 저장소를 받아 <code>uv run solosquad …</code> 로 실행합니다.
   </div>
   <p>v1 npm 패키지(<code>solosquad@1.4.3</code>)는 그대로 남아 있고, v1 은 <code>release/v1</code> 에서 핫픽스만 받습니다. 두 버전은 데이터 폴더가 달라 한 컴퓨터에 함께 있어도 서로 건드리지 않습니다(v1 = <code>~/.solosquad</code>, v2 = <code>~/.solosquad/v2</code>).</p>
 </section>
@@ -688,7 +688,7 @@ solosquad validate --strict -s ~/clients/moa  # 경고도 실패로</code></pre>
   <p>v1.4.3 워크스페이스를 v2 로 바꿔 주는 마이그레이션은 없습니다. v2 를 새로 설치하고(4장), 필요하면 v1 의 에이전트 정의 · 지식 파일을 사업의 <code>team/</code> · <code>knowledge/</code> 로 옮깁니다 — v2 파서는 v1.4.3 번들 자산을 값까지 같게 읽습니다. v1 은 <code>~/.solosquad</code>, v2 는 <code>~/.solosquad/v2</code> 를 써서 둘을 함께 둘 수 있습니다. v1 을 지우려면 <code>npm uninstall -g solosquad</code> 후 <code>~/.solosquad</code> 의 v1 파일을 정리합니다(<code>v2/</code> 는 남깁니다).</p>
 
   <h3 id="s9-4">9.4 FAQ</h3>
-  <p><strong>Q. 메신저(Discord · Slack)는?</strong><br>v2 에는 아직 없습니다. v2.3 에서 다시 붙습니다. 지금은 CLI 와 고객사 웹을 씁니다.</p>
+  <p><strong>Q. 메신저(Discord · Slack)는?</strong><br>v2 에는 아직 없습니다. v2.4 에서 다시 붙습니다. 지금은 CLI 와 고객사 웹을 씁니다.</p>
   <p><strong>Q. 한 컴퓨터에서 여러 고객사를 돌릴 수 있나요?</strong><br>네. 모든 경로를 인자로 받아서 고객사마다 다른 엔진 버전도 나란히 돌 수 있습니다. 고객사마다 <code>serve</code> 를 다른 포트로 띄웁니다.</p>
   <p><strong>Q. 비용은 어디서 보나요?</strong><br><code>solosquad status</code> 의 연결별 지출, 웹의 연결 화면. 월 상한은 연결의 <code>--budget</code> 과 <code>policy.yaml</code> 의 <code>budget</code>.</p>
   <p><strong>Q. 한 줄 설치는 언제?</strong><br>v2.2 의 설치 · 업데이트 흐름과 함께 옵니다(<code>curl</code> / <code>irm</code>).</p>

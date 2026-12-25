@@ -62,14 +62,17 @@
 | [v2.1.4_marketing-analytics.md](v2.1.4_marketing-analytics.md) | **2.1.4 — 마케팅 이벤트 · 전환 측정** — agenxy.app 이벤트 사전 · 속성 규격 · GTM · GA4(코드 main 머지 — PR #121) |
 | [v2.1.5_pm-version-and-docs.md](v2.1.5_pm-version-and-docs.md) | **2.1.5 — PM 에이전트의 제품 개발 · 버전 · 문서 관리 (계획)** — 버전 단위 · PRD 번호 = 배포 순서 · 병렬 개발 뒤 순서대로 배포 · 끼워넣기 재번호 · 고객사 파견 적용 · CLAUDE.md → AGENTS.md 통합 · 지침 최신화(결정 75) |
 | [v2.2.0_curl-irm-distribution.md](v2.2.0_curl-irm-distribution.md) | **2.2.0 — `curl`/`irm` 배포** — 한 줄 설치 · 릴리스 배포물 · 엔진 업데이트와 되돌리기 · npm 마무리 · CI/CD 전환(결정 75 신설, 구 v2.3.0 에서 분리) |
-| [v2.3.0_fde-agent-and-browser.md](v2.3.0_fde-agent-and-browser.md) | **2.3.0 — FDE 에이전트 + 브라우저 + 분석 + 메신저 연동** — Gmail · 카카오톡 · Slack · Discord(결정 59) · 대화형 온보딩 · 도메인/로컬 분석 · 개선 주기 · 변경 승인/롤백 · Chromium MCP · 분석(결정 6). 셀프 경로 성립. 구 `v2.2.0`(결정 75 재번호) |
-| [v2.4.0_agency-connection.md](v2.4.0_agency-connection.md) | **2.4.0 — 에이전시 연결** — FDE 중개 업데이트(결정 31) · 사용 측정 · 에이전시 최소판 · 승격 후보 수신. 구 `v2.3.0`(결정 75 재번호 — 설치 부분은 v2.2.0 으로) |
-| [v2.5.0_docker-cloud-deploy-and-health-notify.md](v2.5.0_docker-cloud-deploy-and-health-notify.md) | **2.5.0** — 클라우드 배포 + health 알림(메신저 연동은 v2.3.0 — 결정 59) + 클라우드 인증 · 헤드리스 로그인/브라우저. 구 `v2.4.0` ← `v2.1.0` ← `v1.6.0` (결정 33 · 75 재번호) |
-| [v2.6.0_virtual-market-demand-simulation.md](v2.6.0_virtual-market-demand-simulation.md) | **가상 시장 수요검증 시뮬레이션 *기능*** — 캘리브레이션-증강 스크리닝(연구 결론: raw NO-GO). 구 `v2.5.0` ← `v2.4.0` ← `v1.9.0` (결정 33 · 75 재번호) |
+| [v2.3.0_fde-agent-and-browser.md](v2.3.0_fde-agent-and-browser.md) | **2.3.0 — FDE 에이전트 + 브라우저 + 분석** — 대화형 온보딩 · 회사 문서로 지식 만들기(§3.6 — 프로토타입 검토) · 도메인/로컬 분석 · 개선 주기 · 변경 승인/롤백 · Chromium MCP · 분석(결정 6). 셀프 경로 성립. 구 `v2.2.0`(결정 75 재번호). 메신저 · 일정은 v2.4.0 으로 분리(결정 76) |
+| [v2.4.0_messenger-and-calendar.md](v2.4.0_messenger-and-calendar.md) | **2.4.0 — 메신저 · 일정 연동** — Gmail · 카카오톡 · Slack · Discord(결정 59) · Google Calendar 동기화 · 일정 프리셋 · 에이전트 일정 읽기(결정 60). 결정 76 신설, v2.3.0 에서 분리 |
+| [v2.5.0_agency-connection.md](v2.5.0_agency-connection.md) | **2.5.0 — 에이전시 연결** — FDE 중개 업데이트(결정 31) · 사용 측정 · 에이전시 최소판 · 승격 후보 수신. 구 `v2.4.0` ← `v2.3.0`(결정 75 · 76 재번호 — 설치 부분은 v2.2.0 으로) |
+| [v2.6.0_docker-cloud-deploy-and-health-notify.md](v2.6.0_docker-cloud-deploy-and-health-notify.md) | **2.6.0** — 클라우드 배포 + health 알림(메신저 연동은 v2.4.0 — 결정 59) + 클라우드 인증 · 헤드리스 로그인/브라우저. 구 `v2.5.0` ← `v2.4.0` ← `v2.1.0` ← `v1.6.0` (결정 33 · 75 · 76 재번호) |
+| [v2.7.0_virtual-market-demand-simulation.md](v2.7.0_virtual-market-demand-simulation.md) | **가상 시장 수요검증 시뮬레이션 *기능*** — 캘리브레이션-증강 스크리닝(연구 결론: raw NO-GO). 구 `v2.6.0` ← `v2.5.0` ← `v2.4.0` ← `v1.9.0` (결정 33 · 75 · 76 재번호) |
 | [v2.x-dashboard-interaction.md](v2.x-dashboard-interaction.md) | 구 `v1.x` |
 | [v2.x-knowledge-ontology.md](v2.x-knowledge-ontology.md) | 구 `v1.x` |
 
 > **2026-12-25 재번호(결정 75).** v2.2.0 자리에 `curl`/`irm` 배포가 들어와 구 `v2.2.0`~`v2.5.0` 이 `v2.3.0`~`v2.6.0` 으로 0.1 씩 밀렸다.
+> **같은 날 다시 재번호(결정 76).** v2.3.0 의 메신저 · 일정이 v2.4.0 으로 나가면서 에이전시 연결 · 클라우드 배포 · 수요 시뮬레이션이
+> `v2.5.0` · `v2.6.0` · `v2.7.0` 이 됐다.
 > 앞으로의 계획 문서는 새 번호로 고쳤고, 이미 쓰인 기록(v2.0.0 · v2.1.x PRD · ideation · 결정 로그 · 인계 문서)은 당시 번호를
 > 남긴 채 링크만 고쳤다. 단 그 기록의 `curl`/`irm` · npm deprecate 는 새 v2.2.0 을 가리킨다.
 >

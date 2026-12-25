@@ -126,7 +126,7 @@ rev4 §0.1 의 논증 구조는 다음과 같았다.
 | `analyze/` | 2,413 | eval 채점 · trigger-rate · A/B · train/val split · refine 게이트 · originality |
 | `cron/` | 2,584 | 주기 실행 · freq-keyword-miner · trajectory-extractor |
 | `engine/` | 3,578 | goal 실행 루프 · evaluator · tracker |
-| (예정) VMS 시뮬레이션 | — | `docs/prd/v2.4.0_virtual-market-demand-simulation.md` |
+| (예정) VMS 시뮬레이션 | — | `docs/prd/v2.7.0_virtual-market-demand-simulation.md` |
 
 rev4 §0.2 는 Py 생태계 실수요를 *"정확히 한 곳 — v1.9.0 VMS, 현 마일스톤에서 4단계 뒤"* 로 판정했으나,
 그 판정은 **VMS 만을 셌다.** 위 표대로 채점·마이닝·평가 산술은 이미 8.5k LOC 규모로 존재하며,

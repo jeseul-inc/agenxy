@@ -247,7 +247,7 @@ ROUTE_ROLES: dict[str, frozenset[Role]] = {
     "calendar.reorder": EVERYONE,
     "calendar.agent_access.get": EVERYONE,  # each person's own setting
     "calendar.agent_access.update": EVERYONE,
-    "calendar.agent_view": EVERYONE,  # own preview; the engine token for agents (v2.3)
+    "calendar.agent_view": EVERYONE,  # own preview; the engine token for agents (v2.4)
     "calendar.events": EVERYONE,
     # the dashboard digest (자리를 비운 동안) — each person's own; every row inside is then
     # one of the scopes they may enter, checked the way the scope gate checks
@@ -2694,7 +2694,7 @@ def create_app(cfg: AppConfig) -> Starlette:
 
     async def calendar_agent_view(request: Request) -> Response:
         """What an agent working for `user` may read of their personal entries, at the
-        level that person chose — the read path an agent tool uses (v2.3). The engine's own
+        level that person chose — the read path an agent tool uses (v2.4). The engine's own
         token may ask for anyone; a signed-in person only for themselves (a preview of what
         agents see). Anyone else's → the same 404 as a missing one."""
         who = need(request, "calendar.agent_view")
