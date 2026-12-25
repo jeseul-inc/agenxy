@@ -66,9 +66,10 @@ customers, are in `skills/docs/references/versioning.md`. Read them before you p
   is installed or deployed. `1` is a pivot and only the owner decides it.
 - Every version has a PRD in `docs/prd/` (form: `skills/prd/SKILL.md`), an INDEX row and a roadmap row
   before work starts. That is how a number is claimed.
-- Build in parallel, but merge and release in number order. If yours finishes first, set it to
-  `검증 대기`, leave the PR open and wait. When its turn comes, rebase on the released version, review
-  what overlaps, run the acceptance criteria again and record it in PRD §7.
+- Build in parallel, but merge code and release in number order. A PR that only changes PRDs or other
+  docs can merge at any time. If your version finishes first, set it to `검증 대기`, leave the PR open
+  and wait. When its turn comes, rebase on the released version, review what overlaps, run the
+  acceptance criteria again and record it in PRD §7.
 - A new feature in the middle pushes later versions back one at a time
   (`release_queue.py shift --at N.N.N`, preview first). Released numbers never move.
 - A merge is not a release. agenxy.app is deployed separately after the merge.
