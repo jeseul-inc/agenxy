@@ -100,6 +100,14 @@ def approval_card(pending: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+SKILL_LINE = 160
+
+
+def _one_line(text: str) -> str:
+    flat = " ".join(text.split())
+    return flat if len(flat) <= SKILL_LINE else flat[: SKILL_LINE - 1].rstrip() + "…"
+
+
 def _approved(decision: Any) -> bool:
     if isinstance(decision, dict):
         return bool(decision.get("approved"))
@@ -135,6 +143,7 @@ class AgentNode:
                 priority=10,
                 droppable=False,
             ),
+            Candidate("Skills you can read", self._skill_index(), priority=8),
             Candidate(
                 "Colleagues you can hand work to",
                 (
@@ -151,6 +160,20 @@ class AgentNode:
         return "\n\n".join(f"## {layer.name}\n\n{layer.text.strip()}" for layer in layers), (
             layers,
             report,
+        )
+
+    def _skill_index(self) -> str:
+        """Names and paths only (PRD v2.1.5 I1): the agent opens a skill when a task needs it, so
+        eleven skill bodies don't crowd the window. Skills nobody shipped are left out."""
+        lines = [
+            f"- {s.name}: {_one_line(s.spec.description)}\n  {s.path}"
+            for s in self.rt.resolver.skills_of(self.name)
+        ]
+        if not lines:
+            return ""
+        return (
+            "Before work that one of these covers, read its file and follow it. Files it names "
+            "(references/, scripts/) sit in the same folder.\n" + "\n".join(lines)
         )
 
     def _prompt(self, messages: Sequence[Message], window: int) -> str:

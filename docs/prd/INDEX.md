@@ -1,5 +1,7 @@
 # PRD INDEX — repo 계층 (release 버전 1:1)
 
+<!-- release-queue: since=2.0.0 -->
+
 > 각 PRD = 이 repo 의 한 release 버전. 발행분 명명은 immutable(fix-forward).
 > 신규는 `<version>_<name>.md` 규칙. (docs 스킬 §2)
 

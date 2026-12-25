@@ -1523,11 +1523,12 @@ templates/
 
 ### 14.2 버전 · PRD 결합
 
-- 버전은 항상 3자리 `vN.N.N`(0부터). **4자리 금지.**
-- **PRD ↔ 릴리스 버전 1:1.** 한 버전에 PRD 하나, 핫픽스도 자체 PRD 를 갖는다.
-- 핫픽스 = 출시된 부모 버전 결함을 고치는 **다음 patch**(예: `1.3.8` → `1.3.9`). 별도 4자리 버전이 아니다.
+- 단위(0.0.1 · 0.1 · 1) · 상태 · 배포 순서 · 끼워넣기는 고객사와 같은 규칙을 쓴다 — 정본
+  [`skills/docs/references/versioning.md`](../skills/docs/references/versioning.md). 규칙은 v2.0.0 부터 적용한다(v2.1.5).
+- CI 의 `docs` 작업이 `release_queue.py check` 로 겹침 · 순서 · INDEX/로드맵 누락을 막는다.
+- `배포 완료`의 대상은 PRD 가 정한다 — agenxy.app(머지 뒤 따로 배포) · 고객 서버 · 릴리스 배포물(v2.2.0 부터).
 - 파일 위치 · 명명: `docs/prd/v<N.N.N>_<name>.md`, 목록은 `docs/prd/INDEX.md`(분류 · 배치는 `docs` 스킬).
-- ship 후 PRD 는 frozen(완성도 100). 이후 바뀐 사실은 다음 버전 PRD 의 §7 결과 또는 §1 배경에 쓴다.
+- 배포 완료된 PRD 는 고치지 않는다(완성도 100). 이후 바뀐 사실은 다음 버전 PRD 의 §7 결과 또는 §1 배경에 쓴다.
 
 ### 14.3 핫픽스 PRD 양식
 
@@ -1550,8 +1551,9 @@ V/U/V/F 생략 가능). 선례: `docs/prd/v1.3.9_migration-collision-hotfix.md`.
 
 ### 14.4 배포 전 문서 게이트
 
-- `npm publish` 전 릴리스 필수 문서가 새 `package.json.version` 을 언급해야 한다 — 규칙은
-  `.claude/rules/git-workflow.md`, 집행은 `npm run docs-check`(`prepublishOnly`).
+- 배포 전 확인 여섯 가지는 `skills/docs/SKILL.md` §4.
+- v1 npm 패키지만: `npm publish` 전 릴리스 필수 문서(roadmap · architecture · CHANGELOG · README 2종 · manual)가
+  새 `package.json.version` 을 언급해야 한다 — `npm run docs-check`(`prepublishOnly`).
 - 해당 버전 PRD 의 §7 결과가 채워져 있어야 한다.
 
 ---
