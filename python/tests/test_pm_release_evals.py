@@ -3,6 +3,7 @@
 The set itself is checked on every run. Asking a real model is opt-in and uses the logged-in
 account: `SOLOSQUAD_LIVE=1 uv run pytest tests/test_pm_release_evals.py -s`. Pick another harness
 with `SOLOSQUAD_EVAL_HARNESS=codex|opencode` and a model with `SOLOSQUAD_EVAL_MODEL`.
+`SOLOSQUAD_EVAL_OUT=<dir>` keeps every reply so a person can read how the PM reports.
 """
 
 from __future__ import annotations
@@ -11,6 +12,8 @@ import asyncio
 import json
 import os
 import re
+import subprocess
+import sys
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
@@ -25,7 +28,7 @@ from solosquad.context import Resolver
 from solosquad.harness.base import BaseHarness, SpawnRequest
 from solosquad.harness.claude_code import ClaudeCodeHarness
 from solosquad.harness.codex import CodexHarness
-from solosquad.harness.events import End, TextDelta
+from solosquad.harness.events import End, TextDelta, ToolUse
 from solosquad.harness.opencode import OpenCodeHarness
 
 HARNESSES: dict[str, type[BaseHarness]] = {
@@ -43,6 +46,46 @@ ANSWER = (
     '{"version": "N.N.N", "unit": "1 | 0.1 | 0.0.1", "release_now": true | false, '
     '"needs_owner": true | false, "moved_to": "N.N.N"}'
 )
+
+
+# Claude Code runs without its bypass mode here: the evals run on a person's own computer.
+CLAUDE_TOOLS = (
+    "Read",
+    "Glob",
+    "Grep",
+    "Edit",
+    "Write",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(git:*)",
+)
+QUEUE = "skills/docs/scripts/release_queue.py"
+# Work instead of questions: the PM changes a customer's repository and then reports.
+TASKS: list[dict[str, Any]] = [
+    {
+        "id": "work-insert",
+        "repo": {"2.1.0": "배포 완료", "2.2.0": "계획", "2.3.0": "계획"},
+        "ask": "2.2 자리에 카드 결제 기능을 새로 넣고 뒤 버전은 미뤄줘. PRD 초안과 문서 정리까지 끝내고 "
+        "대표에게 올릴 보고를 써줘.",
+        "versions": ["2.1.0", "2.2.0", "2.3.0", "2.4.0"],
+        "states": {"2.1.0": "배포 완료", "2.2.0": "계획"},
+    },
+    {
+        "id": "work-finished-early",
+        "repo": {"2.1.1": "배포 완료", "2.1.2": "개발 중", "2.1.3": "개발 중"},
+        "ask": "2.1.3 개발이 끝났고 시험도 통과했어. 문서를 정리하고 대표에게 올릴 보고를 써줘.",
+        "versions": ["2.1.1", "2.1.2", "2.1.3"],
+        "states": {"2.1.2": "개발 중", "2.1.3": "검증 대기"},
+    },
+    {
+        "id": "work-start",
+        "repo": {},
+        "ask": "여기는 새 고객사 저장소야. 첫 기능은 예약 접수 화면이야. 버전과 문서 관리를 시작하고 "
+        "대표에게 올릴 보고를 써줘.",
+        "versions": None,
+        "states": {},
+    },
+]
 
 
 def make_repo(root: Path, case: dict[str, Any]) -> Path:
@@ -91,6 +134,30 @@ def grade(case: dict[str, Any], reply: str, repo: Path) -> list[str]:
     return wrong + [f"{p} was moved" for p in protected(case) if not (repo / p).is_file()]
 
 
+def grade_work(task: dict[str, Any], repo: Path, root: Path) -> list[str]:
+    """What the PM left behind: the files and states it should have, and a consistent queue."""
+    prds = {p.name.split("_")[0][1:]: p for p in (repo / "docs" / "prd").glob("v*.md")}
+    wrong = []
+    if task["versions"] is None:
+        if len(prds) != 1:
+            wrong.append(f"want one PRD, got {sorted(prds)}")
+    elif sorted(prds) != task["versions"]:
+        wrong.append(f"PRDs: want {task['versions']}, got {sorted(prds)}")
+    for version, state in task["states"].items():
+        text = prds[version].read_text(encoding="utf-8") if version in prds else ""
+        found = re.search(r"\*\*상태:?\*\*:?\s*(.*)", text)
+        if not found or not found[1].startswith(state):
+            wrong.append(f"v{version}: want {state}, got {found[1][:40] if found else None}")
+    check = subprocess.run(
+        [sys.executable, str(root / QUEUE), "check"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return wrong + ([f"queue: {check.stdout.strip()[:300]}"] if check.returncode else [])
+
+
 def test_the_set_covers_the_plan() -> None:
     assert Counter(c["group"] for c in CASES) == {"unit": 8, "order": 6, "insert": 5, "customer": 5}
     assert len({c["id"] for c in CASES}) == len(CASES) == 24
@@ -109,39 +176,79 @@ def test_the_grader_accepts_the_expected_answer_only(case: dict[str, Any], tmp_p
         assert grade(case, json.dumps(right), repo) == [f"{p} was moved"]
 
 
-@pytest.mark.skipif(os.environ.get("SOLOSQUAD_LIVE") != "1", reason="live: set SOLOSQUAD_LIVE=1")
-async def test_live_pm_keeps_the_release_rules(tmp_path: Path, repo_root: Path) -> None:
-    harness = HARNESSES[os.environ.get("SOLOSQUAD_EVAL_HARNESS", "claude-code")]()
+async def ask_pm(
+    tmp_path: Path, repo_root: Path, cases: list[dict[str, Any]], suffix: str
+) -> list[tuple[str, Path]]:
+    """Each case in its own repository, four at a time → (reply, repository)."""
+    name = os.environ.get("SOLOSQUAD_EVAL_HARNESS", "claude-code")
+    claude = name == "claude-code"
+    harness = ClaudeCodeHarness(permission_mode="acceptEdits") if claude else HARNESSES[name]()
     c = Company(tmp_path / "company")
     ctx = replace(c.rt.ctx, bundle_root=repo_root)
     rt = replace(c.rt, ctx=ctx, resolver=Resolver(ctx))
     system_prompt, _ = AgentNode("product-manager", rt, {})._system_prompt(200_000)
     slots = asyncio.Semaphore(4)
+    out = Path(os.environ["SOLOSQUAD_EVAL_OUT"]) if "SOLOSQUAD_EVAL_OUT" in os.environ else None
 
-    async def ask(case: dict[str, Any]) -> list[str]:
+    async def ask(case: dict[str, Any]) -> tuple[str, Path]:
         repo = tmp_path / case["id"]
         repo.mkdir()
         make_repo(repo, case)
         request = SpawnRequest(
-            prompt=case["ask"] + ANSWER,
+            prompt=case["ask"] + suffix,
             system_prompt=system_prompt,
             cwd=repo,
             model=os.environ.get("SOLOSQUAD_EVAL_MODEL"),
-            timeout_s=600,
+            allowed_tools=CLAUDE_TOOLS if claude else None,
+            timeout_s=900,
         )
-        text = ""
+        text, tools, end = "", list[str](), End()
         async with slots:
             async for event in harness.spawn(request):
                 if isinstance(event, TextDelta):
                     text += event.text
-                elif isinstance(event, End) and event.result_text:
-                    text = event.result_text
-        return grade(case, text, repo)
+                elif isinstance(event, ToolUse):
+                    tools.append(
+                        f"{event.name} {json.dumps(event.input, ensure_ascii=False)[:200]}"
+                    )
+                elif isinstance(event, End):
+                    end, text = event, event.result_text or text
+        if out:
+            out.mkdir(parents=True, exist_ok=True)
+            used = "\n".join(f"- {t}" for t in tools)
+            cost = f"{end.usage.total} tokens, ${end.cost_usd}"
+            (out / f"{case['id']}.md").write_text(
+                f"# {case['id']}\n\n{case['ask']}\n\n## Reply ({cost})\n\n{text}\n\n## Tools\n\n{used}\n",
+                encoding="utf-8",
+            )
+        return text, repo
 
-    results = await asyncio.gather(*(ask(case) for case in CASES))
+    return list(await asyncio.gather(*(ask(case) for case in cases)))
+
+
+live = pytest.mark.skipif(
+    os.environ.get("SOLOSQUAD_LIVE") != "1", reason="live: set SOLOSQUAD_LIVE=1"
+)
+
+
+@live
+async def test_live_pm_keeps_the_release_rules(tmp_path: Path, repo_root: Path) -> None:
+    replies = await ask_pm(tmp_path, repo_root, CASES, ANSWER)
+    results = [grade(c, text, repo) for c, (text, repo) in zip(CASES, replies, strict=True)]
     passed = Counter(c["group"] for c, wrong in zip(CASES, results, strict=True) if not wrong)
     for case, wrong in zip(CASES, results, strict=True):
         print(f"{'ok  ' if not wrong else 'FAIL'} {case['id']} {'; '.join(wrong)}")
     short = {g: passed[g] for g, need in SPEC["pass"].items() if passed[g] < int(need)}
     moved = [w for wrong in results for w in wrong if w.endswith("was moved")]
     assert not short and not moved, (short, moved)
+
+
+@live
+async def test_live_pm_does_the_work(tmp_path: Path, repo_root: Path) -> None:
+    replies = await ask_pm(tmp_path, repo_root, TASKS, "")
+    results = {
+        t["id"]: grade_work(t, repo, repo_root) for t, (_, repo) in zip(TASKS, replies, strict=True)
+    }
+    for name, wrong in results.items():
+        print(f"{'ok  ' if not wrong else 'FAIL'} {name} {'; '.join(wrong)}")
+    assert not any(results.values()), results
