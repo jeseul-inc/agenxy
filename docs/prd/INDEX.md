@@ -59,7 +59,8 @@
 | [v2.1.1_service-login.md](v2.1.1_service-login.md) | **2.1.1 — 서비스 로그인** — 회사 코드만 받는 라우터 · 비밀번호 규칙 통일(데모 · 고객사 서버) · 회사 코드 = `<code>.agenxy.app`(결정 73 ⑴ ⑵). 서버 구축 · 초대 링크는 v2.3.0 §3.5(결정 74) |
 | [v2.1.2_seo-and-geo.md](v2.1.2_seo-and-geo.md) | **2.1.2 — SEO · GEO (계획)** — agenxy.app 미리 렌더 · 언어 주소 · 사이트맵 · robots · 진짜 404 · 구조화 데이터 · llms.txt · AI 크롤러 정책 · 고객사 서버 · 로그인 · 데모 noindex · 검색 엔진 등록 · AI 검색 측정 |
 | [v2.1.3_github-security-and-ci.md](v2.1.3_github-security-and-ci.md) | **2.1.3 — GitHub 보안 · CI/CD (계획)** — Enterprise 한 달 동안 비밀 스캔 이력 점검 · 교체 · CodeQL · Dependabot 정리 → Free 복귀 뒤에도 남는 룰셋 · 워크플로 권한 · 캐시 · 오픈소스 스캐너 · 다운그레이드 전 확인 |
-| [v2.1.5_pm-version-and-docs.md](v2.1.5_pm-version-and-docs.md) | **2.1.5 — PM 에이전트의 제품 개발 · 버전 · 문서 관리 (계획)** — 버전 단위 · PRD 번호 = 배포 순서 · 병렬 개발 뒤 순서대로 배포 · 끼워넣기 재번호 · 고객사 파견 적용 · CLAUDE.md → AGENTS.md 통합 · 지침 최신화(결정 75). 2.1.4(마케팅 이벤트)는 PR #121 에서 추가 |
+| [v2.1.4_marketing-analytics.md](v2.1.4_marketing-analytics.md) | **2.1.4 — 마케팅 이벤트 · 전환 측정** — agenxy.app 이벤트 사전 · 속성 규격 · GTM · GA4(코드 main 머지 — PR #121) |
+| [v2.1.5_pm-version-and-docs.md](v2.1.5_pm-version-and-docs.md) | **2.1.5 — PM 에이전트의 제품 개발 · 버전 · 문서 관리 (계획)** — 버전 단위 · PRD 번호 = 배포 순서 · 병렬 개발 뒤 순서대로 배포 · 끼워넣기 재번호 · 고객사 파견 적용 · CLAUDE.md → AGENTS.md 통합 · 지침 최신화(결정 75) |
 | [v2.2.0_curl-irm-distribution.md](v2.2.0_curl-irm-distribution.md) | **2.2.0 — `curl`/`irm` 배포** — 한 줄 설치 · 릴리스 배포물 · 엔진 업데이트와 되돌리기 · npm 마무리 · CI/CD 전환(결정 75 신설, 구 v2.3.0 에서 분리) |
 | [v2.3.0_fde-agent-and-browser.md](v2.3.0_fde-agent-and-browser.md) | **2.3.0 — FDE 에이전트 + 브라우저 + 분석 + 메신저 연동** — Gmail · 카카오톡 · Slack · Discord(결정 59) · 대화형 온보딩 · 도메인/로컬 분석 · 개선 주기 · 변경 승인/롤백 · Chromium MCP · 분석(결정 6). 셀프 경로 성립. 구 `v2.2.0`(결정 75 재번호) |
 | [v2.4.0_agency-connection.md](v2.4.0_agency-connection.md) | **2.4.0 — 에이전시 연결** — FDE 중개 업데이트(결정 31) · 사용 측정 · 에이전시 최소판 · 승격 후보 수신. 구 `v2.3.0`(결정 75 재번호 — 설치 부분은 v2.2.0 으로) |
