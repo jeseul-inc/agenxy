@@ -133,6 +133,19 @@ Add design docs, guides, etc. to the `docs/` directory.
 
 ---
 
+### Secrets
+
+CI scans every PR with [gitleaks](https://github.com/gitleaks/gitleaks) and fails when a commit
+holds a secret. This repository is public, so catch it before you push. With gitleaks installed:
+
+```bash
+printf '#!/bin/sh\ngitleaks git --pre-commit --staged --redact --no-banner\n' > .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+If a real secret was pushed, revoke it first; removing the commit does not undo the leak. If the
+finding is not a secret, add its fingerprint to `.gitleaksignore` with a line saying why.
+
 ## Issue Reports
 
 ### Bug Report
