@@ -1760,3 +1760,18 @@
 @media (max-width: 720px) {
   .catalog-example ol { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* Preserve two rows even when the English call to action is long. */
+@media (max-width: 440px) {
+  .landing-top .landing-top-inner { column-gap: 6px; }
+  .landing-top .landing-top-actions { gap: 5px; }
+  .landing-top .landing-brand .brand-mark { width: 78px; height: auto; }
+  .landing-top .btn.landing-top-cta { padding-inline: 7px; font-size: 12px; }
+}
+@media (max-width: 365px) {
+  .landing-top .landing-top-inner { width: calc(100% - 24px); }
+  .landing-top .landing-brand .brand-mark { width: 68px; }
+  .landing-top .btn.landing-top-cta { padding-inline: 5px; }
+  .landing-nav .dev-menu-toggle { font-size: 12px; padding: 0; }
+  .landing-nav .dev-menu-toggle svg { width: 11px; }
+}
