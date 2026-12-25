@@ -133,8 +133,8 @@ v1에서는 Discord 봇이 메시지를 Chief에게 전달합니다. 라우터�
 
 - **[v2.0 · Python](python/pyproject.toml)** — PyPI 배포를 준비하고 있습니다. 패키지가 공개되기 전까지는 위 소스 실행 방법을 이용하세요.
 - **[v2.1](docs/prd/v2.1.0_customer-web.md)** — 웹 작업 공간, 승인 및 보고
-- **[v2.2](docs/prd/v2.2.0_fde-agent-and-browser.md)** — 맞춤형 온보딩과 브라우저 자동화
-- **[v2.3.0 · curl / irm](docs/prd/v2.3.0_agency-connection.md)** — 초안에서는 macOS·Linux에 `curl`, Windows PowerShell에 `irm`을 사용할 예정입니다. 설치 프로그램은 버전별 릴리스 압축본을 SHA-256으로 검증한 뒤 초기 설정을 시작합니다.
+- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — 초안에서는 macOS·Linux에 `curl`, Windows PowerShell에 `irm`을 사용할 예정입니다. 설치 프로그램은 버전별 릴리스 압축본을 SHA-256으로 검증한 뒤 초기 설정을 시작합니다.
+- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — 맞춤형 온보딩과 브라우저 자동화
 
 ## 커뮤니티와 지원
 

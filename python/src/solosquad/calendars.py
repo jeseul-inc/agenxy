@@ -16,7 +16,7 @@ callable from the web layer, so the scope rule stays in one place (`ScopeGate` �
 구분 (category — one per entry) and 태그 (tags — many) are labels kept per org for work and per
 person for personal entries. Colours are keys of a fixed palette (`PALETTE`), never hex — the
 web maps each key to a design token. A scope without labels is seeded once: from the org's
-`orgs/<org>/calendar/presets.yaml` when there is one (an FDE writes it, v2.2), else from the
+`orgs/<org>/calendar/presets.yaml` when there is one (an FDE writes it, v2.3), else from the
 small generic default below.
 """
 
@@ -105,7 +105,7 @@ class Preset:
 
 
 DEFAULT_WORK: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
-    # generic on purpose — an FDE's domain preset (v2.2) replaces it per org
+    # generic on purpose — an FDE's domain preset (v2.3) replaces it per org
     "ko": (("업무", "회의", "마감"), ("중요", "서류")),
     "en": (("Work", "Meeting", "Deadline"), ("Important", "Documents")),
     "zh-CN": (("工作", "会议", "截止"), ("重要", "文件")),

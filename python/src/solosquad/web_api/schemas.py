@@ -614,7 +614,7 @@ class BriefData(Open):
 
 # Commerce org-package kinds (payables · supplier comparison · purchase order · SNS) — first
 # shown by the marketing site's frontend demo (decision 62); a real commerce org package
-# writes them later (W11 · v2.2.0).
+# writes them later (W11 · v2.3.0).
 
 
 class PayableItem(Closed):
@@ -1042,7 +1042,7 @@ class AgentBlock(Closed):
 
 
 class CalendarAgentView(Closed):
-    """`GET /api/calendar/agent-view` — the read path for an agent tool (v2.2)."""
+    """`GET /api/calendar/agent-view` — the read path for an agent tool (v2.3)."""
 
     user_id: str
     level: AgentAccessLevel

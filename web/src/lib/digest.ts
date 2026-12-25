@@ -1,5 +1,5 @@
 // 자리를 비운 동안 (DESIGN.md `### 대시보드`): the one sentence on top of the digest. Built from the
-// engine's counts — no model writes it in v2.1 (an 임원-written brief is v2.2).
+// engine's counts — no model writes it in v2.1 (an 임원-written brief is v2.3).
 import type { Digest } from '../api/types.gen';
 import type { Locale, MessageKey, Translate } from '../i18n';
 
