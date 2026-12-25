@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LOCALES } from '../src/i18n';
+import { catalogPaths } from '../src/marketing/messages/catalog';
+import { scenarios } from '../src/marketing/messages/scenarios';
 import { FAQ } from '../src/marketing/messages/faq';
 import { CHAPTER_SLUGS, HREFLANG, localePath, ORIGIN, PRIVATE_PATHS, PUBLIC_PATHS, splitLocale } from '../src/marketing/routes';
 import { robotsTxt, SEARCH_BOTS, TRAINING_BOTS } from '../src/marketing/seo/files';
@@ -72,6 +74,33 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
         expect(splitLocale(href).locale, `${url} → ${href}`).toBe(locale);
         const { path } = splitLocale(href);
         expect(path === '/docs' || files.has(html(href)), `${url} → ${href}`).toBe(true);
+      }
+    }
+  });
+
+  it('publishes the same scenarios, questions, prices and next steps in HTML and JSON-LD', () => {
+    expect(catalogPaths).toHaveLength(11);
+    for (const path of catalogPaths) for (const locale of LOCALES) {
+      const url = localePath(path, locale);
+      const root = page(url);
+      const scenario = scenarios[path];
+      const rows = root.querySelectorAll('.catalog-example li');
+      expect(rows, url).toHaveLength(3);
+      for (const row of rows) {
+        expect(row.querySelector('strong')?.textContent).toBeTruthy();
+        expect(row.querySelector('p')?.textContent).toBeTruthy();
+      }
+      expect(root.querySelector('.catalog-page .landing-ctas a:last-child')?.getAttribute('href'), url).toBe(localePath(scenario.next, locale));
+      expect(root.querySelector('.catalog-page .is-primary')).toBeTruthy();
+      const graph = JSON.parse(root.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'];
+      expect(graph[2].itemListElement[1]).toMatchObject({ name: root.querySelector('h1')!.textContent, item: ORIGIN + url });
+      expect(graph[3].mainEntity[0]).toMatchObject({
+        name: root.querySelector('.catalog-question summary')!.textContent,
+        acceptedAnswer: { text: root.querySelector('.catalog-question p')!.textContent },
+      });
+      if (path === '/pricing') {
+        expect(rows[1].textContent).toMatch(/600만원|6,000,000|600万/);
+        expect(graph[4].offers.priceSpecification).toMatchObject({ minPrice: 6000000, priceCurrency: 'KRW', valueAddedTaxIncluded: false });
       }
     }
   });

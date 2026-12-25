@@ -7,10 +7,18 @@ import type { ChapterSlug, MainPage } from '../routes';
 
 import { catalog, catalogPaths, type CatalogPath } from './catalog';
 
+const searchTitles: Partial<Record<CatalogPath, Record<Locale, string>>> = {
+  '/products/office': { ko: '웹 사무실에서 AI 팀 업무 관리와 승인', en: 'Manage AI teams and approvals in a web office', 'zh-CN': '在网页办公室管理 AI 团队与审批' },
+  '/solutions/implementation': { ko: '소규모 기업 맞춤형 AI 에이전트 구축 절차', en: 'Custom AI agent implementation for small businesses', 'zh-CN': '小微企业定制 AI 助手搭建流程' },
+  '/solutions/product-sourcing': { ko: '상품 소싱 자동화와 발주 승인', en: 'Product sourcing automation and order approval', 'zh-CN': '商品采购自动化与订单审批' },
+  '/solutions/sns-marketing': { ko: 'SNS 마케팅 게시물 기획과 광고비 승인', en: 'Social content planning and ad budget approval', 'zh-CN': '社交媒体内容策划与广告预算审批' },
+  '/pricing': { ko: 'AI 에이전트 구축 가격과 운영 비용', en: 'AI agent setup pricing and running costs', 'zh-CN': 'AI 助手搭建价格与运营成本' },
+};
+
 function catalogWords(locale: Locale) {
   return Object.fromEntries(catalogPaths.map(path => {
     const [label, summary, detail] = catalog[path][locale];
-    return [path, { title: label + ' | agenxy', description: summary.length <= 20 ? summary + ' ' + detail : summary }];
+    return [path, { title: (searchTitles[path]?.[locale] ?? label) + ' | agenxy', description: summary.length <= 20 ? summary + ' ' + detail : summary }];
   })) as Record<CatalogPath, PageWords>;
 }
 
