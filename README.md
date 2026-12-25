@@ -133,8 +133,8 @@ In v1, the Discord bot passes messages to Chief. The router selects specialist i
 
 - **[v2.0 · Python](python/pyproject.toml)** — PyPI packaging is in progress. Use the source checkout until a release is published.
 - **[v2.1](docs/prd/v2.1.0_customer-web.md)** — Web workspace, approvals and reporting
-- **[v2.2](docs/prd/v2.2.0_fde-agent-and-browser.md)** — Guided onboarding and browser automation
-- **[v2.3.0 · curl / irm](docs/prd/v2.3.0_agency-connection.md)** — The draft proposes `curl` for macOS/Linux and `irm` for Windows PowerShell. The installer will verify a versioned release archive with SHA-256 before onboarding.
+- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — The draft proposes `curl` for macOS/Linux and `irm` for Windows PowerShell. The installer will verify a versioned release archive with SHA-256 before onboarding.
+- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — Guided onboarding and browser automation
 
 ## Community & support
 

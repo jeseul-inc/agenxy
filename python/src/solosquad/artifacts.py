@@ -4,7 +4,7 @@ A conversation is not a ledger: a profit-and-loss table, a sourcing quote or a m
 brief has fields the web renders and a "needs review" mark the owner clears. Kinds are
 declared by name with their required fields — two built in for v2.1.0 (`finance.pnl`
 for W14 and `brief` for W13), others from the org package (`orgs/<org>/artifact-kinds/
-*.yaml`, v2.2.0 fills them). The engine stores; the web renders by kind.
+*.yaml`, v2.3.0 fills them). The engine stores; the web renders by kind.
 """
 
 from __future__ import annotations

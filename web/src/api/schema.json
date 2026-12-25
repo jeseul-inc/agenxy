@@ -1095,7 +1095,7 @@
     },
     "CalendarAgentView": {
       "additionalProperties": false,
-      "description": "`GET /api/calendar/agent-view` — the read path for an agent tool (v2.2).",
+      "description": "`GET /api/calendar/agent-view` — the read path for an agent tool (v2.3).",
       "properties": {
         "user_id": {
           "type": "string"

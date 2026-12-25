@@ -2,7 +2,7 @@
 
 It must stay out of every distribution: the npm package (`package.json` `files`), the Python
 wheel (everything under `python/src/solosquad/` plus what `pyproject.toml` adds), and the
-`curl`/`irm` release archive (PRD v2.3.0 A5: core = engine package + web build, org package =
+`curl`/`irm` release archive (PRD v2.2.0 B2: core = engine package + web build, org package =
 teams · agents · skills · workflows · crons · knowledge starter). The web build must not pick it
 up either (Vite copies only `web/public/`).
 """
@@ -50,6 +50,6 @@ def test_web_build_does_not_copy_identity() -> None:
 
 
 def test_release_archive_list_excludes_identity() -> None:
-    prd = (ROOT / "docs" / "prd" / "v2.3.0_agency-connection.md").read_text(encoding="utf-8")
-    row = next(line for line in prd.splitlines() if line.startswith("| A5 "))
+    prd = (ROOT / "docs" / "prd" / "v2.2.0_curl-irm-distribution.md").read_text(encoding="utf-8")
+    row = next(line for line in prd.splitlines() if line.startswith("| B2 "))
     assert "`identity/`" in row and "제외" in row
