@@ -1,4 +1,4 @@
-// The developer pages (2026-12-20): the top bar's 개발자 menu (문서 · 변경사항), `/docs/<chapter>` read from
+// The developer pages (2026-12-20): the top bar's 개발자 menu (매뉴얼 · 기술 문서 · 업데이트 · 오픈소스), `/docs/<chapter>` read from
 // the product manual and `/changelog` read from CHANGELOG.md, and the footer's GitHub icon.
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -34,10 +34,23 @@ afterEach(() => {
 });
 
 describe('the 개발자 menu right of the logo', () => {
+  it('groups solutions and returns focus to its toggle on Escape', () => {
+    site('/terms', 'ko');
+    const menu = screen.getByTestId('solutions');
+    const toggle = within(menu).getByRole('button');
+    fireEvent.click(toggle);
+    expect([...menu.querySelectorAll('.catalog-group')].map(group => group.querySelectorAll('a').length)).toEqual([1, 4]);
+    const first = within(menu).getAllByRole('link')[0];
+    first.focus();
+    fireEvent.keyDown(first, { key: 'Escape' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+  });
+
   it.each([
-    ['ko', '개발자', '문서', '변경사항'],
-    ['en', 'Developers', 'Documentation', 'Changelog'],
-  ] as const)('%s: the button opens 문서 · 변경사항 → /docs · /changelog', (locale, label, docs, changelog) => {
+    ['ko', '개발자', '기술 문서', '업데이트'],
+    ['en', 'Developers', 'Technical Docs', 'Changelog'],
+  ] as const)('%s: the button opens 매뉴얼 · 기술 문서 · 업데이트 · 오픈소스 → /docs · /changelog', (locale, label, docs, changelog) => {
     site('/terms', locale);
     const menu = screen.getByTestId('dev-menu');
     const toggle = within(menu).getByRole('button', { name: label });

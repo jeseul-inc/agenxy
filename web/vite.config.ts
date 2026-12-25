@@ -116,12 +116,24 @@ export const MARKETING_ICONS = {
 export const MARKETING_GTM = 'GTM-WKVMJRKC';
 export const marketingGtm = (id = MARKETING_GTM) =>
   [
-    `<script async src="https://www.googletagmanager.com/gtm.js?id=${id}"></script>`,
+    '<!-- analytics:start -->',
     '<script>',
+    "      if (location.origin === 'https://agenxy.app') {",
     '      window.dataLayer = window.dataLayer || [];',
-    '      function gtag(){dataLayer.push(arguments);}',
-    "      gtag('js', new Date());",
+    '      window.gtag = function(){window.dataLayer.push(arguments);};',
+    "      const page = new URL(location.origin + location.pathname);",
+    "      for (const [key, value] of new URLSearchParams(location.search)) {",
+    "        if (/^utm_(source|medium|campaign|content|term)$/.test(key) && /^[a-zA-Z0-9_-]{1,80}$/.test(value)) page.searchParams.set(key, value);",
+    "      }",
+    "      gtag('set', { page_location: page.href, page_referrer: document.referrer ? new URL(document.referrer).origin : '' });",
+    "      dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});",
+    "      const tag = document.createElement('script');",
+    "      tag.async = true;",
+    `      tag.src = 'https://www.googletagmanager.com/gtm.js?id=${id}';`,
+    "      document.head.appendChild(tag);",
+    "      }",
     '    </script>',
+    '<!-- analytics:end -->',
   ].join('\n    ');
 export function marketingHtml(html: string): string {
   const { title, description } = MARKETING_HEAD;

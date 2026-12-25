@@ -1,3 +1,4 @@
+import { inquiryEvent } from '../marketing/analytics';
 // The demo account request (decision 62, PRD §3.5.2 ⑥ + §3.6.3): a modal on the shared Modal
 // frame, opened from the top bar, the landing, the login modal and the demo login, each with its
 // `source`. Two pages (2026-12-07): what the company wants (목적 · 업종 · 비즈니스 연관 국가 · 관심 업무 ·
@@ -171,6 +172,7 @@ export interface DemoPrefill {
 export const DEMO_PREFILL_KEY = 'solosquad.demoPrefill';
 
 export interface OpenRequest {
+  section?: 'detail' | 'pricing_table';
   source: Source;
 }
 
@@ -299,7 +301,8 @@ function Issued({ demo, form, onClose }: { demo: IssuedDemo; form: Form; onClose
   );
 }
 
-function InquiryModal({ onClose, source }: { onClose: () => void; source: Source }) {
+function InquiryModal({ onClose, request }: { onClose: () => void; request: OpenRequest }) {
+  const { source } = request;
   const { t, locale } = useI18n();
   const [form, setForm] = useState<Form>(() => blank(ALWAYS));
   const [step, setStep] = useState<0 | 1>(0);
@@ -390,6 +393,7 @@ function InquiryModal({ onClose, source }: { onClose: () => void; source: Source
     setBusy(false);
     if (res.ok) {
       setDone({ form, demo: res.demo });
+      if (!form.website.trim()) inquiryEvent(request, true);
       return;
     }
     if (res.error === 'invalid') {
@@ -625,12 +629,12 @@ const InquiryContext = createContext<((how: OpenRequest) => void) | null>(null);
 /** One request modal for the marketing pages; `useInquiry()(…)` opens it with its source. */
 export function InquiryProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<OpenRequest | null>(null);
-  const show = useCallback((how: OpenRequest) => setOpen(how), []);
+  const show = useCallback((how: OpenRequest) => { setOpen(how); inquiryEvent(how); }, []);
   const close = useCallback(() => setOpen(null), []);
   return (
     <InquiryContext.Provider value={show}>
       {children}
-      {open && <InquiryModal onClose={close} source={open.source} />}
+      {open && <InquiryModal onClose={close} request={open} />}
     </InquiryContext.Provider>
   );
 }

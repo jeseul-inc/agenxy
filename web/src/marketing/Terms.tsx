@@ -41,7 +41,7 @@ export function Terms() {
           ))}
           <p className="site-policy-closing">{terms.closing}</p>
           <div className="site-policy-foot">
-            <Link to="/">{t('policy.back')}</Link>
+            <Link reloadDocument to="/">{t('policy.back')}</Link>
           </div>
         </article>
       </main>

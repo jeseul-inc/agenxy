@@ -61,7 +61,7 @@ export function FamilyMenu({ children }: { children: ReactNode }) {
       </div>
       <ul id={list} className="family-list" aria-label={t('family.label')}>
         <li>
-          <Link className="family-item" to={SITE.companyPath} data-family="jeseul">
+          <Link reloadDocument className="family-item" to={SITE.companyPath} data-family="jeseul">
             <JeseulMark label={t('family.jeseul')} />
           </Link>
         </li>

@@ -503,7 +503,9 @@ describe('the other pages and the build', () => {
     const page = marketingHtml(html);
     expect(page).toContain('<title>agenxy</title>');
     // Google Tag Manager (2026-12-05): right after <head>, once, the marketing page only
-    expect(page).toMatch(/<head>\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-WKVMJRKC"><\/script>/);
+    expect(page).toContain("if (location.origin === 'https://agenxy.app')");
+    expect(page).toContain("tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WKVMJRKC'");
+    expect(page.indexOf('gtm.start')).toBeLessThan(page.indexOf('document.head.appendChild(tag)'));
     expect(page.match(/googletagmanager/g)).toHaveLength(1);
     expect(html).not.toContain('googletagmanager');
     expect(page).toContain('<meta property="og:site_name" content="agenxy" />');

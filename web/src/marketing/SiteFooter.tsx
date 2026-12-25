@@ -33,7 +33,7 @@ export function SiteFooter({ className = '' }: { className?: string }) {
       <div className="site-footer-info">
         <p className="site-footer-company">
           {/* 2026-12-05 (user: "푸터에서 회사명 텍스트 클릭하면 회사 페이지로") */}
-          <Link to={SITE.companyPath}>{SITE.company[locale]}</Link>
+          <Link reloadDocument to={SITE.companyPath}>{SITE.company[locale]}</Link>
         </p>
         <p className="site-footer-line">
           <span>{t('footer.owner', { name: SITE.owner[locale] })}</span>
@@ -41,8 +41,8 @@ export function SiteFooter({ className = '' }: { className?: string }) {
           <span>{SITE.address[locale]}</span>
         </p>
         <p className="site-footer-line">
-          <Link to={SITE.termsPath}>{t('footer.terms')}</Link>
-          <Link to={SITE.policyPath}>{t('footer.policy')}</Link>
+          <Link reloadDocument to={SITE.termsPath}>{t('footer.terms')}</Link>
+          <Link reloadDocument to={SITE.policyPath}>{t('footer.policy')}</Link>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
       </div>

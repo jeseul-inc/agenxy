@@ -2,6 +2,7 @@
 // llms-full.txt and Cloudflare's `_headers`. Text in, text out — scripts/prerender.mjs writes them.
 import { LOCALES } from '../../i18n';
 import { FAQ } from '../messages/faq';
+import { catalog, catalogPaths } from '../messages/catalog';
 import { PAGE_WORDS } from '../messages/seo';
 import { SITE } from '../messages/site';
 import { CHAPTER_SLUGS, HREFLANG, localePath, ORIGIN, PRIVATE_PATHS, PUBLIC_PATHS } from '../routes';
@@ -76,6 +77,7 @@ export function llmsTxt(docs: Record<DocLang, ChapterDoc[]>): string {
     NAME_NOTE,
     `Made by ${SITE.company.en} (${SITE.company.ko}), Seoul, Republic of Korea. Contact: ${SITE.email}`,
     `## Pages\n\n${[
+      ...catalogPaths.map(path => link(catalog[path].en[0], absolute(path, 'en'), words[path].description)),
       link('Home', absolute('/', 'en'), words['/'].description),
       link('About Jeseul', absolute('/company', 'en'), words['/company'].description),
       link('Changelog', absolute('/changelog', 'en'), words['/changelog'].description),

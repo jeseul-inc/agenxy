@@ -2,6 +2,7 @@
 // pages, the sitemap, the noindex headers and the tests all read this list. The language is in the
 // address — ko has no prefix (the default, and every address that was out before), `/en/…` and
 // `/zh/…` are the others. No Hangul here (web/test/i18n.test.ts); titles are messages/seo.ts.
+import { catalogPaths } from './messages/catalog';
 import { LOCALES, type Locale } from '../i18n';
 
 export const ORIGIN = 'https://agenxy.app';
@@ -25,11 +26,11 @@ export const CHAPTER_SLUGS = [
 export type ChapterSlug = (typeof CHAPTER_SLUGS)[number];
 
 /** Pages with their own words in messages/seo.ts; the chapters take theirs from the manual. */
-export const MAIN_PAGES = ['/', '/company', '/changelog', '/privacy', '/terms'] as const;
+export const MAIN_PAGES = ['/', ...catalogPaths, '/company', '/changelog', '/privacy', '/terms'] as const;
 export type MainPage = (typeof MAIN_PAGES)[number];
 
 /** Every public page, without its language prefix. `/docs` itself is a 301 to the first chapter. */
-export const PUBLIC_PATHS: readonly string[] = ['/', '/company', ...CHAPTER_SLUGS.map((s) => `/docs/${s}`), '/changelog', '/privacy', '/terms'];
+export const PUBLIC_PATHS: readonly string[] = ['/', ...catalogPaths, '/company', ...CHAPTER_SLUGS.map((s) => `/docs/${s}`), '/changelog', '/privacy', '/terms'];
 
 /** Pages anyone can open that must not be in a search result: served, but `noindex`. */
 export const PRIVATE_PATHS = ['/login', '/login/help', '/demo'] as const;

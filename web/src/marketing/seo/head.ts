@@ -1,3 +1,5 @@
+import { scenarios } from '../messages/scenarios';
+import { catalog, type CatalogPath } from '../messages/catalog';
 // A public page's <head> (PRD v2.1.2 §3.1 ① ④): title, description, canonical, hreflang, link
 // preview tags and structured data. Written into the HTML at build time (prerender.tsx).
 import { LOCALES, type Locale } from '../../i18n';
@@ -67,6 +69,27 @@ export function structuredData(p: PageInfo): Record<string, unknown> {
         mainEntity: FAQ[locale].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
     );
+  }
+  if (Object.hasOwn(scenarios, p.path)) {
+    const path = p.path as CatalogPath;
+    const example = scenarios[path];
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.brand, item: absolute('/', locale) },
+        { '@type': 'ListItem', position: 2, name: catalog[path][locale][0], item: url },
+      ],
+    }, {
+      '@type': 'FAQPage', url, inLanguage: locale,
+      mainEntity: [{ '@type': 'Question', name: example.question[locale],
+        acceptedAnswer: { '@type': 'Answer', text: example.answer[locale] } }],
+    });
+    if (path === '/pricing') graph.push({
+      '@type': 'Service', provider: org, name: catalog['/solutions/implementation'][locale][0], url,
+      offers: { '@type': 'Offer', url, priceSpecification: {
+        '@type': 'PriceSpecification', minPrice: 6_000_000, priceCurrency: 'KRW', valueAddedTaxIncluded: false,
+      } },
+    });
   }
   if (p.chapter) {
     const first = absolute('/docs/getting-started', locale);
@@ -140,7 +163,9 @@ export const noindexHead = (title: string) => [`<title>${esc(title)}</title>`, '
 
 /** Put a head, a language and a body into the built index.html (vite.config.ts marketingHtml). */
 export function fillTemplate(template: string, o: { locale: Locale; head: string; body?: string }): string {
-  const html = template
+  const html = (o.head.includes('content="noindex"')
+    ? template.replace(/<!-- analytics:start -->[\s\S]*?<!-- analytics:end -->/, '')
+    : template)
     .replace(/<html lang="[^"]*">/, () => `<html lang="${o.locale}">`)
     .replace(/\s*<meta (?:name="description"|property="og:[^"]*")[^>]*>/g, '')
     .replace(/<title>[^<]*<\/title>/, () => o.head)

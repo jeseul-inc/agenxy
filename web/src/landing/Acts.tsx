@@ -1,3 +1,4 @@
+import { selectContent } from '../marketing/analytics';
 // The content each landing section centres in its scene (DESIGN.md `## 랜딩` — 장면), and the HTML
 // half of what the penguin does with it. The penguin walks to a spot picked from the content's box
 // (staging.ts `spotFor`). Marks the canvas reads: `data-content` = the centred block the penguin
@@ -364,7 +365,7 @@ export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: b
           role="tab"
           aria-selected={i === at}
           className={i === at ? 'is-on' : ''}
-          onClick={() => onPick?.(i)}
+          onClick={() => { if (onPick) { selectContent('workflow', 'tab', { finance: 'financial_reporting', sourcing: 'product_sourcing', sns: 'sns_marketing' }[x.id], 'workflow_examples'); onPick(i); } }}
           data-testid={`landing-workflow-tab-${x.id}`}
         >
           {t(x.name)}
