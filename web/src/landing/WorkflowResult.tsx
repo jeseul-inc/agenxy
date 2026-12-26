@@ -5,13 +5,11 @@ import type { WorkflowId } from './sections';
 
 // Small previews of the worked examples on the corresponding solution pages.
 export function WorkflowResult({ id }: { id: WorkflowId }) {
-  const { locale, t } = useI18n();
+  const { locale } = useI18n();
   const title = { finance: home.budget, sourcing: home.margin, sns: home.release }[id];
   return (
     <figure className={'workflow-result result-' + id} key={id}>
-      <figcaption>
-        {t('landing.preview.example')} · {title[locale]}
-      </figcaption>
+      <figcaption>{title[locale]}</figcaption>
       {id === 'finance' && (
         <div className="result-finance-row">
           <svg viewBox="0 0 170 68" fill="none" aria-hidden="true">

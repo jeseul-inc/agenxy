@@ -34,7 +34,14 @@ function Organization({ items }: { items: string[] }) {
         {items.map((item, i) => {
           const Symbol = roles[i];
           return (
-            <button key={item} aria-pressed={active === i} onClick={() => setActive(i)}>
+            <button
+              key={item}
+              aria-pressed={active === i}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') setActive(i);
+              }}
+              onClick={() => setActive(i)}
+            >
               <Symbol size={26} />
               <span>{item}</span>
             </button>

@@ -1,4 +1,3 @@
-import { WorkflowResult } from './WorkflowResult';
 import {
   useCallback,
   useEffect,
@@ -288,11 +287,13 @@ export function Landing() {
 
   /** Glide to stop `i` (the section names, the workflow tabs) — the hash stays for the back button. */
   const goTo = useCallback(
-    (i: number) => {
+    (i: number, preview = false) => {
       const s = smooth.current;
       const el = document.getElementById(STOPS[i].anchor);
       if (!s || !el) return;
-      window.history.pushState(null, '', `#${STOPS[i].anchor}`);
+      const hash = `#${STOPS[i].anchor}`;
+      if (preview) window.history.replaceState(window.history.state, '', hash);
+      else if (window.location.hash !== hash) window.history.pushState(null, '', hash);
       s.to(el.getBoundingClientRect().top + window.scrollY);
     },
     [smooth],
@@ -334,8 +335,8 @@ export function Landing() {
       >
         <div className="landing-copy">{copy}</div>
         <div className="landing-scene" data-testid={`landing-scene-${id}`}>
-          {id === 'hero' && (
-            <div className="hero-orbit" aria-hidden="true">
+          {id === 'contact' && (
+            <div className="contact-orbit" aria-hidden="true">
               <i />
               <i />
               <i />
@@ -441,9 +442,13 @@ export function Landing() {
         <p className="landing-aside">
           {t('landing.workflows.examples')} {t('landing.workflows.note')}
         </p>
-        {live && <WorkflowResult id={WORKFLOW_EXAMPLES[active === 'workflows' ? stop.sub : 0].id} />}
       </>,
-      <WorkflowAct on={isOn('workflows')} acting={acting} stacked={!live} onPick={(i) => goTo(workflowsAt + i)} />,
+      <WorkflowAct
+        on={isOn('workflows')}
+        acting={acting}
+        stacked={!live}
+        onPick={(i, preview) => goTo(workflowsAt + i, preview)}
+      />,
     ),
     slide(
       'pricing',

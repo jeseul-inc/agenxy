@@ -94,7 +94,7 @@ function LaunchWeek({ locale }: Props) {
       <h3>{visual.calendar[locale]}</h3>
       <div className="launch-week" role="group" aria-label={visual.calendar[locale]}>
         {labels.map((key, i) => (
-          <button key={key} aria-pressed={active === i} onClick={() => setActive(i)}>
+          <button key={key} aria-pressed={active === i} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }} onClick={() => setActive(i)}>
             <b>
               {new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(
                 Date.UTC(2026, 0, 5 + i * 2),

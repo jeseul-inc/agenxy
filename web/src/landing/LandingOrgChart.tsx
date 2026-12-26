@@ -153,6 +153,7 @@ export function LandingOrgChart({ onOpen }: { onOpen: (at: string | null) => voi
                 type="button"
                 className={`landing-org-team is-${label.side}`}
                 style={pct(label)}
+                data-roles={g.agents.map((agent) => agentName(agent.id, locale, agent)).join(' · ')}
                 onClick={() => onOpen(g.team)}
                 aria-label={`${name} ${t('org.deptCount', { n: g.agents.length })} · ${t('landing.team.open')}`}
               >
