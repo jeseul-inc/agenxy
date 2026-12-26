@@ -64,7 +64,7 @@ describe('/privacy', () => {
     expect(container.textContent).toContain(SITE.policyEffective);
     // the translations say the Korean text prevails; the Korean page does not need to
     expect(!!container.querySelector('.site-policy-prevails')).toBe(prevails);
-    // no draft label on the page (the note lives in the README and the code)
+    // no draft label on the page (the note lives in the runbook and the code)
     expect(container.textContent).not.toMatch(/draft|초안|草案/i);
     // the officer and the contact address
     expect(container.textContent).toContain(SITE.owner[locale]);
@@ -123,8 +123,8 @@ describe('what the policy states matches the Worker', () => {
   });
 
   it('the D1 location hint the policy states is the one the deploy steps create', () => {
-    const readme = readFileSync(join(root, 'marketing', 'README.md'), 'utf8');
-    expect(readme).toContain('d1 create agenxy-site --location apac');
+    const runbook = readFileSync(join(root, 'docs', 'runbooks', 'marketing.md'), 'utf8');
+    expect(runbook).toContain('d1 create agenxy-site --location apac');
     expect(text('ko')).toContain('아시아 · 태평양(APAC)');
   });
 

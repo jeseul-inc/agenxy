@@ -3,7 +3,7 @@
 // translations (the page says the Korean version prevails). Same shape as policy.ts, read only by Terms.tsx.
 //
 // Legal review: provisionally passed (임시 통과, 2026-12-07 — 결정 70), no lawyer yet. Do not show that on the page; track it in
-// marketing/README.md. imweb's terms (imweb.me/terms, effective 2026-12-01) were used only as a list of
+// docs/runbooks/marketing.md. imweb's terms (imweb.me/terms, effective 2026-12-01) were used only as a list of
 // what a Korean SaaS's terms cover (purpose · definitions · posting and changing the terms · the
 // account · duties · suspension · limits · IP · notices · liability · governing law); every sentence
 // here is our own and describes this site: the landing, the demo account request (an agency checks it

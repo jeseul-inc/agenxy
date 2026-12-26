@@ -82,8 +82,8 @@ checkRow("README", ["README.md"]);
 checkRow("README(kr)", ["README.kr.md"]);
 
 // Conditional (manual — only if the product ships a manual).
-checkRow("manual(ko)", ["manual/master-guide_ko.html"], false);
-checkRow("manual(en)", ["manual/master-guide_en.html"], false);
+checkRow("manual(ko)", ["docs/manual/master-guide_ko.html"], false);
+checkRow("manual(en)", ["docs/manual/master-guide_en.html"], false);
 
 // 4. Invariant: no docs/ leak into the published package.
 const leak = (pkg.files ?? []).filter((f) =>

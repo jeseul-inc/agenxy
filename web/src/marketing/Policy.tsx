@@ -1,7 +1,7 @@
 // `/privacy` on the marketing site — the privacy policy (개인정보처리방침, 2026-11-14). `/policy`
 // redirects here (MarketingApp, and the Worker answers it with a 301). The text is
 // messages/policy.ts: Korean is authoritative, en · zh-CN say so at the top. Draft pending legal
-// review — tracked in marketing/README.md, never shown on the page.
+// review — tracked in docs/runbooks/marketing.md, never shown on the page.
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { policyFor, type PolicyBlock } from './messages/policy';

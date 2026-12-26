@@ -5,6 +5,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { LucideProvider } from 'lucide-react';
 import { StaticRouter } from 'react-router-dom';
+import { catalog } from './messages/catalog';
 import { I18nProvider, LOCALES, translate, type Locale } from '../i18n';
 import { ICON_DEFAULTS } from '../icons';
 import { changelog } from './dev/changelog';
@@ -34,7 +35,7 @@ export function pageInfo(path: string, locale: Locale, modified: Modified): Page
     const manual = manualFor(locale);
     const chapter = manual.chapters.find((c) => c.slug === slug);
     if (!chapter) throw new Error(`no chapter ${slug} in the ${manual.lang} manual`);
-    const docs = translate(locale, 'dev.docs');
+    const docs = catalog['/manual'][locale][0];
     return { path, locale, title: `${chapter.title} · ${docs} · ${SITE.brand}`, description: CHAPTER_WORDS[locale][slug as ChapterSlug], chapter: { title: chapter.title, docs, lang: manual.lang }, modified: modified(path) };
   }
   const words = PAGE_WORDS[locale][path as MainPage];

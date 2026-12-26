@@ -1,6 +1,6 @@
 # 실험 결과 — C1: stated-intent blind 백테스트
 
-> **판정: H1 기각 · H3 기각** (2026-07-12) · 증거: `reports/logs/results_{general,target}.json`
+> **판정: H1 기각 · H3 기각** (2026-07-12) · 증거: `docs/reports/logs/results_{general,target}.json`
 
 ## 1. 실행 요약
 5 익명 사례 × 200 페르소나, stated "살래요?". sim이 baseline을 못 이길 뿐 아니라 **反예측적** — 실제 성공이 실제 실패보다 낮은 전환을 받음.

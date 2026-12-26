@@ -1,6 +1,6 @@
 # 실험 결과 — C5: 종단(temporal) retention 시뮬
 
-> **판정: H8 기각 (retention·slope 모두 판별 실패)** (2026-07-12) · 증거: `reports/logs/results_traj_general.json`
+> **판정: H8 기각 (retention·slope 모두 판별 실패)** (2026-07-12) · 증거: `docs/reports/logs/results_traj_general.json`
 
 ## 1. 시점별 결과 (general)
 | 사례 | GT | trial | 2주 | 2달 | slope |

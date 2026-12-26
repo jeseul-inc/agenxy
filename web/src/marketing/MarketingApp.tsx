@@ -9,6 +9,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Landing } from '../landing/Landing';
 import { catalogPaths } from './messages/catalog';
+import { TechnicalDocs } from './TechnicalDocs';
 import { CatalogPage } from './CatalogPage';
 import { Company } from './Company';
 import { DemoLogin } from './DemoLogin';
@@ -70,6 +71,7 @@ export function MarketingApp() {
         <Route path="company" element={<Company />} />
         <Route path="terms" element={<Terms />} />
         <Route path="privacy" element={<Policy />} />
+        <Route path="developers" element={<TechnicalDocs />} />
         <Route path="docs" element={<Dev page="Docs" />} />
         <Route path="docs/:slug" element={<Dev page="Docs" />} />
         <Route path="changelog" element={<Dev page="Changelog" />} />

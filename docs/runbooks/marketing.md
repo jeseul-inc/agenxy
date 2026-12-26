@@ -1,4 +1,8 @@
-# SoloSquad marketing site (`marketing/`)
+# agenxy.app marketing operations
+
+[Worker source](../../marketing/) · [SEO and GEO baseline](../reports/seo-geo/baseline_261227.md)
+
+Run commands from the repository root when they start with `cd marketing`. Otherwise run Worker commands from `marketing/`.
 
 > **Public brand: agenxy** (decided 2026-11-27). The product is SoloSquad internally (the app, the
 > engine, the CLI, the demo app under `/demo/app`); the marketing site the public sees — the landing,
@@ -16,7 +20,7 @@ or example data (C62).
 
 - **Static pages**: the marketing build of `web/` (`npm --prefix ../web run build:marketing` →
   `marketing/public/`), served by Workers Static Assets. `/login`, `/login/help`, `/demo`,
-  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
+  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `docs/manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
   gets a **301 to `/privacy`** from the Worker (it runs first for that path).
 - **The demo** (`/demo/app/…`, 2026-11-13): the customer web's own screens running in the
   browser against an in-memory engine (`web/src/demo/`) — the example company 모아 리빙 and its

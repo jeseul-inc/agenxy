@@ -102,4 +102,4 @@ AI 코딩으로 제품은 빠르게 나오지만 **비즈니스 가치를 지속
 ## 10. 산출물 위치
 
 - 과정: 본 디렉토리(`research-plan.md` · `26xxxx_*/{experiment-plan,experiment-result}.md` · `final-result.md`).
-- 최종 paper: `reports/virtual-market-demand-simulation-<26xxxx>.{tex,pdf}` (ICML 4p, §research-workflow §5).
+- 최종 paper: `docs/reports/virtual-market-demand-simulation-<26xxxx>.{tex,pdf}` (ICML 4p, §research-workflow §5).

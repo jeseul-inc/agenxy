@@ -1,7 +1,7 @@
 # 실험 결과 — C3: 연속확률(graded) + 실제 제품
 
 > **판정: H6 기각 (판별 미회복) · 제품 예측 = 무효 caveat 하에 보고** (2026-07-12)
-> 증거: `reports/logs/results_graded_{general,target}.json` · `results_products_graded_{general,target}.json`
+> 증거: `docs/reports/logs/results_graded_{general,target}.json` · `results_products_graded_{general,target}.json`
 
 ## 1. graded 백테스트 (판별력 검정)
 | | GT | graded_gen | graded_tgt |
