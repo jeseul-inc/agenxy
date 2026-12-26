@@ -4,6 +4,7 @@ import { stories, labels } from './messages/stories';
 import { ManualIndex, PriceTable, SectionVisual } from './SectionVisual';
 import { platforms } from './messages/sections';
 import { scenarios } from './messages/scenarios';
+import { questionPreview } from './questionPreview';
 import { selectContent } from './analytics';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
@@ -107,9 +108,10 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           </div>
         </section>
         <details
+          {...questionPreview}
           className="catalog-question"
           onToggle={(e) => {
-            if (e.currentTarget.open)
+            if (e.currentTarget.open && !e.currentTarget.dataset.preview)
               selectContent('faq', 'faq', path.split('/').pop()!.replaceAll('-', '_') + '_scope');
           }}
         >

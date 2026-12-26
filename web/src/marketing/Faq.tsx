@@ -1,3 +1,4 @@
+import { questionPreview } from './questionPreview';
 import { selectContent } from '../marketing/analytics';
 // The questions between the landing's last section and the footer (PRD v2.1.2 §3.1 ⑤): plain page flow
 // after the pinned stage. Each answer is folded under its question (the owner, 2026-12-24) in a native
@@ -19,8 +20,9 @@ export function Faq() {
       <div className="landing-faq-list">
         {FAQ[locale].map((f) => (
           <details
+            {...questionPreview}
             onToggle={(e) => {
-              if (e.currentTarget.open) selectContent('faq', 'faq', f.id);
+              if (e.currentTarget.open && !e.currentTarget.dataset.preview) selectContent('faq', 'faq', f.id);
             }}
             key={f.id}
             className="landing-faq-item"

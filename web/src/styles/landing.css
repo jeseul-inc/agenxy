@@ -229,6 +229,15 @@
   color: var(--ink);
 }
 
+.home-progress .landing-progress-label {
+  white-space: normal;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+@media (min-width: 861px) {
+  .landing-progress.home-progress { left: 12px; max-width: calc(var(--landing-gutter) - 18px); }
+  .home-progress a { gap: 8px; }
+}
 .landing-progress-label {
   min-width: 0;
   white-space: nowrap;
@@ -652,6 +661,22 @@
   background: var(--surface-2);
 }
 
+.landing-org-team:is(:hover,:focus-visible) { z-index: 3; }
+.landing-org-team:is(:hover,:focus-visible)::after {
+  content: attr(data-roles);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 150px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  pointer-events: none;
+}
+.landing-org-team.is-right::after { left: auto; right: 0; }
 .landing-org-label {
   display: flex;
   align-items: center;
@@ -831,80 +856,15 @@
   position: relative;
 }
 
-/* the buttons along the bottom, approve first (bottom left — the stamp comes from the corner) */
-.landing-approval-actions {
-  /* room for the stamp mark around the approve button */
-  display: flex;
-  gap: var(--space-5);
-  padding: var(--space-3) var(--space-2) var(--space-1);
-  border-top: 1px solid var(--line);
-}
-
-.landing-approval-actions .btn {
-  pointer-events: none;
-  transition:
-    translate 0.08s ease,
-    scale 0.08s ease,
-    opacity 0.3s ease,
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.landing-approve {
-  position: relative;
-  min-width: 96px;
-  justify-content: center;
-}
-
-/* pressed by the stamp, then approved: ok text and border, no fill */
-/* the card itself never moves (no shake) — only the button gives under the stamp */
-.landing-approval.is-pressed .landing-approve {
-  translate: 0 1px;
-  scale: 0.97;
-}
-
-.landing-approval.is-approved .landing-approve {
-  border-color: var(--ok);
-  background: var(--surface);
-  color: var(--ok);
-}
-
-.landing-approval.is-approved .landing-decline {
-  opacity: 0.45;
-}
-
-.landing-approve-wrap {
-  position: relative;
+.workflow-status {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
-
-/* the ink the stamp leaves: a tidy ok ring around the whole button, centred on it */
-.landing-stamp-mark {
-  position: absolute;
-  inset: -7px -8px;
-  border: 2px solid var(--ok);
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.landing-approval:not(.is-waiting) .landing-stamp-mark {
-  opacity: 0.9;
-  animation: landing-ink 300ms cubic-bezier(0.2, 1.5, 0.4, 1);
-}
-
-@keyframes landing-ink {
-  from {
-    opacity: 0;
-    scale: 1.35;
-  }
-
-  to {
-    opacity: 0.9;
-    scale: 1;
-  }
-}
+.is-approved .workflow-status { color: var(--accent); }
 
 /* the three promises, under the message */
 .landing-points {
@@ -1579,11 +1539,6 @@
   transition: opacity 0.18s ease;
 }
 
-.landing-workflow .landing-approval-actions {
-  padding-top: var(--space-2);
-  border-top: 0;
-}
-
 /* the stacked page: the three cards one under another */
 .landing-act.is-flow.is-stacked {
   display: flex;
@@ -2216,19 +2171,19 @@
 }
 
 /* Home illustrations stay behind the animated mascot and outside its measured anchors. */
-.landing-slide.is-hero .landing-scene { position:relative; isolation:isolate; }
-.hero-orbit {
+.landing-slide.is-contact .landing-scene { position:relative; isolation:isolate; }
+.contact-orbit {
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   width:min(96%,68svh); aspect-ratio:1; pointer-events:none; z-index:-1;
 }
-.hero-orbit i { position:absolute; inset:10% 0; border:1px solid var(--line-strong); border-radius:50%; transform:rotate(-32deg); }
-.hero-orbit i:nth-child(2) { transform:rotate(32deg); border-style:dashed; }
-.hero-orbit i:nth-child(3) { inset:7%; transform:none; border-color:var(--line); }
-.hero-orbit svg { position:absolute; padding:10px; border-radius:50%; background:var(--surface); border:1px solid var(--line); box-sizing:content-box; color:var(--ink-2); }
-.hero-orbit svg:nth-of-type(1) { left:1%; top:28%; }
-.hero-orbit svg:nth-of-type(2) { right:7%; top:14%; color:var(--accent); }
-.hero-orbit svg:nth-of-type(3) { right:2%; bottom:22%; }
-.landing-stack .hero-orbit { max-width:294px; }
+.contact-orbit i { position:absolute; inset:10% 0; border:1px solid var(--line-strong); border-radius:50%; transform:rotate(-32deg); }
+.contact-orbit i:nth-child(2) { transform:rotate(32deg); border-style:dashed; }
+.contact-orbit i:nth-child(3) { inset:7%; transform:none; border-color:var(--line); }
+.contact-orbit svg { position:absolute; padding:10px; border-radius:50%; background:var(--surface); border:1px solid var(--line); box-sizing:content-box; color:var(--ink-2); }
+.contact-orbit svg:nth-of-type(1) { left:1%; top:28%; }
+.contact-orbit svg:nth-of-type(2) { right:7%; top:14%; color:var(--accent); }
+.contact-orbit svg:nth-of-type(3) { right:2%; bottom:22%; }
+.landing-stack .contact-orbit { max-width:294px; }
 .landing-stack .landing-slide.is-hero .landing-scene { justify-content:center; }
 .landing-ask,.landing-gap,.landing-price,.landing-workflow { border-radius:0; }
 .landing-ask .landing-ask-chat { gap:8px; font-size:14px; line-height:1.4; }
@@ -2258,7 +2213,31 @@
 .result-timeline b { display:block; border:1px solid var(--line-strong); background:var(--bg); margin:0 auto 8px; border-radius:50%; width:36px; line-height:34px; font-size:13px; }
 .result-timeline div:last-child b { background:var(--accent); color:var(--on-accent); border-color:transparent; }
 .landing-price-words h3 { text-wrap:balance; }
-.landing-workflow .workflow-result { margin-top:0; }
+.landing-workflow .workflow-result { margin:0; padding-top:8px; border-color:var(--line); font-size:12px; }
+.workflow-result figcaption { margin-bottom:6px; }
+.result-finance-row svg { max-width:100px; }
+.result-finance-row b { font-size:14px; }
+.result-quotes > b { bottom:calc(100% + 6px); }
+.result-quotes { gap:2px; }
+.result-quotes i { height:4px; }
+.result-timeline { background-position:center 12px; }
+.result-timeline b { width:26px; line-height:24px; margin-bottom:2px; }
+.landing-slide.is-contact .landing-act.is-sign {
+  width:min(88%,350px);
+  padding:20px;
+  gap:14px;
+}
+.is-sign .landing-statement { font-size:18px; }
+.is-sign .landing-final { gap:10px; }
+.is-sign .landing-final-actions .btn { font-size:14px; min-height:40px; padding:8px 14px; }
+@media (min-width:861px) and (max-height:800px) {
+  .landing-flow .landing-workflow { gap:6px; padding:12px 16px; }
+  .landing-flow .landing-workflow-gate { padding-top:6px; }
+  .landing-flow .landing-workflow-ask { padding:6px 10px; }
+}
+@media (max-height:685px), (max-width:860px) {
+  .landing-flow .landing-workflow .workflow-result { display:none; }
+}
 .landing-price { container-type:inline-size; }
 @container (max-width: 300px) {
   .landing-price-words { grid-column:1/-1; }
@@ -2270,27 +2249,24 @@
 .home-index-toggle { display:none; }
 .landing[data-mode="static"] .home-progress { display:block; }
 .landing[data-mode="static"] .home-progress .landing-progress-stops { display:none; }
-@media (max-height:650px),(max-width:860px) {
-  .landing-flow .landing-copy .workflow-result { display:none; }
-}
 @media (max-width:860px),(max-height:500px) {
   .landing .landing-progress.home-progress { display:flex; flex-direction:column-reverse; top:auto; bottom:14px; left:12px; width:auto; max-width:none; transform:none; z-index:12; }
   .home-index-toggle { display:flex; align-items:center; gap:6px; padding:9px 12px; background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:24px; font:inherit; font-size:13px; cursor:pointer; }
   .home-index-toggle[aria-expanded=false] + ol { display:none; }
   .home-progress > ol { background:var(--surface); padding:12px 16px; border:1px solid var(--line); margin-bottom:8px; max-height:calc(100dvh - var(--landing-gnb) - 90px); overflow:auto; }
   .home-progress .landing-progress-stops { display:none; }
-  .landing-stack .hero-orbit { max-width:260px; }
-  .landing-flow .hero-orbit { width:min(90%,40svh); }
-  .hero-orbit svg { padding:6px; }
+  .landing-stack .contact-orbit { max-width:260px; }
+  .landing-flow .contact-orbit { width:min(90%,40svh); }
+  .contact-orbit svg { padding:6px; }
   .landing-flow .landing-ask { padding:12px; gap:9px; }
   .landing-flow .landing-ask .landing-ask-chat { font-size:13px; gap:4px; }
   .landing-flow .landing-gap figcaption { margin-bottom:6px; }
   .landing-faq { align-content:start; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .landing-slide.is-on .hero-orbit svg { animation:home-orbit-rise 1.2s ease-out both; }
-  .hero-orbit svg:nth-of-type(2) { animation-delay:.12s; }
-  .hero-orbit svg:nth-of-type(3) { animation-delay:.24s; }
+  .landing-slide.is-on .contact-orbit svg { animation:home-orbit-rise 1.2s ease-out both; }
+  .contact-orbit svg:nth-of-type(2) { animation-delay:.12s; }
+  .contact-orbit svg:nth-of-type(3) { animation-delay:.24s; }
   .landing-slide.is-on .workflow-result { animation:home-orbit-rise .42s ease-out; }
   .landing-slide.is-on .result-quotes span { transform-origin:left; animation:home-bar-grow .8s ease-out; }
   @keyframes home-orbit-rise { from { opacity:0; transform:translateY(12px); } }

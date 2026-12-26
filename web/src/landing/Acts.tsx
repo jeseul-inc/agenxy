@@ -15,7 +15,7 @@ import { useI18n, type MessageKey } from '../i18n';
 import { ICON, type IconName } from '../icons';
 import { agentName } from '../lib/agentNames';
 import { teamName } from '../lib/names';
-import { STATUS_CHIP, STATUS_LABEL } from '../office/OfficeStage';
+import { STATUS_LABEL } from '../office/OfficeStage';
 import { cues, easeOut, RELAY, UNROLL_MS } from './acting';
 import { flowAt, flowStill, type FlowFrame } from './flow';
 import { useActMs } from './clock';
@@ -282,8 +282,7 @@ export function ScrollAct({ acting, onOpen }: ActProps & { onOpen: (at: string |
  * One example workflow on a card (2026-11-14 ②): its tabs (the live page — one card, three stops),
  * the prompt box where the request to Chief types itself in, Chief handing each agent its piece of
  * work (a line drawn out to the agent, a short task chip set down beside it — one after another),
- * then the two approvals — the team's, then the owner's, whose approve button takes the stamp's mark
- * (a UI animation; the penguin's act here is the typing). Every row's room is kept from the start,
+ * then the result and the two approval stages. Every row's room is kept from the start,
  * so the card never changes size (the penguin's spot is read from it). `f` = where the timeline is.
  */
 function WorkflowCard({
@@ -352,6 +351,7 @@ function WorkflowCard({
           ))}
         </ol>
       </div>
+      <WorkflowResult id={w.id} />
       <div
         className={`landing-workflow-gate ${f.team ? 'is-up' : ''}`}
         data-tier={team}
@@ -373,18 +373,10 @@ function WorkflowCard({
           {t(TIER_LABEL[owner])}
         </span>
         <b className="landing-workflow-gate-words">{t(w.owner.text)}</b>
-        <span className={`chip ${approved ? STATUS_CHIP.done : STATUS_CHIP.waiting}`}>
+        <span className="workflow-status">
+          {approved && <ICON.check size={15} />}
           {t(approved ? 'landing.workflows.approved' : STATUS_LABEL.waiting)}
         </span>
-      </div>
-      {!tabs && <WorkflowResult id={w.id} />}
-      <div className="landing-approval-actions" aria-hidden="true">
-        {/* the mark sits outside the button (a button clips what overflows it) */}
-        <span className="landing-approve-wrap">
-          <span className="btn is-primary landing-approve">{t('approvals.approve')}</span>
-          <span className="landing-stamp-mark" data-testid="landing-stamp-mark" />
-        </span>
-        <span className="btn landing-decline">{t('approvals.decline')}</span>
       </div>
     </figure>
   );
@@ -417,7 +409,7 @@ export function WorkflowAct({
   acting,
   stacked,
   onPick,
-}: ActProps & { stacked: boolean; onPick?: (i: number) => void }) {
+}: ActProps & { stacked: boolean; onPick?: (i: number, preview?: boolean) => void }) {
   const { t } = useI18n();
   const live = acting && !stacked;
   // the third of the block the page is in picks the example (clock.ts `sub`); its motion runs on time
@@ -451,6 +443,9 @@ export function WorkflowAct({
           type="button"
           role="tab"
           aria-selected={i === at}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse' && i !== at) onPick?.(i, true);
+          }}
           className={i === at ? 'is-on' : ''}
           onClick={() => {
             if (onPick) {
