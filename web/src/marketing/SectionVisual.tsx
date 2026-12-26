@@ -183,17 +183,22 @@ export function PriceTable() {
             <h2>{name[locale]}</h2>
             <strong>{price[locale]}</strong>
             <p>{term[locale]}</p>
-            <ul>
-              {features[locale].split('|').map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
             <button
               className={'btn' + (i === 1 ? ' is-primary' : '')}
               onClick={() => inquire({ source: 'pricing', section: 'pricing_table' })}
             >
               {t('landing.pricing.cta')}
             </button>
+            {features.map(([heading, ...items]) => (
+              <div key={heading.en}>
+                <h3>{heading[locale]}</h3>
+                <ul>
+                  {items.map((item) => (
+                    <li key={item.en}>{item[locale]}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
         ))}
       </div>

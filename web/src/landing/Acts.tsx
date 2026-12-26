@@ -1,3 +1,5 @@
+import { home } from '../marketing/messages/home';
+import { WorkflowResult } from './WorkflowResult';
 import { selectContent } from '../marketing/analytics';
 // The content each landing section centres in its scene (DESIGN.md `## 랜딩` — 장면), and the HTML
 // half of what the penguin does with it. The penguin walks to a spot picked from the content's box
@@ -39,7 +41,15 @@ export const DOMAIN_ICON: Record<Domain, IconName> = { logistics: 'logistics', c
  * stands in front of it, so nothing hides it.
  */
 export function StandAct(_props: ActProps) {
-  return <div className="landing-act is-stand" data-content data-stand aria-hidden="true" data-testid="landing-hero-penguin" />;
+  return (
+    <div
+      className="landing-act is-stand"
+      data-content
+      data-stand
+      aria-hidden="true"
+      data-testid="landing-hero-penguin"
+    />
+  );
 }
 
 /**
@@ -70,28 +80,31 @@ export const ASK_ROWS = [
  * there). The penguin points at the rows from beside the card's right edge.
  */
 export function AskAct({ acting }: ActProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   // on time from the section's arrival (clock.ts); not acting: the finished picture
   const clockMs = useActMs('problem', SCENE_MS.problem).ms;
   const ms = acting ? clockMs : Infinity;
   const answered = Math.min(1, ms / ASK_MS);
   const pointing = acting && pointingAt(ms - ASK_MS);
-  const lines = [0.92, 0.78, 0.55];
-  const chip = (k: string) => (k === 'ai' ? t('landing.problem.chart.ai') : t(`landing.problem.chip.${k}` as MessageKey));
+  const chip = (k: string) =>
+    k === 'ai' ? t('landing.problem.chart.ai') : t(`landing.problem.chip.${k}` as MessageKey);
   return (
     <div className="landing-act is-relay is-ask" data-content data-front data-testid="landing-ask">
       <figure className={`landing-ask ${pointing ? 'is-on' : ''}`} aria-label={t('landing.problem.chart')}>
-        <div className="landing-ask-chat" aria-hidden="true">
-          <span className="landing-ask-q" />
+        <div className="landing-ask-chat">
+          <span className="landing-ask-q">{home.question[locale]}</span>
           <span className="landing-ask-a">
             <b>
               <ICON.chat size={14} />
               {t('landing.problem.chart.ai')}
             </b>
-            {lines.map((w, i) => (
-              // each line of the answer fills in turn as the page scrolls
-              <span key={i} className="landing-ask-line" style={{ width: `${w * 100 * Math.max(0, Math.min(1, answered * lines.length - i))}%` }} />
-            ))}
+            <span className="ask-answer" style={{ clipPath: `inset(0 ${100 - answered * 100}% 0 0)` }}>
+              {home.answer[locale]}
+            </span>
+          </span>
+          <span className="ask-missing" style={{ opacity: answered }}>
+            <ICON.locked size={14} />
+            {home.missing[locale]}
           </span>
         </div>
         <ol className="landing-ask-gaps" data-gaze={pointing ? '' : undefined}>
@@ -114,7 +127,10 @@ export function AskAct({ acting }: ActProps) {
                 <span className="landing-ask-break" aria-hidden="true" />
                 <span className="landing-ask-then">
                   {r.then.map((k) => (
-                    <span key={k} className={`landing-ask-chip is-${k === 'ai' ? 'ai' : k === 'person' ? 'person' : 'missing'}`}>
+                    <span
+                      key={k}
+                      className={`landing-ask-chip is-${k === 'ai' ? 'ai' : k === 'person' ? 'person' : 'missing'}`}
+                    >
                       {k === 'person' && <ICON.person size={13} aria-hidden="true" />}
                       {chip(k)}
                     </span>
@@ -145,7 +161,7 @@ export const GAP = {
  * makes no statistical claim). Four words on it: AI 팀 · 구독만 · 격차 · 지금.
  */
 export function GapAct({ acting }: ActProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const clockMs = useActMs('now', SCENE_MS.now).ms;
   const ms = acting ? clockMs : Infinity;
   // the lines draw in first (by the scroll), then the penguin points at the gap
@@ -159,35 +175,80 @@ export function GapAct({ acting }: ActProps) {
   return (
     <div className="landing-act is-relay is-gap" data-content data-front data-testid="landing-gap">
       <figure className={`landing-gap ${pointing ? 'is-on' : ''}`} aria-label={t('landing.now.chart')}>
+        <figcaption>{home.baseline[locale]}</figcaption>
         <div className="landing-gap-plot">
-        <svg className="landing-gap-lines" viewBox="0 0 400 240" aria-hidden="true">
-          <line className="landing-gap-axis" x1={start.x} y1={208} x2={372} y2={208} />
-          <path className="landing-gap-sub" d={`M${start.x} ${start.y} C 140 174, 230 168, ${sub.x} ${sub.y}`} {...line} />
-          <path className="landing-gap-team" d={`M${start.x} ${start.y} C 150 172, 240 128, ${team.x} ${team.y}`} {...line} />
-          <path className="landing-gap-bracket" d={`M${bracket - 8} ${team.y + 4} H${bracket} V${sub.y - 4} H${bracket - 8}`} data-gaze={pointing ? '' : undefined} opacity={shown} />
-          <circle className="landing-gap-start" cx={start.x} cy={start.y} r={5} />
-          <circle className="landing-gap-end is-team" cx={team.x} cy={team.y} r={5} />
-          <circle className="landing-gap-end is-sub" cx={sub.x} cy={sub.y} r={5} />
-        </svg>
-        <span className="landing-gap-label is-team" style={{ ...pct(team.x, team.y), opacity: shown }}>
-          <span className="landing-gap-faces" aria-hidden="true">
-            {['finance', 'marketer', 'researcher'].map((id) => (
-              <AgentIcon key={id} agent={id} size={20} label="" />
+          <svg className="landing-gap-lines" viewBox="0 0 400 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="gap-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="var(--accent)" stopOpacity=".34" />
+                <stop offset="1" stopColor="var(--accent)" stopOpacity=".02" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M40 176 C150 172 240 128 316 52 V164 C230 168 140 174 40 176Z"
+              fill="url(#gap-fill)"
+              opacity={shown}
+            />
+            <line className="landing-gap-axis" x1={start.x} y1={208} x2={372} y2={208} />
+            <path
+              className="landing-gap-sub"
+              d={`M${start.x} ${start.y} C 140 174, 230 168, ${sub.x} ${sub.y}`}
+              {...line}
+            />
+            <path
+              className="landing-gap-team"
+              d={`M${start.x} ${start.y} C 150 172, 240 128, ${team.x} ${team.y}`}
+              {...line}
+            />
+            <path
+              className="landing-gap-bracket"
+              d={`M${bracket - 8} ${team.y + 4} H${bracket} V${sub.y - 4} H${bracket - 8}`}
+              data-gaze={pointing ? '' : undefined}
+              opacity={shown}
+            />
+            {[
+              [106, 168],
+              [187, 144],
+              [257, 101],
+            ].map(([x, y]) => (
+              <g key={x} opacity={shown}>
+                <line x1={x} y1={y} x2={x} y2={208} stroke="var(--ink-3)" strokeDasharray="2 4" />
+                <circle cx={x} cy={y} r="5" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2" />
+              </g>
             ))}
+            <circle className="landing-gap-start" cx={start.x} cy={start.y} r={5} />
+            <circle className="landing-gap-end is-team" cx={team.x} cy={team.y} r={5} />
+            <circle className="landing-gap-end is-sub" cx={sub.x} cy={sub.y} r={5} />
+          </svg>
+          <span className="landing-gap-label is-team" style={{ ...pct(team.x, team.y), opacity: shown }}>
+            <span className="landing-gap-faces" aria-hidden="true">
+              {['finance', 'marketer', 'researcher'].map((id) => (
+                <AgentIcon key={id} agent={id} size={20} label="" />
+              ))}
+            </span>
+            {t('landing.now.chart.team')}
           </span>
-          {t('landing.now.chart.team')}
-        </span>
-        <span className="landing-gap-label is-sub" style={{ ...pct(sub.x, sub.y), opacity: shown }}>
-          <ICON.subscription size={18} />
-          {t('landing.now.chart.sub')}
-        </span>
-        <span className="landing-gap-label is-gap" style={{ ...pct(bracket, (team.y + sub.y) / 2), opacity: shown }}>
-          {t('landing.now.chart.gap')}
-        </span>
-        <span className="landing-gap-label is-now" style={pct(start.x, 208)}>
-          {t('landing.now.chart.now')}
-        </span>
-        <span className="landing-hand is-gap" style={pct(bracket, (team.y + sub.y) / 2)} data-hand="R" aria-hidden="true" />
+          <span className="landing-gap-label is-sub" style={{ ...pct(sub.x, sub.y), opacity: shown }}>
+            <ICON.subscription size={18} />
+            {t('landing.now.chart.sub')}
+          </span>
+          <span className="landing-gap-label is-gap" style={{ ...pct(bracket, (team.y + sub.y) / 2), opacity: shown }}>
+            {t('landing.now.chart.gap')}
+          </span>
+          <span className="landing-gap-label is-now" style={pct(start.x, 208)}>
+            {t('landing.now.chart.now')}
+          </span>
+          <span
+            className="landing-hand is-gap"
+            style={pct(bracket, (team.y + sub.y) / 2)}
+            data-hand="R"
+            aria-hidden="true"
+          />
+        </div>
+        <div className="gap-lessons">
+          {home.lessons.map((lesson) => (
+            <span key={lesson.en}>{lesson[locale]}</span>
+          ))}
         </div>
       </figure>
     </div>
@@ -225,7 +286,17 @@ export function ScrollAct({ acting, onOpen }: ActProps & { onOpen: (at: string |
  * (a UI animation; the penguin's act here is the typing). Every row's room is kept from the start,
  * so the card never changes size (the penguin's spot is read from it). `f` = where the timeline is.
  */
-function WorkflowCard({ w, f, tabs, swap = '' }: { w: WorkflowExample; f: FlowFrame; tabs?: ReactNode; swap?: '' | 'next' | 'prev' }) {
+function WorkflowCard({
+  w,
+  f,
+  tabs,
+  swap = '',
+}: {
+  w: WorkflowExample;
+  f: FlowFrame;
+  tabs?: ReactNode;
+  swap?: '' | 'next' | 'prev';
+}) {
   const { t, locale } = useI18n();
   const approved = f.stamp === 'approved';
   const team = TIER[w.team.category];
@@ -250,7 +321,8 @@ function WorkflowCard({ w, f, tabs, swap = '' }: { w: WorkflowExample; f: FlowFr
       </h3>
       {/* screen readers get the whole flow at once; the typing and the hand-out are for the eye */}
       <p className="sr-only">
-        {t('landing.workflows.ask')}: {t(w.ask)} — {w.split.map((s) => `${agentName(s.agent, locale, byId(s.agent))} · ${t(s.text)}`).join(', ')}
+        {t('landing.workflows.ask')}: {t(w.ask)} —{' '}
+        {w.split.map((s) => `${agentName(s.agent, locale, byId(s.agent))} · ${t(s.text)}`).join(', ')}
       </p>
       <div className="landing-workflow-ask" data-testid="landing-workflow-ask" aria-hidden="true">
         <p className="landing-mono landing-workflow-to">
@@ -280,21 +352,32 @@ function WorkflowCard({ w, f, tabs, swap = '' }: { w: WorkflowExample; f: FlowFr
           ))}
         </ol>
       </div>
-      <div className={`landing-workflow-gate ${f.team ? 'is-up' : ''}`} data-tier={team} data-category={w.team.category}>
+      <div
+        className={`landing-workflow-gate ${f.team ? 'is-up' : ''}`}
+        data-tier={team}
+        data-category={w.team.category}
+      >
         <span className={`chip ${team === 'owner' ? 'is-warn' : 'is-accent'}`}>
           {team === 'team' && <ICON.person size={14} />}
           {t(TIER_LABEL[team])} · {teamName(w.team.team, t)}
         </span>
         <b className="landing-workflow-gate-words">{t(w.team.text)}</b>
       </div>
-      <div className={`landing-workflow-gate ${f.team ? 'is-up' : ''}`} data-tier={owner} data-category={w.owner.category}>
+      <div
+        className={`landing-workflow-gate ${f.team ? 'is-up' : ''}`}
+        data-tier={owner}
+        data-category={w.owner.category}
+      >
         <span className={`chip ${owner === 'owner' ? 'is-warn' : 'is-accent'}`}>
           <ICON.owner size={14} />
           {t(TIER_LABEL[owner])}
         </span>
         <b className="landing-workflow-gate-words">{t(w.owner.text)}</b>
-        <span className={`chip ${approved ? STATUS_CHIP.done : STATUS_CHIP.waiting}`}>{t(approved ? 'landing.workflows.approved' : STATUS_LABEL.waiting)}</span>
+        <span className={`chip ${approved ? STATUS_CHIP.done : STATUS_CHIP.waiting}`}>
+          {t(approved ? 'landing.workflows.approved' : STATUS_LABEL.waiting)}
+        </span>
       </div>
+      {!tabs && <WorkflowResult id={w.id} />}
       <div className="landing-approval-actions" aria-hidden="true">
         {/* the mark sits outside the button (a button clips what overflows it) */}
         <span className="landing-approve-wrap">
@@ -330,7 +413,11 @@ function useFlow(live: boolean, w: WorkflowExample, ms: number): FlowFrame {
  * and the approvals follow on the card. The stacked page shows the three cards one under another
  * (no tabs), finished. `onPick` = a tab was pressed (the live page moves to that stop).
  */
-export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: boolean; onPick?: (i: number) => void }) {
+export function WorkflowAct({
+  acting,
+  stacked,
+  onPick,
+}: ActProps & { stacked: boolean; onPick?: (i: number) => void }) {
   const { t } = useI18n();
   const live = acting && !stacked;
   // the third of the block the page is in picks the example (clock.ts `sub`); its motion runs on time
@@ -365,7 +452,17 @@ export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: b
           role="tab"
           aria-selected={i === at}
           className={i === at ? 'is-on' : ''}
-          onClick={() => { if (onPick) { selectContent('workflow', 'tab', { finance: 'financial_reporting', sourcing: 'product_sourcing', sns: 'sns_marketing' }[x.id], 'workflow_examples'); onPick(i); } }}
+          onClick={() => {
+            if (onPick) {
+              selectContent(
+                'workflow',
+                'tab',
+                { finance: 'financial_reporting', sourcing: 'product_sourcing', sns: 'sns_marketing' }[x.id],
+                'workflow_examples',
+              );
+              onPick(i);
+            }
+          }}
           data-testid={`landing-workflow-tab-${x.id}`}
         >
           {t(x.name)}
@@ -381,9 +478,19 @@ export function WorkflowAct({ acting, stacked, onPick }: ActProps & { stacked: b
 }
 
 const PRICES: { name: MessageKey; body: MessageKey; price: MessageKey; note?: MessageKey }[] = [
-  { name: 'landing.pricing.setup.name', body: 'landing.pricing.setup.body', price: 'landing.pricing.setup.price', note: 'landing.pricing.vat' },
+  {
+    name: 'landing.pricing.setup.name',
+    body: 'landing.pricing.setup.body',
+    price: 'landing.pricing.setup.price',
+    note: 'landing.pricing.vat',
+  },
   { name: 'landing.pricing.call.name', body: 'landing.pricing.call.body', price: 'landing.pricing.call.price' },
-  { name: 'landing.pricing.usage.name', body: 'landing.pricing.usage.body', price: 'landing.pricing.usage.price', note: 'landing.pricing.usage.note' },
+  {
+    name: 'landing.pricing.usage.name',
+    body: 'landing.pricing.usage.body',
+    price: 'landing.pricing.usage.price',
+    note: 'landing.pricing.usage.note',
+  },
 ];
 
 /**
@@ -398,7 +505,11 @@ export function PricingAct({ acting }: ActProps) {
     <div className="landing-act is-relay is-pricing" data-content data-front data-testid="landing-pricing">
       <ol className="landing-prices">
         {PRICES.map((p, i) => (
-          <li key={p.name} className={`landing-price ${i === 0 && pointing ? 'is-on' : ''}`} data-gaze={i === 0 && pointing ? '' : undefined}>
+          <li
+            key={p.name}
+            className={`landing-price ${i === 0 && pointing ? 'is-on' : ''}`}
+            data-gaze={i === 0 && pointing ? '' : undefined}
+          >
             <div className="landing-price-words">
               <h3>{t(p.name)}</h3>
               <p>{t(p.body)}</p>

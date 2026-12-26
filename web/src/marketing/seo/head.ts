@@ -1,4 +1,4 @@
-import { scenarios } from '../messages/scenarios';
+import { scenarios, subscription } from '../messages/scenarios';
 import { catalog, type CatalogPath } from '../messages/catalog';
 // A public page's <head> (PRD v2.1.2 §3.1 ① ④): title, description, canonical, hreflang, link
 // preview tags and structured data. Written into the HTML at build time (prerender.tsx).
@@ -88,6 +88,11 @@ export function structuredData(p: PageInfo): Record<string, unknown> {
       '@type': 'Service', provider: org, name: catalog['/solutions/implementation'][locale][0], url,
       offers: { '@type': 'Offer', url, priceSpecification: {
         '@type': 'PriceSpecification', minPrice: 6_000_000, priceCurrency: 'KRW', valueAddedTaxIncluded: false,
+      } },
+    }, {
+      '@type': 'Service', provider: org, name: subscription[locale], url,
+      offers: { '@type': 'Offer', url, priceSpecification: {
+        '@type': 'UnitPriceSpecification', minPrice: 300_000, priceCurrency: 'KRW', unitCode: 'MON',
       } },
     });
   }

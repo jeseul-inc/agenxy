@@ -126,6 +126,8 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
         expect(root.querySelector('.plan-table')?.textContent).toContain('PoC');
         expect(root.querySelector('.catalog-intro + .plan-table')).toBeTruthy();
         expect(rows[1].textContent).toMatch(/600만원|6,000,000|600万/);
+        expect(graph[5].offers.priceSpecification).toMatchObject({ minPrice: 300000, priceCurrency: 'KRW', unitCode: 'MON' });
+        expect([...root.querySelectorAll('.plan-table section')].map(card => card.querySelectorAll('li').length)).toEqual([6,10,9]);
         expect(graph[4].offers.priceSpecification).toMatchObject({ minPrice: 6000000, priceCurrency: 'KRW', valueAddedTaxIncluded: false });
       }
     }

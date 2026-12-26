@@ -12,8 +12,8 @@ type Scenario = {
 };
 export const subscription = words('전문 지식 베이스 구독', 'Subscribe to domain knowledge', '订阅行业知识库');
 export const groups = [
-  words('어떻게 시작할까요?', 'How do I start?', '如何开始？'),
-  words('어떤 일을 맡길까요?', 'What can I delegate?', '能交给 AI 什么工作？'),
+  words('도입 방식', 'Adoption options', '引入方式'),
+  words('업무별 워크플로우', 'Business workflows', '业务流程'),
 ];
 export const scenarios: Record<CatalogPath, Scenario> = {
   '/products/office': {
@@ -298,16 +298,16 @@ export const scenarios: Record<CatalogPath, Scenario> = {
         '三个月搭建 · 600万韩元起 | 不含增值税，按业务和对接范围报价。',
       ),
       words(
-        '운영 예산 | 전문 지식 구독료와 사용량에 따라 달라지는 AI·서버 비용을 나눠 봅니다.',
+        '운영 예산 | 전문 지식 베이스 구독료와 사용량에 따라 달라지는 AI·서버 비용을 나눠 봅니다.',
         'AI and hosting · Separate | Pay providers directly for usage on your account.',
         'AI 和服务器 · 另计 | 按客户账号用量直接向服务商付费。',
       ),
     ],
     question: words('월 600만원인가요?', 'Is KRW 6,000,000 a monthly fee?', '每月都要支付600万韩元吗？'),
     answer: words(
-      '3개월 구축 프로젝트 전체의 시작 금액입니다. 부가세와 AI·서버 사용료는 별도입니다.',
-      'It is the starting price for the entire three-month project. VAT, AI and hosting are extra.',
-      '这是整个三个月项目的起价。增值税、AI 和服务器费用另计。',
+      '600만원은 3개월 구축 프로젝트 전체의 시작 금액이며 VAT는 별도입니다. 전문 지식 베이스 구독은 월 30만 원부터 선택할 수 있습니다. AI와 서버 사용료는 별도입니다.',
+      'It is the starting price for the entire three-month project. VAT, AI and hosting are extra. Optional knowledge base subscriptions start at ₩300,000 per month.',
+      '这是三个月搭建项目的总起价，增值税、AI 和服务器费用另计。可选的行业知识库订阅每月30万韩元起。',
     ),
     next: '/solutions/implementation',
   },

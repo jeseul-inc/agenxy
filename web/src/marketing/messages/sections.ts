@@ -147,33 +147,109 @@ export const plans = [
     words('도입 상담', 'Consultation', '引入咨询'),
     words('무료', 'Free', '免费'),
     words('현재 프로모션', 'Current promotion', '限时推广'),
-    words(
-      '업무 진단과 적용 범위 상담|시제품 제작 또는 개념 검증(PoC) 무료|시범 결과와 도입 가능성 검토',
-      'Workflow assessment|Free prototype or proof of concept (PoC)|Feasibility review',
-      '业务诊断|免费原型或概念验证 (PoC)|可行性评估',
-    ),
+    [
+      [
+        words('업무 진단', 'Discovery', '业务诊断'),
+        words('반복 업무와 병목 구간 파악', 'Identify repetitive work and bottlenecks', '梳理重复工作与瓶颈'),
+        words('현재 쓰는 자료와 도구 확인', 'Review existing files and tools', '确认已有资料和工具'),
+        words('먼저 검증할 업무 한 가지 선정', 'Choose one workflow to test', '选择首个验证流程'),
+      ],
+      [
+        words('무료 시범 검증', 'Free trial project', '免费试点'),
+        words('프로토타입 제작 또는 개념 검증(PoC)', 'Prototype or proof of concept (PoC)', '原型制作或概念验证 (PoC)'),
+        words(
+          '예시 결과와 실제 업무 기준 비교',
+          'Compare sample output against your criteria',
+          '对照工作标准评估示例结果',
+        ),
+        words('구축 범위와 예상 비용 상담', 'Discuss scope and estimated cost', '沟通搭建范围与预估费用'),
+      ],
+    ],
   ],
   [
     words('맞춤 구축', 'Implementation', '定制搭建'),
     words('600만원부터', 'From ₩6,000,000', '600万韩元起'),
     words('3개월 프로젝트 · VAT 별도', '3-month project · VAT extra', '三个月项目 · 不含增值税'),
-    words(
-      '업무 컨설팅과 AI 에이전트 조직 설계|회사 서버 설정과 첫 업무 연결|실무자 AI 활용 교육|구축 완료 후 3개월 유지보수',
-      'Consulting and role design|Server setup and first workflow|Hands-on AI training|3 months of maintenance after delivery',
-      '业务咨询和岗位设计|服务器配置与首个流程接入|员工 AI 培训|交付后维护三个月',
-    ),
+    [
+      [
+        words('업무 컨설팅과 조직 설계', 'Workflow and role design', '业务咨询与组织设计'),
+        words('업무 단계와 담당자별 인계 조건 정리', 'Map handoffs between roles', '梳理业务步骤和岗位交接条件'),
+        words(
+          '직무별 AI 에이전트와 보고 체계 설계',
+          'Define agent roles and reporting lines',
+          '设计 AI 智能体岗位与汇报关系',
+        ),
+        words(
+          '승인·반려 사례로 판단 기준과 예외 정리',
+          'Turn past decisions into rules and exceptions',
+          '从审批记录提取标准与例外',
+        ),
+      ],
+      [
+        words('회사 환경에 맞춘 구축', 'Implementation', '定制实施'),
+        words('회사 전용 서버와 AI 오피스 설정', 'Configure your server and AI Office', '配置公司服务器和 AI 办公室'),
+        words(
+          '직무별 자료 접근 범위와 실행 권한 설정',
+          'Set data access and action permissions',
+          '设置岗位数据与执行权限',
+        ),
+        words(
+          '첫 워크플로우에 사내 자료와 도구 연결',
+          'Connect files and tools to the first workflow',
+          '将内部资料和工具接入首个流程',
+        ),
+        words('사람의 승인이 필요한 단계 설정', 'Configure human approval steps', '设置人工审批环节'),
+      ],
+      [
+        words('검증과 운영 인계', 'Testing and handover', '验证与交接'),
+        words('실제 업무 사례로 결과 검증 및 조정', 'Test and refine with real cases', '使用真实业务案例验证并调整'),
+        words('실무자 AI 활용 및 운영 교육', 'Hands-on AI and operations training', '员工 AI 应用和运维培训'),
+        words('구축 완료 후 3개월 유지보수', '3 months of maintenance after delivery', '交付后维护三个月'),
+      ],
+    ],
   ],
   [
-    words('전문 지식 구독', 'Knowledge subscription', '专业知识订阅'),
-    words('별도 견적', 'Custom quote', '单独报价'),
+    words('전문 지식 베이스 구독', 'Industry knowledge base subscription', '行业知识库订阅'),
+    words('월 30만 원부터', 'From ₩300,000/mo', '每月30万韩元起'),
     words('분야와 적용 범위에 따라 산정', 'Based on domain and scope', '按领域和范围报价'),
-    words(
-      '품목별 검토 기준과 출처|기존 업무에 맞춘 지식 연결|합의한 주기에 따른 자료 갱신',
-      'Industry rules and sources|Integration into existing workflows|Updates at agreed intervals',
-      '商品审核标准与来源|接入现有流程|按约定周期更新',
-    ),
+    [
+      [
+        words('업무에 필요한 전문 지식', 'Domain knowledge', '专业知识'),
+        words('구독 분야의 품목별 검토 기준', 'Item-specific review criteria', '订阅领域的商品审核标准'),
+        words('검토 항목별 근거와 원문 출처', 'Supporting sources for each check', '各审核项的依据与来源'),
+        words(
+          '품목과 속성, 필수 증빙을 연결한 온톨로지',
+          'An ontology linking items, attributes and evidence',
+          '关联商品、属性与凭证的知识本体',
+        ),
+      ],
+      [
+        words('에이전트 업무에 연결', 'Workflow integration', '接入智能体流程'),
+        words(
+          '기존 워크플로우의 검토 단계에 기준 연결',
+          'Apply rules at the relevant workflow step',
+          '在现有审核环节应用标准',
+        ),
+        words('사내 자료와 전문 기준 대조', 'Check internal records against industry rules', '对照内部资料与行业标准'),
+        words('누락된 증빙과 불일치 항목 표시', 'Flag missing or inconsistent evidence', '标记缺失或矛盾的凭证'),
+        words(
+          '담당자가 재확인할 항목과 근거 정리',
+          'List open questions and supporting evidence',
+          '汇总待复核事项及依据',
+        ),
+      ],
+      [
+        words('지식 갱신', 'Knowledge updates', '知识更新'),
+        words('합의한 주기에 따라 구독 자료 갱신', 'Refresh sources at agreed intervals', '按约定周期更新资料'),
+        words(
+          '변경된 기준에 해당하는 품목 재검토 지원',
+          'Support rechecks when rules change',
+          '支持按新标准复核相关商品',
+        ),
+      ],
+    ],
   ],
-];
+] as const;
 export const extra = words(
   'AI 모델과 서버 사용료는 회사 계정의 사용량에 따라 각 제공사에 직접 지불합니다.',
   'AI and hosting usage is billed directly by each provider to your company account.',

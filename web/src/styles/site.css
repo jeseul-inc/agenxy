@@ -1125,7 +1125,7 @@
   display: flex;
   align-self: stretch;
   margin-right: auto;
-  margin-left: var(--space-6);
+  margin-left: var(--space-1);
 }
 
 .dev-menu {
@@ -1746,6 +1746,8 @@
 .landing-nav .dev-menu-item:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .landing-nav { align-items: center; }
 .landing-nav a { text-decoration: none; }
+.landing-nav > a.dev-menu-toggle::after { content: ''; width:14px; flex:none; }
+@media (max-width: 365px) { .landing-nav > a.dev-menu-toggle::after { width:11px; } }
 @media (max-width: 1040px) {
   .landing-top-inner { flex-wrap: wrap; align-content: center; row-gap: 2px; }
   .landing-nav { position: relative; order: 3; flex: 0 0 100%; margin: 0; justify-content: space-between; height: 36px; }
@@ -1813,10 +1815,18 @@
 .plan-table h2 { font-size:20px; }
 .plan-table strong { margin-top:20px; font-size:clamp(25px,2.4vw,34px); letter-spacing:-.04em; line-height:1.3; }
 .plan-table p,.story-section .catalog-audience { font-size:15px; color:var(--ink-2); margin:12px 0 24px; }
-.plan-table ul { list-style:none; margin:0 0 24px; padding:16px 0 0; border-top:1px solid var(--line); }
+.plan-table h3 { font-size:16px; line-height:1.45; margin:22px 0 12px; padding-top:18px; border-top:1px solid var(--line); }
+.plan-table ul { list-style:none; margin:0; padding:0; }
+.plan-table section > .btn { margin-top:0; }
+.plan-table section > div { min-width:0; }
+@media (min-width:841px) {
+  .plan-table > div { grid-template-rows:auto auto auto auto auto auto auto; row-gap:0; }
+  .plan-table section { display:grid; grid-row:span 7; grid-template-rows:subgrid; align-content:start; }
+  .plan-table section > .btn { align-self:start; }
+}
 .plan-table li { display:flex; gap:9px; margin:8px 0; line-height:1.5; }
 .plan-table li::before { content:''; width:6px; height:11px; flex:none; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg); margin:4px 3px; }
-.plan-table .btn { margin-top:auto; min-height:44px; white-space:normal; height:auto; }
+.plan-table .btn { min-height:44px; white-space:normal; height:auto; }
 .plan-table,.chapter-grid { margin-bottom:48px; }
 .chapter-grid a { padding:16px; border:1px solid var(--line); color:inherit; text-decoration:none; }
 .chapter-grid b { color:var(--ink-2); margin-right:14px; }
