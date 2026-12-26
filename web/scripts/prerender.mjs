@@ -25,7 +25,7 @@ const WORDS = [`${M}/ko.ts`, `${M}/en.ts`, `${M}/zh-CN.ts`];
 const sources = (path) => {
   if (path === '/') return [...WORDS, `${M}/faq.ts`];
   if (path.startsWith('/docs/')) return ['manual/master-guide_ko.html', 'manual/master-guide_en.html'];
-  return { '/company': WORDS, '/changelog': ['CHANGELOG.md'], '/privacy': [`${M}/policy.ts`], '/terms': [`${M}/terms.ts`] }[path] ?? [`${M}/catalog.ts`, `${M}/scenarios.ts`, `${M}/stories.ts`, `${M}/seo.ts`];
+  return { '/company': WORDS, '/changelog': ['CHANGELOG.md'], '/privacy': [`${M}/policy.ts`], '/terms': [`${M}/terms.ts`] }[path] ?? [`${M}/catalog.ts`, `${M}/scenarios.ts`, `${M}/stories.ts`, `${M}/visuals.ts`, `${M}/seo.ts`];
 };
 const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 let history = false;

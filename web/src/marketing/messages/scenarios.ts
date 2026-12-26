@@ -10,9 +10,10 @@ type Scenario = {
   answer: Text;
   next: CatalogPath | '/docs/getting-started';
 };
+export const subscription = words('외부 지식 베이스 구독', 'Subscribe to domain knowledge', '订阅外部知识库');
 export const groups = [
-  words('구축 및 운영', 'Implementation & operations', '搭建与运营'),
-  words('업무별 솔루션', 'By workflow', '业务场景'),
+  words('우리 회사에 도입하는 방법', 'Ways to get started', '如何引入'),
+  words('업무별로 AI 팀이 일하는 과정', 'How AI teams work by task', '各项业务的处理流程'),
 ];
 export const preview = words('웹 사무실 렌더링 예시', 'Web office rendering', '网页办公室效果图');
 export const scenarios: Record<CatalogPath, Scenario> = {
@@ -77,6 +78,42 @@ export const scenarios: Record<CatalogPath, Scenario> = {
       '搭建时与企业共同确定各角色可访问的数据范围。',
     ),
     next: '/products/workflows',
+  },
+
+  '/products/knowledge': {
+    heading: {
+      ko: '통관 지식이 한 건의 검토에 쓰이는 과정',
+      en: 'How a customs check uses subscribed knowledge',
+      'zh-CN': '通关知识如何参与一次审核',
+    },
+    rows: [
+      {
+        ko: '품목 | 수입할 셔츠의 재질과 용도를 정리합니다.',
+        en: 'Product | Record the shirt’s material and use.',
+        'zh-CN': '商品 | 记录进口衬衫的材质和用途。',
+      },
+      {
+        ko: '지식 | 해당 품목과 연결된 확인 항목에서 혼용률을 찾습니다.',
+        en: 'Knowledge | Find the fiber composition check associated with this product.',
+        'zh-CN': '知识 | 找到该品类对应的纤维含量核查项。',
+      },
+      {
+        ko: '업무 | 사양서에 비율이 없다면 공급처에 보낼 질문을 만듭니다.',
+        en: 'Action | Ask the supplier for percentages missing from the specification.',
+        'zh-CN': '行动 | 规格书未列明比例时，整理需供应商答复的问题。',
+      },
+    ],
+    question: {
+      ko: '구독하면 사내 시스템까지 연결되나요?',
+      en: 'Does a subscription include internal integration?',
+      'zh-CN': '订阅包括内部系统对接吗？',
+    },
+    answer: {
+      ko: '구독은 합의한 분야의 지식과 갱신 범위를 다룹니다. 사내 자료 연결과 승인 절차 설계는 별도 구축 범위입니다. 대상 품목과 이용 조건은 상담에서 확인하세요.',
+      en: 'Subscriptions cover agreed sources and updates. Internal connections and approvals are scoped separately. Confirm product coverage and terms with us.',
+      'zh-CN': '订阅涵盖约定的知识和更新范围。内部数据对接与审批设计另行商定，请咨询适用品类与使用条件。',
+    },
+    next: '/solutions/customs',
   },
   '/products/workflows': {
     heading: words('예시 · 발주 전 검토 규칙', 'Example · Pre-order checks', '示例 · 下单前的审核规则'),
@@ -192,7 +229,7 @@ export const scenarios: Record<CatalogPath, Scenario> = {
       'The output lists questions and evidence. A qualified professional reviews classification and filing.',
       '预审提供问题清单和依据，最终归类和申报由专业人员审核。',
     ),
-    next: '/products/office',
+    next: '/products/knowledge',
   },
   '/solutions/financial-reporting': {
     heading: words('가상 사례 · 월말 손익 검토', 'Example · Month-end review', '模拟案例 · 月末损益核对'),

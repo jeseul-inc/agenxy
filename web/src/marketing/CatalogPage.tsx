@@ -1,3 +1,5 @@
+import { headings } from './messages/visuals';
+import { WorkflowVisual } from './WorkflowVisual';
 import { stories, labels } from './messages/stories';
 import { scenarios, preview } from './messages/scenarios';
 import { selectContent } from './analytics';
@@ -17,7 +19,10 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
   const related = example.next;
   const showOffice = path === '/products/office';
   const [audience, problem, approach, value, check] = stories[path][locale];
-  const [who, why, how, results, measure, next] = labels[locale];
+  const [who, measure, next] = labels[locale];
+  const [why, how, results] = headings[path].map((title) => title[locale]);
+  const visual = <WorkflowVisual path={path} locale={locale} />;
+  const showFirst = path === '/products/agents' || path === '/solutions/implementation' || path === '/products/knowledge';
   return (
     <SitePage>
       <main className="catalog-page" key={path}>
@@ -47,22 +52,18 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
             </figure>
           )}
         </div>
+        {showFirst && visual}
         <section className="story-section">
-          <h2>
-            <span>01</span>
-            {why}
-          </h2>
+          <h2>{why}</h2>
           <p>{problem}</p>
         </section>
         <section className="story-section">
-          <h2>
-            <span>02</span>
-            {how}
-          </h2>
+          <h2>{how}</h2>
           <p>{approach}</p>
         </section>
         <section className="catalog-example">
           <h2>{example.heading[locale]}</h2>
+          {!showFirst && visual}
           <ol>
             {example.rows.map((row, index) => {
               const [title, body] = row[locale].split(' | ');
@@ -76,10 +77,7 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           </ol>
         </section>
         <section className="story-section">
-          <h2>
-            <span>03</span>
-            {results}
-          </h2>
+          <h2>{results}</h2>
           <div>
             <p>{value}</p>
             <p className="catalog-check">

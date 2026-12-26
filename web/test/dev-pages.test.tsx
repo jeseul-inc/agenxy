@@ -53,7 +53,10 @@ describe('the 개발자 menu right of the logo', () => {
     const menu = screen.getByTestId('solutions');
     const toggle = within(menu).getByRole('button');
     fireEvent.click(toggle);
-    expect([...menu.querySelectorAll('.catalog-group')].map(group => group.querySelectorAll('a').length)).toEqual([1, 4]);
+    expect([...menu.querySelectorAll('.catalog-group')].map(group => group.querySelectorAll('a').length)).toEqual([2, 4]);
+    expect(within(menu).getByRole('link', {name:'외부 지식 베이스 구독'}).getAttribute('href')).toBe('/products/knowledge');
+    expect(within(menu).getByRole('link', {name:'맞춤형 AI 팀 구축'}).getAttribute('href')).toBe('/solutions/implementation');
+    expect([...screen.getByTestId('products').querySelectorAll('a')].map(a => a.textContent)).toEqual(['웹 사무실','AI 에이전트 팀','외부 지식 베이스']);
     const first = within(menu).getAllByRole('link')[0];
     first.focus();
     fireEvent.keyDown(first, { key: 'Escape' });

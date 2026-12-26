@@ -162,9 +162,9 @@ def camera():
     if cam.name not in bpy.context.scene.collection.objects:
         bpy.context.scene.collection.objects.link(cam)
     cam.data.type = 'ORTHO'
-    cam.data.ortho_scale = 7.0
+    cam.data.ortho_scale = 7.9
     elev, azim = math.radians(30), math.radians(45)
-    target = Vector((0.0, 0.05, 0.85))
+    target = Vector((0.0, 0.05, 1.05))
     dirv = Vector((math.sin(azim) * math.cos(elev), -math.cos(azim) * math.cos(elev), math.sin(elev)))
     cam.location = target + dirv * 30
     cam.rotation_euler = (math.radians(90) - elev, 0, azim)

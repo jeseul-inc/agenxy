@@ -79,11 +79,17 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
   });
 
   it('publishes the same scenarios, questions, prices and next steps in HTML and JSON-LD', () => {
-    expect(catalogPaths).toHaveLength(11);
+    expect(catalogPaths).toHaveLength(12);
     for (const path of catalogPaths) for (const locale of LOCALES) {
       const url = localePath(path, locale);
       const root = page(url);
       const scenario = scenarios[path];
+      const diagram = root.querySelector('.decision-visual');
+      if (path.startsWith('/solutions/') || path === '/products/agents' || path === '/products/knowledge') {
+        expect(diagram?.textContent, url).toBeTruthy();
+      }
+      if (path === '/solutions/product-sourcing') expect(diagram?.querySelectorAll('.decision-meter')).toHaveLength(3);
+      if (path === '/solutions/financial-reporting') expect(diagram?.textContent).toContain('1,200 − 800 − 100 = 300');
       expect(root.querySelectorAll('.story-section'), url).toHaveLength(3);
       expect(root.querySelector('.catalog-check')?.textContent?.length, url).toBeGreaterThan(15);
       expect(root.querySelector('.catalog-audience')?.textContent, url).toBeTruthy();
