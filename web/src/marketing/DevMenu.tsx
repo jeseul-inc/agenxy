@@ -23,7 +23,7 @@ export function DevMenu({
     group === 'developers'
       ? [
           ['/manual', catalog['/manual'][locale][0]],
-          [SITE.docsPath, t('dev.docs')],
+          ['/developers', t('dev.docs')],
           [SITE.changelogPath, t('dev.changelog')],
           ['/open-source', catalog['/open-source'][locale][0]],
         ]

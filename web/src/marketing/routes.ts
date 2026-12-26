@@ -26,11 +26,11 @@ export const CHAPTER_SLUGS = [
 export type ChapterSlug = (typeof CHAPTER_SLUGS)[number];
 
 /** Pages with their own words in messages/seo.ts; the chapters take theirs from the manual. */
-export const MAIN_PAGES = ['/', ...catalogPaths, '/company', '/changelog', '/privacy', '/terms'] as const;
+export const MAIN_PAGES = ['/', ...catalogPaths, '/developers', '/company', '/changelog', '/privacy', '/terms'] as const;
 export type MainPage = (typeof MAIN_PAGES)[number];
 
 /** Every public page, without its language prefix. `/docs` itself is a 301 to the first chapter. */
-export const PUBLIC_PATHS: readonly string[] = ['/', ...catalogPaths, '/company', ...CHAPTER_SLUGS.map((s) => `/docs/${s}`), '/changelog', '/privacy', '/terms'];
+export const PUBLIC_PATHS: readonly string[] = ['/', ...catalogPaths, '/developers', '/company', ...CHAPTER_SLUGS.map((s) => `/docs/${s}`), '/changelog', '/privacy', '/terms'];
 
 /** Pages anyone can open that must not be in a search result: served, but `noindex`. */
 export const PRIVATE_PATHS = ['/login', '/login/help', '/demo'] as const;

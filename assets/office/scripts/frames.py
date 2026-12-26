@@ -18,7 +18,7 @@ import penguin_v3  # noqa: E402
 import props  # noqa: E402
 
 BACKDROP = {'light': '#EEE9DF', 'evening': '#15161B'}
-EVENING_SKY = 0.9    # ambient #3A4566 strength
+EVENING_SKY = 1.5    # ambient #3A4566 strength
 EVENING_RIM = 2.5    # moon rim sun strength
 
 # Room = 2 x 2 tiles. Blender axes: walls on -X (left) and +Y (back), open to -Y.
@@ -34,7 +34,7 @@ SEATS = [
 
 # Evening frame: who is working late (lamp on) and who rests (lamp off, dozing)
 EVENING_STATES = {'chief': 'typing', 'product-manager': 'thinking',
-                  'frontend-engineer': 'waiting', 'marketer': 'idle_doze'}
+                  'frontend-engineer': 'waiting', 'marketer': 'typing'}
 
 
 def reset():
@@ -162,7 +162,7 @@ def camera():
     if cam.name not in bpy.context.scene.collection.objects:
         bpy.context.scene.collection.objects.link(cam)
     cam.data.type = 'ORTHO'
-    cam.data.ortho_scale = 7.9
+    cam.data.ortho_scale = 7.0
     elev, azim = math.radians(30), math.radians(45)
     target = Vector((0.0, 0.05, 1.05))
     dirv = Vector((math.sin(azim) * math.cos(elev), -math.cos(azim) * math.cos(elev), math.sin(elev)))
@@ -299,7 +299,7 @@ def render_settings(path, samples=192):
         pass
     sc.cycles.samples = samples
     sc.cycles.use_denoising = True
-    sc.render.resolution_x, sc.render.resolution_y = 1600, 1200
+    sc.render.resolution_x, sc.render.resolution_y = 1600, 1360
     sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = 'Standard'
     sc.view_settings.look = 'None'
@@ -313,6 +313,13 @@ def render(theme, out_dir, seats, samples=192):
     pose_all(seats, EVENING_STATES if theme == 'evening' else None)
     world(theme)
     sun(theme)
+    if theme == 'evening':
+        fill = bpy.data.lights.new('ceiling bounce', 'AREA')
+        fill.energy, fill.size = 66, 4.0
+        fill.color = lib.hex_rgba('#FFE2C4')[:3]
+        panel = bpy.data.objects.new('ceiling bounce', fill)
+        panel.location = (0, -0.4, 3.3)
+        bpy.context.scene.collection.objects.link(panel)
     lamps(seats, theme)
     materials_for(theme, seats)
     render_settings(os.path.join(out_dir, f'style-{theme}.png'), samples)

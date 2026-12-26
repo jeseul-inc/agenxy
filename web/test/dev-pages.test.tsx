@@ -54,9 +54,9 @@ describe('the 개발자 menu right of the logo', () => {
     const toggle = within(menu).getByRole('button');
     fireEvent.click(toggle);
     expect([...menu.querySelectorAll('.catalog-group')].map(group => group.querySelectorAll('a').length)).toEqual([2, 4]);
-    expect(within(menu).getByRole('link', {name:'외부 지식 베이스 구독'}).getAttribute('href')).toBe('/products/knowledge');
+    expect(within(menu).getByRole('link', {name:'전문 지식 베이스 구독'}).getAttribute('href')).toBe('/products/knowledge');
     expect(within(menu).getByRole('link', {name:'맞춤형 AI 팀 구축'}).getAttribute('href')).toBe('/solutions/implementation');
-    expect([...screen.getByTestId('products').querySelectorAll('a')].map(a => a.textContent)).toEqual(['웹 사무실','AI 에이전트 팀','외부 지식 베이스']);
+    expect([...screen.getByTestId('products').querySelectorAll('a')].map(a => a.textContent)).toEqual(['AI 오피스','AI 조직','전문 지식 베이스']);
     const first = within(menu).getAllByRole('link')[0];
     first.focus();
     fireEvent.keyDown(first, { key: 'Escape' });
@@ -74,7 +74,7 @@ describe('the 개발자 menu right of the logo', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(within(menu).getByRole('link', { name: docs }).getAttribute('href')).toBe('/docs');
+    expect(within(menu).getByRole('link', { name: docs }).getAttribute('href')).toBe('/developers');
     expect(within(menu).getByRole('link', { name: changelog }).getAttribute('href')).toBe('/changelog');
     // after the logo, before the two buttons
     const bar = screen.getByTestId('site-header').querySelector('.landing-top-inner')!;

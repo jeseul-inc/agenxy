@@ -4,8 +4,8 @@ const tr = (ko: string, en: string, zh: string) => ({ ko, en, 'zh-CN': zh });
 type Text = Record<Locale, string>;
 export const headings: Record<CatalogPath, [Text, Text, Text]> = {
   '/products/office': [
-    tr('캡처 한 장에 빠진 정보', 'What a screenshot misses', '截图里缺少的依据'),
-    tr('외근 중에도 이어지는 결재', 'Decisions on the road', '外出也能审批'),
+    tr('누가 어디까지 했는지 보세요', 'Watch the work unfold', '一眼看清工作进度'),
+    tr('영업 미팅 사이에도 업무를 조율하세요', 'Decisions on the road', '外出也能审批'),
     tr('회사 서버에서 관리하는 접근 권한', 'Access on your own server', '企业服务器的访问权限'),
   ],
   '/products/agents': [

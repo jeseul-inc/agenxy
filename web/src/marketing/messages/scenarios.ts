@@ -10,12 +10,11 @@ type Scenario = {
   answer: Text;
   next: CatalogPath | '/docs/getting-started';
 };
-export const subscription = words('외부 지식 베이스 구독', 'Subscribe to domain knowledge', '订阅外部知识库');
+export const subscription = words('전문 지식 베이스 구독', 'Subscribe to domain knowledge', '订阅行业知识库');
 export const groups = [
-  words('우리 회사에 도입하는 방법', 'Ways to get started', '如何引入'),
-  words('업무별로 AI 팀이 일하는 과정', 'How AI teams work by task', '各项业务的处理流程'),
+  words('어떻게 시작할까요?', 'How do I start?', '如何开始？'),
+  words('어떤 일을 맡길까요?', 'What can I delegate?', '能交给 AI 什么工作？'),
 ];
-export const preview = words('웹 사무실 렌더링 예시', 'Web office rendering', '网页办公室效果图');
 export const scenarios: Record<CatalogPath, Scenario> = {
   '/products/office': {
     heading: words(
@@ -286,20 +285,20 @@ export const scenarios: Record<CatalogPath, Scenario> = {
     next: '/products/office',
   },
   '/pricing': {
-    heading: words('견적에서 구분할 세 가지 비용', 'Three costs to check in your quote', '报价中的三项费用'),
+    heading: words('견적서를 받으면 확인할 항목', 'Three costs to check in your quote', '报价中的三项费用'),
     rows: [
       words(
-        '도입 상담 · 무료 | 첫 업무와 연결할 시스템을 정합니다.',
+        '무료 PoC | 어떤 자료로 어디까지 검증할지 합의합니다.',
         'Consultation · Free | Identify the first workflow and systems.',
         '咨询 · 免费 | 确定首个流程和对接系统。',
       ),
       words(
-        '3개월 구축 · 600만원부터 | VAT 별도. 업무 범위와 연동 조건에 따라 견적을 확정합니다.',
+        '구축 · 600만원부터 | 추가 연동 비용과 3개월 유지보수 시작일을 확인합니다.',
         'Three-month setup · From KRW 6,000,000 | VAT excluded. Scope and integrations determine the quote.',
         '三个月搭建 · 600万韩元起 | 不含增值税，按业务和对接范围报价。',
       ),
       words(
-        'AI와 서버 · 별도 | 고객 계정의 사용량에 따라 제공사에 직접 지불합니다.',
+        '운영 예산 | 전문 지식 구독료와 사용량에 따라 달라지는 AI·서버 비용을 나눠 봅니다.',
         'AI and hosting · Separate | Pay providers directly for usage on your account.',
         'AI 和服务器 · 另计 | 按客户账号用量直接向服务商付费。',
       ),
