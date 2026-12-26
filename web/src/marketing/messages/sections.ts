@@ -158,7 +158,7 @@ export const plans = [
     words('600만원부터', 'From ₩6,000,000', '600万韩元起'),
     words('3개월 프로젝트 · VAT 별도', '3-month project · VAT extra', '三个月项目 · 不含增值税'),
     words(
-      '업무 컨설팅과 AI 조직 설계|회사 서버 설정과 첫 업무 연결|실무자 AI 활용 교육|구축 완료 후 3개월 유지보수',
+      '업무 컨설팅과 AI 에이전트 조직 설계|회사 서버 설정과 첫 업무 연결|실무자 AI 활용 교육|구축 완료 후 3개월 유지보수',
       'Consulting and role design|Server setup and first workflow|Hands-on AI training|3 months of maintenance after delivery',
       '业务咨询和岗位设计|服务器配置与首个流程接入|员工 AI 培训|交付后维护三个月',
     ),
@@ -239,3 +239,44 @@ export const titles = [
   words('용어집', 'Glossary', '术语表'),
   words('문제 해결', 'Troubleshooting', '故障排查'),
 ];
+
+export const interactions = {
+  role: words('직무를 선택해 담당 업무를 확인하세요.', 'Select a role to explore its work.', '选择岗位查看职责。'),
+  assignments: [
+    words(
+      '공급처별 견적과 납기를 모아 재무 담당에게 넘깁니다.',
+      'Collect quotes and delivery dates for Finance.',
+      '向财务提交供应商报价与交期。',
+    ),
+    words(
+      '운송비를 포함한 원가와 예상 마진을 계산해 대표에게 보고합니다.',
+      'Include freight in costs and report the expected margin to the owner.',
+      '计入运费，向负责人汇报预计利润率。',
+    ),
+    words(
+      '승인된 상품 정보를 바탕으로 채널별 출시 문안을 준비합니다.',
+      'Prepare channel-specific launch copy from the approved product details.',
+      '根据已批准的商品信息撰写各渠道的发布文案。',
+    ),
+  ],
+  threshold: words('목표 마진 조정', 'Adjust target margin', '调整目标利润率'),
+  include: words('운송비 반영', 'Include freight', '计入运费'),
+  before: words('잠정 이익', 'Provisional profit', '暂计利润'),
+  days: [
+    words(
+      '제품 사양과 출시일을 확인하고 SNS 초안을 준비합니다.',
+      'Check product details and launch date, then draft the post.',
+      '核对产品规格和上市日，撰写初稿。',
+    ),
+    words(
+      '편집자가 표현과 이미지 사용 범위를 확인합니다.',
+      'The editor checks wording and image usage rights.',
+      '编辑审核文案和图片使用范围。',
+    ),
+    words(
+      '대표가 광고 예산을 검토합니다. 실제 게시에는 별도 승인이 필요합니다.',
+      'The owner reviews ad spend. Publishing requires separate approval.',
+      '负责人审核广告预算。正式发布需要单独审批。',
+    ),
+  ],
+};

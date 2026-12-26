@@ -2,7 +2,7 @@
 // 바꿔줘"): the product is SoloSquad inside (the app, the engine, the CLI); the site the public sees is
 // agenxy, always lower case. The logo (2026-11-30, direction A "열린 x" — identity/logo/agenxy/) is drawn
 // inline so it follows the theme: the letters in the text colour, the open x in --cheek, the design
-// system's pink (a logo-only exception — UI elements still do not use --cheek). One place for the
+// system's pink (the marketing accent follows the logo). One place for the
 // landing's top bar, the footer and the privacy page.
 import { SITE } from './messages/site';
 import { BRAND_BODY, BRAND_POINT, BRAND_VIEWBOX } from './brand/paths';
