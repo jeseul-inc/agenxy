@@ -1,7 +1,7 @@
 # RUN — "시작" 무인 실행 사양 (가상 시장 수요검증 시뮬레이션)
 
 > **트리거:** 사용자가 **"시작"** 한 마디 → 아래를 **처음부터 끝까지 자율 실행**, 실행 중 **사용자에게
-> 질문 0**. 산출 = ICML 4p 익명 paper(`reports/paper/main.pdf`) + Title + Abstract.
+> 질문 0**. 산출 = ICML 4p 익명 paper(`docs/reports/paper/do-synthetic-personas-predict-real-conversion.pdf`) + Title + Abstract.
 > **실행 주체:** 이 Claude Code 세션이 도구(bash·파일·verifier 서브에이전트)로 파이프라인을 구동.
 > **설계 근거:** `skills/workflow-manager/assets/workflows/research/research-workflow.md`(자율 3h·no-blocking·Track2 검증) ·
 > `research-plan.md`(가설·rubric·유효성 설계) · [[260712-long-horizon-codex-goals-vs-fable5]] · [[260712-ralphthon-icml-review-and-passing-paper]].
@@ -26,7 +26,7 @@
 - **5 사례(익명화):** Dropbox · Zappos · New Coke · IBM · Buffer.
 - **Baseline:** 무작위 · 무시뮬 LLM 추측 · base-rate.
 - **이미지:** `quay.io/vessl-ai/torch:2.3.1-cuda12.1` (MiroFish 핀 있으면 매칭).
-- **Paper:** `reports/paper/main.tex` (익명 blind, 본문 ≤4p, refs·appendix 별도).
+- **Paper:** `docs/reports/paper/main.tex` (익명 blind, 본문 ≤4p, refs·appendix 별도).
 - **검증:** verifier 서브에이전트(별도 컨텍스트)가 openagentreview 4축 채점 → **overall≥4 AND rubric 통과** 시 수렴.
 - **날조 0:** 모든 수치·인용은 실제 run/log 앵커. `\TODO{}` 는 로그에서만 채움.
 
@@ -58,7 +58,7 @@ ground-truth 격리). rubric 고정 재확인.
 작성(종합 판정+confidence, rubric 대조, 기능화 권고=v1.4.3). 미통과여도 **정직한 산출로 종결**(과장 금지).
 
 **S4. Paper 채움·컴파일:** `final-result.md`+로그로 `main.tex` 의 `\TODO{}` 를 **로그 앵커 값으로만** 채움.
-Title/Abstract 확정. `pdflatex+bibtex+pdflatex×2` 로 `reports/paper/main.pdf`. **하드게이트 검사:
+Title/Abstract 확정. `pdflatex+bibtex+pdflatex×2` 로 `docs/reports/paper/do-synthetic-personas-predict-real-conversion.pdf`. **하드게이트 검사:
 본문 ≤4p · 익명(저자·소속·감사문 0) · Impact Statement 존재 · 실 repo명 blind에 미노출.**
 
 **S5. Self-review:** 같은 verifier로 4축 자가채점 → 최저축 있으면 S4 보강 1회 → 최종.
@@ -76,7 +76,7 @@ Title/Abstract 확정. `pdflatex+bibtex+pdflatex×2` 로 `reports/paper/main.pdf
 | 산출 | 위치 |
 |---|---|
 | 연구 과정(계획·실험·종합) | `docs/research/virtual-market-demand-simulation/` |
-| **최종 paper(제출물)** | `reports/paper/main.pdf` (+ `main.tex`·`references.bib`) |
+| **최종 paper(제출물)** | `docs/reports/paper/do-synthetic-personas-predict-real-conversion.pdf` (+ `main.tex`·`references.bib`) |
 | Title / Abstract | paper 내 + 종료 보고에 별도 표기 |
 | 원시 로그(증거) | `docs/research/.../26xxxx_*/` + (GPU) VESSL/W&B |
 
@@ -90,7 +90,7 @@ Title/Abstract 확정. `pdflatex+bibtex+pdflatex×2` 로 `reports/paper/main.pdf
 
 ## ▶ 준비 완료 체크 (지금)
 
-- [x] paper 스캐폴드 `reports/paper/`(main.tex·references.bib·스타일)
+- [x] paper 스캐폴드 `docs/reports/paper/`(main.tex·references.bib·스타일)
 - [x] research-plan(유효성 설계) · research-workflow(자율 규율) · 본 RUN 사양
 - [x] VESSL CLI·키(권한 600·pub 파생)·notebook.yaml
 - [ ] **VESSL 로그인** (미완 — 안 하면 fallback 경로로 진행)

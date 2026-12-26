@@ -1,10 +1,10 @@
 // The developer docs' content (2026-12-20 — user: "agenxy 매뉴얼에 있는 내용 기반으로"): the product manual
-// `manual/master-guide_{ko,en}.html` (kept by the release's docs-check, so it stays current), read as it is and
+// `docs/manual/master-guide_{ko,en}.html` (kept by the release's docs-check, so it stays current), read as it is and
 // split into its nine chapters. Nothing is copied: a manual edit shows up here on the next build.
 // The manual is ours (in the repository); still, only its content is kept — no script, no style, no inline
 // handlers — and its in-page links (#s4-2) become links to the chapter's page (/docs/onboarding#s4-2).
-import en from '../../../../manual/master-guide_en.html?raw';
-import ko from '../../../../manual/master-guide_ko.html?raw';
+import en from '../../../../docs/manual/master-guide_en.html?raw';
+import ko from '../../../../docs/manual/master-guide_ko.html?raw';
 import type { Locale } from '../../i18n';
 import { SITE } from '../messages/site';
 import { CHAPTER_SLUGS } from '../routes';

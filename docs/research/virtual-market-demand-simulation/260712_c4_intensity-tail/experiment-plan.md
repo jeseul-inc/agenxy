@@ -11,7 +11,7 @@
 | 필드 | 내용 |
 |---|---|
 | Outcome | 어떤 분포 통계가 Δ(성공−실패) > 0 (평균이 실패한 판별을 회복) |
-| Verification surface | `reports/logs/results_graded_{general,target}.json` per-persona pay_prob 재집계 |
+| Verification surface | `docs/reports/logs/results_graded_{general,target}.json` per-persona pay_prob 재집계 |
 | Constraints | 데이터 재사용(재실행 없음), 동일 seed 로그 · 1차 통계 사전지정(p-hacking 방지) |
 | Boundaries | 로컬 분석, 기존 로그만 |
 | Iteration policy | 1차 통계 판정 → 탐색적 통계는 caveat와 함께 보고 |

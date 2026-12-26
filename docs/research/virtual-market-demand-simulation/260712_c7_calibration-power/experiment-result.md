@@ -1,7 +1,7 @@
 # 실험 결과 — C7: 캘리브레이션 검정력 (5→14 사례) — C6 교정
 
 > **판정: H10 부분 지지 (캘리브레이션 도움되나 5/5는 소표본 낙관, 관계는 비단조)** (2026-07-12)
-> 증거: `reports/logs/results_cases2_stated_general.json` + `results_general.json` combined LOO
+> 증거: `docs/reports/logs/results_cases2_stated_general.json` + `results_general.json` combined LOO
 
 ## 1. 결과
 - **14-사례 combined LOO = 0.64** (raw dir_acc 0.40, chance 0.50 상회) · sim Δ(성공−실패)=**−0.177**(反상관 방향은 더 강해짐, N↑)

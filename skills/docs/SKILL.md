@@ -43,7 +43,7 @@ PM 은 각 repo 를 기준으로 문서를 사고. 한 워크플로우가 여러
 |---|---|---|---|---|
 | 🌐 외부 | readme | `README.md` / `README.kr.md` | ✅ | 잠재 사용자·기여자 |
 | | changelog | `CHANGELOG.md` | ✅ | 사용자 |
-| | manual † | `manual/master-guide_{ko,en}.html`, `manual/*.md` | ✅ | 제품 사용자 |
+| | manual † | `docs/manual/master-guide_{ko,en}.html`, `docs/manual/*.md` | 사이트 빌드 입력만 | 제품 사용자 |
 | 🔒 내부 | prd | `docs/prd/v<N.N.N>_<name>.md` | ✗ | 기획·개발(본인) |
 | | ideation | `docs/ideation/<name>_<YYMMDD>.md` | ✗ | 기획(발산) |
 | | prototype | `prototype/<project>/` (루트, 정식 개발 전 시험) | ✗ | 개발(실증) |
@@ -62,9 +62,9 @@ PM 은 각 repo 를 기준으로 문서를 사고. 한 워크플로우가 여러
 | 계층 | 타입 | 위치 |
 |---|---|---|
 | **repo** | prd · architecture · roadmap · prototype · design · policy · README · CHANGELOG · manual | `<repo>/docs/`·루트 (release-bound, 버전 결합) |
-| **org** | ideation · reports | `<org>/docs/ideation/` · `<org>/reports/` (cross-repo 발산·근거, 버전 무관) |
+| **org** | ideation · 고객 조직의 산출물 | `<org>/docs/ideation/` · `<org>/reports/` (cross-repo 발산·근거, 버전 무관) |
 
-단일 repo 프로젝트(SoloSquad 자신)는 두 계층이 같은 `docs/` 로 접힌다. founder multi-repo 에선
+agenxy 저장소의 실측과 연구 산출물은 `docs/reports/`, 운영 절차는 `docs/runbooks/`에 둔다. PRD에는 검증 요약과 보고서 링크를 남긴다. founder multi-repo 에선
 ideation·reports 만 org 워크스페이스에, PRD 등은 대상 repo 의 `docs/` 에 commit 흐름으로 들어간다.
 
 **ideation ≠ reports ≠ prd** — 셋을 혼동하지 마라:
@@ -139,7 +139,7 @@ PRD 는 이후 LLM wiki 의 토대가 되는 제품 맥락 집합이라 양식�
 ## 6. 카테고리 INDEX 유지
 
 `docs/prd/` · `docs/ideation/` 각각에 `INDEX.md`(한 줄 = 파일 링크 + 요약 hook).
-(리포트는 **org-level `<org>/reports/`** — docs 밖 산출물 공간, INDEX 없이 이름 규칙만 따른다.)
+저장소 보고서는 `docs/reports/<주제>/<name>_<YYMMDD>.md`에 보관한다. 고객 조직이 생성하는 `<org>/reports/`는 별도 경로다. 두 경우 모두 별도 INDEX는 만들지 않는다.
 문서를 새로 만들거나 옮기면 **해당 INDEX 의 한 줄을 함께 갱신**(discovery 보장). trend-record 는
 자체 INDEX 보유 — 건드리지 않는다.
 

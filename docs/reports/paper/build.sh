@@ -12,4 +12,4 @@ slug=$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/
 # 3) compile, then rename output to <slug>.pdf (no leftover main.pdf).
 tectonic main.tex "$@"
 mv -f main.pdf "$slug.pdf"
-echo "→ reports/paper/$slug.pdf"
+echo "→ docs/reports/paper/$slug.pdf"

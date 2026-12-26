@@ -80,7 +80,7 @@ node scripts/inquiry.mjs demo create --id solosquad --company-no 1234567890 --ki
 
 - 비밀 값 `DEMO_SECRET`(`npx wrangler secret put DEMO_SECRET`) — 없으면 아무도 데모에 로그인하지 못한다. 바꾸면 모두 로그아웃된다.
 - 마이그레이션 `0003_demo_accounts.sql` · `0004_demo_auto_issue.sql` 적용(`npm run migrate:remote`).
-- 로컬에서 해 보기: `marketing/README.md` "Run it locally".
+- 로컬에서 해 보기: [로컬 실행 안내](marketing.md#run-it-locally-no-cloudflare-account-needed).
 - 점검: `/demo/app` 을 세션 없이 열면 `/demo` 로 간다. `node scripts/inquiry.mjs demo list --remote` 로 활성 계정.
 
 ## 5. 예전 데모 서버(엔진 demo 모드)
