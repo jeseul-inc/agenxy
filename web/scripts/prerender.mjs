@@ -23,7 +23,7 @@ globalThis.DOMParser = new JSDOM('').window.DOMParser;
 const M = 'web/src/marketing/messages';
 const WORDS = [`${M}/ko.ts`, `${M}/en.ts`, `${M}/zh-CN.ts`];
 const sources = (path) => {
-  if (path === '/') return [...WORDS, `${M}/faq.ts`];
+  if (path === '/') return [...WORDS, `${M}/faq.ts`, `${M}/home.ts`, `${M}/visuals.ts`];
   if (path.startsWith('/docs/')) return ['manual/master-guide_ko.html', 'manual/master-guide_en.html'];
   return { '/company': WORDS, '/changelog': ['CHANGELOG.md'], '/privacy': [`${M}/policy.ts`], '/terms': [`${M}/terms.ts`] }[path] ?? [`${M}/catalog.ts`, `${M}/scenarios.ts`, `${M}/stories.ts`, `${M}/visuals.ts`, `${M}/sections.ts`, `${M}/seo.ts`];
 };

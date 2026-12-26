@@ -1,4 +1,14 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
+import { WorkflowResult } from './WorkflowResult';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import penguinStill from '../../../identity/character/landing-penguin.webp';
 import { scrollLocked } from '../components/scrollLock';
 import { useI18n, type MessageKey } from '../i18n';
@@ -53,7 +63,7 @@ function viewport() {
  */
 function useStep(enabled: boolean) {
   const [step, setStep] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
+  const [inFaq, setInFaq] = useState(false);
   useEffect(() => {
     let frame = 0;
     let timer = 0;
@@ -68,7 +78,8 @@ function useStep(enabled: boolean) {
     };
     const measure = () => {
       frame = 0;
-      setScrolled(window.scrollY > 4);
+      const faq = document.getElementById('faq')?.getBoundingClientRect();
+      setInFaq(!!faq?.height && faq.top <= window.innerHeight * 0.48);
       if (!enabled) return;
       const tops = STOPS.map((s) => document.getElementById(s.anchor)?.getBoundingClientRect().top ?? Infinity);
       const i = stepFor(tops);
@@ -93,10 +104,11 @@ function useStep(enabled: boolean) {
       resetClock();
     };
   }, [enabled]);
-  return { step, scrolled };
+  return { step, inFaq };
 }
 
-const inDialog = (target: EventTarget | null) => target instanceof Element && !!target.closest('[role="dialog"], [role="alertdialog"]');
+const inDialog = (target: EventTarget | null) =>
+  target instanceof Element && !!target.closest('[role="dialog"], [role="alertdialog"]');
 
 /**
  * The live landing's scroll (2026-11-24): native, never held — the wheel is only smoothed (smooth.ts,
@@ -172,15 +184,16 @@ function Points({ points }: { points: Point[] }) {
   );
 }
 
-/** An old section's anchor (`#landing-delegate`) opens where that content lives now. */
-function movedAnchor() {
+/** Restore direct links after the prerendered page becomes the pinned landing. */
+function restoreAnchor() {
   const hash = window.location.hash.slice(1);
-  const to = MOVED_ANCHORS[hash];
-  if (!to) return;
-  window.history.replaceState(null, '', `#${to}`);
-  // the stops are in the page by now (this runs after the first render)
+  const to = MOVED_ANCHORS[hash] ?? hash;
+  if (to !== 'faq' && !STOPS.some((st) => st.anchor === to)) return;
+  if (to !== hash) window.history.replaceState(null, '', `#${to}`);
   const el = document.getElementById(to);
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, left: 0, behavior: 'instant' });
+  if (!el) return;
+  const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, left: 0, behavior: 'instant' });
 }
 
 /**
@@ -221,7 +234,8 @@ export function Landing() {
   const [ready, setReady] = useState(false);
   const [touch] = useState(() => !SERVER && !!window.matchMedia?.('(hover: none)').matches);
   const acting = render3d && ready;
-  const { step } = useStep(live);
+  const { step, inFaq } = useStep(live);
+  const [contents, setContents] = useState(false);
   const stop = live ? STOPS[step] : STOPS[0];
   const active: SectionId = stop.section;
   // the section (and example) that arrives starts its act's clock (clock.ts) — on time, not by scroll
@@ -232,13 +246,15 @@ export function Landing() {
   const onReady = useCallback(() => setReady(true), []);
   const smooth = useSmoothScroll(live);
   const team = useTeamModal();
-  useEffect(movedAnchor, []);
+  useEffect(restoreAnchor, []);
 
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const update = () => {
       const next = viewport();
-      setViewport(prev => prev.fits === next.fits && prev.mobile === next.mobile && prev.reduced === next.reduced ? prev : next);
+      setViewport((prev) =>
+        prev.fits === next.fits && prev.mobile === next.mobile && prev.reduced === next.reduced ? prev : next,
+      );
     };
     mq?.addEventListener?.('change', update);
     window.addEventListener('resize', update);
@@ -318,6 +334,16 @@ export function Landing() {
       >
         <div className="landing-copy">{copy}</div>
         <div className="landing-scene" data-testid={`landing-scene-${id}`}>
+          {id === 'hero' && (
+            <div className="hero-orbit" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <ICON.report size={20} />
+              <ICON.commerce size={20} />
+              <ICON.draft size={20} />
+            </div>
+          )}
           {act}
         </div>
       </section>
@@ -415,6 +441,7 @@ export function Landing() {
         <p className="landing-aside">
           {t('landing.workflows.examples')} {t('landing.workflows.note')}
         </p>
+        {live && <WorkflowResult id={WORKFLOW_EXAMPLES[active === 'workflows' ? stop.sub : 0].id} />}
       </>,
       <WorkflowAct on={isOn('workflows')} acting={acting} stacked={!live} onPick={(i) => goTo(workflowsAt + i)} />,
     ),
@@ -426,7 +453,11 @@ export function Landing() {
         </h2>
         <p className="landing-lead">{t('landing.pricing.lead')}</p>
         <div className="landing-ctas">
-          <button type="button" className="btn is-primary landing-cta" onClick={() => openInquiry({ source: 'pricing' })}>
+          <button
+            type="button"
+            className="btn is-primary landing-cta"
+            onClick={() => openInquiry({ source: 'pricing' })}
+          >
             {t('landing.pricing.cta')}
           </button>
         </div>
@@ -450,7 +481,11 @@ export function Landing() {
               {demo('btn is-primary is-large landing-final-cta')}
               {login('btn is-large landing-final-login')}
             </div>
-            <button type="button" className="landing-apply-link" onClick={() => openInquiry({ source: 'landing_start' })}>
+            <button
+              type="button"
+              className="landing-apply-link"
+              onClick={() => openInquiry({ source: 'landing_start' })}
+            >
               {t('landing.apply.open')}
             </button>
           </div>
@@ -460,17 +495,44 @@ export function Landing() {
   ];
 
   return (
-    <main className="landing" data-mode={mode} data-section={active}>
+    <main className="landing" data-mode={mode} data-section={inFaq ? 'faq' : active}>
       <SiteHeader />
 
-      <nav className="landing-progress" aria-label={t('landing.nav')}>
-        <ol>
+      <nav
+        className="landing-progress home-progress"
+        aria-label={t('landing.nav')}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            setContents(false);
+            e.currentTarget.querySelector('button')?.focus();
+          }
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setContents(false);
+        }}
+      >
+        <button
+          type="button"
+          className="home-index-toggle"
+          aria-controls="home-index"
+          aria-expanded={contents}
+          onClick={() => setContents(!contents)}
+        >
+          <ICON.tasks size={19} />
+          <span>{t('landing.nav')}</span>
+        </button>
+        <ol id="home-index" onClick={() => setContents(false)}>
           {SECTIONS.map((s) => {
             const i = firstStop(s.id);
-            const on = live && active === s.id;
+            const on = !inFaq && live && active === s.id;
             return (
               <li key={s.id}>
-                <a href={`#${STOPS[i].anchor}`} onClick={onProgress(i)} aria-current={on ? 'step' : undefined} className={on ? 'is-on' : ''}>
+                <a
+                  href={`#${STOPS[i].anchor}`}
+                  onClick={onProgress(i)}
+                  aria-current={on ? 'step' : undefined}
+                  className={on ? 'is-on' : ''}
+                >
                   <span className="landing-progress-mark" aria-hidden="true" />
                   <span className="landing-progress-label">{t(s.label)}</span>
                 </a>
@@ -497,22 +559,66 @@ export function Landing() {
               </li>
             );
           })}
+          <li>
+            <a
+              href="#faq"
+              aria-current={inFaq ? 'step' : undefined}
+              className={inFaq ? 'is-on' : ''}
+              onClick={(e) => {
+                const faq = document.getElementById('faq');
+                if (!faq || !smooth.current || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                  return;
+                e.preventDefault();
+                window.history.pushState(null, '', '#faq');
+                smooth.current.to(
+                  faq.getBoundingClientRect().top +
+                    window.scrollY -
+                    (parseFloat(getComputedStyle(faq).scrollMarginTop) || 0),
+                );
+              }}
+            >
+              <span className="landing-progress-mark" aria-hidden="true" />
+              <span className="landing-progress-label">{t('landing.faq.title')}</span>
+            </a>
+          </li>
         </ol>
       </nav>
 
       {live ? (
         // the pinned stage (2026-11-30): a track `TRACK_LEN` screens of scroll long, the stage sticky at
         // its top; each stop's anchor sits where its share of the scroll starts (scene.ts STEP_STARTS)
-        <div className={`landing-flow ${acting ? 'is-acting' : ''}`} style={{ '--track': TRACK_LEN } as CSSProperties} data-testid="landing-track">
+        <div
+          className={`landing-flow ${acting ? 'is-acting' : ''}`}
+          style={{ '--track': TRACK_LEN } as CSSProperties}
+          data-testid="landing-track"
+        >
           {STOPS.map((st, i) => (
-            <span key={st.anchor} id={st.anchor} className="landing-stop" style={{ top: `${(STEP_STARTS[i] * 100).toFixed(2)}svh` }} aria-hidden="true" />
+            <span
+              key={st.anchor}
+              id={st.anchor}
+              className="landing-stop"
+              style={{ top: `${(STEP_STARTS[i] * 100).toFixed(2)}svh` }}
+              aria-hidden="true"
+            />
           ))}
           <div className="landing-pin" ref={stage} onFocus={onFocus}>
             <div className="landing-grid" aria-hidden="true">
               <span />
               <span />
             </div>
-            {render3d && <MascotStage section={active} acting={acting} theme={theme} mobile={mobile} pointer={pointer} touch={touch} pin={stage} onReady={onReady} onFail={fail} />}
+            {render3d && (
+              <MascotStage
+                section={active}
+                acting={acting}
+                theme={theme}
+                mobile={mobile}
+                pointer={pointer}
+                touch={touch}
+                pin={stage}
+                onReady={onReady}
+                onFail={fail}
+              />
+            )}
             {slides}
           </div>
         </div>

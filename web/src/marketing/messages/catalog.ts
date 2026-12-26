@@ -162,17 +162,17 @@ export const catalog = {
   '/pricing': {
     ko: [
       '가격',
-      '맞춤 구축은 3개월 기준 600만원부터입니다. VAT는 별도입니다.',
+      '맞춤 구축은 3개월 기준 600만원부터(VAT 별도), 전문 지식 베이스 구독은 월 30만 원부터입니다. 도입 상담과 PoC는 현재 무료입니다.',
       '현재 상담과 시범 제작(PoC)은 무료입니다. 컨설팅과 AI 교육, 구축 완료 후 3개월 유지보수가 포함됩니다. AI와 서버 사용료는 회사 명의 계정으로 제공사에 직접 지불합니다.',
     ],
     en: [
       'Pricing',
-      'A three-month implementation starts at ₩6,000,000 plus VAT.',
+      'Implementation starts at ₩6,000,000 plus VAT for three months. Industry knowledge base subscriptions start at ₩300,000 per month.',
       'Consultation and a prototype or PoC are currently free. Setup includes consulting, training and three months of maintenance after delivery. You pay AI and hosting providers directly.',
     ],
     'zh-CN': [
       '价格',
-      '三个月的定制部署从 600 万韩元起，增值税另计。',
+      '三个月定制搭建600万韩元起，增值税另计。行业知识库订阅每月30万韩元起。',
       '目前咨询与原型或 PoC 免费。搭建含咨询、培训及交付后三个月维护。AI 和服务器使用费通过公司账户直接支付给服务商。',
     ],
   },

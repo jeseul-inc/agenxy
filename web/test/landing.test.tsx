@@ -123,7 +123,7 @@ function stubLayout() {
   Object.defineProperty(window, 'innerHeight', { value: SCREEN, configurable: true });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     const st = STOPS.find((x) => x.anchor === this.id);
-    const top = st ? Y(st.anchor) - window.scrollY : 0;
+    const top = this.id === 'faq' ? TRACK_LEN * SCREEN - window.scrollY : st ? Y(st.anchor) - window.scrollY : 0;
     const height = st ? 1 : SCREEN;
     return { top, bottom: top + height, left: 0, right: 0, width: 0, height, x: 0, y: top, toJSON() {} } as DOMRect;
   });
@@ -330,21 +330,24 @@ describe('stepping the slides', () => {
     landing();
     const nav = screen.getByRole('navigation', { name: 'Sections' });
     const links = [...nav.querySelectorAll<HTMLAnchorElement>(':scope > ol > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(SECTIONS.map((s) => `#landing-${s.id}`));
-    for (const a of within(nav).getAllByRole('link')) expect(STOPS.map((st) => `#${st.anchor}`)).toContain(a.getAttribute('href'));
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([...SECTIONS.map((s) => `#landing-${s.id}`), '#faq']);
+    for (const a of within(nav).getAllByRole('link')) expect([...STOPS.map((st) => `#${st.anchor}`), '#faq']).toContain(a.getAttribute('href'));
     expect(links[0].getAttribute('aria-current')).toBe('step');
     scrollTo(Y('landing-problem'));
     expect(links[1].getAttribute('aria-current')).toBe('step');
     expect(links[1].className).toBe('is-on');
     expect(links[0].getAttribute('aria-current')).toBeNull();
     // section names only — no numbers (user, 2026-11-09)
-    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'The problem', 'Now', 'AI team', 'Workflows', 'Pricing', 'Contact']);
+    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'The problem', 'Now', 'AI team', 'Workflows', 'Pricing', 'Contact', 'FAQ']);
     // under 워크플로우: a small dot per workflow, pointing at its stop; the one up is marked
     const dots = within(nav).getAllByRole('link', { name: /^(Finance|Sourcing|Social media)$/ });
     expect(dots.map((a) => a.getAttribute('href'))).toEqual(['#landing-workflows', '#landing-workflows-sourcing', '#landing-workflows-sns']);
     scrollTo(Y('landing-workflows-sourcing'));
     expect(links[4].getAttribute('aria-current')).toBe('step');
     expect(dots.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+    scrollTo(TRACK_LEN * SCREEN);
+    expect(links.at(-1)?.getAttribute('aria-current')).toBe('step');
+    expect(links[6].getAttribute('aria-current')).toBeNull();
     expect(nav.textContent).not.toMatch(/\d/);
     expect(nav.querySelector('.landing-progress-index')).toBeNull();
   });
@@ -367,8 +370,8 @@ describe('stepping the slides', () => {
     landing();
     expect(screen.getByRole('heading', { level: 1, name: 'An AI team that works by your company’s rules' })).toBeTruthy();
     for (const name of [
-      'You pay for AI. Is the work still the same?',
-      'The companies that start now pull ahead',
+      'Why are you still doing the work?',
+      'Start the next review with what you learned',
       'An AI team built around your company, working alongside your team',
       'Ask in one line. It stops where you need to approve.',
       'Setup from ₩6,000,000. Consultations are free.',
@@ -1647,11 +1650,11 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
   it('문제: general-purpose AI answers but does not get the work done — it does not know the company, carry the work on or stop where it must', () => {
     landing('ko');
     const slide = document.querySelector('[data-slide="problem"]') as HTMLElement;
-    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI 는 결제했는데, 일은 그대로인가요?');
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI를 구독해도 일은 왜 그대로일까요?');
     const copy = slide.querySelector('.landing-copy')!.textContent!;
-    expect(copy).toContain('범용 AI 는 묻는 말에');
+    expect(copy).toContain('마진 기준과 납기 조건');
     expect(copy).not.toMatch(/ChatGPT|Claude/); // removed 2026-12-05
-    expect(copy).toContain('여러 AI 에이전트가 일을 나눠 맡게');
+    expect(copy).toContain('누가 최종 승인하는지');
     expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['우리 회사를 몰라요', '이어서 하지 못해요', '멈출 곳을 몰라요']);
     // the picture: a question, the general AI's answer, and four steps still undone — five words
     const ask = within(slide).getByTestId('landing-ask');
@@ -1671,11 +1674,11 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
     expect(SECTIONS.find((x) => x.id === 'problem')!.act).toBe('point');
   });
 
-  it('지금: the industry has started, the gap widens faster, start now — no numbers in either section', () => {
+  it('지금: show how past decisions inform the next quote — no numbers in either section', () => {
     landing('ko');
     const slide = document.querySelector('[data-slide="now"]') as HTMLElement;
-    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('지금 시작한 회사가 앞서 나가요');
-    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['업계는 이미 시작했어요', '격차는 점점 더 빠르게 벌어져요', '지금 시작하면 앞설 수 있어요']);
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('다음 견적은 지난번 기준으로 검토해요');
+    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['판단 기준을 정해요', '예외를 기록해요', '다음 업무에 적용해요']);
     expect(document.querySelector('.landing-progress')!.textContent).toContain('지금');
     expect(document.querySelector('.landing-progress')!.textContent).not.toContain('왜 지금');
     // no statistic anywhere (no source to cite — so no numbers at all)
@@ -1697,14 +1700,14 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
   it('the picture: two lines from one start, a bracket where they part, four words — no axis values', () => {
     landing('ko');
     const chart = screen.getByTestId('landing-gap');
-    expect([...chart.querySelectorAll('.landing-gap-label')].map((l) => l.textContent)).toEqual(['AI 팀', '구독만', '격차', '지금']);
-    expect(chart.querySelectorAll('.landing-gap-lines path')).toHaveLength(3); // the two lines and the bracket
+    expect([...chart.querySelectorAll('.landing-gap-label')].map((l) => l.textContent)).toEqual(['AI 팀', '매번 새 대화', '누적 기준', '지금']);
+    expect(chart.querySelectorAll('.landing-gap-lines path')).toHaveLength(4); // the area, two lines and bracket
     expect(chart.querySelector('text')).toBeNull();
     // the paid subscription is the icon under the flat line; the AI team is penguins at the top of the climbing one
     expect(chart.querySelector('.landing-gap-label.is-sub svg')).toBeTruthy();
     expect(chart.querySelectorAll('.landing-gap-label.is-team svg.penguin')).toHaveLength(3);
     // the picture says it in words for screen readers
-    expect(chart.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^같은 곳에서 출발한 두 회사/);
+    expect(chart.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^견적 검토 예시/);
   });
 
   it('who it is for: the three domains in the first section and, one line each, in the AI team (what that business hands over) — the workflows are shared examples', () => {
@@ -1800,7 +1803,7 @@ describe('section 4: three workflows — what runs on its own, where it stops fo
     });
     expect(cards[2].querySelector('.landing-workflow-gate[data-tier="team"] .chip')!.textContent).toBe('팀 승인 · 브랜드');
     // why it stops is in the message: before money goes out, the owner approves
-    expect(document.querySelector('[data-slide="workflows"] .landing-lead')!.textContent).toContain('돈이 나가는 일 앞에서는 멈추고 대표님 승인을 기다려요.');
+    expect(document.querySelector('[data-slide="workflows"] .landing-lead')!.textContent).toContain('발주나 결제처럼 중요한 결정은 직접 승인하세요.');
     // the note says only finance works today (PRD §3.5.4 — no present-tense promise for sourcing · SNS)
     expect(document.querySelector('[data-slide="workflows"] .landing-aside')!.textContent).toContain('재무 관리는 지금 바로 써요. 상품 소싱 · SNS 마케팅은 구축할 때 회사가 쓰는 서비스에 맞춰 연결해요.');
   });
@@ -1827,7 +1830,7 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
     ['ko', '600만원부터', 'VAT 별도', '무료', '상담 신청하기'],
     ['en', 'from ₩6,000,000', 'plus VAT', 'Free', 'Request a consultation'],
     ['zh-CN', '600万韩元起', '不含增值税', '免费', '申请咨询'],
-  ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, usage at cost — no other amount', (locale, build, vat, free, cta) => {
+  ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, monthly knowledge subscription', (locale, build, vat, free, cta) => {
     stubMotion(true);
     landing(locale);
     const scene = screen.getByTestId('landing-scene-pricing');
@@ -1835,9 +1838,9 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
     expect(cards).toHaveLength(3);
     expect(cards[0].querySelector('.landing-price-amount')!.textContent).toBe(`${build}${vat}`);
     expect(cards[1].querySelector('.landing-price-amount')!.textContent).toBe(free);
-    // the only amount on the slide is the build's (3 = the three months)
+    // The monthly knowledge base price is independent of the three-month setup.
     const slide = document.querySelector('[data-slide="pricing"]')!.textContent!;
-    expect(new Set(amounts(slide))).toEqual(new Set(locale === 'en' ? ['6,000,000', '3'] : ['600', '3']));
+    expect(new Set(amounts(slide))).toEqual(new Set(locale === 'en' ? ['6,000,000', '3', '300,000'] : ['600', '3', '30']));
     expect(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: cta })).toBeTruthy();
   });
 
