@@ -1,7 +1,7 @@
 """Token and cost ledger (M26) — one row per harness activation.
 
 Read by Chief's budget policy (decision 35), the web cost views (v2.1.0), the FDE
-improvement cycle and the agency usage summary (metadata only, v2.5.0).
+improvement cycle and the agency usage summary (metadata only, v2.6.0).
 """
 
 from __future__ import annotations
