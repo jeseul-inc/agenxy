@@ -25,7 +25,7 @@ out what the code already says.
 | `marketing/` | Cloudflare Worker behind agenxy.app |
 | `agents/` `skills/` `teams/` `crons/` `knowledge/` `user/` | What ships to a customer as the org package |
 | `docs/` | Plans and design, never shipped: `prd/` `roadmap.md` `architecture.md` `ideation/` `research/` |
-| `manual/` `CHANGELOG.md` `README*.md` | Public documents: Korean and English manual, README in four languages |
+| `docs/manual/` `CHANGELOG.md` `README*.md` | Public documents: Korean and English manual, README in four languages |
 | `DESIGN.md` | Design rules for every screen. Read it before touching UI |
 | `identity/` `prototype/` | Brand records and experiments, never shipped |
 
