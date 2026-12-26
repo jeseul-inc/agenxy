@@ -22,17 +22,17 @@ export const catalog = {
 
   '/products/agents': {
     ko: [
-      'AI 조직',
+      'AI 에이전트 조직',
       '구매 담당은 견적을 모으고, 재무 담당은 마진을 계산하고, 마케팅 담당은 출시를 준비합니다.',
       '업무별 전문 역할과 자료 접근 범위, 인계 조건을 정합니다.',
     ],
     en: [
-      'AI Organization',
+      'AI Agent Organization',
       'A buyer collects quotes, a finance specialist checks margins and a marketer prepares the launch.',
       'Define a remit, source access and handoff for each role.',
     ],
     'zh-CN': [
-      'AI 组织',
+      'AI 智能体组织',
       '采购员收集报价，财务专员核算利润，营销专员筹备上市。',
       '按岗位明确职责、资料权限和交接条件。',
     ],

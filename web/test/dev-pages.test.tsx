@@ -56,7 +56,7 @@ describe('the 개발자 menu right of the logo', () => {
     expect([...menu.querySelectorAll('.catalog-group')].map(group => group.querySelectorAll('a').length)).toEqual([2, 4]);
     expect(within(menu).getByRole('link', {name:'전문 지식 베이스 구독'}).getAttribute('href')).toBe('/products/knowledge');
     expect(within(menu).getByRole('link', {name:'맞춤형 AI 팀 구축'}).getAttribute('href')).toBe('/solutions/implementation');
-    expect([...screen.getByTestId('products').querySelectorAll('a')].map(a => a.textContent)).toEqual(['AI 오피스','AI 조직','전문 지식 베이스']);
+    expect([...screen.getByTestId('products').querySelectorAll('a')].map(a => a.textContent)).toEqual(['AI 오피스','AI 에이전트 조직','전문 지식 베이스']);
     const first = within(menu).getAllByRole('link')[0];
     first.focus();
     fireEvent.keyDown(first, { key: 'Escape' });
@@ -181,5 +181,43 @@ describe('the footer’s GitHub icon (2026-12-20)', () => {
     expect(gh.getAttribute('target')).toBe('_blank');
     expect(gh.getAttribute('rel')).toBe('noopener noreferrer');
     expect(gh.closest('.site-footer-social')).toBeTruthy();
+  });
+});
+
+describe('interactive workflow illustrations', () => {
+  it('updates the selected role and the highlighted reporting path', () => {
+    const { container } = site('/products/agents');
+    const chart = container.querySelector<HTMLElement>('.org')!;
+    const finance = within(chart).getByRole('button', { name: '재무' });
+    fireEvent.click(finance);
+    expect(finance.getAttribute('aria-pressed')).toBe('true');
+    expect(chart.querySelector('output')?.textContent).toContain('운송비');
+    expect(chart.querySelectorAll('path.selected')).toHaveLength(1);
+  });
+
+  it('recalculates decisions without releasing a product missing its certificate', () => {
+    const { container } = site('/solutions/product-sourcing');
+    const target = screen.getByRole('slider');
+    fireEvent.change(target, { target: { value: '20' } });
+    expect(container.querySelectorAll('.decision-meter.order')).toHaveLength(2);
+    expect(container.querySelector('.decision-meter.hold')?.textContent).toContain('인증서');
+    fireEvent.click(screen.getByRole('button', { name: '목표 마진 25%' }));
+    expect(container.querySelectorAll('.decision-meter.order')).toHaveLength(1);
+  });
+
+  it('reconciles freight with the displayed profit', () => {
+    const { container } = site('/solutions/financial-reporting');
+    const toggle = screen.getByRole('checkbox', { name: '운송비 반영' });
+    fireEvent.click(toggle);
+    expect(container.querySelector('.decision-sum')?.textContent).toContain('1,200 − 800 = 400');
+    fireEvent.click(toggle);
+    expect(container.querySelector('.decision-sum')?.textContent).toContain('1,200 − 800 − 100 = 300');
+  });
+
+  it('shows a distinct review for each publication milestone', () => {
+    const { container } = site('/solutions/sns-marketing');
+    const days = container.querySelectorAll('.launch-week button');
+    fireEvent.click(days[2]);
+    expect(container.querySelector('.launch-week + output')?.textContent).toContain('예산');
   });
 });
