@@ -4,7 +4,7 @@
 > **작성:** 2026-07-12 (Ralphthon 자율 실행, 8 사이클) · **상태: 종결(수렴)**
 > **종합 판정:** raw 시뮬은 **무효(反예측)** · 캘리브레이션은 **부분 회복(~0.64에서 정체)** · **완전 유효 미도달** · **confidence 4/5**
 > **셋업:** Nemotron-Personas-Korea(~100만 한국 인구기반 페르소나) · Qwen2.5-7B-Instruct · 200 personas/case · seed 42 · A100×2 (VESSL)
-> **산출물:** paper `reports/paper/main.pdf`(ICML 4p 익명) · 로그 `reports/logs/results_*.json` · 사이클 `260712_c1~c8/`
+> **산출물:** paper `docs/reports/paper/do-synthetic-personas-predict-real-conversion.pdf`(ICML 4p 익명) · 로그 `docs/reports/logs/results_*.json` · 사이클 `260712_c1~c8/`
 
 ---
 
@@ -70,5 +70,5 @@
 ## 9. 산출물 링크
 - 연구 계획 `research-plan.md` · 실행 사양 `RUN.md` · 워크플로우 `../research-workflow.md`
 - 사이클 `260712_c1~c8_*/{experiment-plan,experiment-result}.md`
-- 로그 `reports/logs/results_*.json` (per-persona 기록 포함) · `cases.json` · `cases2.json`
-- 논문 `reports/paper/main.pdf` (+ `main.tex` · `references.bib`)
+- 로그 `docs/reports/logs/results_*.json` (per-persona 기록 포함) · `cases.json` · `cases2.json`
+- 논문 `docs/reports/paper/do-synthetic-personas-predict-real-conversion.pdf` (+ `main.tex` · `references.bib`)

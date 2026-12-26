@@ -1,6 +1,6 @@
 # 실험 결과 — C6: sim→real 캘리브레이션 ★ 유효한 방법 발견
 
-> **판정: H9 지지 (캘리브레이션이 유효성 회복, LOO 5/5)** (2026-07-12) · 증거: `reports/logs/results_*.json` LOO 재분석 · ⚠️ N=5 저검정력
+> **판정: H9 지지 (캘리브레이션이 유효성 회복, LOO 5/5)** (2026-07-12) · 증거: `docs/reports/logs/results_*.json` LOO 재분석 · ⚠️ N=5 저검정력
 
 ## 1. Leave-one-out 결과
 | 특징(시뮬) | LOO 정확도 | 예측 A B C D E (GT 1 1 0 0 1) |

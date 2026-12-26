@@ -27,7 +27,7 @@ uv run solosquad agents watch -s ~/clients/moa                       # follow th
 
 The engine has no demo mode any more (removed 2026-11-13). The demo is frontend-only, on the
 marketing site — demo accounts, login and the usage it records (what is and is not collected):
-[`marketing/README.md`](../marketing/README.md).
+[`docs/runbooks/marketing.md`](../docs/runbooks/marketing.md).
 
 ## Develop
 

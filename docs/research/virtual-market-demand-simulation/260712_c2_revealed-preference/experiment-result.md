@@ -1,6 +1,6 @@
 # 실험 결과 — C2: revealed-preference 재정식화
 
-> **판정: H5 부분 지지 후 붕괴** (2026-07-12) · 증거: `reports/logs/results_revealed_{general,target}.json`
+> **판정: H5 부분 지지 후 붕괴** (2026-07-12) · 증거: `docs/reports/logs/results_revealed_{general,target}.json`
 
 ## 1. 실행 요약
 stated "살래요?" → revealed "2주~2달 뒤에도 기존 대안 대비 돈 내고 지속 사용?"(이진)로 재정식화. **反예측성은 사라졌으나(Δ −0.462→0.000), 모든 사례가 0.000으로 바닥붕괴**(floor). 판별 불가.

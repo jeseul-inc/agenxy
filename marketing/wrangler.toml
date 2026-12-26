@@ -1,7 +1,7 @@
 # SoloSquad marketing site (decision 62, PRD v2.1.0 §3.6): the landing, the login router, the demo
 # login, the demo itself (/demo/app — frontend only, 2026-11-13) and the demo account request. Static pages = the marketing build of web/
 # (`npm --prefix ../web run build:marketing` writes ./public); /api/* = src/index.ts with D1.
-# Deploy steps: README.md.
+# Deploy steps: ../docs/runbooks/marketing.md.
 name = "agenxy-site"
 main = "src/index.ts"
 compatibility_date = "2026-10-01"
