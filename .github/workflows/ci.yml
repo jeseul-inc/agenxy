@@ -11,8 +11,47 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same PR replaces the run in progress. Every main commit keeps its own run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # A PR that only touches planning documents skips the heavy jobs. The list names the documents no
+  # test or build reads: docs/manual, docs/runbooks and CHANGELOG.md feed web/, and one python test
+  # reads the v2.2.0 PRD. When in doubt, leave a path out: an unlisted file runs everything.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # the PR merge commit and its first parent, main
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          code=true
+          if [ "$EVENT" = pull_request ]; then
+            files=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
+            printf '%s\n' "$files"
+            planning='^docs/((prd|research|ideation)/|(roadmap|architecture)\.md$)'
+            read_by_tests='^docs/prd/v2\.2\.0_'
+            if [ -n "$files" ] \
+              && ! grep -qvE "$planning" <<< "$files" \
+              && ! grep -qE "$read_by_tests" <<< "$files"; then
+              code=false
+            fi
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    timeout-minutes: 15
     strategy:
       # Surface every job's real result instead of cancelling in-progress jobs
       # when one fails — a fail-fast cancel previously masked which combos pass.
@@ -76,6 +115,9 @@ jobs:
   # v2.0.0 — the Python engine (python/). Not part of the npm package; gated here so
   # a PR cannot break it silently.
   python:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -103,7 +145,10 @@ jobs:
   # The Python parser/validator must keep matching the v1.4.3 TS code it replaces:
   # regenerate both goldens from TS and fail if they drifted from what is committed.
   golden:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -120,7 +165,10 @@ jobs:
   # v2.1.0 — the customer web (web/). Its API types are generated from the Python
   # contract (PRD v2.1.0 I6): regenerate schema → TS types and fail if they drifted.
   web:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: web
@@ -155,7 +203,10 @@ jobs:
   # v2.1.0 — the marketing site Worker (marketing/, decision 62 · PRD §3.6). Runs in Miniflare with
   # an in-memory D1 through @cloudflare/vitest-plugin: no Cloudflare account or credentials.
   marketing:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: marketing
@@ -171,3 +222,23 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+
+  # The one check of this workflow that the main ruleset requires (PRD v2.1.3 P2-2). A skipped
+  # matrix job never reports its per-OS names, so requiring those would block planning-only PRs.
+  # Add every new job to `needs`.
+  ci-ok:
+    if: always()
+    needs: [changes, build, docs, python, golden, web, marketing]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed, or was skipped because only planning documents changed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          CODE: ${{ needs.changes.outputs.code }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e --arg code "$CODE" '
+            .changes.result == "success" and .docs.result == "success"
+            and all(.[]; .result == "success" or ($code == "false" and .result == "skipped"))
+          ' <<< "$NEEDS"
