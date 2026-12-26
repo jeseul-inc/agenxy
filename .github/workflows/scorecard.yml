@@ -1,0 +1,35 @@
+name: Scorecard
+
+# PRD v2.1.3 P1-8 — OpenSSF Scorecard rates the repository's security practices. The score goes to
+# the run summary only: nothing is published and no code scanning alert is opened.
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+  schedule:
+    - cron: "0 1 * * 1" # Monday 10:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: scorecard.json
+          results_format: json
+          publish_results: false
+      - name: Score summary
+        run: |
+          {
+            jq -r '"## Scorecard \(.score) / 10\n\n| Check | Score | Reason |\n|---|---|---|"' scorecard.json
+            jq -r '.checks | sort_by(.score)[] | "| \(.name) | \(.score) | \(.reason) |"' scorecard.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
