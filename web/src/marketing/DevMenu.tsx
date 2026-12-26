@@ -1,4 +1,4 @@
-import { groups } from './messages/scenarios';
+import { groups, subscription } from './messages/scenarios';
 import { useEffect, useId, useRef, type Dispatch, type SetStateAction } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
@@ -27,7 +27,17 @@ export function DevMenu({
           [SITE.changelogPath, t('dev.changelog')],
           ['/open-source', catalog['/open-source'][locale][0]],
         ]
-      : catalogPaths.filter((path) => path.startsWith('/' + group + '/')).map((path) => [path, catalog[path][locale][0]]);
+      : (group === 'products'
+          ? (['/products/office', '/products/agents', '/products/knowledge'] as const)
+          : [
+              '/solutions/implementation' as const,
+              '/products/knowledge' as const,
+              ...catalogPaths.filter((path) => path.startsWith('/solutions/') && path !== '/solutions/implementation'),
+            ]
+        ).map((path) => [
+          path,
+          group === 'solutions' && path === '/products/knowledge' ? subscription[locale] : catalog[path][locale][0],
+        ]);
   const open = active === group;
   const close = () => setActive((current) => (current === group ? null : current));
   const hoverOpened = useRef(false);
@@ -93,7 +103,9 @@ export function DevMenu({
                 <strong>{title[locale]}</strong>
                 <ul>
                   {links
-                    .filter(([path]) => (path === '/solutions/implementation') === (index === 0))
+                    .filter(
+                      ([path]) => (path === '/solutions/implementation' || path === '/products/knowledge') === (index === 0),
+                    )
                     .map(([path, name]) => (
                       <li key={path}>
                         <Link reloadDocument className="dev-menu-item" to={path} onClick={() => close()}>
