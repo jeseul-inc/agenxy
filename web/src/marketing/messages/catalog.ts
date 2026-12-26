@@ -4,45 +4,53 @@ type Copy = [name: string, summary: string, detail: string];
 export const catalog = {
   '/products/office': {
     ko: [
-      '웹 사무실',
-      '출장 중에도 회사 서버에 접속해 오늘 결정할 일을 확인하세요.',
-      '허용된 접속 환경에서 웹 브라우저로 AI 팀의 진행 상황을 보고 검토할 과제를 엽니다.',
+      'AI 오피스',
+      'AI 직원이 어떤 일을 하고 있는지 한눈에 보고, 필요한 순간에 직접 방향을 정하세요.',
+      '웹에서 업무의 단계와 근거를 보고 승인하거나 수정을 요청하세요.',
     ],
     en: [
-      'Web office',
-      'Check pending decisions from your browser, even while travelling.',
-      'Access your company server through an approved network to review tasks.',
+      'AI Office',
+      'See what each AI employee is working on and step in when a decision is needed.',
+      'Review steps and evidence in a browser, then approve or request changes.',
     ],
-    'zh-CN': ['网页办公室', '出差时也能通过浏览器连接企业服务器，查看待审批事项。', '在获准的网络环境中查看团队进度。'],
+    'zh-CN': [
+      'AI 办公室',
+      '一眼看清每位 AI 员工的工作进度，在关键时刻决定下一步。',
+      '在浏览器中核对步骤和依据，批准或要求修改。',
+    ],
   },
 
   '/products/agents': {
     ko: [
-      'AI 에이전트 팀',
+      'AI 조직',
       '구매 담당은 견적을 모으고, 재무 담당은 마진을 계산하고, 마케팅 담당은 출시를 준비합니다.',
       '업무별 전문 역할과 자료 접근 범위, 인계 조건을 정합니다.',
     ],
     en: [
-      'AI agent team',
+      'AI Organization',
       'A buyer collects quotes, a finance specialist checks margins and a marketer prepares the launch.',
       'Define a remit, source access and handoff for each role.',
     ],
-    'zh-CN': ['AI 助手团队', '采购员收集报价，财务专员核算利润，营销专员筹备上市。', '按岗位明确职责、资料权限和交接条件。'],
+    'zh-CN': [
+      'AI 组织',
+      '采购员收集报价，财务专员核算利润，营销专员筹备上市。',
+      '按岗位明确职责、资料权限和交接条件。',
+    ],
   },
 
   '/products/knowledge': {
     ko: [
-      '외부 지식 베이스',
+      '전문 지식 베이스',
       '통관 규정과 품목별 검토 기준을 구독해 AI 팀이 일하는 단계에 연결하세요.',
       '구독 전 적용 품목과 출처, 갱신 주기, 연결할 업무를 확인합니다.',
     ],
     en: [
-      'External knowledge base',
+      'Industry Knowledge Base',
       'Subscribe to domain knowledge and connect it to the steps where your agents check products and documents.',
       'Confirm sources, scope and update frequency before subscribing.',
     ],
     'zh-CN': [
-      '外部知识库',
+      '行业知识库',
       '订阅通关规则和商品审核标准，让 AI 团队在核对资料时使用相关依据。',
       '订阅前确认适用品类、来源、更新周期和对接流程。',
     ],
@@ -155,33 +163,33 @@ export const catalog = {
     ko: [
       '가격',
       '맞춤 구축은 3개월 기준 600만원부터입니다. VAT는 별도입니다.',
-      '무료 상담에서 업무 범위를 정합니다. 회사 서버 설정과 첫 업무 연결, 3개월간의 점검이 포함됩니다. AI와 서버 사용료는 회사 명의 계정으로 제공사에 직접 지불합니다.',
+      '현재 상담과 시범 제작(PoC)은 무료입니다. 컨설팅과 AI 교육, 구축 완료 후 3개월 유지보수가 포함됩니다. AI와 서버 사용료는 회사 명의 계정으로 제공사에 직접 지불합니다.',
     ],
     en: [
       'Pricing',
       'A three-month implementation starts at ₩6,000,000 plus VAT.',
-      'A free consultation defines scope. Setup covers your server, the first workflow and three months of reviews. You pay AI and hosting providers directly.',
+      'Consultation and a prototype or PoC are currently free. Setup includes consulting, training and three months of maintenance after delivery. You pay AI and hosting providers directly.',
     ],
     'zh-CN': [
       '价格',
       '三个月的定制部署从 600 万韩元起，增值税另计。',
-      '免费咨询确定范围。费用包括服务器配置、首个流程接入及三个月的检查。AI 和服务器使用费通过公司账户直接支付给服务商。',
+      '目前咨询与原型或 PoC 免费。搭建含咨询、培训及交付后三个月维护。AI 和服务器使用费通过公司账户直接支付给服务商。',
     ],
   },
   '/manual': {
     ko: [
       '매뉴얼',
-      '예시 회사에서 첫 업무를 확인하고 승인하는 방법입니다.',
+      '처음 시작하는 법부터 업무 지시, 승인, 서버 운영까지 필요한 장을 선택하세요.',
       '데모 계정으로 로그인하세요. 사무실에서 담당자를 확인하고 과제에서 검토할 항목을 엽니다. 결과와 근거를 읽은 뒤 승인 여부를 결정하세요. 새로고침하면 예시 데이터가 초기화됩니다.',
     ],
     en: [
       'Manual',
-      'Review your first task in a sample company.',
+      'Choose a chapter to get started, assign tasks, review reports or operate your server.',
       'Sign in to the demo. Find the agent in the office, open the task and check the supporting evidence before approving. Reload to reset the demo.',
     ],
     'zh-CN': [
       '使用手册',
-      '在示例公司审核第一项任务。',
+      '选择章节，了解入门、分配任务、审核报告和服务器运维。',
       '登录演示账户，在办公室找到负责人，打开任务，查看结果和依据后决定是否批准。刷新页面会重置演示数据。',
     ],
   },

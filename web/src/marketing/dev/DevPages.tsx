@@ -6,6 +6,7 @@
 import { type MouseEvent, useEffect, useLayoutEffect } from 'react';
 import { Link, Navigate, useHref, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useI18n } from '../../i18n';
+import { catalog } from '../messages/catalog';
 import { SITE } from '../messages/site';
 import { SitePage } from '../SiteHeader';
 import { changelog } from './changelog';
@@ -33,7 +34,7 @@ export function Docs() {
   const chapter = manual.chapters[index];
   useAnchorScroll(`${locale}:${slug}`);
   useEffect(() => {
-    if (chapter) document.title = `${chapter.title} · ${t('dev.docs')} · ${SITE.brand}`;
+    if (chapter) document.title = `${chapter.title} · ${catalog['/manual'][locale][0]} · ${SITE.brand}`;
   }, [chapter, t]);
   if (!chapter) return <Navigate to={chapterPath(CHAPTER_SLUGS[0])} replace />;
   const prev = manual.chapters[index - 1];
@@ -50,7 +51,7 @@ export function Docs() {
     <SitePage className="dev-page-frame">
       <div className="dev-page" lang={manual.lang}>
         <aside className="dev-side">
-          <p className="dev-side-title">{t('dev.docs')}</p>
+          <p className="dev-side-title">{catalog['/manual'][locale][0]}</p>
           {manual.version && <p className="dev-side-meta">{t('dev.docs.version', { version: manual.version })}</p>}
           <nav aria-label={t('dev.docs.contents')}>
             <ol className="dev-toc">

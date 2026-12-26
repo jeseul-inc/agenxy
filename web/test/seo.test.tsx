@@ -79,11 +79,25 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
   });
 
   it('publishes the same scenarios, questions, prices and next steps in HTML and JSON-LD', () => {
+    for (const locale of LOCALES) {
+      const docs = page(localePath('/developers', locale));
+      expect(docs.querySelectorAll('.technical pre')).toHaveLength(5);
+      expect(docs.querySelector('.technical')?.textContent).toContain('uv run solosquad init');
+    }
     expect(catalogPaths).toHaveLength(12);
     for (const path of catalogPaths) for (const locale of LOCALES) {
       const url = localePath(path, locale);
       const root = page(url);
       const scenario = scenarios[path];
+      if (path.startsWith('/products/') || path.startsWith('/solutions/')) {
+        expect(root.querySelectorAll('.story-section .section-chart'), url).toHaveLength(3);
+      }
+      if (path === '/products/agents') expect(root.querySelectorAll('.org span')).toHaveLength(3);
+      if (path === '/products/office') {
+        expect(root.querySelector('figcaption')).toBeNull();
+        expect(root.querySelectorAll('.platforms li')).toHaveLength(3);
+      }
+      if (path === '/manual') expect(root.querySelectorAll('.chapter-grid a')).toHaveLength(CHAPTER_SLUGS.length);
       const diagram = root.querySelector('.decision-visual');
       if (path.startsWith('/solutions/') || path === '/products/agents' || path === '/products/knowledge') {
         expect(diagram?.textContent, url).toBeTruthy();
@@ -108,6 +122,9 @@ describe('every public page × language is whole without JavaScript (C1)', () =>
         acceptedAnswer: { text: root.querySelector('.catalog-question p')!.textContent },
       });
       if (path === '/pricing') {
+        expect(root.querySelectorAll('.plan-table section')).toHaveLength(3);
+        expect(root.querySelector('.plan-table')?.textContent).toContain('PoC');
+        expect(root.querySelector('.catalog-intro + .plan-table')).toBeTruthy();
         expect(rows[1].textContent).toMatch(/600만원|6,000,000|600万/);
         expect(graph[4].offers.priceSpecification).toMatchObject({ minPrice: 6000000, priceCurrency: 'KRW', valueAddedTaxIncluded: false });
       }
