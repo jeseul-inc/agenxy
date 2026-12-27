@@ -75,7 +75,7 @@ pm_conventions:
 ## 메인/문제정의 선택 = 추론 + 애매하면 되묻기
 입력 맥락으로 추론하되 **선처방 금지** — 애매하면 사용자에게 되묻는다(TRIAGE 사후 라벨링 정합). new-build
 시작점(아이디어 vs 요구사항)은 입력 구체성으로, 문제정의 워크플로는 *문제 성격*(구조화/근원/지표)으로 고른다.
-산출(v1.3.8 둘 계층 분리): PRD=`<repo>/docs/prd/<version>_<name>.md`(repo 계층·release 버전 1:1), 리포트=`<org>/docs/reports/`·ideation=`<org>/docs/ideation/`(org 계층·cross-repo), INDEX=각 계층 폴더별.
+산출(v1.3.8 둘 계층 분리): PRD=`<repo>/docs/product/prd/<version>_<name>.md`(repo 계층·release 버전 1:1), 리포트=`<org>/docs/reports/`·ideation=`<org>/docs/ideation/`(org 계층·cross-repo), INDEX=각 계층 폴더별.
 
 ## R / U / D
 - **R** — `solosquad workflow list` / `show <id>`.
@@ -88,4 +88,4 @@ pm_conventions:
 - ✅ "intent 매칭: new-build 74, improvement 41. new-build base. 시작점이 아이디어인지 요구사항인지 모호 — 되묻기 권고."
 
 ## Reference
-- `skills/skill-core/primitive-core.md`(작성 표준) · `assets/workflows/README.md` · `docs/prd/v1.3.7-*.md` §3.6·§3.7
+- `skills/skill-core/primitive-core.md`(작성 표준) · `assets/workflows/README.md` · `docs/product/prd/v1.3.7-*.md` §3.6·§3.7

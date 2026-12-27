@@ -1,7 +1,7 @@
 # solosquad (v2 Python engine)
 
 The v2 rewrite of SoloSquad (ideation `docs/ideation/260803-solosquad-architecture-redesign.md`
-decision 1). Plan and implementation status: [`docs/prd/v2.0.0_orchestration-and-harness-platform.md`](../docs/prd/v2.0.0_orchestration-and-harness-platform.md) §9.
+decision 1). Plan and implementation status: [`docs/product/prd/v2.0.0_orchestration-and-harness-platform.md`](../docs/product/prd/v2.0.0_orchestration-and-harness-platform.md) §9.
 
 The v1.4.3 TypeScript code at the repository root keeps running until v2.0.0 ships; this
 directory does not touch it.
@@ -27,7 +27,7 @@ uv run solosquad agents watch -s ~/clients/moa                       # follow th
 
 The engine has no demo mode any more (removed 2026-11-13). The demo is frontend-only, on the
 marketing site — demo accounts, login and the usage it records (what is and is not collected):
-[`docs/runbooks/marketing.md`](../docs/runbooks/marketing.md).
+[`docs/operations/website-deployment.md`](../docs/operations/website-deployment.md).
 
 ## Develop
 

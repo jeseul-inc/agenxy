@@ -6,7 +6,7 @@
 > 스스로 실천). **드리프트 0** = single-source.
 >
 > 근거: `docs/ideation/260617-skill-md-authoring-best-practices.md` · `260618-{agent,workflow,goal,
-> cron}-authoring-best-practices.md` · `docs/prd/v1.3.7-*.md` + agentskills.io 공개 스펙.
+> cron}-authoring-best-practices.md` · `docs/product/prd/v1.3.7-*.md` + agentskills.io 공개 스펙.
 
 ## 목차
 - **§0 primitive 분류 + 단위·조립 관계** (5종이 무엇이고 어떻게 엮이나)

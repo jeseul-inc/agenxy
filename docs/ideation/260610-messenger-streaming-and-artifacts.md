@@ -311,5 +311,5 @@ Discord 엔 사이드 캔버스가 없다. 산출물을 "1급 객체 + 채팅엔
 - [Research productivity guide] — https://promptrevolution.poltextlab.com/enhancing-research-productivity-a-comprehensive-guide-to-canvas-and-artifacts-in-genai-interfaces/
 
 **내부 연결 문서**
-- `docs/prd/v1.4.0-session-orchestration.md`, `docs/prd/v1.3.0-dev-confirm-gate-live.md`
+- `docs/product/prd/v1.4.0-session-orchestration.md`, `docs/product/prd/v1.3.0-dev-confirm-gate-live.md`
 - `docs/ideation/260605-ochestrator-session.md`

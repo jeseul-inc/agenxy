@@ -1437,4 +1437,4 @@ auxiliary:
 - [issue #413 — Cross-CLI Agent Orchestration](https://github.com/NousResearch/hermes-agent/issues/413)
 - 관련 사내 문서 — [[260803-solosquad-architecture-redesign]] §0.0.7(미결 대장) · §B1 · §C1 · §C3 · §D2 ·
   [[260514-harness-pattern-adoption]] · [[260605-ochestrator-session]] ·
-  `docs/trend-record/2026-05-11-baseline-survey.md` §3(Hermes 1차 조사, 3개월 전)
+  `docs/research/trends/2026-05-11-baseline-survey.md` §3(Hermes 1차 조사, 3개월 전)
