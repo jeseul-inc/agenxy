@@ -1,7 +1,7 @@
 // `/terms` on the marketing site — the terms of use (2026-12-05). Laid out like the privacy policy
 // (Policy.tsx: same top bar, panel, contents and compact footer); the text is messages/terms.ts —
 // Korean is authoritative, en · zh-CN say so at the top. Draft pending legal review — tracked in
-// docs/runbooks/marketing.md, never shown on the page.
+// docs/operations/website-deployment.md, never shown on the page.
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { SITE } from './messages/site';

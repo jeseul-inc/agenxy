@@ -14,7 +14,7 @@
   <a href="https://agenxy.app">公式サイト</a> ·
   <strong><a href="#quick-start">クイックスタート</a></strong> ·
   <a href="python/README.md">Python ガイド</a> ·
-  <a href="docs/roadmap.md">ロードマップ</a>
+  <a href="docs/product/roadmap.md">ロードマップ</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.kr.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>日本語</strong></p>
@@ -84,14 +84,14 @@ uv run solosquad --help
 ## 主な機能
 
 - **[Web オフィス](web/src/views)** — 仕事の依頼から進捗と成果の確認までを一か所で行えます。
-- **[承認](docs/prd/v2.1.0_customer-web.md)** — 承認が必要な段階でチームは作業を止め、責任者の判断を待ちます。
+- **[承認](docs/product/prd/v2.1.0_customer-web.md)** — 承認が必要な段階でチームは作業を止め、責任者の判断を待ちます。
 
 ### v1.4.3
 
 - **[AI チーム](agents/specialists)** — Chief がプロダクト、開発、事業、ブランドの 4 分野で 14 の専門エージェントをまとめます。
 - **[スキル](skills)** — 市場調査、製品要件の作成、振り返りの手順を再利用できます。
 - **[定期実行](crons)** — 内蔵スケジューラーで朝の報告と夕方の振り返りを実行します。
-- **[組織別の記憶](docs/architecture.md)** — 意思決定や実験、作業の履歴を組織ごとに保存します。
+- **[組織別の記憶](docs/product/architecture.md)** — 意思決定や実験、作業の履歴を組織ごとに保存します。
 
 ## 仕組み
 
@@ -127,14 +127,14 @@ v1 では Discord ボットがメッセージを Chief に渡します。ルー�
 ## ドキュメント
 
 - [v1 CLI リファレンス](https://github.com/jeseul-inc/agenxy/blob/baa7fcae5df30abfbd023a6515f1bd47fcca2d31/README.md)
-- [アーキテクチャ](docs/architecture.md) · [変更履歴](CHANGELOG.md)
+- [アーキテクチャ](docs/product/architecture.md) · [変更履歴](CHANGELOG.md)
 
-## [ロードマップ](docs/roadmap.md)
+## [ロードマップ](docs/product/roadmap.md)
 
 - **[v2.0 · Python](python/pyproject.toml)** — PyPI での公開を準備中です。公開までは上記の手順でソースから実行してください。
-- **[v2.1](docs/prd/v2.1.0_customer-web.md)** — Web ワークスペース、承認と報告
-- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — 草案では macOS と Linux に `curl`、Windows PowerShell に `irm` を使う予定です。インストーラーはバージョン別のアーカイブを SHA-256 で検証してから初期設定を開始します。
-- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — 導入支援とブラウザー自動化
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — Web ワークスペース、承認と報告
+- **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — 草案では macOS と Linux に `curl`、Windows PowerShell に `irm` を使う予定です。インストーラーはバージョン別のアーカイブを SHA-256 で検証してから初期設定を開始します。
+- **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — 導入支援とブラウザー自動化
 
 ## コミュニティとサポート
 

@@ -426,5 +426,5 @@ v2.1.0 제목 `Opus 4.8-tuned pm-ai-shipping audits` 가 불편한 사실 하나
 - 사내 — [[260810-hermes-agent-orchestration-topology]] §15.2 · §16.6 ·
   [[260810-gstack-skill-harness]] §3 · §8.3 · [[260810-bmad-method-skill-lifecycle]] §7 ·
   [[260803-solosquad-architecture-redesign]] §B2 · §0.0.3 · §0.0.5 ·
-  `docs/prd/v1.1-multi-agent-team-architecture.md`(pm-skills 를 통합 입력으로 인용) ·
-  `docs/prd/v1.3.6-skill-agent-authoring-internalization.md`
+  `docs/product/prd/v1.1-multi-agent-team-architecture.md`(pm-skills 를 통합 입력으로 인용) ·
+  `docs/product/prd/v1.3.6-skill-agent-authoring-internalization.md`

@@ -123,7 +123,7 @@ describe('what the policy states matches the Worker', () => {
   });
 
   it('the D1 location hint the policy states is the one the deploy steps create', () => {
-    const runbook = readFileSync(join(root, 'docs', 'runbooks', 'marketing.md'), 'utf8');
+    const runbook = readFileSync(join(root, 'docs', 'operations', 'website-deployment.md'), 'utf8');
     expect(runbook).toContain('d1 create agenxy-site --location apac');
     expect(text('ko')).toContain('아시아 · 태평양(APAC)');
   });

@@ -4,9 +4,9 @@
 
 | 일자 | 종류 | 주제 | 파일 |
 |---|---|---|---|
-| 2026-06-16 | Event Record | 커스터마이즈↔upstream reconciliation: 4패턴 (Claude Code 플러그인 / copier 3-way / oh-my-zsh custom) | [2026-06-16-customization-upstream-reconciliation.md](./2026-06-16-customization-upstream-reconciliation.md) |
-| 2026-05-13 | Event Record | Tier 1 확장: paperclip / claw3d / Ralphathon (#8–#10) | [2026-05-13-tier1-expansion.md](./2026-05-13-tier1-expansion.md) |
-| 2026-05-11 | Baseline Survey | 7개 레퍼런스 × 3축 진단 (최초 베이스라인) | [2026-05-11-baseline-survey.md](./2026-05-11-baseline-survey.md) |
+| 2026-06-16 | Event Record | 커스터마이즈↔upstream reconciliation: 4패턴 (Claude Code 플러그인 / copier 3-way / oh-my-zsh custom) | [2026-06-16-customization-upstream-reconciliation.md](2026-06-16-customization-upstream-reconciliation.md) |
+| 2026-05-13 | Event Record | Tier 1 확장: paperclip / claw3d / Ralphathon (#8–#10) | [2026-05-13-tier1-expansion.md](2026-05-13-tier1-expansion.md) |
+| 2026-05-11 | Baseline Survey | 7개 레퍼런스 × 3축 진단 (최초 베이스라인) | [2026-05-11-baseline-survey.md](2026-05-11-baseline-survey.md) |
 
 ---
 

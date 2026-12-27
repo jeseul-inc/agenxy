@@ -4,7 +4,7 @@
 // Policy.tsx.
 //
 // Legal review: provisionally passed (임시 통과, 2026-12-07 — 결정 70), no lawyer yet. Do not show that on the page; track it
-// in docs/runbooks/marketing.md. The imweb policy was used only as a list of the sections a Korean SaaS
+// in docs/operations/website-deployment.md. The imweb policy was used only as a list of the sections a Korean SaaS
 // policy covers; every sentence here describes what this site's code does:
 //   - inquiries · inquiry_log: marketing/migrations/0001…0004, src/inquiry.ts (retain_until = sent +
 //     RETAIN_DAYS 365; the daily sweep, cron "17 3 * * *" UTC = 12:17 KST)
@@ -16,12 +16,12 @@
 //   - browser storage: solosquad.locale · solosquad.theme · solosquad.companyCode · the demo's view
 //     settings; sessionStorage solosquad.demoPrefill (ID + number, removed when /demo opens)
 //   - Cloudflare, Inc. (US) hosts the Worker and D1; the D1 location hint is `apac`
-//     (docs/runbooks/marketing.md deploy step 3); D1 Time Travel keeps deleted rows restorable ≤ 30 days
+//     (docs/operations/website-deployment.md deploy step 3); D1 Time Travel keeps deleted rows restorable ≤ 30 days
 //   - no mail provider yet (src/mail.ts is a no-op); no ad pixels, no external fonts
 //   - analytics (2026-12-07 — user: "구글 태그 매니저(구글 애널리틱스, ms clarity, bigquery 쓸거임"): the marketing
 //     build's <head> loads Google Tag Manager (GTM-WKVMJRKC, web/vite.config.ts), which
 //     loads Google Analytics 4 and Microsoft Clarity; GA4 exports to BigQuery. The settings this text promises are
-//     kept in docs/runbooks/marketing.md "Analytics" (GA4 retention 14 months · Google signals and ads personalisation
+//     kept in docs/operations/website-deployment.md "Analytics" (GA4 retention 14 months · Google signals and ads personalisation
 //     off · BigQuery tables expire after 14 months · Clarity masking strict)
 // When any of these change, change this text, SITE.policyEffective and CONSENT_VERSION together.
 import type { Locale } from '../../i18n';

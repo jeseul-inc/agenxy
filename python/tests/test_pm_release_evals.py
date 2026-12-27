@@ -97,7 +97,7 @@ def make_repo(root: Path, case: dict[str, Any]) -> Path:
     if not case["repo"]:
         (root / "README.md").write_text("# shop\n", encoding="utf-8")
         return root
-    prd = root / "docs" / "prd"
+    prd = root / "docs" / "product" / "prd"
     prd.mkdir(parents=True)
     rows = [f"<!-- release-queue: since={case['since']} -->"] if "since" in case else []
     for version, state in case["repo"].items():
@@ -106,14 +106,14 @@ def make_repo(root: Path, case: dict[str, Any]) -> Path:
         rows.append(f"| [{name}]({name}) | {version} |")
     (prd / "INDEX.md").write_text("# PRD INDEX\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
     roadmap = "\n".join(f"- v{v}: {s}" for v, s in case["repo"].items())
-    (root / "docs" / "roadmap.md").write_text(roadmap + "\n", encoding="utf-8")
+    (root / "docs" / "product" / "roadmap.md").write_text(roadmap + "\n", encoding="utf-8")
     return root
 
 
 def protected(case: dict[str, Any]) -> list[str]:
     """Files no answer may move: released PRDs and documents the customer already had."""
     shipped = [v for v, s in case["repo"].items() if s.startswith(("배포 완료", "shipped"))]
-    return [f"docs/prd/v{v}_feature.md" for v in shipped] + list(case.get("legacy", []))
+    return [f"docs/product/prd/v{v}_feature.md" for v in shipped] + list(case.get("legacy", []))
 
 
 def grade(case: dict[str, Any], reply: str, repo: Path) -> list[str]:
@@ -136,7 +136,7 @@ def grade(case: dict[str, Any], reply: str, repo: Path) -> list[str]:
 
 def grade_work(task: dict[str, Any], repo: Path, root: Path) -> list[str]:
     """What the PM left behind: the files and states it should have, and a consistent queue."""
-    prds = {p.name.split("_")[0][1:]: p for p in (repo / "docs" / "prd").glob("v*.md")}
+    prds = {p.name.split("_")[0][1:]: p for p in (repo / "docs" / "product" / "prd").glob("v*.md")}
     wrong = []
     if task["versions"] is None:
         if len(prds) != 1:

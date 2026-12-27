@@ -1,4 +1,4 @@
-# agenxy.app marketing operations
+# agenxy.app 배포와 운영
 
 [Worker source](../../marketing/) · [SEO and GEO baseline](../reports/seo-geo/baseline_261227.md)
 
@@ -20,7 +20,7 @@ or example data (C62).
 
 - **Static pages**: the marketing build of `web/` (`npm --prefix ../web run build:marketing` →
   `marketing/public/`), served by Workers Static Assets. `/login`, `/login/help`, `/demo`,
-  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `docs/manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
+  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `docs/product/manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
   gets a **301 to `/privacy`** from the Worker (it runs first for that path).
 - **The demo** (`/demo/app/…`, 2026-11-13): the customer web's own screens running in the
   browser against an in-memory engine (`web/src/demo/`) — the example company 모아 리빙 and its
@@ -102,31 +102,9 @@ password still takes the last four digits. **The messenger field is gone** — `
 - `src/mail.ts` `sendDemoMail` is the hook for mailing the account later — it sends nothing yet, so
   the completion screen promises no mail.
 
-## Search engines and AI search (PRD v2.1.2)
+## Search engines and AI search
 
-`npm run build:web` ends with `web/scripts/prerender.mjs`, which draws every public page in every
-language into `public/` — text, title, description, canonical, hreflang, link preview, JSON-LD — so a
-crawler that runs no JavaScript reads the whole page.
-
-- **Addresses**: ko has no prefix, `/en/…`, `/zh/…` (`web/src/marketing/routes.ts` — the one list the
-  router, the pre-render, the sitemap and the tests read). Nobody is redirected by language; a strip
-  offers the reader's own. `/docs` is a 301 to the first chapter.
-- **Words**: titles and descriptions `web/src/marketing/messages/seo.ts` · the landing's questions
-  `messages/faq.ts` (also the FAQPage data and `llms.txt`).
-- **Files**: `robots.txt` · `sitemap.xml` · `llms.txt` · `llms-full.txt` (`.ko.txt`) ·
-  `/docs/<chapter>.md` (ko, `/en/…`) · `_headers` — `web/src/marketing/seo/files.ts`. `lastmod` is the
-  day of the last commit to the page's words, so build from a full clone (a shallow one leaves it out).
-- **AI training crawlers**: `ALLOW_AI_TRAINING` in `seo/files.ts` (S3) — `false`: closed to them, open to
-  search and answer crawlers. Cloudflare's dashboard must agree:
-  - Security → Settings → *AI Crawler and Agent access policies*: Search and Agents **Allow**, Training
-    **Disallow**. Never **Block**: since 2026-09-15 it also blocks Googlebot, Bingbot and Applebot, which
-    crawl for search and training alike.
-  - *Bot Preference Sync* (formerly managed robots.txt) **off** once the site serves its own
-    `robots.txt`: it puts Cloudflare's list on top of ours, and that list closes the site to Baiduspider.
-  - With the sync off, Disallow is only a request, so block the training-only crawlers one by one under
-    AI Crawl Control → Security (Amazonbot, Bytespider, CCBot, ClaudeBot, GPTBot, Meta-ExternalAgent).
-- **Not indexed**: `/login`, `/login/help`, `/demo` (each language), `/demo/app/…`, `/api/…`.
-- **Preview images**: `web/src/marketing/brand/og/`, redrawn by hand with `web/scripts/og-images.mjs`.
+See [search strategy, crawler settings and verification](../marketing/seo-geo.md).
 
 ## D1 schema (`migrations/0001_init.sql` · `0002_company_no.sql` · `0003_demo_accounts.sql` · `0004_demo_auto_issue.sql`, PRD §3.6.3)
 
@@ -312,9 +290,35 @@ Clarity keeps recordings 30 days and heatmaps 13 months (its own retention, as t
 
 ## Deploy
 
-**Routine deploys are Claude's (2026-12-20 — user: "니가 배포해").** Once a PR is merged to main
-and main's CI is green, Claude deploys from an up-to-date `main`: `cd marketing && npm run deploy`
-(step 7), then checks agenxy.app serves the new build. Never from a feature branch.
+**agenxy.app goes out through GitHub Actions, after the owner approves** (PRD v2.1.3 D3, user
+2026-12-27 — replaces the hand deploy delegated on 2026-12-20). `.github/workflows/deploy-site.yml`:
+
+1. A merge to main with green CI starts `Deploy site`. It compares the commit with
+   `agenxy.app/version.txt` and stops there when nothing the site is built from changed.
+2. It builds the site without any secret, then waits. The owner opens the run, reads the list of
+   changed files in its summary, and presses **Review deployments → production → Approve**. A newer
+   merge replaces a run that is still waiting.
+3. It deploys, then checks that the live site serves this commit and that the main pages answer.
+
+- **D1 migrations are not run by the workflow.** When a merge adds a file to `marketing/migrations/`
+  the summary says so: run `npm run migrate:remote` before approving.
+- **Again by hand:** Actions → Deploy site → Run workflow (main only; same approval).
+- **`www/`** is a Worker of its own and is not covered (step 8).
+- **The token** (`CLOUDFLARE_API_TOKEN`) is a secret of the `production` environment, not of the
+  repository, so no other workflow can read it — the engine release must never use this
+  environment. Only the owner creates, enters and replaces it. `CLOUDFLARE_ACCOUNT_ID` sits
+  beside it only to stay out of the public logs. Token permissions: Workers Scripts (edit) on the
+  account and Workers Routes (edit) on the `agenxy.app` zone, nothing else.
+- **When Actions is down:** `npm run deploy` in `marketing/` from an up-to-date, green main, with the
+  owner's go-ahead. It leaves no `version.txt`, so the next workflow run deploys again.
+
+### Rollback
+
+1. Cloudflare dashboard → Workers → `agenxy-site` → Deployments → the last good version → Rollback
+   (or `cd marketing && npx wrangler rollback`). Pages and Worker code go back together, at once.
+2. D1 data and migrations do not go back. A migration must therefore work with the previous Worker.
+3. Revert the commit on main. The next `Deploy site` run compares with the rolled-back version, so
+   leave it unapproved until the revert is in.
 
 The one-time setup below (Cloudflare login, D1, secrets, the domain) stays with the owner:
 

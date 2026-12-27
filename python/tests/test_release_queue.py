@@ -28,7 +28,7 @@ rq = _load()
 
 def repo(root: Path, versions: dict[str, str], since: str | None = None) -> Path:
     """A repository with one PRD per version; the value is the text after `**상태:**`."""
-    prd = root / "docs" / "prd"
+    prd = root / "docs" / "product" / "prd"
     prd.mkdir(parents=True)
     rows = [f"<!-- release-queue: since={since} -->"] if since else []
     for v, state in versions.items():
@@ -38,7 +38,7 @@ def repo(root: Path, versions: dict[str, str], since: str | None = None) -> Path
         )
         rows.append(f"| [{name}]({name}) | **{v}** |")
     (prd / "INDEX.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
-    (root / "docs" / "roadmap.md").write_text(
+    (root / "docs" / "product" / "roadmap.md").write_text(
         "\n".join(f"- v{v}" for v in versions), encoding="utf-8"
     )
     return root
@@ -50,7 +50,7 @@ def run(root: Path, *args: str) -> int:
 
 
 def names(root: Path) -> list[str]:
-    return sorted(p.name for p in (root / "docs" / "prd").glob("v*.md"))
+    return sorted(p.name for p in (root / "docs" / "product" / "prd").glob("v*.md"))
 
 
 def test_a_consistent_queue_passes(tmp_path: Path) -> None:
@@ -87,7 +87,7 @@ def test_broken_queues_are_named(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], file: str, text: str | None, message: str
 ) -> None:
     r = repo(tmp_path, {"1.0.0": "배포 완료", "1.0.1": "계획"})
-    path = r / "docs" / file
+    path = r / "docs" / "product" / file
     if text is None:
         path.unlink()
     else:
@@ -119,7 +119,7 @@ def test_shift_previews_and_then_moves_minors_with_their_patches(tmp_path: Path)
         {"2.1.0": "배포 완료", "2.2.0": "계획", "2.2.1": "계획", "2.3.0": "계획", "2.5.0": "계획"},
     )
     (r / "README.md").write_text(
-        "[next](docs/prd/v2.2.0_feature-2-2-0.md) and [then](docs/prd/v2.3.0_feature-2-3-0.md)",
+        "[next](docs/product/prd/v2.2.0_feature-2-2-0.md) and [then](docs/product/prd/v2.3.0_feature-2-3-0.md)",
         encoding="utf-8",
     )
     before = names(r)
@@ -133,11 +133,11 @@ def test_shift_previews_and_then_moves_minors_with_their_patches(tmp_path: Path)
         "v2.4.0_feature-2-3-0.md",
         "v2.5.0_feature-2-5-0.md",  # the gap at 2.4 absorbs the move
     ]
-    moved = (r / "docs" / "prd" / "v2.3.0_feature-2-2-0.md").read_text(encoding="utf-8")
+    moved = (r / "docs" / "product" / "prd" / "v2.3.0_feature-2-2-0.md").read_text(encoding="utf-8")
     assert moved.startswith("# v2.3.0 — Feature\n\n> **재번호:** 구 v2.2.0")
     assert "Built on v2.2.0." in moved  # prose is listed for a person, never rewritten
     assert (r / "README.md").read_text(encoding="utf-8") == (
-        "[next](docs/prd/v2.3.0_feature-2-2-0.md) and [then](docs/prd/v2.4.0_feature-2-3-0.md)"
+        "[next](docs/product/prd/v2.3.0_feature-2-2-0.md) and [then](docs/product/prd/v2.4.0_feature-2-3-0.md)"
     )
     assert "v2.2.0" not in "".join(names(r))
 

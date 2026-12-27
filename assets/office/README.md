@@ -1,7 +1,7 @@
 # Office 3D assets
 
 Clay isometric office for the web office scene. The spec is
-[`docs/design/office-asset-contract.md`](../../docs/design/office-asset-contract.md), and the
+[`docs/product/design/office-asset-contract.md`](../../docs/product/design/office-asset-contract.md), and the
 art direction is DESIGN.md `## 사무실 장면` v3. **The source of truth is `scripts/`**: every
 shape, material and pose is built by Blender Python from an empty scene. `src/*.blend` is a
 build output, gitignored, and no downloaded models, textures or HDRIs are used.

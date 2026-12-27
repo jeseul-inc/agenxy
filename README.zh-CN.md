@@ -14,7 +14,7 @@
   <a href="https://agenxy.app">官网</a> ·
   <strong><a href="#quick-start">快速开始</a></strong> ·
   <a href="python/README.md">Python 指南</a> ·
-  <a href="docs/roadmap.md">路线图</a>
+  <a href="docs/product/roadmap.md">路线图</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.kr.md">한국어</a> · <strong>简体中文</strong> · <a href="README.ja.md">日本語</a></p>
@@ -84,14 +84,14 @@ uv run solosquad --help
 ## 核心功能
 
 - **[网页办公室](web/src/views)** — 在同一处安排任务、跟踪进度并查看结果。
-- **[负责人审批](docs/prd/v2.1.0_customer-web.md)** — 遇到审批环节时，团队会等待负责人做出决定再继续。
+- **[负责人审批](docs/product/prd/v2.1.0_customer-web.md)** — 遇到审批环节时，团队会等待负责人做出决定再继续。
 
 ### v1.4.3
 
 - **[AI 团队](agents/specialists)** — Chief 协调产品、工程、业务和品牌四个领域的 14 个专业智能体。
 - **[可复用技能](skills)** — 复用市场调研、产品需求文档和复盘流程。
 - **[定时任务](crons)** — 使用内置调度器运行晨报和晚间回顾。
-- **[组织记忆](docs/architecture.md)** — 各组织分别保存决策、实验和工作记录。
+- **[组织记忆](docs/product/architecture.md)** — 各组织分别保存决策、实验和工作记录。
 
 ## 工作原理
 
@@ -127,14 +127,14 @@ flowchart TD
 ## 文档
 
 - [v1 命令行参考](https://github.com/jeseul-inc/agenxy/blob/baa7fcae5df30abfbd023a6515f1bd47fcca2d31/README.md)
-- [架构](docs/architecture.md) · [更新日志](CHANGELOG.md)
+- [架构](docs/product/architecture.md) · [更新日志](CHANGELOG.md)
 
-## [路线图](docs/roadmap.md)
+## [路线图](docs/product/roadmap.md)
 
 - **[v2.0 · Python](python/pyproject.toml)** — 正在准备通过 PyPI 发布。在软件包发布前，请使用上面的源码运行方式。
-- **[v2.1](docs/prd/v2.1.0_customer-web.md)** — 网页工作区、审批与报告
-- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — 草案计划在 macOS 和 Linux 上使用 `curl`，在 Windows PowerShell 中使用 `irm`。安装程序将通过 SHA-256 校验版本压缩包，再进入初始设置。
-- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — 引导式配置和浏览器自动化
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — 网页工作区、审批与报告
+- **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — 草案计划在 macOS 和 Linux 上使用 `curl`，在 Windows PowerShell 中使用 `irm`。安装程序将通过 SHA-256 校验版本压缩包，再进入初始设置。
+- **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — 引导式配置和浏览器自动化
 
 ## 社区与支持
 
