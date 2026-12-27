@@ -8,7 +8,7 @@ category: planning
 used_by: ["product-manager", "chief"]
 dev_capability: false
 triggers:
-  keyword: ["업무 문서", "지식 원본", "문서 정리", "문서 어디", "문서 분류", "docs 정리", "prd 어디", "리포트 어디", "문서 최신화", "배포 전 문서", "docs 매니저", "INDEX", "버전", "배포 순서", "재번호", "release order"]
+  keyword: ["업무 문서", "지식 원본", "문서 정리", "문서 어디", "문서 분류", "docs 정리", "prd 어디", "리포트 어디", "문서 최신화", "배포 전 문서", "docs 매니저", "INDEX", "버전 확인", "배포 순서 확인", "재번호", "release order"]
 pm_conventions:
   anti_sycophancy: true
   hard_gate: true

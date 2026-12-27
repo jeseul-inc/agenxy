@@ -9,7 +9,9 @@ used_by: ["product-manager", "chief"]
 dev_capability: false
 triggers:
   keyword:
-    - "prd"
+    - "prd 작성"
+    - "prd 수정"
+    - "write prd"
     - "요구사항 문서"
     - "design doc"
     - "기획서"
