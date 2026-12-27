@@ -57,7 +57,7 @@ jobs:
           if [[ "$live" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$live^{commit}"; then
             # everything the marketing build and the Worker read
             changed=$(git diff --name-only "$live" "$SHA" -- \
-              web marketing assets agents identity/logo docs/manual CHANGELOG.md)
+              web marketing assets agents identity/logo docs/product/manual CHANGELOG.md)
             [ -n "$changed" ] || deploy=false
           else
             live="" changed="(the live version is unknown)"

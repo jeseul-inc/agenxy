@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   # A PR that only touches planning documents skips the heavy jobs. The list names the documents no
-  # test or build reads: docs/manual, docs/runbooks and CHANGELOG.md feed web/, and one python test
+  # test or build reads: docs/product/manual, docs/operations and CHANGELOG.md feed web/, and one python test
   # reads the v2.2.0 PRD. When in doubt, leave a path out: an unlisted file runs everything.
   changes:
     runs-on: ubuntu-latest
@@ -38,8 +38,8 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             files=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)
             printf '%s\n' "$files"
-            planning='^docs/((prd|research|ideation)/|(roadmap|architecture)\.md$)'
-            read_by_tests='^docs/prd/v2\.2\.0_'
+            planning='^docs/((product/prd|research|ideation)/|product/(roadmap|architecture)\.md$)'
+            read_by_tests='^docs/product/prd/v2\.2\.0_'
             if [ -n "$files" ] \
               && ! grep -qvE "$planning" <<< "$files" \
               && ! grep -qE "$read_by_tests" <<< "$files"; then

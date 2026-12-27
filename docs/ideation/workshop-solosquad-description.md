@@ -12,7 +12,7 @@
 >
 > **주의.** 본 문서는 워크샵 교보재(ideation)이며 확정 기획(PRD)이 아니다. 구조·기능
 > 서술은 **2026-06-26 코드/문서 직독 근거(v1.3.11 기준)**, 외부 레퍼런스는 `README.md`
-> References 표 + `docs/trend-record/` 베이스라인 근거. 차용/거절 결정은 CHANGELOG 출처를
+> References 표 + `docs/research/trends/` 베이스라인 근거. 차용/거절 결정은 CHANGELOG 출처를
 > 병기한다.
 >
 > **용어 갱신(v1.3.6+).** 초판이 쓰던 통칭 **"자산(asset)"** 은 v1.3.6~v1.3.7 에서
@@ -677,7 +677,7 @@ Chief · TRIAGE ── kind 분류 (triage skill): chat / workflow / cron / goal
 - `skills/{scqa,five-whys,tdcc}` (workflow) + `skills/{mece,xyz-hypothesis}` (skill) — RO-PNA
   6-Phase 의 재배치된 조각들
 - `src/cron/crons.ts` — 빌트인 cron 4종 레지스트리; `src/bot/goal-validate.ts` — goal validator
-- `docs/prd/product-roadmap.md` §2 — 제품 목표 3축(멀티 프로덕트·24/7 자율팀·실험 기획)
+- `docs/product/prd/product-roadmap.md` §2 — 제품 목표 3축(멀티 프로덕트·24/7 자율팀·실험 기획)
 - `docs/ideation/260621-multi-repo-execution.md` — Model B 경로참조·`--add-dir`·매니페스트·
   드롭박스 패턴·primitive 비교표
 - `docs/ideation/260621-workflow-goal-planning-evolution.md` — RO-PNA 5대 원칙·spec-kit

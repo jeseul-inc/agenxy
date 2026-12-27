@@ -14,7 +14,7 @@
   <a href="https://agenxy.app">Website</a> ·
   <strong><a href="#quick-start">Quick start</a></strong> ·
   <a href="python/README.md">Python guide</a> ·
-  <a href="docs/roadmap.md">Roadmap</a>
+  <a href="docs/product/roadmap.md">Roadmap</a>
 </p>
 
 <p align="center"><strong>English</strong> · <a href="README.kr.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
@@ -84,14 +84,14 @@ Follow the [Python guide](python/README.md) to initialize an organization, conne
 ## Core features
 
 - **[Web office](web/src/views)** — Assign tasks, track progress and review results in one place.
-- **[Approvals](docs/prd/v2.1.0_customer-web.md)** — When a workflow reaches an approval step, the team waits for your decision before continuing.
+- **[Approvals](docs/product/prd/v2.1.0_customer-web.md)** — When a workflow reaches an approval step, the team waits for your decision before continuing.
 
 ### v1.4.3
 
 - **[AI team](agents/specialists)** — Chief coordinates 14 specialists across product, engineering, business and brand.
 - **[Reusable skills](skills)** — Use a research plan, a product brief or a retrospective as a starting point.
 - **[Scheduled tasks](crons)** — Run a morning briefing and an evening review with the built-in scheduler.
-- **[Organization memory](docs/architecture.md)** — Keep each business’s decisions, experiments and work history in its own workspace.
+- **[Organization memory](docs/product/architecture.md)** — Keep each business’s decisions, experiments and work history in its own workspace.
 
 ## How it works
 
@@ -127,14 +127,14 @@ In v1, the Discord bot passes messages to Chief. The router selects specialist i
 ## Documentation
 
 - [v1 CLI reference](https://github.com/jeseul-inc/agenxy/blob/baa7fcae5df30abfbd023a6515f1bd47fcca2d31/README.md)
-- [Architecture](docs/architecture.md) · [Release notes](CHANGELOG.md)
+- [Architecture](docs/product/architecture.md) · [Release notes](CHANGELOG.md)
 
-## [Roadmap](docs/roadmap.md)
+## [Roadmap](docs/product/roadmap.md)
 
 - **[v2.0 · Python](python/pyproject.toml)** — PyPI packaging is in progress. Use the source checkout until a release is published.
-- **[v2.1](docs/prd/v2.1.0_customer-web.md)** — Web workspace, approvals and reporting
-- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — The draft proposes `curl` for macOS/Linux and `irm` for Windows PowerShell. The installer will verify a versioned release archive with SHA-256 before onboarding.
-- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — Guided onboarding and browser automation
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — Web workspace, approvals and reporting
+- **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — The draft proposes `curl` for macOS/Linux and `irm` for Windows PowerShell. The installer will verify a versioned release archive with SHA-256 before onboarding.
+- **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — Guided onboarding and browser automation
 
 ## Community & support
 

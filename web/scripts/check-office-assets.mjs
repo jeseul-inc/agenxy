@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check office GLBs against the asset contract (docs/design/office-asset-contract.md) — the same
+// Check office GLBs against the asset contract (docs/product/design/office-asset-contract.md) — the same
 // check the web runs in development and the tests run on the placeholder.
 //
 //   npm --prefix web run check:office-assets                       # assets/office/export/

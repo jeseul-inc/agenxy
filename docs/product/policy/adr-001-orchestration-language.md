@@ -73,7 +73,7 @@
 
 ## 2. 배경 — 왜 이 ADR 이 뒤집힌 결론을 담는가
 
-`docs/prd/v2.0.0_orchestration-and-harness-platform.md`(rev4) 와
+`docs/product/prd/v2.0.0_orchestration-and-harness-platform.md`(rev4) 와
 `docs/ideation/260803-solosquad-architecture-redesign.md` §A1 은 **TS 유지**를 권고했다.
 그 권고는 기각되지 않았다 — **전제가 바뀌어 무효화**됐다.
 
@@ -126,7 +126,7 @@ rev4 §0.1 의 논증 구조는 다음과 같았다.
 | `analyze/` | 2,413 | eval 채점 · trigger-rate · A/B · train/val split · refine 게이트 · originality |
 | `cron/` | 2,584 | 주기 실행 · freq-keyword-miner · trajectory-extractor |
 | `engine/` | 3,578 | goal 실행 루프 · evaluator · tracker |
-| (예정) VMS 시뮬레이션 | — | `docs/prd/v2.7.0_virtual-market-demand-simulation.md` |
+| (예정) VMS 시뮬레이션 | — | `docs/product/prd/v2.7.0_virtual-market-demand-simulation.md` |
 
 rev4 §0.2 는 Py 생태계 실수요를 *"정확히 한 곳 — v1.9.0 VMS, 현 마일스톤에서 4단계 뒤"* 로 판정했으나,
 그 판정은 **VMS 만을 셌다.** 위 표대로 채점·마이닝·평가 산술은 이미 8.5k LOC 규모로 존재하며,
@@ -216,7 +216,7 @@ TypeScript 는 **금지도 보류도 아니다 — 순서상 뒤에 있을 뿐�
 |---|---|---|
 | 메신저(Discord/Slack) 재도입 | **`v2.1.0` — 클라우드 배포와 동반** (결정 16) | 결정 4 → 9 → 16. **여부·시점 확정, 언어만 미정** |
 | 웹사이트 | 미정 | 사업계획 |
-| 웹 대시보드 | 미정 | `docs/prd/v2.x-dashboard-interaction.md` |
+| 웹 대시보드 | 미정 | `docs/product/prd/v2.x-dashboard-interaction.md` |
 
 > **결정 16 (2026-08-10) — 메신저는 `v2.1.0` 에서 클라우드 배포와 *함께* 개발한다.**
 > 아래 요건 1이 *"클라우드 배포가 착수될 것"* 인데, 그 배포 작업 자체가 요건을 만드는 작업이다.
@@ -261,10 +261,10 @@ TypeScript 는 **금지도 보류도 아니다 — 순서상 뒤에 있을 뿐�
 
 | 문서 | 관계 |
 |---|---|
-| **`docs/prd/v2.0.0_orchestration-and-harness-platform.md`** | **이 결정의 실행 계획** — 새 아키텍처 · 재작성 절차 · 분할선. 구 `v1.5.0` 을 재번호한 파일이며(결정 15), 그 rev4 본문은 Track 0 이 이 ADR 로 종결되어 **초과 대체(superseded)** 상태다. **재작성 대기** |
+| **`docs/product/prd/v2.0.0_orchestration-and-harness-platform.md`** | **이 결정의 실행 계획** — 새 아키텍처 · 재작성 절차 · 분할선. 구 `v1.5.0` 을 재번호한 파일이며(결정 15), 그 rev4 본문은 Track 0 이 이 ADR 로 종결되어 **초과 대체(superseded)** 상태다. **재작성 대기** |
 | `docs/ideation/260803-solosquad-architecture-redesign.md` | 설계 안건 18건의 출처. §A1·§A2·§T4 는 이 ADR 로 **갱신됨**, 나머지 안건(B·C·D)은 **유효** |
-| ~~`docs/prd/v1.x-llm-backend-abstraction.md`~~ | **폐기 (2026-08-08).** 10 차단점은 ideation §C1 이 하네스 5-메서드로 흡수 완료 — 그쪽이 정본이다. 원문은 git 히스토리. ⚠️ 폐기 사유 하나는 **사실오류**였다는 점: §2.1 *"Codex 는 session 개념 없음"* 은 [[260605-ochestrator-session]](rollout JSONL 영속 · `codex resume` · 자동 compaction)으로 반증됐고, ideation §C2 가 이를 판정했다 |
-| ~~`docs/prd/v1.x-workflow-goal-routine-evolution.md`~~ | **폐기 (2026-08-08).** Q1~Q7 은 `v1.1-multi-agent-team-architecture.md` §0 으로 완전 흡수(architecture.md §13.10 이 이미 *archived* 로 격하). 미구현 잔여분은 Discord 메신저 전제라 결정 4 로 소멸 |
+| ~~`docs/product/prd/v1.x-llm-backend-abstraction.md`~~ | **폐기 (2026-08-08).** 10 차단점은 ideation §C1 이 하네스 5-메서드로 흡수 완료 — 그쪽이 정본이다. 원문은 git 히스토리. ⚠️ 폐기 사유 하나는 **사실오류**였다는 점: §2.1 *"Codex 는 session 개념 없음"* 은 [[260605-ochestrator-session]](rollout JSONL 영속 · `codex resume` · 자동 compaction)으로 반증됐고, ideation §C2 가 이를 판정했다 |
+| ~~`docs/product/prd/v1.x-workflow-goal-routine-evolution.md`~~ | **폐기 (2026-08-08).** Q1~Q7 은 `v1.1-multi-agent-team-architecture.md` §0 으로 완전 흡수(architecture.md §13.10 이 이미 *archived* 로 격하). 미구현 잔여분은 Discord 메신저 전제라 결정 4 로 소멸 |
 
 > **`v2.0_python-rewrite.md` 는 만들지 않는다.** 초판이 예정했던 그 파일의 자리를
 > 위 `v2.0.0_orchestration-and-harness-platform.md` 가 차지한다 — 별도 파일을 신설하면

@@ -62,10 +62,10 @@
 ## 6. 이미 버전과 문서가 있는 저장소
 
 - 나간 번호 · 태그 · 기존 문서는 그대로 둔다. **마지막 배포 다음 번호부터** 이 규칙을 쓴다.
-- `docs/prd/INDEX.md` 에 시작점을 적는다: `<!-- release-queue: since=3.4.2 -->`
+- `docs/product/prd/INDEX.md` 에 시작점을 적는다: `<!-- release-queue: since=3.4.2 -->`
 - 기존 기획 문서는 옮기지 않고 INDEX 에 위치만 연결한다.
 
-문서가 없는 저장소는 `docs/prd/INDEX.md` · `docs/roadmap.md` · 첫 PRD 로 시작한다. 배포한 적 없는 제품의 첫 번호는 `0.1.0` 이다.
+문서가 없는 저장소는 `docs/product/prd/INDEX.md` · `docs/product/roadmap.md` · 첫 PRD 로 시작한다. 배포한 적 없는 제품의 첫 번호는 `0.1.0` 이다.
 
 ## 7. 확인
 

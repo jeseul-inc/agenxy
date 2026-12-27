@@ -1,4 +1,4 @@
-"""Shared helpers for the SoloSquad office kit (docs/design/office-asset-contract.md).
+"""Shared helpers for the SoloSquad office kit (docs/product/design/office-asset-contract.md).
 
 Blender is Z-up; the glTF exporter turns it Y-up, so glTF +Z (the open front of the
 room, the way a seated agent faces) is Blender -Y. Everything here is built in Blender

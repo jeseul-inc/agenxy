@@ -453,4 +453,4 @@ SoloSquad 는 `user/{profile,voice,preferences}.md` 와 `<org>/core/{PRINCIPLES,
 - 사내 — [[260810-hermes-agent-orchestration-topology]] §15(Footprint Ladder, ETHOS 와 대립) ·
   [[260810-openclaw-orchestration-topology]] §7.1(production LOC 규범, ETHOS 와 대립) ·
   [[260803-solosquad-architecture-redesign]] §B4 · §D1 ·
-  `docs/prd/v1.3.6-skill-agent-authoring-internalization.md` §(B) 자가개선 골격
+  `docs/product/prd/v1.3.6-skill-agent-authoring-internalization.md` §(B) 자가개선 골격

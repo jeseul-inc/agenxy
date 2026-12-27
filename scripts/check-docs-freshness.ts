@@ -5,12 +5,12 @@
  * docs·version are REPOSITORY-scoped: this checks the current repo's
  * `package.json` version against this repo's release-bound docs.
  *
- * Checks (PRD docs/prd/v1.3.8_docs-management.md §3.5):
- *   1. A frozen PRD for vN.N.N exists in docs/prd/ (repo layer).
+ * Checks (PRD docs/product/prd/v1.3.8_docs-management.md §3.5):
+ *   1. A frozen PRD for vN.N.N exists in docs/product/prd/ (repo layer).
  *   2. Core docs mention vN.N.N: roadmap, architecture, CHANGELOG, README
  *      (README.md and README.kr.md).
  *      - roadmap/architecture accept the promoted path (docs/) OR the legacy
- *        path (docs/prd/) for backward-compat (v1.3.8 promotion).
+ *        path (docs/product/prd/) for backward-compat (v1.3.8 promotion).
  *   3. Conditional: manual ko/en mention vN.N.N ONLY if they exist
  *      (manual is omitted for products where users don't read md/html docs —
  *      §3.2 †). Absent manual = skip, not fail.
@@ -40,14 +40,14 @@ const abs = (rel: string) => path.join(repoRoot, rel);
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // 1. PRD existence (repo layer, frozen). Accept new `v<ver>_name` and legacy `v<ver>-name`.
-const prdDir = abs("docs/prd");
+const prdDir = abs("docs/product/prd");
 const prdRe = new RegExp(`^v${escapeRe(version)}[_-]`);
 const prdHit =
   fs.existsSync(prdDir) && fs.readdirSync(prdDir).some((f) => prdRe.test(f));
 if (prdHit) {
-  console.log(`✓ docs/prd/ has a PRD for v${version}`);
+  console.log(`✓ docs/product/prd/ has a PRD for v${version}`);
 } else {
-  console.error(`✗ no frozen PRD for v${version} in docs/prd/ (v${version}_<name>.md)`);
+  console.error(`✗ no frozen PRD for v${version} in docs/product/prd/ (v${version}_<name>.md)`);
   failed++;
 }
 
@@ -75,15 +75,15 @@ function checkRow(label: string, candidates: string[], required = true): void {
 }
 
 // Core (required). roadmap/architecture: promoted path first, legacy fallback.
-checkRow("roadmap", ["docs/roadmap.md", "docs/prd/product-roadmap.md"]);
-checkRow("architecture", ["docs/architecture.md", "docs/prd/architecture.md"]);
+checkRow("roadmap", ["docs/product/roadmap.md", "docs/product/prd/product-roadmap.md"]);
+checkRow("architecture", ["docs/product/architecture.md", "docs/product/prd/architecture.md"]);
 checkRow("CHANGELOG", ["CHANGELOG.md"]);
 checkRow("README", ["README.md"]);
 checkRow("README(kr)", ["README.kr.md"]);
 
 // Conditional (manual — only if the product ships a manual).
-checkRow("manual(ko)", ["docs/manual/master-guide_ko.html"], false);
-checkRow("manual(en)", ["docs/manual/master-guide_en.html"], false);
+checkRow("manual(ko)", ["docs/product/manual/master-guide_ko.html"], false);
+checkRow("manual(en)", ["docs/product/manual/master-guide_en.html"], false);
 
 // 4. Invariant: no docs/ leak into the published package.
 const leak = (pkg.files ?? []).filter((f) =>
@@ -112,7 +112,7 @@ if (failed > 0) {
   console.error(
     `\ndocs-check: ${failed} failure(s). Update release-bound docs ` +
       `(roadmap / architecture / CHANGELOG / README, + manual if present) to ` +
-      `mention v${version}, ensure a docs/prd/ PRD exists, and keep docs/ out ` +
+      `mention v${version}, ensure a docs/product/prd/ PRD exists, and keep docs/ out ` +
       `of package.json files before publishing.`,
   );
   process.exit(1);

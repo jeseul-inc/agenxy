@@ -1,4 +1,4 @@
-# agenxy.app marketing operations
+# agenxy.app 배포와 운영
 
 [Worker source](../../marketing/) · [SEO and GEO baseline](../reports/seo-geo/baseline_261227.md)
 
@@ -20,7 +20,7 @@ or example data (C62).
 
 - **Static pages**: the marketing build of `web/` (`npm --prefix ../web run build:marketing` →
   `marketing/public/`), served by Workers Static Assets. `/login`, `/login/help`, `/demo`,
-  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `docs/manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
+  `/privacy` (the privacy policy), `/docs/<chapter>` (the product manual, read from `docs/product/manual/` at build time) and `/changelog` (`CHANGELOG.md`, 2026-12-20) are one HTML file each, per language (below); `/demo/app/…` is one page with its own router. Any other address is a real 404. `/policy`
   gets a **301 to `/privacy`** from the Worker (it runs first for that path).
 - **The demo** (`/demo/app/…`, 2026-11-13): the customer web's own screens running in the
   browser against an in-memory engine (`web/src/demo/`) — the example company 모아 리빙 and its
@@ -102,31 +102,9 @@ password still takes the last four digits. **The messenger field is gone** — `
 - `src/mail.ts` `sendDemoMail` is the hook for mailing the account later — it sends nothing yet, so
   the completion screen promises no mail.
 
-## Search engines and AI search (PRD v2.1.2)
+## Search engines and AI search
 
-`npm run build:web` ends with `web/scripts/prerender.mjs`, which draws every public page in every
-language into `public/` — text, title, description, canonical, hreflang, link preview, JSON-LD — so a
-crawler that runs no JavaScript reads the whole page.
-
-- **Addresses**: ko has no prefix, `/en/…`, `/zh/…` (`web/src/marketing/routes.ts` — the one list the
-  router, the pre-render, the sitemap and the tests read). Nobody is redirected by language; a strip
-  offers the reader's own. `/docs` is a 301 to the first chapter.
-- **Words**: titles and descriptions `web/src/marketing/messages/seo.ts` · the landing's questions
-  `messages/faq.ts` (also the FAQPage data and `llms.txt`).
-- **Files**: `robots.txt` · `sitemap.xml` · `llms.txt` · `llms-full.txt` (`.ko.txt`) ·
-  `/docs/<chapter>.md` (ko, `/en/…`) · `_headers` — `web/src/marketing/seo/files.ts`. `lastmod` is the
-  day of the last commit to the page's words, so build from a full clone (a shallow one leaves it out).
-- **AI training crawlers**: `ALLOW_AI_TRAINING` in `seo/files.ts` (S3) — `false`: closed to them, open to
-  search and answer crawlers. Cloudflare's dashboard must agree:
-  - Security → Settings → *AI Crawler and Agent access policies*: Search and Agents **Allow**, Training
-    **Disallow**. Never **Block**: since 2026-09-15 it also blocks Googlebot, Bingbot and Applebot, which
-    crawl for search and training alike.
-  - *Bot Preference Sync* (formerly managed robots.txt) **off** once the site serves its own
-    `robots.txt`: it puts Cloudflare's list on top of ours, and that list closes the site to Baiduspider.
-  - With the sync off, Disallow is only a request, so block the training-only crawlers one by one under
-    AI Crawl Control → Security (Amazonbot, Bytespider, CCBot, ClaudeBot, GPTBot, Meta-ExternalAgent).
-- **Not indexed**: `/login`, `/login/help`, `/demo` (each language), `/demo/app/…`, `/api/…`.
-- **Preview images**: `web/src/marketing/brand/og/`, redrawn by hand with `web/scripts/og-images.mjs`.
+See [search strategy, crawler settings and verification](../marketing/seo-geo.md).
 
 ## D1 schema (`migrations/0001_init.sql` · `0002_company_no.sql` · `0003_demo_accounts.sql` · `0004_demo_auto_issue.sql`, PRD §3.6.3)
 

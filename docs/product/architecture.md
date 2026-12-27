@@ -2,7 +2,7 @@
 
 > 현재 구현된 시스템 아키텍처, 멀티세션 조율, 메모리 구조를 정리한 기술 문서.
 
-> **현재 출시 버전: v1.4.3 (2026-07-12) · v2.0.0 엔진 코어 개발 중(`python/`, 미배포)**. 본 문서 구성: v0.2.x 토폴로지 상세 + v0.3~v1.4 는 §13 요약(릴리스별 PRD 링크 포함). 릴리스별 상세는 `docs/prd/` 참조.
+> **현재 출시 버전: v1.4.3 (2026-07-12) · v2.0.0 엔진 코어 개발 중(`python/`, 미배포)**. 본 문서 구성: v0.2.x 토폴로지 상세 + v0.3~v1.4 는 §13 요약(릴리스별 PRD 링크 포함). 릴리스별 상세는 `docs/product/prd/` 참조.
 
 ---
 
@@ -166,7 +166,7 @@ channels:
 ### 5.1 에이전트 토폴로지 (계층형 supervisor)
 
 > ⚠️ **v2.0 에서 폐기 예정 (결정 19, 2026-10-28)** — 아래는 v1.4.3 현행 서술이다. 재작성 토폴로지는 **swarm(LangGraph 모방)** 으로
-> 확정됐다 — [`ideation/260803-solosquad-architecture-redesign.md`](./ideation/260803-solosquad-architecture-redesign.md) §0.0.1 결정 19.
+> 확정됐다 — [`ideation/260803-solosquad-architecture-redesign.md`](../ideation/260803-solosquad-architecture-redesign.md) §0.0.1 결정 19.
 
 SoloSquad 는 **hierarchical orchestrator-workers** 토폴로지다 — 중앙 Chief 가 동적으로 분해·위임하되
 **제어권을 끝까지 쥔다(agents-as-tools; spawn 후 SYNTHESIZE 를 Chief 가 소유)**. swarm(탈중앙 handoff)
@@ -888,7 +888,7 @@ v0.9 plan (§13.6.10)의 추천 모델 B를 코드로 구현 + 부수 docs visib
 - `src/cli/doctor.ts:runPathReferenceChecks()`: 등록된 path-reference 각각의 외부 경로 존재 + `.git/` 검증 (warn-only)
 
 **docs visibility fix (부수)**:
-- `docs/manual/` → top-level `manual/`로 이동 (npm `files` 필드에 `manual/` 추가)
+- `docs/product/manual/` → top-level `manual/`로 이동 (npm `files` 필드에 `manual/` 추가)
 - `docs/`는 사용자 비노출 유지 (개발자 plan·architecture 등 dev-only)
 - 사용자가 `npm install -g solosquad` 후 *로컬에서 master-guide HTML 접근 가능*
 - 향후 `solosquad docs` CLI 명령 슬롯 (v0.9.x or v1.x)
@@ -940,7 +940,7 @@ Get-CimInstance Win32_Process |
 
 #### 13.6.13 v1.0.0 — Formal launch (2026-05-21)
 
-**공개 사용자 약속이 시작되는 마일스톤.** `docs/policy/schema-stability.md`의 SemVer 정책이 발효되고, `v0.8.4-cli-surface-reduction.md §11`의 42-command CLI surface가 freeze. 진입 흐름 정합 *2 항목* 흡수 + 메신저 단일화 결정 박제.
+**공개 사용자 약속이 시작되는 마일스톤.** `docs/product/policy/schema-stability.md`의 SemVer 정책이 발효되고, `v0.8.4-cli-surface-reduction.md §11`의 42-command CLI surface가 freeze. 진입 흐름 정합 *2 항목* 흡수 + 메신저 단일화 결정 박제.
 
 **Activated**:
 - `schema-stability.md` "Effective as of v1.0.0 (2026-05-21)" 발효. 6개 `schema_version` 표면의 deprecation 정책이 v1.x.x bullet로 활성화.
@@ -964,7 +964,7 @@ Get-CimInstance Win32_Process |
 
 572 → **573 tests green** (572 baseline + `test/v1.0-path-ref-only.test.ts` 3건).
 
-자세히: `docs/plan/v1.0-official-launch.md`, `docs/policy/schema-stability.md` (발효 본문), `CHANGELOG.md` §[1.0.0]
+자세히: `docs/plan/v1.0-official-launch.md`, `docs/product/policy/schema-stability.md` (발효 본문), `CHANGELOG.md` §[1.0.0]
 
 #### 13.6.14 v1.0.1 — Discord deprecation + repo `role` 제거 + 다중-repo 라우팅 (2026-05-22)
 
@@ -1114,7 +1114,7 @@ Get-CimInstance Win32_Process |
 
 **QA**: 649 tests / 646 pass / 3 fail (3개 모두 pre-existing `test/git-snapshot.test.ts` — v1.1 무관). 신규 추가 60+ tests 전부 통과.
 
-자세히: `docs/prd/v1.1-multi-agent-team-architecture.md`, `CHANGELOG.md` §[1.1.0]
+자세히: `docs/product/prd/v1.1-multi-agent-team-architecture.md`, `CHANGELOG.md` §[1.1.0]
 
 #### 13.6.19 v1.2.6 — Messenger Connection (Chief on Discord, auto-connect first) (2026-05-28)
 
@@ -1142,7 +1142,7 @@ Get-CimInstance Win32_Process |
 
 **Out of scope (v1.2.1 위임)**: referencedMessage chain + LRU cache (PRD §7.3 / §12 #8) + thread token budget (PRD §9.2 / §12 #11) — 둘 다 thread 연속성 인프라 (messageCreate 가 thread 메시지 수신 + thread→workflow_id reverse lookup) 가 선행되어야 의미 있음. v1.2.6 = 작업 1개 = thread 1개 모델. Slack adapter 와 동일 슬롯에 합류.
 
-자세히: `docs/prd/v1.2-messenger-connection-discord-first.md`, `CHANGELOG.md` §[1.2.6]
+자세히: `docs/product/prd/v1.2-messenger-connection-discord-first.md`, `CHANGELOG.md` §[1.2.6]
 
 #### 13.6.20 v1.2.8 — Bot spawn `--add-dir` for registered repos (2026-05-29)
 
@@ -1175,7 +1175,7 @@ Get-CimInstance Win32_Process |
 
 **v1.2.x 흐름 정합** — v1.2.6 의 invite URL 1-click 은 *설계로만* 존재했고 (`buildInviteUrl` 순수 함수는 정상), 입력값 source(`appId`)가 죽어 흐름 전체가 무력화돼 있었음. v1.2.9 가 source 를 고쳐 v1.2.6 의 약속(*init 완주 → click 1회 → 5분 내 채널 자동 생성*)을 비로소 실현.
 
-자세히: `CHANGELOG.md` §[1.2.9], `docs/prd/v1.2.9-discord-app-id-fix-and-git-events-channel.md`
+자세히: `CHANGELOG.md` §[1.2.9], `docs/product/prd/v1.2.9-discord-app-id-fix-and-git-events-channel.md`
 
 #### 13.6.22 v1.2.10 — Chief 리네임 정착 + git 채널 롤백 + Docker 자산 정리 (2026-06-08)
 
@@ -1185,9 +1185,9 @@ Get-CimInstance Win32_Process |
 - **Part C — git-`<handle>` VCS 채널 제거 (롤백).** v1.2.9 Part B 가 깔았던 자체 push 알림 파이프 (`git-event-notify.ts`) 폐기. 결정: SoloSquad 는 알림 기능에 관여하지 않는다 — 필요한 건 push **승인 게이트** (→v1.3.0) 뿐이고, 완료 알림은 GitHub→Discord 네이티브 webhook 이 우월. 코드만 제거하고 기존 `channels.git` yaml 필드 · 채널은 inert 로 방치 (마이그레이션 없음 — 데이터 삭제 위험 회피). dev-confirm 게이트는 KEEP (v1.3.0 토대).
 - **Part D — 루트 repo Docker 스택 제거 + 사용자 Docker 자산 단일 홈화.** `deploy/docker/` (repo root 를 Docker 워크스페이스로 띄우던 메인테이너 dogfood 스택) 제거 — 컨테이너가 도는 코드는 로컬 `src/` 가 아니라 npm published 버전이라 "repo 를 도커로 돌린다"는 멘탈 모델이 허상. 사용자 Docker 경험은 1급 기능으로 무손상 유지: `assets/{Dockerfile,docker-compose.yml}` → **`assets/docker/`** 단일 홈으로 이동 + `deploy/docker` 에만 있던 3기능 (`stop_grace_period: 130s` · `~/.solosquad` · `~/.solosquad-backups` 마운트) 병합 (퇴행 0). `solosquad init` 은 이 둘을 워크스페이스 루트로 복사 (목적지 불변), 사용자는 루트에서 `docker compose up -d --build`. `SOLOSQUAD_WORKSPACE=../..` repo-root override 는 이식 안 함 (제거 대상 가정).
 
-**v1.2.x 흐름 정합** — v1.2.9 의 git 채널 인프라를 본 버전에서 롤백, 안전 기능 (push 승인) 은 v1.3.0 으로 분리. 세션 오케스트레이션 (구 Part B) 은 `docs/prd/v1.4.0-session-orchestration.md` 로 승격.
+**v1.2.x 흐름 정합** — v1.2.9 의 git 채널 인프라를 본 버전에서 롤백, 안전 기능 (push 승인) 은 v1.3.0 으로 분리. 세션 오케스트레이션 (구 Part B) 은 `docs/product/prd/v1.4.0-session-orchestration.md` 로 승격.
 
-자세히: `docs/prd/v1.2.10-consolidation-cleanup.md`
+자세히: `docs/product/prd/v1.2.10-consolidation-cleanup.md`
 
 #### 13.6.23 v1.3.0 — 메신저 UX 대개편: dev-confirm 승인 게이트 + 인터랙션 컴포넌트 + 산출물 파일화 (2026-06-16)
 
@@ -1201,67 +1201,67 @@ Get-CimInstance Win32_Process |
 
 **비범위(후속)** — P3 토큰 edit-스트리밍 · 리액션 토글④ · Slack Block Kit 패리티 · 커밋 trailer 스탬프(§A.4.5) · 전용 `artifacts-<handle>` 아카이브 채널(P2).
 
-자세히: `docs/prd/v1.3.0-dev-confirm-gate-live.md`
+자세히: `docs/product/prd/v1.3.0-dev-confirm-gate-live.md`
 
 #### 13.6.38 v1.4.3 — Research Workflow (자율 가설검증) (2026-07-12)
 
 **시너지/역할/비전:** major(§2.3 애자일·실험 중심 기획)의 심화 — PRD(기능개발) *앞단*에 **research(유효성 검증)** 계층을 세워, 불확실한 기능 가설을 코드로 만들기 전에 자율 연구로 검증한다. 8-사이클 자율 연구(가상 시장 수요검증 시뮬)를 A100에서 완주해 논문까지 낸 회고를 내장 역량으로 박제. **(A) `research` 내장 메인 워크플로** — new-build·improvement 에 이은 3번째 메인(`skills/workflow-manager/assets/workflows/research/`): spec(반증가능 질문+사전등록 rubric) → **확산→수렴 가설수립**(웹·문헌 조사로 후보 다양화 후 하나로) → 실험 사이클(goal 6필드) → **blind 백테스트+수치 eval**(Δ·dir-acc·LOO·ECE) → **Track2 verifier 검증**(별도 컨텍스트 4축 채점, overall≥4 수렴) → 리포트, rubric 통과/예산까지 반복. 기존 skill(hypothesis-design·experiment-design·discovery-synthesis·market-research) 조립. 방법 규약 `research-workflow.md` + 골든 `examples/backtest-example.md`. **research=워크플로이므로 별도 매니저 없이 workflow-manager 소유.** **(B) reports = org-level 배포 산출물** — `market-research` 등 산출을 `<org>/docs/reports/`(내부 docs 계층) → **`<org>/reports/`**(1급 배포 대상: 리포트·논문·프로토타입). scaffold 가 신규 org 에 `reports/` 생성. **(C) goal 무인 8h+** — goal-manager 에 장기실행 규율(증거앵커 보고·no-blocking·완료=verifier·체크포인트 정지·예산 인식·4조건 continuation·확산수렴·정직성[no p-hacking·자기교정]) 추가로 사용자 지시 없이 8시간+ 사이클 지속. 엔진 `src/engine/**` 불변. 연속성 마이그레이션 `1.4.2-to-1.4.3`: 각 org 의 `docs/reports/` → `reports/` 이동(파일 이동·미덮어쓰기 = class A 보존, stale seed INDEX 드롭), 세션 리셋 없음. *(시뮬레이션 *기능* 은 v1.9.0 — 연구 결론 raw NO-GO/캘리브레이션 부분회복 반영.)*
 
-자세히: `docs/prd/v1.4.3_research-workflow-implementation.md` + `docs/prd/v1.4.0_research-workflow.md`
+자세히: `docs/product/prd/v1.4.3_research-workflow-implementation.md` + `docs/product/prd/v1.4.0_research-workflow.md`
 
 #### 13.6.37 v1.4.2 — `solosquad start` 봇 미기동 핫픽스 (2026-06-27)
 
 1.4.1 의 `solosquad start`(=`bot --with-cron`)가 **스케줄러만 띄우고 봇이 안 뜨던** 핫픽스. **근본원인:** `startScheduler()` 끝의 무한 keep-alive(`await new Promise(()=>{})`, 단독 `cron start` 상주용)를 봇 경로가 `startBot()` *앞에서* `await` → 영구 블록 → 봇 미기동·디스코드 무응답. **수정:** `startScheduler({ keepAlive: false })` 추가 — 봇 동반 시 cron 등록 후 리턴, 봇이 프로세스 수명 소유(cron 타이머·fs-watcher 는 공유 이벤트루프 상주). 단독 `cron start` 는 기본 keep-alive 유지. scheduler 싱글톤 lock 무변경. **추가 핫픽스 — rate-limit 알림 도배 제거:** Claude Code 가 매 턴 보고하는 rate-limit 상태(`allowed`/`warning`/`exceeded`)를 1.4.1 은 비-allowed 면 매 답변에 echo → `warning`(한도 근접) 구간에서 매번 떴다. `RateLimitNotifier`(`bot/rate-limit-notice.ts`)로 **`warning` 은 리셋 윈도우당 1회**(유저별, `resetsAt` 표시)·**`exceeded` 만 즉시** 알림. 연속성 마이그레이션 `1.4.1-to-1.4.2` plain bump.
 
-자세히: `docs/prd/v1.4.2_start-cron-blocking-hotfix.md`
+자세히: `docs/product/prd/v1.4.2_start-cron-blocking-hotfix.md`
 
 #### 13.6.36 v1.4.1 — Works-스레드 대화 (Chief가 과제 스레드 읽기·응답) (2026-06-27)
 
 **시너지/역할:** v1.x "대화로 운영" 의 **표면 확장** — 과제가 사는 곳(works 스레드)에서 그대로 Chief 와 대화. v1.4.0 §11(메신저 표면) 의 **Approach A(단일 세션 최소선)** 를 출시. **문제:** 디스코드 리스너가 `command-<handle>` 채널만 처리하고 works 스레드 메시지를 입구에서 버려 Chief 가 못 읽었다(권한 문제 아님 — 초대에 `SendMessagesInThreads`+`MessageContent` 인텐트 이미 포함). **수정:** ⑴`classifyIncoming`(`user-registry.ts`) 으로 command 채널 / works-스레드(부모 채널 = `works-<handle>`) 분류 + v0.8 §3.5 소유자 격리 유지. ⑵`resolveWorkflowIdByThread`(`workspace-meta.ts`) 가 `discord-thread.txt` 역참조로 스레드→과제 매핑. ⑶리스너가 works-스레드면 `[thread-context]` 과제 id 주입 후 dispatch; 응답은 `message.reply()` 가 스레드에 자동 post. **세션 = 기존 단일 `(user,org)` Chief 세션 공유**(per-과제 자식 세션 격리 = 후속 Approach B/S-4). 회귀(순수 단위): `classifyIncoming` 6케이스 + `resolveWorkflowIdByThread` 매칭/미스. 연속성 마이그레이션 `1.4.0-to-1.4.1` plain bump(spawn 무변경 → 세션 리셋 없음). **동반 번들 — `solosquad start`(bot+cron+supervisor 올인원) / `bot --with-cron`**: `startScheduler()` 를 봇 프로세스에서 동반 기동, **`scheduler.pid` 싱글톤 lock**(`util/scheduler-pidfile.ts`)으로 별도 `cron start`·Docker scheduler 와의 **이중발화 차단**(2서비스 분리도 그대로). supervisor 자식 인자 파라미터화.
 
-자세히: `docs/prd/v1.4.1_works-thread-chat.md`
+자세히: `docs/product/prd/v1.4.1_works-thread-chat.md`
 
 #### 13.6.35 v1.4.0 — 세션 오케스트레이션 (재범위 저위험 서브셋) (2026-06-27)
 
-세션 오케스트레이션 PRD(`docs/prd/v1.4.0-session-orchestration.md` — 現 `v2.0.0_orchestration-and-harness-platform.md` 로 흡수, 원문은 git 히스토리)의 **비파괴 서브셋** 출시. **시너지/역할:** 장기·다중 repo 운영의 *기반*을 깔되, 위험한 조각(세션 교대·GC 삭제)은 검증 후로 미뤄 24/7 대화 운영의 *가용성·관측*만 먼저 확보. **출시:** ⑴**S-1** `resolveOrgCwd`가 외부경로 repo(`repositories/<slug>.yaml`의 `path:`)를 `resolveRepoCwd`로 해석 → 스케줄러 cron 의 repo-blind 해소. ⑵**S-2a** `chief.usage` 수동 토큰 텔레메트리(contextTokens=input+cache_read+cache_creation, 관측만·회전 없음). ⑶**§5.5** `solosquad cron preset leading-indicator` opt-in 배선 + `avg_context_tokens`(S-2a 데이터원) 지표. ⑷**§5.7** `archiveOrgChiefSessions` 마이그레이션 헬퍼(spawn-변경 릴리즈용 clean-slate; 본 릴리즈는 spawn 무변경이라 미호출). ⑸**S-3** `_log.md` durable 파일(`_handoff.md` 에 *추가*, Layer[7] 회귀 없음) + AGENTS.md 3계층 메모리 정형화(GC 삭제 v1.4.x 연기). ⑹**🆕 세션 시작 마커** — 신규/리셋/회전 세션의 첫 Discord 응답에 Chief 이름 앞 표시. **비범위(v1.4.x):** 세션 교대(S-2b 임계 핸드오프+회전) · GC 파괴적 삭제(S-3b) · M2/M3 워커 세션 · S-6/S-7. 연속성 마이그레이션 `1.3.11-to-1.4.0` plain bump(세션 리셋 없음).
+세션 오케스트레이션 PRD(`docs/product/prd/v1.4.0-session-orchestration.md` — 現 `v2.0.0_orchestration-and-harness-platform.md` 로 흡수, 원문은 git 히스토리)의 **비파괴 서브셋** 출시. **시너지/역할:** 장기·다중 repo 운영의 *기반*을 깔되, 위험한 조각(세션 교대·GC 삭제)은 검증 후로 미뤄 24/7 대화 운영의 *가용성·관측*만 먼저 확보. **출시:** ⑴**S-1** `resolveOrgCwd`가 외부경로 repo(`repositories/<slug>.yaml`의 `path:`)를 `resolveRepoCwd`로 해석 → 스케줄러 cron 의 repo-blind 해소. ⑵**S-2a** `chief.usage` 수동 토큰 텔레메트리(contextTokens=input+cache_read+cache_creation, 관측만·회전 없음). ⑶**§5.5** `solosquad cron preset leading-indicator` opt-in 배선 + `avg_context_tokens`(S-2a 데이터원) 지표. ⑷**§5.7** `archiveOrgChiefSessions` 마이그레이션 헬퍼(spawn-변경 릴리즈용 clean-slate; 본 릴리즈는 spawn 무변경이라 미호출). ⑸**S-3** `_log.md` durable 파일(`_handoff.md` 에 *추가*, Layer[7] 회귀 없음) + AGENTS.md 3계층 메모리 정형화(GC 삭제 v1.4.x 연기). ⑹**🆕 세션 시작 마커** — 신규/리셋/회전 세션의 첫 Discord 응답에 Chief 이름 앞 표시. **비범위(v1.4.x):** 세션 교대(S-2b 임계 핸드오프+회전) · GC 파괴적 삭제(S-3b) · M2/M3 워커 세션 · S-6/S-7. 연속성 마이그레이션 `1.3.11-to-1.4.0` plain bump(세션 리셋 없음).
 
-자세히: `docs/prd/v2.0.0_orchestration-and-harness-platform.md` (구 `v1.4.0-session-orchestration.md` 흡수, 원문은 git 히스토리)
+자세히: `docs/product/prd/v2.0.0_orchestration-and-harness-platform.md` (구 `v1.4.0-session-orchestration.md` 흡수, 원문은 git 히스토리)
 
 #### 13.6.34 v1.3.11 — Windows `--add-dir` 누락(append-system-prompt 줄바꿈) 핫픽스 (2026-06-25)
 
 1.3.10 업데이트·봇 재시작 후에도 Windows 봇이 등록 repo 를 못 읽던 **2차 결함** 핫픽스. **근본원인:** Windows 에서 봇은 `spawn(cmd, [], {shell:true})` 로 args 를 **명령 문자열**로 조립(`spawnClaude`/`quoteWindowsArg`)하는데, Chief `--append-system-prompt` 값이 `\n\n[identity]…\n\n[surface]…` 처럼 **줄바꿈 포함** → cmd.exe 명령문이 줄바꿈에서 끊겨 **뒤따르는 `--add-dir` 소실**(빌드 순서상 prompt 뒤). 1.3.10 의 --add-dir 는 buildArgs 엔 존재하나 Windows 셸 조립에서 누락(1.3.10 이 고친 stream-json 무시와 별개 2차 버그; macOS/Linux 는 셸 없이 args 배열 spawn 이라 비영향). **수정:** 시스템 프롬프트를 temp 파일로 빼 `--append-system-prompt-file` 사용 → 멀티라인이 명령줄에 안 올라가 --add-dir 보존(`writeSystemPromptFile`/`buildArgs(inv,file)`/`invokeStreaming` 정리). 회귀 테스트. 연속성 마이그레이션 `1.3.10-to-1.3.11` no-op. **회고:** 1.3.10 디버깅 격리 재현이 전부 bash 라(cmd.exe 와 줄바꿈 파싱 상이) sleeping bug; 후속 가드 = Windows spawn 은 멀티라인 인자를 명령줄에 안 올림 + 장기적으로 args 배열 spawn 검토.
 
-자세히: `docs/prd/v1.3.11_windows-add-dir-prompt-newline-hotfix.md`
+자세히: `docs/product/prd/v1.3.11_windows-add-dir-prompt-newline-hotfix.md`
 
 #### 13.6.33 v1.3.10 — 봇 권한 UX + claude-code `--add-dir`/stream-json 호환 수정 (2026-06-25)
 
 1.3.x authoring 테마와 직교한 운영 안정화 patch(1.3.1 동형). 세 봇 결함이 한 증상("등록 repo 못 읽음 / 작업마다 승인")으로 수렴. **(A) `--add-dir` 살리기** — claude 2.1.x 가 `--input-format stream-json`(stdin) 입력에서 `--add-dir` 를 무시(격리 재현 확정) → 봇이 등록 외부 repo Read 차단. 봇 입력을 **plain-text stdin** 으로 전환(`--input-format stream-json` 제거), 출력 스트리밍·부분메시지 유지. `buildArgs`/`inputLineToText` export + 회귀 테스트로 두 불변식 박제. (claude-code 업스트림 버그 — 별도 리포트.) **(B) 안전 작업 무중단** — Read/Edit/Bash/WebFetch/git add·commit·**feature push** 승인 0; protected push·PR merge/close 만 게이트. `classifySensitive` 재정의(feature push=allow, protected push=confirm[was block]). 승인 카드(✅승인/❌거절 버튼)는 기존 v1.3.0 Part B. **(C) 환각 안내 제거** — Chief 시스템 프롬프트에 "권한은 시스템 처리, '허용 눌러주세요' 금지" 명시. 마이그레이션 `1.3.9-to-1.3.10` no-op(spawn 매 턴 재생성 → resumed 세션도 다음 턴 자동 픽업). 987 test green.
 
-자세히: `docs/prd/v1.3.10_bot-permission-ux-and-add-dir-fix.md`
+자세히: `docs/product/prd/v1.3.10_bot-permission-ux-and-add-dir-fix.md`
 
 #### 13.6.32 v1.3.9 — 마이그레이션 충돌 핫픽스 + 버전 3자리 모델 정정 (2026-06-25)
 
 v1.3.8 직후 dogfood `migrate --apply`(1.2.9→1.3.8)가 번들 `1.3.2→1.3.3` 단계에서 verify 실패("legacy cron dirs still present")로 노출된 핫픽스. **(A) `moveDir` 재귀 병합 + 충돌 처리** — v1.3.3 이 `.solosquad/{schedules,routines}` 를 같은 `crons/` 로 접을 때, 옛 한-단계 병합이 동명 항목을 남겨 routines 가 안 비워지던 결함. 이제 동명 하위 디렉토리는 재귀 병합, 리프 충돌은 더 새 override(schedules)가 이기고 밀려난 중복은 드롭(백업 보존) → 레거시 dir 항상 비워짐. 회귀 테스트(공존+동명+하위 디렉토리 충돌) 추가. **(B) 마이그레이션 1.3.2~1.3.8 재검토** — 블로킹은 1.3.2→1.3.3 하나; 1.3.4→1.3.5 는 verify 충돌 관용(크래시 없음), 나머지 no-op/멱등. **(C) 버전 3자리 모델 정정** — 버전은 항상 `vN.N.N`(4자리 금지); 핫픽스=다음 patch(1.3.8→1.3.9)+자체 핫픽스양식 PRD(PRD↔버전 1:1 유지). `prd` 스킬 R1 3자리 규칙 + 핫픽스 PRD 양식 신설, `1.3.8.1`·"부모 PRD §Hotfix" 표현 제거. 연속성 마이그레이션 `1.3.8-to-1.3.9`(no-op). v1.3.8 은 결함 포함 상태로 npm 게시됨 → 1.3.9 는 그 위 동일-day 핫픽스(1.3.8 사용자는 1.3.9 로 업그레이드; 1.2.2→1.2.3 선례).
 
-자세히: `docs/prd/v1.3.9_migration-collision-hotfix.md`
+자세히: `docs/product/prd/v1.3.9_migration-collision-hotfix.md`
 
 #### 13.6.31 v1.3.8 — 문서 관리 체계 + `docs` 스킬 (2026-06-25)
 
 1.3.x "primitive·문서 작성체계 내재화" 의 문서(docs) 조각. **(A) 문서 스코프 = repository 단위**(핵심) — docs·버전은 repo 종속(각 repo 가 자기 `package.json`·`docs/`·CHANGELOG·manual 보유, 독립 x/y/z 범프; 작업≠배포). 두 직교 축: 외부/내부(`package.json.files` 강제) + **repo 계층**(prd·architecture·roadmap·README·CHANGELOG·manual=release-bound) vs **org 워크스페이스 계층**(ideation·reports=cross-repo 발산·근거). 단일 repo(SoloSquad)는 두 계층이 같은 `docs/` 로 접힘. **(B) `docs` 스킬 신설** `skills/docs/SKILL.md` — 분류·명명(`<version>_<name>_<date>`)·PRD↔release버전 1:1(핫픽스=다음 patch 3자리 + 핫픽스양식 PRD)·배포 게이트·INDEX·shape 분기의 단일 큐레이션 권위(`prd`=per-PRD writer 역할 분리; PM `skills_used`+자율체인 `g) docs`). **(C) `prd` 작성 8규칙** R1–R5(맥락·오버스펙) + R6–R8(AI 제품 PRD 분기[허용 답변 범위·Eval Plan·가드레일]·완성도 단계 척도·Given-When-Then AC; ideation `260625-ai-planning-insights` 21소스 종합). **(D) 게이트 6종 조건부** `scripts/check-docs-freshness.ts` 4→6(roadmap·architecture·CHANGELOG·README 필수 + manual 조건부[부재 시 스킵] + PRD 존재 + docs/ 누출 불변식, 승격 경로 backward-compat). **(E) 재정비** architecture·roadmap → `docs/` 직속 승격(living), `docs/reports/` 신설 + prd·reports·ideation INDEX(산재 리포트는 fix-forward 유지). 연속성 마이그레이션 `1.3.7-to-1.3.8`(org 계층 ideation/reports 강제 시드, repo 계층 무영향 = class A 보존).
 
-자세히: `docs/prd/v1.3.8_docs-management.md`
+자세히: `docs/product/prd/v1.3.8_docs-management.md`
 
 #### 13.6.30 v1.3.7 — workflow/goal/cron 작성법 내재화 + 워크플로 재구성 (2026-06-24)
 
 v1.3.6 의 작성권위 패턴을 workflow·goal·cron 으로 확장 + 번들 워크플로 재구성 + goal validator. **단일 코어** `skills/skill-core/core.md`→`primitive-core.md`: §0 primitive 분류·단위/조립 관계(skill·agent=워크스페이스 베이스, workflow·goal·cron=org 조립물로 베이스 skill·agent 참조 — 조립이지 발명 아님) · §1 universal 철학 · §2 암묵지 추출 인터뷰(초안앵커 4-mode: 명시/마이그레이션/대화/마이닝) · §3 SKILL.md 포맷(skill·agent, 구 core 흡수, §N→§3.N 6참조 repoint) · §4 조립 포맷 + **워크플로 본질 원칙**(목표·근거·방법→결론→핸드오프; 단순 행위면 skill) + **기획 3대 편향 가드**(자기부정·학습편향·확증편향) · §5 수용 rubric. **매니저** workflow/goal/cron 작성권위 격상·skill 인터뷰 retrofit·`lifecycle.md` 4-mode·Chief `[creation_case:N]` 마커(마이그레이션 1급=분석→초안→WHY 추출→agent-ref 해소). **워크플로 재구성** 레거시 4종(discovery-cycle·pmf-validation·autoplan-pm·weekly-retro)+monolithic problem-definition 폐기; scqa·five-whys·tdcc skill→워크플로 흡수, mece·xyz-hypothesis skill 유지; idea-refinement·market-research·kpi-check 본질원칙 재서술(kpi-check=목표 정렬 게이트). **goal validator** `src/bot/goal-validate.ts`(metric provenance·pipeline agent 실존·termination·composite guardrail)→`solosquad goal validate`+`solosquad validate` 5종. published `1.1.0-to-1.2.6` 마이그레이션의 obsolete problem-definition seed+패키지 무결성 가드 제거(user-authorized immutable-migration 예외, v1.3.5 B-D1 선례 동형). 연속성 마이그레이션 `1.3.6-to-1.3.7`. bundle-only·사용자 데이터 무변경. 981 test green.
 
-자세히: `docs/prd/v1.3.7-workflow-goal-cron-authoring-internalization.md`
+자세히: `docs/product/prd/v1.3.7-workflow-goal-cron-authoring-internalization.md`
 
 #### 13.6.29 v1.3.6 — 작성법 내재화 + 자가개선 골격 + 스쿼드 재편 (2026-06-23)
 
 네 축. **작성 권위** — skill·agent 매니저가 작성 표준의 단일 권위; 공통 ~70%를 `skills/skill-core/core.md`로 단일화하고 매니저별 `references/`는 도메인 델타만(skill: parser known-set·eval-recipe, agent: 위임그래프 G1·역할경계 G2·생애주기·가드레일 G4). `validateSkill`/`validateAgent`에 공식 표준 정렬(예약어 anthropic/claude·vague·트리거절·본문 500줄) + `src/analyze/originality.ts` 8-word shingle 중복 게이트(FAIL≥40%/WARN≥20%, `agent validate --graph` 배선). `pm_conventions`·`category`를 parser가 surface+검증(`minimum_approaches` 정수≥1·`category` kebab) — decorative→load-bearing. **자가개선 골격** — `src/analyze/eval-corpus.ts`(scoreTrigger·splitTrainVal·scoreOutputAB) + `refine-gate.ts`(acceptEdit held-out·edit 예산 Lt=4·RejectedEditBuffer). 채점/refine 판단은 세션의 Claude + Task judge, 코드는 결정적 산술만. ②경험층(메모리)은 v1.4.0 이관. **CLI** — `asset list|show|validate` deprecation(→v2.0) + cross-kind 검증을 top-level `solosquad validate [kind]`로 승격(`validate-bundled` dogfood). **스쿼드 재편** — 팀 5종(core·product·engineering·business·brand), agent 25→19(개명·5건 통합·fde 제거·product-designer/sales/creative-designer 신설), skill 개명 5건 + governance skill(design-system·policy); `src/util/composition.ts` 팀 enum 갱신. 번들 actor 개명이나 org overlay 격리로 사용자 영향 0. 975 test green.
 
-자세히: `docs/prd/v1.3.6-skill-agent-authoring-internalization.md`, `docs/ideation/260623-squad-org-restructure.md`
+자세히: `docs/product/prd/v1.3.6-skill-agent-authoring-internalization.md`, `docs/ideation/260623-squad-org-restructure.md`
 
 #### 13.6.28 v1.3.5 — 기획 워크플로우 + 자산 매니저 일관성 (2026-06-22)
 
@@ -1290,7 +1290,7 @@ v1.3.6 의 작성권위 패턴을 workflow·goal·cron 으로 확장 + 번들 �
 - **B4 uniform CLI 바닥** — `workflow new`·`skill` 그룹 신설·`agent new` alias(list/show/validate/new 5종 균일).
 - package 1.3.4→1.3.5. 947 test green.
 
-자세히: `docs/prd/v1.3.5-planning-workflows.md`
+자세히: `docs/product/prd/v1.3.5-planning-workflows.md`
 
 #### 13.6.27 v1.3.4 — Cron reliability: delivery·failure reporting·tz/jitter guards (2026-06-21)
 
@@ -1312,7 +1312,7 @@ v1.3.6 의 작성권위 패턴을 workflow·goal·cron 으로 확장 + 번들 �
   전용 — `pm` config 키는 유지), 디렉토리 `src/scheduler→src/cron`(런타임 식별자는 유지).
 - **deps** — `node-cron` v4 동기화. **마이그레이션** — `1.3.3→1.3.4` 체인 완결(무변환). 927 test green.
 
-자세히: `docs/prd/v1.3.4-cron-mastery.md`
+자세히: `docs/product/prd/v1.3.4-cron-mastery.md`
 
 #### 13.6.26 v1.3.3 — Cron terminology unification (2026-06-19)
 
@@ -1333,7 +1333,7 @@ routine(빌트인 잡)·schedule(사용자 잡) 두 개념을 단일 명사 **cr
 - **무중단 migration** — 1.3.2→1.3.3 migration 이 기존 워크스페이스 디렉토리를 자동 이전,
   `getCronsDir` 의 레거시 override read 로 무중단 전환.
 
-자세히: `docs/prd/v1.3.3-cron-terminology.md`
+자세히: `docs/product/prd/v1.3.3-cron-terminology.md`
 
 #### 13.6.25 v1.3.2 — Asset lifecycle managers + 에셋 채택 (2026-06-19)
 
@@ -1359,7 +1359,7 @@ routine(빌트인 잡)·schedule(사용자 잡) 두 개념을 단일 명사 **cr
   스크립트 가능 표면만 유지.
 - 870 test green. validate-bundled green.
 
-자세히: `docs/prd/v1.3.2-asset-managers-validate.md`
+자세히: `docs/product/prd/v1.3.2-asset-managers-validate.md`
 
 #### 13.6.24 v1.3.1 — Legacy asset cleanup + post-release CI/deps 하드닝 (2026-06-18)
 
@@ -1383,11 +1383,11 @@ v1.3.0 머지 중 드러난 CI·의존성 문제를 마감.
   도메인 매니저 PRD(skill·workflow·goal·schedule).
 - 782 test green. tarball 동작 무변(정리는 내부/dev-facing).
 
-자세히: `docs/prd/v1.3.1-legacy-asset-cleanup.md`
+자세히: `docs/product/prd/v1.3.1-legacy-asset-cleanup.md`
 
 ### 13.7 v1.1 — Multi-Agent Team Architecture (예고 — 구 plan, 이제 §13.6.18 에서 실현)
 
-> **시너지/역할/구조/비전 박제.** 상세 작업은 `docs/prd/v1.1-multi-agent-team-architecture.md` (§21 amendment 2026-05-27 포함). v1.0.x patch 시리즈와 *narrative 단절* — *작업 흐름 + 디렉토리 + 명명 자체의 재설계*.
+> **시너지/역할/구조/비전 박제.** 상세 작업은 `docs/product/prd/v1.1-multi-agent-team-architecture.md` (§21 amendment 2026-05-27 포함). v1.0.x patch 시리즈와 *narrative 단절* — *작업 흐름 + 디렉토리 + 명명 자체의 재설계*.
 
 **시너지** — Hermes V2 5-layer 위계 + Harness Report §7.5 4 권고 + 7 framework supervisor 합의 + v1.x ideation Q1~Q7 *완전 흡수* (단일 plan 으로 정렬). v0.4 goal-runner / v0.5 workflow-maker / v0.6 8-layer JIT + KNOWLEDGE.md / v0.8 multi-user 모델 *위에* 쌓아 인프라 재사용.
 
@@ -1429,7 +1429,7 @@ templates/
 
 ### 13.8 v1.2 — 메신저 연결 (Discord 우선) (✓ 출시 — §13.6.19 에서 실현)
 
-> **L1 Gateway 분리.** 상세 작업은 `docs/prd/v1.2-messenger-connection-discord-first.md`. 출시 사실은 §13.6.19 박제 — 본 절은 *시너지/역할/구조/비전* 박제 reference.
+> **L1 Gateway 분리.** 상세 작업은 `docs/product/prd/v1.2-messenger-connection-discord-first.md`. 출시 사실은 §13.6.19 박제 — 본 절은 *시너지/역할/구조/비전* 박제 reference.
 
 **시너지** — v1.1 의 5 코어 봇 (L4) 위에 *메신저 측 표면 (L1)* 만 분리. v1.0.4 의 G+H+P 흡수 + 미적용 L+M+N+O Best Practice 본 슬롯에서 적용. Slack 동등 fix 는 v1.2.x patch.
 
@@ -1447,14 +1447,14 @@ templates/
 ### 13.9 v1.x 시리즈 (예고 — cascade-shifted 슬롯)
 
 **v1.x 슬롯 cascade (2026-05-24 결정 — product-roadmap §6 참조):**
-- 구 v1.1 → v1.x **대시보드 상호작용** (별도 리포 `solopreneur-dashboard`+`solopreneur-api`) — `docs/prd/v2.x-dashboard-interaction.md`
-- 구 v1.2 → v1.x **지식·암묵지 온톨로지 + MCP** (Notion·Obsidian·외부 API·타 에이전트) — `docs/prd/v2.x-knowledge-ontology.md`
+- 구 v1.1 → v1.x **대시보드 상호작용** (별도 리포 `solopreneur-dashboard`+`solopreneur-api`) — `docs/product/prd/v2.x-dashboard-interaction.md`
+- 구 v1.2 → v1.x **지식·암묵지 온톨로지 + MCP** (Notion·Obsidian·외부 API·타 에이전트) — `docs/product/prd/v2.x-knowledge-ontology.md`
 - ~~v1.x **LLM backend 추상화**~~ — **2026-08-08 폐기.** 10 차단점은 `docs/ideation/260803-solosquad-architecture-redesign.md` §C1 이 하네스 5-메서드로 흡수
 - **v1.3** 일정 관리 + 메모 (n잡 사용자) — 예정
 
 **v1.x-workflow-goal-routine-evolution.md** — v1.1 plan §0 박제 표로 §1~§6 *완전 흡수* → *역사적 reference* 로 격하됐고, **2026-08-08 폐기**됐다. 미구현 잔여분(goal 중간개입 · `/create` · 실험 CLI)은 Discord 메신저 전제라 결정 4 로 소멸. 원문은 git 히스토리. (⚠️ 메신저는 결정 16 으로 `v2.1.0` 재도입 예정 — 다만 이 3건은 신규 설계 대상이지 부활 대상이 아니다)
 
-자세히: `docs/prd/v1.1-multi-agent-team-architecture.md`, `docs/prd/v1.2-messenger-connection-discord-first.md`, `docs/prd/v2.x-*.md`
+자세히: `docs/product/prd/v1.1-multi-agent-team-architecture.md`, `docs/product/prd/v1.2-messenger-connection-discord-first.md`, `docs/product/prd/v2.x-*.md`
 
 ### 13.10 기획 문서 목록 (v0.x → v1.x)
 
@@ -1478,19 +1478,19 @@ templates/
 - `docs/plan/v0.9.2-precheck-self-match-hotfix.md` (Windows uninstall precheck self-match hotfix)
 
 **v1.x 포스트-런치 (계획):**
-- `docs/prd/v1.1-multi-agent-team-architecture.md` — **신 v1.1.** Multi-Agent Team Architecture (Hermes V2 5-layer + Harness §7.5 4 권고 + Q1~Q7 흡수). L2~L5 만 — L1 은 v1.2
-- `docs/prd/v1.2-messenger-connection-discord-first.md` — **신 v1.2.** 메신저 연결 (L1 Gateway, Discord 우선)
-- `docs/prd/v2.x-dashboard-interaction.md` — *구 v1.1 cascade-shifted.* 대시보드 상호작용 (대시보드 자체는 별도 리포)
-- `docs/prd/v2.x-knowledge-ontology.md` — *구 v1.2 cascade-shifted.* 지식 온톨로지 + MCP 외부 연결
-- ~~`docs/prd/v1.x-llm-backend-abstraction.md`~~ — *2026-08-08 폐기.* ideation §C1 매핑표가 정본 (⚠️ 원문 Codex 서술에 사실오류)
-- ~~`docs/prd/v1.x-workflow-goal-routine-evolution.md`~~ — *2026-08-08 폐기.* Q1~Q7 은 v1.1 plan §0 으로 완전 흡수 완료
-- `docs/prd/v1.3-schedule-memo.md` (예정) — 일정 관리 + 메모 (지식 온톨로지와 같은 결)
+- `docs/product/prd/v1.1-multi-agent-team-architecture.md` — **신 v1.1.** Multi-Agent Team Architecture (Hermes V2 5-layer + Harness §7.5 4 권고 + Q1~Q7 흡수). L2~L5 만 — L1 은 v1.2
+- `docs/product/prd/v1.2-messenger-connection-discord-first.md` — **신 v1.2.** 메신저 연결 (L1 Gateway, Discord 우선)
+- `docs/product/prd/v2.x-dashboard-interaction.md` — *구 v1.1 cascade-shifted.* 대시보드 상호작용 (대시보드 자체는 별도 리포)
+- `docs/product/prd/v2.x-knowledge-ontology.md` — *구 v1.2 cascade-shifted.* 지식 온톨로지 + MCP 외부 연결
+- ~~`docs/product/prd/v1.x-llm-backend-abstraction.md`~~ — *2026-08-08 폐기.* ideation §C1 매핑표가 정본 (⚠️ 원문 Codex 서술에 사실오류)
+- ~~`docs/product/prd/v1.x-workflow-goal-routine-evolution.md`~~ — *2026-08-08 폐기.* Q1~Q7 은 v1.1 plan §0 으로 완전 흡수 완료
+- `docs/product/prd/v1.3-schedule-memo.md` (예정) — 일정 관리 + 메모 (지식 온톨로지와 같은 결)
 
-롤링 상태는 `docs/prd/product-roadmap.md`.
+롤링 상태는 `docs/product/prd/product-roadmap.md`.
 
 ### 13.11 v2.1 — 고객사 계정 · 엔진 서버 1개 · 범위 주소 (결정 57, `python/`)
 
-정본: ideation `260803` 결정 57 · `docs/prd/v2.1.0_customer-web.md` rev7(W19 · I38 ~ I41 · K48 ~ K51 · C3 · C30 ~ C33).
+정본: ideation `260803` 결정 57 · `docs/product/prd/v2.1.0_customer-web.md` rev7(W19 · I38 ~ I41 · K48 ~ K51 · C3 · C30 ~ C33).
 
 ```
 엔진 서버 (`solosquad serve` 1개 — engine_server.py)
@@ -1524,16 +1524,16 @@ templates/
 ### 14.2 버전 · PRD 결합
 
 - 단위(0.0.1 · 0.1 · 1) · 상태 · 배포 순서 · 끼워넣기는 고객사와 같은 규칙을 쓴다 — 정본
-  [`skills/docs/references/versioning.md`](../skills/docs/references/versioning.md). 규칙은 v2.0.0 부터 적용한다(v2.1.5).
+  [`skills/docs/references/versioning.md`](../../skills/docs/references/versioning.md). 규칙은 v2.0.0 부터 적용한다(v2.1.5).
 - CI 의 `docs` 작업이 `release_queue.py check` 로 겹침 · 순서 · INDEX/로드맵 누락을 막는다.
 - `배포 완료`의 대상은 PRD 가 정한다 — agenxy.app(머지 뒤 따로 배포) · 고객 서버 · 릴리스 배포물(v2.2.0 부터).
-- 파일 위치 · 명명: `docs/prd/v<N.N.N>_<name>.md`, 목록은 `docs/prd/INDEX.md`(분류 · 배치는 `docs` 스킬).
+- 파일 위치 · 명명: `docs/product/prd/v<N.N.N>_<name>.md`, 목록은 `docs/product/prd/INDEX.md`(분류 · 배치는 `docs` 스킬).
 - 배포 완료된 PRD 는 고치지 않는다(완성도 100). 이후 바뀐 사실은 다음 버전 PRD 의 §7 결과 또는 §1 배경에 쓴다.
 
 ### 14.3 핫픽스 PRD 양식
 
 핫픽스는 발산이 아니라 결함 수렴이므로 단일 양식 대신 **가벼운 양식**을 쓴다(구현 결정 후보 비교 ·
-V/U/V/F 생략 가능). 선례: `docs/prd/v1.3.9_migration-collision-hotfix.md`.
+V/U/V/F 생략 가능). 선례: `docs/product/prd/v1.3.9_migration-collision-hotfix.md`.
 
 ```markdown
 # vN.N.N — <한 줄 제목> (hotfix on vN.N.(N-1))

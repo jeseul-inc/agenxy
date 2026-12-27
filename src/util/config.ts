@@ -40,7 +40,7 @@ export interface GoalConfig {
  * `ChiefConfig` to match the Chief rebrand. The `workspace.yaml` property key
  * stays `pm` (see {@link WorkspaceYaml.pm}) — it's a persisted contract across
  * every existing workspace, so renaming the key is deferred to a dedicated
- * migration (docs/prd/v1.2.10-consolidation-cleanup.md §A.3).
+ * migration (docs/product/prd/v1.2.10-consolidation-cleanup.md §A.3).
  */
 export interface ChiefConfig {
   /** Cap per claude --print call. Workspace default. */
@@ -517,7 +517,7 @@ export interface RepoYaml {
    * user messages (`src/bot/mention-parser.ts`), (b) PM clarifying
    * question when ambiguous, (c) workflow stage `target_repo` for
    * explicit declaration. Hard removal scheduled for v2.0 per
-   * `docs/policy/schema-stability.md` schema read-window policy.
+   * `docs/product/policy/schema-stability.md` schema read-window policy.
    */
   role: "main" | "frontend" | "backend" | "data" | "infra" | "docs" | "unknown";
   language?: string;

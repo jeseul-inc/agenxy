@@ -449,4 +449,4 @@ SoloSquad `solosquad init` 은 handle/name/role/provider 를 묻지만 **숙련�
 - 사내 — [[260810-hermes-agent-orchestration-topology]] §15.3(라우터 스킬 금지 — §5.1-① 과 같은 계열) ·
   [[260810-gstack-skill-harness]] §8.1(스킬 평가) ·
   [[260803-solosquad-architecture-redesign]] §B2 · §B3 · §M1 · §M9 ·
-  `docs/prd/v1.3.2-asset-managers-validate.md` · `docs/prd/v1.3.6-skill-agent-authoring-internalization.md`
+  `docs/product/prd/v1.3.2-asset-managers-validate.md` · `docs/product/prd/v1.3.6-skill-agent-authoring-internalization.md`

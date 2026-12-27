@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Placeholder office GLBs — the same node, material, bone, socket and clip names as the asset
-// contract (docs/design/office-asset-contract.md), drawn with rounded boxes and a cylinder-ish
+// contract (docs/product/design/office-asset-contract.md), drawn with rounded boxes and a cylinder-ish
 // test rig. Only the furniture can appear in the app. The rig is a texture-free Node test fixture.
 //
 //   node scripts/make-office-placeholder.mjs [out-dir]     (default: web/office-placeholder)
