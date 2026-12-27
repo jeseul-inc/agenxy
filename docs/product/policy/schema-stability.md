@@ -67,7 +67,7 @@ This policy covers schema surfaces only. It is silent on:
 - **CLI command names + flags** — those follow SemVer at the *CLI* level
   (workspace version). New flags are minor; removing a flag is major. The
   v1.0 freeze inventory lives in
-  [`docs/plan/v0.8.4-cli-surface-reduction.md`](./plan/v0.8.4-cli-surface-reduction.md)
+  [`docs/product/prd/v0.8.4-cli-surface-reduction.md`](../prd/v0.8.4-cli-surface-reduction.md)
   §11 — that document is the canonical surface enumeration when this
   policy takes effect at v1.0.
 - **Messenger channel layout** — owned by `<org>/.org.yaml.messenger`,
@@ -88,7 +88,7 @@ the surface — they are not bugs to be normalized in v1.0+:
   (`uninstall`, `add repo`) is opt-in dry-run via `--dry-run`. Migrate is
   inverted because it is hard to undo and the safety default is worth the
   asymmetry. See
-  [`docs/plan/v0.8.4-cli-surface-reduction.md`](./plan/v0.8.4-cli-surface-reduction.md)
+  [`docs/product/prd/v0.8.4-cli-surface-reduction.md`](../prd/v0.8.4-cli-surface-reduction.md)
   §9 for the decision rationale.
 
 ---

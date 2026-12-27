@@ -252,7 +252,7 @@ C1  Given  사용자가 비회원 상태
 ## 저장 위치
 
 ```
-<repo>/docs/prd/<version>_<name>.md      ← PRD 본체 (repo 계층 · 릴리스 버전 1:1)
+<repo>/docs/product/prd/<version>_<name>.md      ← PRD 본체 (repo 계층 · 릴리스 버전 1:1)
 <org>/reports/<name>_<YYMMDD>.md         ← 리포트 (org 계층 · evidence_ref 대상)
 <org>/docs/ideation/<name>_<YYMMDD>.md   ← ideation (org 계층 · 발산)
 ```

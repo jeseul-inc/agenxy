@@ -1,4 +1,4 @@
-// The office asset contract (docs/design/office-asset-contract.md) as data, and the check that
+// The office asset contract (docs/product/design/office-asset-contract.md) as data, and the check that
 // a GLB honours it. The Blender session's GLBs must drop in without code changes, so every name
 // the web looks up lives here — the scene, the placeholder generator, the CLI check and the
 // tests all read the same lists.

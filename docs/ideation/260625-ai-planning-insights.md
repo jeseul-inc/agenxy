@@ -137,7 +137,7 @@
 | 코드 전 계획 강제 + 병렬 연구 에이전트 (B/hada24266) | PM 오케스트레이션 + subagent fan-out | ✅ |
 | 누적 학습 성문화 → 전문 리뷰어 에이전트 (B) | AGENTS.md + agent authoring(v1.3.6) | ✅ |
 | 살아있는 단일 진실 문서 (D/hada25949) | [[v1.3.8_docs-management]] architecture/roadmap 승격 | 🟡 진행 중 |
-| 문서 위계 PRD→AC→Policy (D/onemorethink) | prd / docs/policy/ 존재하나 AC 층 부재 | 🟡 |
+| 문서 위계 PRD→AC→Policy (D/onemorethink) | prd / docs/product/policy/ 존재하나 AC 층 부재 | 🟡 |
 | **PRD = 단일 행동 → 허용 답변 범위 + Eval Plan** (A) | **prd 스킬 8-section 에 Eval/평가셋 개념 없음** | 🔴 **최대 공백** |
 | **평가 기준·가드레일·데이터셋 = Moat** (A) | founder 제품이 AI 제품이어도 PRD 가 이를 안 담음 | 🔴 |
 | 기획자 = 오케스트레이터/검토자 (C) | PM 모드 = 정확히 이 포지션 | ✅ 핵심 일치 |

@@ -10,7 +10,7 @@
 >    템플릿.
 >
 > **근거.** 구조·기능 서술은 **v1.3.11 코드/문서 직독**, 클라우드 배포·헬스알림은
-> **v1.3.12 PRD**(`docs/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md`) 기준.
+> **v1.3.12 PRD**(`docs/product/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md`) 기준.
 > 명령어는 `src/cli/` 직독으로 검증했고 file:line 을 병기한다. 본 문서는 교보재(ideation)이며
 > 확정 PRD 가 아니다.
 >
@@ -246,7 +246,7 @@ system-housekeeping(00:00). 여기까지는 업계 공통이다. **내가 다르
 어떻게 아느냐"다.**
 
 v1.3.12 에서 나는 **heartbeat + watchdog** 모델을 넣었다
-(`docs/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md` §6.3):
+(`docs/product/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md` §6.3):
 - 봇이 **turn-독립적 `setInterval`(30s)**로 `<workspace>/.solosquad/bot.heartbeat` 에 타임스탬프를 쓴다.
 - cron 데몬 안의 watchdog 가 staleness 를 폴링한다: `now - mtime > 120s` 면 `🔴 Bot no response`
   를 Discord `#status` 채널에 게시한다.
@@ -931,7 +931,7 @@ Linux Foundation 산하 Agentic AI Foundation(AAIF)에 기부**(Block·OpenAI �
 
 **내부 1차 (직독)**
 - `AGENTS.md` — Core Philosophy, 3-Layer Context, 8-layer JIT spawn, Handoff Protocol
-- `docs/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md` — Railway 배포 + heartbeat/
+- `docs/product/prd/v1.3.12_docker-cloud-deploy-and-health-notify.md` — Railway 배포 + heartbeat/
   watchdog 헬스알림(§2/§6.1~6.5/§8)
 - `src/cli/init.ts:794` · `src/cli/doctor.ts` · `src/cli/add-repo.ts:125` · `src/cli/cron.ts:98`
   · `src/cli/workflow.ts` · `src/cli/discord.ts:36` · `src/cli/index.ts` — CLI 명령 surface

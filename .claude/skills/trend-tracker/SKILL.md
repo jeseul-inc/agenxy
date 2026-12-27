@@ -1,12 +1,12 @@
 ---
 name: trend-tracker
-description: Track influential AI references and analyze trends across harness engineering, multi-agent, and 24/7 automation. Writes records to docs/trend-record/.
+description: Track influential AI references and analyze trends across harness engineering, multi-agent, and 24/7 automation. Writes records to docs/research/trends/.
 allowed-tools: WebSearch, WebFetch, Read, Write, Edit, Glob, Grep
 ---
 
 # Trend Tracker
 
-영향력 있는 AI 지식·프로젝트를 지속 추적하고, **하네스 엔지니어링 / 멀티 에이전트 / 24-7 자동화** 3축에서 통합 트렌드와 기술 구조를 분석한다. 산출물은 항상 `docs/trend-record/`에 누적된다.
+영향력 있는 AI 지식·프로젝트를 지속 추적하고, **하네스 엔지니어링 / 멀티 에이전트 / 24-7 자동화** 3축에서 통합 트렌드와 기술 구조를 분석한다. 산출물은 항상 `docs/research/trends/`에 누적된다.
 
 ## 1. Tier 1 추적 레퍼런스
 
@@ -45,7 +45,7 @@ Tier 2(월간 스캔): Anthropic/OpenAI/DeepMind 공식 블로그, GitHub trendi
 2. **신호 분류**: 릴리스 / 패턴 / 폐기·대체 / 컨센서스 변화 / 반례 중 어디에 해당하는지.
 3. **3축 매핑**: 위 평가표 작성.
 4. **SoloSquad 정합성**: 채택 가능성 `immediately / next-version / experimental / not-applicable` + 충돌 지점 + 통합 비용 + 제안 액션. **청자는 SoloSquad 개발자(본인)** — end-user 제품 기능이 아니라 ① 개발 워크플로·방법론, ② harness/runtime 내부 구현 차용, 순으로 평가한다. product 로드맵 어휘(v0.5/v1.1 등)는 dev 관점 결론이 그쪽으로 갈 때만 결과로 노출.
-5. **레코드 작성**: `docs/trend-record/YYYY-MM-DD-{slug}.md` 신규 작성. 같은 날 여러 레코드면 `-2`, `-3` 접미사.
+5. **레코드 작성**: `docs/research/trends/YYYY-MM-DD-{slug}.md` 신규 작성. 같은 날 여러 레코드면 `-2`, `-3` 접미사.
 6. **INDEX.md 갱신**: 표 최상단(가장 위 = 가장 최근)에 한 줄 삽입. 하단으로 갈수록 과거.
 7. **이전 가설 깨짐**: 과거 레코드를 덮어쓰지 말고 `## Update YYYY-MM-DD` 섹션으로 추기.
 
@@ -103,4 +103,4 @@ Tier 2(월간 스캔): Anthropic/OpenAI/DeepMind 공식 블로그, GitHub trendi
 
 ## 8. 첫 베이스라인 참조
 
-`docs/trend-record/2026-05-11-baseline-survey.md` — 7개 레퍼런스 × 3축 최초 스냅샷. 이후 모든 레코드는 이 베이스라인 대비 차분 형태.
+`docs/research/trends/2026-05-11-baseline-survey.md` — 7개 레퍼런스 × 3축 최초 스냅샷. 이후 모든 레코드는 이 베이스라인 대비 차분 형태.

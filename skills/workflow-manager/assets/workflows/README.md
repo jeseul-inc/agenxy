@@ -63,4 +63,4 @@ stages[].agent:
 표준 용어·자기 한계 명시)을 경계한다. 상세 = `skills/skill-core/primitive-core.md` §4.4.
 
 ## 참조
-- `docs/prd/v1.3.7-*.md` §3.6·§3.7 · `skills/skill-core/primitive-core.md` §4 · agentskills.io
+- `docs/product/prd/v1.3.7-*.md` §3.6·§3.7 · `skills/skill-core/primitive-core.md` §4 · agentskills.io

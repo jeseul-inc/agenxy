@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release queue checks for a repository that keeps one PRD per version.
 
-PRD number = product version = release order. This script reads `docs/prd/v<N.N.N>_<name>.md`
+PRD number = product version = release order. This script reads `docs/product/prd/v<N.N.N>_<name>.md`
 and answers the questions a model should not answer from memory:
 
     release_queue.py check                     is the queue consistent? (exit 1 when it is not)
@@ -14,7 +14,7 @@ works in any repository, whatever language the product is written in.
 
 The state of a version is the first word after `**상태:**` in the PRD's header block. A
 repository that adopts the rules later writes `<!-- release-queue: since=3.4.2 -->` in
-`docs/prd/INDEX.md`; versions before that are left alone.
+`docs/product/prd/INDEX.md`; versions before that are left alone.
 """
 
 from __future__ import annotations
@@ -186,7 +186,7 @@ def check(root: Path, directory: Path) -> tuple[list[str], list[str]]:
             if FILE.match(name) and not (directory / name).is_file()
         ]
 
-    roadmap = root / "docs" / "roadmap.md"
+    roadmap = root / "docs" / "product" / "roadmap.md"
     if roadmap.is_file():
         text = roadmap.read_text(encoding="utf-8")
         problems += [
@@ -374,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="release_queue.py", description="PRD number = product version = release order."
     )
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="repository root")
-    parser.add_argument("--prd-dir", default="docs/prd", help="PRD folder, relative to the root")
+    parser.add_argument("--prd-dir", default="docs/product/prd", help="PRD folder, relative to the root")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="exit 1 when the queue is inconsistent")
     sub.add_parser("next", help="what is released, what is next, what waits")

@@ -1,5 +1,5 @@
 // @vitest-environment node
-// The asset contract (docs/design/office-asset-contract.md): the check finds what a GLB lacks, the
+// The asset contract (docs/product/design/office-asset-contract.md): the check finds what a GLB lacks, the
 // placeholder honours every name, a meshopt-compressed file decodes, and the office builds from
 // the GLBs — seats, props on their sockets, clips per state, materials swapped by name.
 import { existsSync, readFileSync } from 'node:fs';
