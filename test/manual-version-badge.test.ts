@@ -53,8 +53,8 @@ test("rewrite is idempotent", () => {
 test("shipped manuals carry the current engine version", () => {
   const want = readVersion(repoRoot);
   for (const rel of [
-    "manual/master-guide_ko.html",
-    "manual/master-guide_en.html",
+    "docs/product/manual/master-guide_ko.html",
+    "docs/product/manual/master-guide_en.html",
   ]) {
     const abs = path.join(repoRoot, rel);
     if (!fs.existsSync(abs)) continue;

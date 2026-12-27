@@ -8,7 +8,7 @@ import type { ChapterSlug, MainPage } from '../routes';
 import { catalog, catalogPaths, type CatalogPath } from './catalog';
 
 const searchTitles: Partial<Record<CatalogPath, Record<Locale, string>>> = {
-  '/products/office': { ko: '웹 사무실에서 AI 팀 업무 관리와 승인', en: 'Manage AI teams and approvals in a web office', 'zh-CN': '在网页办公室管理 AI 团队与审批' },
+  '/products/office': { ko: 'AI 오피스에서 업무 진행 확인과 원격 승인', en: 'Track work and approve remotely in AI Office', 'zh-CN': '在 AI 办公室查看工作进度与远程审批' },
   '/solutions/implementation': { ko: '소규모 기업 맞춤형 AI 에이전트 구축 절차', en: 'Custom AI agent implementation for small businesses', 'zh-CN': '小微企业定制 AI 助手搭建流程' },
   '/solutions/product-sourcing': { ko: '상품 소싱 자동화와 발주 승인', en: 'Product sourcing automation and order approval', 'zh-CN': '商品采购自动化与订单审批' },
   '/solutions/sns-marketing': { ko: 'SNS 마케팅 게시물 기획과 광고비 승인', en: 'Social content planning and ad budget approval', 'zh-CN': '社交媒体内容策划与广告预算审批' },
@@ -30,6 +30,7 @@ export interface PageWords {
 export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
   ko: {
     ...catalogWords('ko'),
+    '/developers': {title: '개발자 기술 문서 | agenxy', description: 'Python 엔진을 로컬에서 실행하고 조직을 초기화하는 방법과 모델 연결, 테스트 명령을 확인하세요.'},
     '/': {
       title: '소규모 비즈니스를 위한 맞춤형 AI 에이전트 구축 | agenxy',
       description: '회사 업무에 맞춰 AI 팀을 구축합니다. 상품 소싱, 월 손익 정리, SNS 마케팅을 웹 사무실에서 관리하고 중요한 결정을 직접 승인하세요.',
@@ -53,6 +54,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
   },
   en: {
     ...catalogWords('en'),
+    '/developers': {title: 'Developer documentation | agenxy', description: 'Set up the Python engine locally, initialize an organization, connect a model and run tests.'},
     '/': {
       title: 'Custom AI agents for small businesses | agenxy',
       description: 'Build an AI team for your small business. Manage sourcing, financial reporting and social media in a web office and approve key decisions.',
@@ -76,6 +78,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
   },
   'zh-CN': {
     ...catalogWords('zh-CN'),
+    '/developers': {title: '开发者技术文档 | agenxy', description: '在本地运行 Python 引擎，初始化组织，连接模型并运行测试。'},
     '/': {
       title: '为小微企业定制 AI 智能体 | agenxy',
       description: '为小微企业定制 AI 团队。在网页办公室管理采购、月度损益和社交媒体营销，亲自审批关键决策。',

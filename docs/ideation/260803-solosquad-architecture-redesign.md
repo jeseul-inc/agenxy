@@ -1,11 +1,11 @@
 # SoloSquad 설계 개선 제안 — 언어·토폴로지·멀티LLM·하네스 4축 재설계
 
-> **버전 번호(결정 75 · 76 · 79, 2026-12-25):** 이 문서의 v2.2 ~ v2.5 는 **당시 번호**다 — FDE 에이전트 = 지금 v2.3.0 · 메신저 · 일정 연동 = v2.5.0 · 에이전시 연결 = v2.6.0 · 클라우드 배포 = v2.7.0 · 수요 시뮬레이션 = v2.8.0. `curl`/`irm` 설치 · npm deprecate 는 [v2.2.0](../prd/v2.2.0_curl-irm-distribution.md).
+> **버전 번호(결정 75 · 76 · 79, 2026-12-25):** 이 문서의 v2.2 ~ v2.5 는 **당시 번호**다 — FDE 에이전트 = 지금 v2.3.0 · 메신저 · 일정 연동 = v2.5.0 · 에이전시 연결 = v2.6.0 · 클라우드 배포 = v2.7.0 · 수요 시뮬레이션 = v2.8.0. `curl`/`irm` 설치 · npm deprecate 는 [v2.2.0](../product/prd/v2.2.0_curl-irm-distribution.md).
 
 > **유형:** ideation (설계 제안서 — 발산이 아니라 **권고·분할선을 명시**한다)
 > **작성:** 2026-08-03
 > **청자:** SoloSquad 개발자(본인)
-> **성격:** `docs/prd/v2.0.0_orchestration-and-harness-platform.md` 의 **Track 0 게이트 재정의를 요구**하는 상위 종합. PRD 를 대체하지 않고, PRD 가 열어둔 OQ #1·#2·#5 에 근거 기반 답을 제시한다.
+> **성격:** `docs/product/prd/v2.0.0_orchestration-and-harness-platform.md` 의 **Track 0 게이트 재정의를 요구**하는 상위 종합. PRD 를 대체하지 않고, PRD 가 열어둔 OQ #1·#2·#5 에 근거 기반 답을 제시한다.
 > **기준 버전:** v1.4.3 (npm `latest`) · v1.5.0 코드 착수 0%
 >
 > **종합 대상 12건**
@@ -114,7 +114,7 @@
 | # | 결정 | 닫힌 미결 |
 |---|---|---|
 | **16** | **메신저 재도입 = `v2.1.0` 클라우드 배포 기능 개발과 *동반*.** 배포가 끝난 뒤 별도 슬롯에서 얹는 것이 아니라 **같은 릴리스에서 함께 개발**한다 | M6 의 **시점 확정** → 잔여는 **언어 1건** **(2026-11-04 결정 49 로 대체 — 메신저는 `v2.4.0`)** |
-| **17** | **ADR 은 지금 필요 없다 — 설계가 다 확정된 뒤에 만든다.** `docs/policy/adr-001` 은 **동결**(개정 중단)하고, 그때까지 **이 문서 §0.0 이 결정의 정본**이다 | **M8 닫힘** |
+| **17** | **ADR 은 지금 필요 없다 — 설계가 다 확정된 뒤에 만든다.** `docs/product/policy/adr-001` 은 **동결**(개정 중단)하고, 그때까지 **이 문서 §0.0 이 결정의 정본**이다 | **M8 닫힘** |
 
 > **결정 17 이 바꾸는 것 · 바꾸지 않는 것.**
 > 바뀌는 것은 **문서 운영**뿐이다. Python 전면 재작성(결정 1)을 비롯한 결정 1~17 은 전부 유효하고,
@@ -591,7 +591,7 @@ pnpm(Node) + uv(Python) · Railway 2-서비스 배포
 
 > 🔵 **정정 (결정 9)** — 초판은 여기서 *"v2.0 은 폴리글랏이 아니다"* 라고 썼으나, 이는
 > **현재 상태를 최종 형태로 오독한 서술**이었다. 메신저 재도입 · 웹사이트 · 대시보드
-> (`docs/prd/v2.x-dashboard-interaction.md`)가 계획에 있으므로 **목적지는 2언어**다.
+> (`docs/product/prd/v2.x-dashboard-interaction.md`)가 계획에 있으므로 **목적지는 2언어**다.
 > 정확한 표현은 *"v2.0 은 폴리글랏의 **1단계**"* 이며, 잔존부 0 은 영구 상태가 아니라
 > **메신저 제거로 생긴 일시적 공백**이다.
 >
@@ -663,7 +663,7 @@ pnpm(Node) + uv(Python) · Railway 2-서비스 배포
 | **M5** | `curl`/`irm` 부트스트랩 + 사용 측정 설계 | ✅ | — | **없음** | **메타데이터만** · 가명 설치본 ID · 관리형 = 계약 / 셀프 = 옵트인 · 나간 내역 웹 열람 · 보관 12개월 (결정 34 · 37) |
 | **M6** | Discord/Slack 재도입 시점·언어 | 🔷 | 🟢 | 없음 | **재도입**(결정 9)·**시점 = `v2.4.0` 동반**(결정 16)·형식 기록(결정 12) 확정. **언어만 잔여** |
 | **M7** | 사업 문서 정합 — "2트랙 저니" 소멸 | ⬜ | 🔴 | 없음 (즉시 가능) | — |
-| **M8** | `docs/policy/adr-001` 존치 여부 | ✅ | — | **없음** | **동결 · 설계 확정 후 발행** (결정 17) |
+| **M8** | `docs/product/policy/adr-001` 존치 여부 | ✅ | — | **없음** | **동결 · 설계 확정 후 발행** (결정 17) |
 | **M9** | Chief/PM 토폴로지 최종안 (§B1 재개봉) | ✅ | — | **없음** | **swarm · Chief = `default_active_agent`** (결정 19) |
 | **M10** | Educational Nudge 소유자 (§G-2) | ✅ | — | **없음** | **FDE** (결정 34) |
 | **M11** | org PRD 작성 주체 (§G-3) | ✅ | — | **없음** | **고객사 FDE** 가 고객사 저장소 안에 작성 (결정 34 · 37) |
@@ -929,7 +929,7 @@ Windows ExecutionPolicy(v1.3.11 hotfix 경험 참조).
 ⬜ **잔여 — 언어 1건.** `v2.1.0` 착수 시 §0.0.4 의 요건 2(*플랫폼 실시간 I/O·어댑터·UI = TS*)로
 판단한다. 결정 9 가 메신저를 **예정된 TS 수요**로 세어 두었으므로 TS 쪽으로 기울어 있으나,
 `v2.0` `[1]` 의 JSON 경계가 어떤 형태로 나오는지에 따라 Python 어댑터가 더 쌀 수도 있어 **미확정**이다.
-(부수 잔여: 형식 문서 위치 `docs/policy/` vs `docs/ideation/` — 제거 커밋 시점에 작성)
+(부수 잔여: 형식 문서 위치 `docs/product/policy/` vs `docs/ideation/` — 제거 커밋 시점에 작성)
 
 ---
 
@@ -951,7 +951,7 @@ Windows ExecutionPolicy(v1.3.11 hotfix 경험 참조).
 
 ---
 
-### M8. `docs/policy/adr-001-orchestration-language.md` 존치 여부 ✅ 닫힘 (결정 17, 2026-08-10)
+### M8. `docs/product/policy/adr-001-orchestration-language.md` 존치 여부 ✅ 닫힘 (결정 17, 2026-08-10)
 
 **채택 — 동결(개정 중단) 후 설계 확정 시점에 발행.** 폐기도, 현행 유지도 아니다.
 
@@ -1105,7 +1105,7 @@ M4-2(동시성 기각표) · §0.0.4(TS 재도입 3요건) · §A3(재론 금지
 |---|---|:---:|---|---|
 | **A1** | 오케스트레이션 언어 TS/Py/폴리글랏 | 🔴 | ~~**TS 유지 + 최소 폴리글랏**(분석·시뮬만 Py subprocess). 언어를 게이트에서 강등~~ | 🔴 **반전 — Python 전면 재작성.** v2.0 은 단일 언어지만 **목적지는 폴리글랏**(결정 9, §0.0.4) |
 | **A2** | npm vs curl 배포 | 🟡 | ~~**둘 다** — npm 주채널 유지 + curl/irm 부트스트랩 래퍼 신설~~ | 🔴 **반전 — npm 폐기 → git clone.** curl 은 사용 측정과 함께 추후. Docker 보류 |
-| **A3** | 폐기 논거 재유입 차단 | 🟡 | `docs/policy/` 에 ADR 로 박제, 대외 문서 정합 | 🟢 **유효 · 대상 변경** — ADR 이 담을 결론이 Python 으로 바뀜 |
+| **A3** | 폐기 논거 재유입 차단 | 🟡 | `docs/product/policy/` 에 ADR 로 박제, 대외 문서 정합 | 🟢 **유효 · 대상 변경** — ADR 이 담을 결론이 Python 으로 바뀜 |
 | **B1** | Chief 존재 vs PM 흡수 | 🔴 | **Chief 를 라우터로 축소**(ⓓ) + fast-path. 2단 기획은 A/B 로만 정당화 | 🟡 **재개봉** — 재작성이므로 중간안(ⓓ)의 "비용이 크다" 제약이 사라짐. 안건은 유효하나 **선택지가 다시 열림 → M9** |
 | **B2** | 공통 팀 ↔ repo 특화 (내부 마켓플레이스) | 🔴 | overlay + **승격 파이프라인**. Track E 를 후순위→엔진으로 재평가 | 🟢 유효 — 4-tier 를 새 구조에 처음부터 반영 |
 | **B3** | org/repo docs 재분류 + PRD 버전 | 🔴 | **org PRD = 날짜·슬러그 id(semver 아님) / repo = semver**, 참조로 연결 | 🟢 유효 (문서 체계라 언어 무관) |
@@ -1262,7 +1262,7 @@ SoloSquad 는 스택 구성상 **OpenClaw 와 동형**이다(Node 기반 + 비�
 ## A3. 폐기 논거 재유입 차단 🟡
 
 > 🟢 **결정 반영(2026-08-07) — 원칙 유효, 대상 갱신.**
-> ADR 을 `docs/policy/` 에 박제한다는 개선안 1 은 유효하되, **담기는 결론이 Python 으로 바뀐다.**
+> ADR 을 `docs/product/policy/` 에 박제한다는 개선안 1 은 유효하되, **담기는 결론이 Python 으로 바뀐다.**
 > 개선안 3(평가 리포트 Q8 답변 교체)은 *"언어 축은 중립으로 판명"* 까지는 유지하고,
 > 그 뒤에 **"배포 채널 결정이 전환 비용을 소멸시켜 Python 으로 확정"** 을 덧붙이는 형태가 된다.
 >
@@ -1289,7 +1289,7 @@ rev4 §0.2 가 실측으로 폐기한 2건이 **폐기된 지 이틀 뒤 작성�
 
 ### ★ 1차 개선안
 
-1. **`docs/policy/adr-001-orchestration-language.md` 신설** — rev4 §0.1~§0.4 + 본 문서 §A1 을 정식 ADR 로 박제. ideation 이 아니라 policy 층에 두어 **권위를 명시**한다(`docs/policy/schema-stability.md` 와 같은 등급).
+1. **`docs/product/policy/adr-001-orchestration-language.md` 신설** — rev4 §0.1~§0.4 + 본 문서 §A1 을 정식 ADR 로 박제. ideation 이 아니라 policy 층에 두어 **권위를 명시**한다(`docs/product/policy/schema-stability.md` 와 같은 등급).
    > 🧊 **2026-08-10 결정 17 — 발행 연기.** 08-07 에 신설했으나 설계가 움직이는 동안 §0.0 과 이중 유지되어(나흘 5회 개정) **동결**했다. **설계 확정 후 발행**하며, 그때까지 재론 금지 조항의 소재지는 **아래 배너의 4건**이다. 원칙 자체(policy 층 박제)는 유효하고 시점만 뒤로 갔다 — M8 참조.
 2. **[[260721-solosquad-final-review]] 헤더에 처분 배너 추가** — *"이 문서는 확정본이 아니다. rev4/ADR-001 이 상위 권위이며 §2·§4 의 주장은 기각됐다."* 문서를 지우지 않고 **판정만 얹는다**(git 히스토리·논의 맥락 보존).
    > 🧊 **결정 17 반영** — 배너 문구의 *"ADR-001 이 상위 권위"* 는 **"본 문서 §0.0 이 상위 권위"** 로 쓴다. ADR 발행 후에는 ADR 을 함께 적는다.
@@ -1406,7 +1406,7 @@ repo overlay ──(사용·계측)──▶ 승격 게이트 ──합격──
 
 ### 현황 — 구조적 불일치
 
-**기획 단위(org) ≠ 산출 단위(repo).** frontend / backend / data 3개 repo 가 하나의 org 기획을 구현하는데, PRD 는 지금 **repo 단위**(`<this-repo>/docs/prd/`)에 있고 org 에는 `<org>/workflows/<id>/PRD.md`(워크플로 스코프) 와 `<org>/reports/`(산출물) 만 있다.
+**기획 단위(org) ≠ 산출 단위(repo).** frontend / backend / data 3개 repo 가 하나의 org 기획을 구현하는데, PRD 는 지금 **repo 단위**(`<this-repo>/docs/product/prd/`)에 있고 org 에는 `<org>/workflows/<id>/PRD.md`(워크플로 스코프) 와 `<org>/reports/`(산출물) 만 있다.
 
 **이 리포가 이미 그 대가를 치르는 중이다:**
 
@@ -1455,7 +1455,7 @@ repo overlay ──(사용·계측)──▶ 승격 게이트 ──합격──
    └── repositories/*.yaml                      ← repo 매니페스트
    ```
 4. **`repositories/*.yaml` 를 docs 매니페스트로도 쓴다.** [[260621-multi-repo-execution]] §2.2 가 이미 *"이게 Google `repo` 의 manifest 와 같은 역할"* 이라 진단했다. 여기에 `docs_root`(repo 내 문서 위치) 필드를 더하면 org 가 **"어느 repo 에 어떤 문서가 있는지"** 를 알게 되고, 이는 §D1 context 조립기의 입력이 된다.
-5. **이 리포 자신에게도 적용한다(도그푸딩).** `docs/prd/v1.5.0_*.md` 같은 버전-바인딩 파일명은 유지하되(published 계약), **신규 문서부터 날짜·슬러그**를 쓴다. `docs/prd/INDEX.md` 가 슬롯↔문서 매핑을 소유한다.
+5. **이 리포 자신에게도 적용한다(도그푸딩).** `docs/product/prd/v1.5.0_*.md` 같은 버전-바인딩 파일명은 유지하되(published 계약), **신규 문서부터 날짜·슬러그**를 쓴다. `docs/product/prd/INDEX.md` 가 슬롯↔문서 매핑을 소유한다.
 
 ### 리스크 · 미결
 
@@ -1511,7 +1511,7 @@ repo overlay ──(사용·계측)──▶ 승격 게이트 ──합격──
 
 ### ★ 1차 개선안
 
-1. **코드를 정본으로 문서를 일괄 정정.** AGENTS.md(§Team Composition) · `docs/architecture.md` · `v1.1-multi-agent-team-architecture.md`(historical 표기 추가) · manual 2종.
+1. **코드를 정본으로 문서를 일괄 정정.** AGENTS.md(§Team Composition) · `docs/product/architecture.md` · `v1.1-multi-agent-team-architecture.md`(historical 표기 추가) · manual 2종.
    ⚠️ AGENTS.md 는 **human-edited only** 이므로 이 항목은 AI 가 아니라 사용자가 직접 수정해야 한다 — 제안만 제시한다.
 2. **CI 게이트 신설.** `composition.yaml` 을 파싱해 팀 수·에이전트 수를 세고, 문서의 선언값과 다르면 실패. `npm run docs-check` 에 편입(이미 4-docs 게이트가 있으므로 자리 존재).
 3. **Hermes V2 미채택 2건 재평가:**
@@ -1572,7 +1572,7 @@ repo overlay ──(사용·계측)──▶ 승격 게이트 ──합격──
 
 ### 현황
 
-구 `docs/prd/v1.x-llm-backend-abstraction.md` 의 **10개 차단점이 사실상 완성된 인터페이스 명세**였다. PRD Track 0 은 이걸 "산출물"로 미뤘지만, 새로 설계할 게 아니라 **승격하면 된다.**
+구 `docs/product/prd/v1.x-llm-backend-abstraction.md` 의 **10개 차단점이 사실상 완성된 인터페이스 명세**였다. PRD Track 0 은 이걸 "산출물"로 미뤘지만, 새로 설계할 게 아니라 **승격하면 된다.**
 
 > 🔵 **2026-08-08 — 그 PRD 는 폐기됐고 아래 매핑표가 정본이다**(결정 15). 10 차단점의 값은
 > "Codex 어댑터 계획"이 아니라 **하네스 5-메서드의 도출 근거**에 있었고, 그 도출은 이 표로 끝났다.
@@ -1905,7 +1905,7 @@ MCP 스펙은 `v2.x-knowledge-ontology §6` 에 있으나 **지식 연결 관점
 > 🔴 **결정 반영(2026-08-07) — 게이트 자체가 종결됐다.**
 > 이 절은 *"언어 ADR 게이트를 하네스 인터페이스 ADR 로 교체하자"* 고 제안했다. 결정 1 로
 > **언어가 확정되면서 게이트가 교체된 것이 아니라 소멸**했다. 남는 것은:
-> - `docs/policy/adr-001-orchestration-language.md` — 게이트가 아니라 **기록**으로 발행 (원안 3 그대로)
+> - `docs/product/policy/adr-001-orchestration-language.md` — 게이트가 아니라 **기록**으로 발행 (원안 3 그대로)
 >   → 🧊 **결정 17(08-10): 그 발행이 설계 확정 후로 연기**됐다. 기록이라는 성격은 그대로다
 > - §C1 5-메서드 계약 — 게이트가 아니라 **새 구조의 최하층** (§C1 배너)
 >
@@ -1920,7 +1920,7 @@ MCP 스펙은 `v2.x-knowledge-ontology §6` 에 있으나 **지식 연결 관점
 > **Track 0 을 "언어 ADR" → "하네스 인터페이스 ADR" 로 교체한다.**
 > - HARD GATE 산출물 = §C1 의 5-메서드 계약 + `ClaudeCodeAdapter` 실동작
 > - 언어는 **어댑터 단위 하위 결정**으로 강등 (§A1)
-> - `docs/policy/adr-001-orchestration-language.md` 는 게이트가 아니라 **기록**으로 발행 (§A3)
+> - `docs/product/policy/adr-001-orchestration-language.md` 는 게이트가 아니라 **기록**으로 발행 (§A3)
 
 이 교체 하나로 **PRD OQ #1 이 닫히고 v1.5.0 이 즉시 착수 가능**해진다.
 
@@ -2120,8 +2120,8 @@ Tier-2 백엔드 (API, 로컬 LLM)       ←  Track A/C 가 없으면 불가 (PR
 
 **문서**
 
-- `docs/prd/v2.0.0_orchestration-and-harness-platform.md` (rev4) — §0.1 실측표 · §0.2 폐기 논거 · §0.3 기각 사유 · §0.4 스파이크 절차
-- ~~`docs/prd/v1.x-llm-backend-abstraction.md`~~ — 10 차단점 (§C1 의 원천). **2026-08-08 폐기** — §C1 매핑표가 정본
+- `docs/product/prd/v2.0.0_orchestration-and-harness-platform.md` (rev4) — §0.1 실측표 · §0.2 폐기 논거 · §0.3 기각 사유 · §0.4 스파이크 절차
+- ~~`docs/product/prd/v1.x-llm-backend-abstraction.md`~~ — 10 차단점 (§C1 의 원천). **2026-08-08 폐기** — §C1 매핑표가 정본
 - [[260605-ochestrator-session]] — §5.1 Codex 실측 · §5.3 4축 대조 · §5.4 공백 2건
 - [[260712-long-horizon-codex-goals-vs-fable5]] — Codex 6필드 · bounded autonomy 4조건 · Fable 4종 프롬프트 · §6.5 effort 표
 - [[260621-multi-repo-execution]] — §1.2 세 경로 진단 · §1.3 org 메모리 타당성 · §1.4 4문법 · §2.2 매니페스트 패턴
@@ -2144,4 +2144,4 @@ Tier-2 백엔드 (API, 로컬 LLM)       ←  Track A/C 가 없으면 불가 (PR
 | 자산 98파일이 언어 중립 | `agents/` 21 · `skills/` 55 · `teams/` 15 · `crons/` 7 — 전부 마크다운·YAML |
 
 - [OpenTag (CopilotKit)](https://github.com/CopilotKit/OpenTag) — TS(플랫폼 I/O) ↔ Py(에이전트 추론) 분할 원칙의 원천 (§0.0.4)
-- ~~`docs/policy/adr-001-orchestration-language.md`~~ — 🧊 **2026-08-10 동결**(결정 17). 08-08 시점 **초안 스냅샷**이며 권위 없음. **결정의 정본은 이 문서 §0.0** 이고, 정식 ADR 은 설계 확정 후 발행한다 — M8
+- ~~`docs/product/policy/adr-001-orchestration-language.md`~~ — 🧊 **2026-08-10 동결**(결정 17). 08-08 시점 **초안 스냅샷**이며 권위 없음. **결정의 정본은 이 문서 §0.0** 이고, 정식 ADR 은 설계 확정 후 발행한다 — M8

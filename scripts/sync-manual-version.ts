@@ -28,7 +28,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 
-const MANUALS = ["manual/master-guide_ko.html", "manual/master-guide_en.html"];
+const MANUALS = ["docs/product/manual/master-guide_ko.html", "docs/product/manual/master-guide_en.html"];
 
 /**
  * The sidebar badge: `<h1>SoloSquad <span …>v1.2.9</span></h1>`. Anchored on

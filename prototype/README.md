@@ -7,7 +7,7 @@ SoloSquad 의 에이전트 팀으로 만들고, SoloSquad 자체가 그 과정�
 
 | 종류 | 무엇을 시험하나 | 다음 단계 |
 |---|---|---|
-| **feature** | SoloSquad 기능 — 정식 개발(`src/`) 전에 흐름·화면·계약을 먼저 돌려본다 | 채택 시 PRD 를 `docs/prd/` 로 승격하고 본 코드베이스에서 다시 만든다 |
+| **feature** | SoloSquad 기능 — 정식 개발(`src/`) 전에 흐름·화면·계약을 먼저 돌려본다 | 채택 시 PRD 를 `docs/product/prd/` 로 승격하고 본 코드베이스에서 다시 만든다 |
 | **client** | 고객사 PoC 의 리허설 — 소규모 비즈니스 AX 솔루션을 일반화된 시나리오로 먼저 만들어 본다 | 실제 고객사용 PoC 는 **비공개 리포**에서 만들고 Cloudflare 로 배포한다 |
 
 > ⚠️ **이 리포는 공개(PUBLIC)다.** 실제 고객사 이름 · 요구사항 · 데이터를 여기 두지 않는다.
@@ -39,4 +39,4 @@ SoloSquad 의 에이전트 팀으로 만들고, SoloSquad 자체가 그 과정�
 |---|---|---|---|
 | [`web-interface/`](./web-interface/PRD.md) | client | 소규모 비즈니스용 AI 직원 '하루' 웹 인터페이스 (랜딩 + Arc 레이아웃 서비스 페이지) | TypeScript · React · Vite |
 | [`video-contents/`](./video-contents/PRD.md) | feature | 숏폼 콘텐츠 자동화 — 레퍼런스 분석 → 이미지 에셋 · TTS → 9:16 렌더 → 업로드 키트. 원본 제품 소재는 `public/local/sources/<제품>/`(공개 리포에 올리지 않음) | Remotion · 비즈라우터 |
-| [`fde-agent/`](./fde-agent/docs/architecture.md) | feature | FDE 에이전트가 회사 문서를 흡수해 위키 + 온톨로지를 만들고 그 위에서 AI 직원을 제안하는 시연(가상 고객사, 옛 `agenxy`) | Next.js · SQLite |
+| [`fde-agent/`](./fde-agent/docs/product/architecture.md) | feature | FDE 에이전트가 회사 문서를 흡수해 위키 + 온톨로지를 만들고 그 위에서 AI 직원을 제안하는 시연(가상 고객사, 옛 `agenxy`) | Next.js · SQLite |

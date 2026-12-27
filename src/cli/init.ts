@@ -367,7 +367,7 @@ function scaffoldV06WorkspaceKnowledge(workspace: string): void {
       `# Workspace knowledge\n\n` +
         `<!-- v0.6 §2.3 — User-accumulated craft, decision frameworks, glossary. -->\n` +
         `<!-- Files here are keyword-selected at spawn time (8-layer JIT [1]). -->\n` +
-        `<!-- See the bundled knowledge/README.md for the authoring guide. -->\n`,
+        `<!-- See skills/docs/SKILL.md for guidance on organization documents. -->\n`,
     );
   }
 }

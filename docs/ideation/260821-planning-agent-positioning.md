@@ -3,9 +3,9 @@
 > **유형:** ideation (제안서 — 발산이 아니라 **판정과 분할선을 명시**한다)
 > **작성:** 2026-08-21
 > **청자:** SoloSquad 개발자(본인)
-> **성격:** 제품 포지셔닝 재정의 제안. `docs/roadmap.md` §2(3축)와 [[260724_경쟁력_사업시장성_v2]]의
+> **성격:** 제품 포지셔닝 재정의 제안. `docs/product/roadmap.md` §2(3축)와 [[260724_경쟁력_사업시장성_v2]]의
 > 포지셔닝 판정을 **1차 소스로 재검증**하고, 그 위에 포지셔닝·기능·표면·수익 모델을 제안한다.
-> PRD 를 대체하지 않는다. 채택 시 `docs/prd/` 로 승격.
+> PRD 를 대체하지 않는다. 채택 시 `docs/product/prd/` 로 승격.
 > **기준 상태:** v1.4.3(npm `latest`) · v2.0.0 Python 재작성 코드 착수 0% · 결정 1~17 정본 = [[260803-solosquad-architecture-redesign]] §0.0
 >
 > **조사 방법 (2라운드 · 서브에이전트 118 · 툴 호출 1,419)**
@@ -388,7 +388,7 @@ can be provisioned with one command."*
 | **F3** | **애자일 스프린트 + 실험** | ✅ **GO — 단 "살아남은 후보"에만** | 기각 게이트를 통과한 하나에 실행을 몰아주는 구조여야 §4.3 정본과 충돌하지 않는다 🔵 |
 | **F4** | **데이터 수집/측정 + 데이터 기반 의사결정 자율 실행** | 🟡 **조건부 — 판정은 게이트, 실행만 자율** | 자율 판정을 켜면 4개 근거가 동시에 발화: SO 66% *"almost right, but not quite"* ✅ · METR 체감-실측 괴리 ✅ · 시뮬의 세그먼트 2~4배 부풀림 ✅ · DGM objective hacking ✅. **"자율로 돌려서 정한다"(❌) vs "정하기 위해 무엇을 자율로 돌릴지 사람이 정한다"(✅)** |
 | **F5** | **디지털 풋프린트 + 데스크 리서치** | 🟡 **유지하되 차별점 아님** | BMAD `deep-recon` 이 6타입(market·competitive·domain·technical·user-voice·academic-lit)을 이미 배포 ✅ |
-| **F6** | **온톨로지 LLM wiki** | 🟡 **GO — 단 "제품 기능"이 아니라 "L1 상태의 형식"으로** | 지식그래프 단독으로는 수요 근거가 없다(⚠ D3 미조사). 그러나 F2 의 상태를 담는 그릇으로는 필연적이다. `docs/prd/v2.x-knowledge-ontology.md` 와 F2 를 **하나로 합칠 것** 🔵 |
+| **F6** | **온톨로지 LLM wiki** | 🟡 **GO — 단 "제품 기능"이 아니라 "L1 상태의 형식"으로** | 지식그래프 단독으로는 수요 근거가 없다(⚠ D3 미조사). 그러나 F2 의 상태를 담는 그릇으로는 필연적이다. `docs/product/prd/v2.x-knowledge-ontology.md` 와 F2 를 **하나로 합칠 것** 🔵 |
 | **F7** | **가상 시장 수요 검증 시뮬레이션** | 🟡 **GO — 등급 상한 'pilot/exploratory' 표기 의무** | §8.6 |
 | **F8** | **브레인스토밍·창의적 발산** | 🔴 **차별점으로 팔지 말 것** | BMAD 가 완결된 `bmad-brainstorming` 스킬(scripts/assets 포함)을 이미 배포 ✅. 게다가 **멀티에이전트 발산은 다양성이 붕괴**하고 ✅, **LLM 아이디어의 novelty 우위는 실행 후 소멸**한다 ✅ |
 | **F9** | **기업가정신 발굴 프로세스** | 🟡 **차별화 후보 1순위 — 단 근거 0** | 조사 범위에서 **경쟁 제품이 하나도 없다**(⚠ 부재 추론). Altman *"Agency, willfulness, and determination will likely be extremely valuable"* ◐ 로 어휘는 있으나 **이해관계자 의견**이다. C3(창업가 동기와 생존의 상관, 코칭 효과)는 **1차 근거 확보 실패** — §13 |
@@ -600,4 +600,4 @@ Gui & Toubia 는 **40개 실제 제품 수요추정 벤치마크**에서 unblind
 [PG — Taste for Makers](https://paulgraham.com/taste.html) (2002-02) · [PG — How to Do Great Work](https://paulgraham.com/greatwork.html) (2023-07) · [PG — Startups in 13 Sentences](https://www.paulgraham.com/13sentences.html) (2009-02) · [PG — How to Get Startup Ideas](https://paulgraham.com/startupideas.html) (2012-11) · [Altman — Startup Playbook](https://playbook.samaltman.com/) · [Altman — Three Observations](https://blog.samaltman.com/three-observations) · [Altman — The Gentle Singularity](https://blog.samaltman.com/the-gentle-singularity) · [a16z — The Empty Promise of Data Moats](https://a16z.com/the-empty-promise-of-data-moats/) (2019-05-09) · [Andreessen — The only thing that matters](https://pmarchive.com/guide_to_startups_part4.html) (2007-06-25)
 
 ### 14.6 내부 문서
-[[260803-solosquad-architecture-redesign]] §0.0(결정 1~17) · [[260724_경쟁력_사업시장성_v2]] · [[260818-long-horizon-multi-agent-runtime]](§D.1 요약 손실 · §D.4 컴팩션 정책 · §E.5 조율 비용) · [[260818-agent-distribution-channels]](§K 채널 비교 · §L.1 배포 권고) · [[260810-bmad-method-skill-lifecycle]](한 아티팩트=한 오너) · [[260810-pm-skills-marketplace]] · [[260625-ai-planning-insights]] · `docs/prd/v2.0.0_orchestration-and-harness-platform.md` · `docs/prd/v2.8.0_virtual-market-demand-simulation.md` · `docs/research/virtual-market-demand-simulation/final-result.md`
+[[260803-solosquad-architecture-redesign]] §0.0(결정 1~17) · [[260724_경쟁력_사업시장성_v2]] · [[260818-long-horizon-multi-agent-runtime]](§D.1 요약 손실 · §D.4 컴팩션 정책 · §E.5 조율 비용) · [[260818-agent-distribution-channels]](§K 채널 비교 · §L.1 배포 권고) · [[260810-bmad-method-skill-lifecycle]](한 아티팩트=한 오너) · [[260810-pm-skills-marketplace]] · [[260625-ai-planning-insights]] · `docs/product/prd/v2.0.0_orchestration-and-harness-platform.md` · `docs/product/prd/v2.8.0_virtual-market-demand-simulation.md` · `docs/research/virtual-market-demand-simulation/final-result.md`

@@ -535,4 +535,4 @@ SoloSquad §D3 이 계획한 **worktree 기반 격리**를 OpenClaw 는 이미 �
 - `docs/tools/subagents.md`(726줄) · `AGENTS.md`(398줄) — 본문 인용 원문
 - 사내 — [[260810-hermes-agent-orchestration-topology]] **짝 문서, 반드시 함께 읽을 것** ·
   [[260803-solosquad-architecture-redesign]] §B1 · §C1 · §C2 · §D1 · §D2 · §D3 ·
-  `docs/roadmap.md`(v0.7 OpenClaw 안티패턴 회피 · Issue #6289)
+  `docs/product/roadmap.md`(v0.7 OpenClaw 안티패턴 회피 · Issue #6289)

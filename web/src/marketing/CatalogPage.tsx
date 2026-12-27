@@ -1,5 +1,10 @@
+import { headings } from './messages/visuals';
+import { WorkflowVisual } from './WorkflowVisual';
 import { stories, labels } from './messages/stories';
-import { scenarios, preview } from './messages/scenarios';
+import { ManualIndex, PriceTable, SectionVisual } from './SectionVisual';
+import { platforms } from './messages/sections';
+import { scenarios } from './messages/scenarios';
+import { questionPreview } from './questionPreview';
 import { selectContent } from './analytics';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
@@ -12,12 +17,15 @@ import evening from '../../../assets/office/frames/style-evening.png';
 export function CatalogPage({ path }: { path: CatalogPath }) {
   const { locale, t } = useI18n();
   const inquire = useInquiry();
-  const [name, summary, detail] = catalog[path][locale];
+  const [name, summary] = catalog[path][locale];
   const example = scenarios[path];
   const related = example.next;
   const showOffice = path === '/products/office';
   const [audience, problem, approach, value, check] = stories[path][locale];
-  const [who, why, how, results, measure, next] = labels[locale];
+  const [who, measure, next] = labels[locale];
+  const [why, how, results] = headings[path].map((title) => title[locale]);
+  const visual = <WorkflowVisual path={path} locale={locale} />;
+  const pricing = path === '/pricing';
   return (
     <SitePage>
       <main className="catalog-page" key={path}>
@@ -27,42 +35,55 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           </Link>{' '}
           / <span aria-current="page">{name}</span>
         </nav>
-        <div className="catalog-intro">
+        <div className={'catalog-intro' + (showOffice ? ' office-hero' : pricing ? ' pricing-hero' : '')}>
           <article>
             <h1>{name}</h1>
-            <p className="catalog-summary">{summary}</p>
-            {path === '/pricing' && <p>{detail}</p>}
-            <p className="catalog-audience">
-              <b>{who}</b>
-              {audience}
-            </p>
+            {!pricing && <p className="catalog-summary">{summary}</p>}
+            {showOffice && (
+              <ul className="platforms">
+                {platforms.map((p) => (
+                  <li key={p.en}>{p[locale]}</li>
+                ))}
+              </ul>
+            )}
+            {!pricing && (
+              <p className="catalog-audience">
+                <b>{who}</b>
+                {audience}
+              </p>
+            )}
           </article>
           {showOffice && (
             <figure>
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcSet={evening} />
-                <img width="640" height="480" src={office} alt={catalog['/products/office'][locale][0]} />
+                <img width="1600" height="1360" src={office} alt={catalog['/products/office'][locale][0]} />
               </picture>
-              <figcaption>{preview[locale]}</figcaption>
             </figure>
           )}
         </div>
+        {pricing && <PriceTable />}
+        {path === '/manual' && <ManualIndex />}
         <section className="story-section">
-          <h2>
-            <span>01</span>
-            {why}
-          </h2>
-          <p>{problem}</p>
+          <div>
+            <h2>{why}</h2>
+            {pricing && <p className="catalog-audience">{audience}</p>}
+          </div>
+          <div>
+            <p>{problem}</p>
+            <SectionVisual path={path} index={0} />
+          </div>
         </section>
         <section className="story-section">
-          <h2>
-            <span>02</span>
-            {how}
-          </h2>
-          <p>{approach}</p>
+          <h2>{how}</h2>
+          <div>
+            <p>{approach}</p>
+            <SectionVisual path={path} index={1} />
+          </div>
         </section>
         <section className="catalog-example">
           <h2>{example.heading[locale]}</h2>
+          {visual}
           <ol>
             {example.rows.map((row, index) => {
               const [title, body] = row[locale].split(' | ');
@@ -76,12 +97,10 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           </ol>
         </section>
         <section className="story-section">
-          <h2>
-            <span>03</span>
-            {results}
-          </h2>
+          <h2>{results}</h2>
           <div>
             <p>{value}</p>
+            <SectionVisual path={path} index={2} />
             <p className="catalog-check">
               <strong>{measure}</strong>
               {check}
@@ -89,9 +108,11 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
           </div>
         </section>
         <details
+          {...questionPreview}
           className="catalog-question"
           onToggle={(e) => {
-            if (e.currentTarget.open) selectContent('faq', 'faq', path.split('/').pop()!.replaceAll('-', '_') + '_scope');
+            if (e.currentTarget.open && !e.currentTarget.dataset.preview)
+              selectContent('faq', 'faq', path.split('/').pop()!.replaceAll('-', '_') + '_scope');
           }}
         >
           <summary>{example.question[locale]}</summary>
@@ -118,7 +139,7 @@ export function CatalogPage({ path }: { path: CatalogPath }) {
               </button>
             )}
             <Link reloadDocument className="btn" to={related}>
-              {related === '/docs/getting-started' ? t('dev.docs') : catalog[related][locale][0]}
+              {related === '/docs/getting-started' ? catalog['/manual'][locale][0] : catalog[related][locale][0]}
             </Link>
           </div>
         </section>

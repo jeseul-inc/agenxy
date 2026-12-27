@@ -23,8 +23,6 @@
     "teams/",
     "crons/",
     "user/",
-    "knowledge/",
-    "manual/",
     "AGENTS.md",
     "CHANGELOG.md",
     "docker/",

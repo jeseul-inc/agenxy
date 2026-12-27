@@ -1,6 +1,6 @@
 # 실험 결과 — C4: 강도/꼬리 통계
 
-> **판정: H7 기각 (모든 분포 통계가 反예측)** (2026-07-12) · 증거: `reports/logs/results_graded_{general,target}.json` 재분석
+> **판정: H7 기각 (모든 분포 통계가 反예측)** (2026-07-12) · 증거: `docs/reports/logs/results_graded_{general,target}.json` 재분석
 
 ## 1. 분포 통계별 Δ(성공−실패) — general (target도 동일 방향)
 | 통계 | Δ | 방향 |

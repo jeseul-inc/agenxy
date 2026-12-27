@@ -14,7 +14,7 @@
   <a href="https://agenxy.app">공식 사이트</a> ·
   <strong><a href="#quick-start">빠른 시작</a></strong> ·
   <a href="python/README.md">Python 가이드</a> ·
-  <a href="docs/roadmap.md">로드맵</a>
+  <a href="docs/product/roadmap.md">로드맵</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <strong>한국어</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
@@ -84,14 +84,14 @@ uv run solosquad --help
 ## 핵심 기능
 
 - **[웹 사무실](web/src/views)** — 일을 맡기고 진행 상황과 결과를 한곳에서 확인합니다.
-- **[대표 승인](docs/prd/v2.1.0_customer-web.md)** — 승인이 필요한 단계에 도달하면 팀은 대표의 결정을 기다린 뒤 다음 작업을 진행합니다.
+- **[대표 승인](docs/product/prd/v2.1.0_customer-web.md)** — 승인이 필요한 단계에 도달하면 팀은 대표의 결정을 기다린 뒤 다음 작업을 진행합니다.
 
 ### v1.4.3
 
 - **[AI 팀](agents/specialists)** — Chief가 제품·엔지니어링·사업·브랜드 분야의 전문 에이전트 14명에게 일을 나눠 맡깁니다.
 - **[업무 스킬](skills)** — 시장 조사, 제품 요구사항 작성, 회고에 필요한 절차를 재사용합니다.
 - **[예약 실행](crons)** — 내장 스케줄러로 아침 브리핑과 저녁 회고를 실행합니다.
-- **[조직별 메모리](docs/architecture.md)** — 회사별로 의사결정과 실험, 작업 기록을 분리해 보관합니다.
+- **[조직별 메모리](docs/product/architecture.md)** — 회사별로 의사결정과 실험, 작업 기록을 분리해 보관합니다.
 
 ## 작동 방식
 
@@ -127,14 +127,14 @@ v1에서는 Discord 봇이 메시지를 Chief에게 전달합니다. 라우터�
 ## 문서
 
 - [v1 CLI 사용법](https://github.com/jeseul-inc/agenxy/blob/baa7fcae5df30abfbd023a6515f1bd47fcca2d31/README.kr.md)
-- [아키텍처](docs/architecture.md) · [변경 이력](CHANGELOG.md)
+- [아키텍처](docs/product/architecture.md) · [변경 이력](CHANGELOG.md)
 
-## [로드맵](docs/roadmap.md)
+## [로드맵](docs/product/roadmap.md)
 
 - **[v2.0 · Python](python/pyproject.toml)** — PyPI 배포를 준비하고 있습니다. 패키지가 공개되기 전까지는 위 소스 실행 방법을 이용하세요.
-- **[v2.1](docs/prd/v2.1.0_customer-web.md)** — 웹 작업 공간, 승인 및 보고
-- **[v2.2 · curl / irm](docs/prd/v2.2.0_curl-irm-distribution.md)** — 초안에서는 macOS·Linux에 `curl`, Windows PowerShell에 `irm`을 사용할 예정입니다. 설치 프로그램은 버전별 릴리스 압축본을 SHA-256으로 검증한 뒤 초기 설정을 시작합니다.
-- **[v2.3](docs/prd/v2.3.0_fde-agent-and-browser.md)** — 맞춤형 온보딩과 브라우저 자동화
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — 웹 작업 공간, 승인 및 보고
+- **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — 초안에서는 macOS·Linux에 `curl`, Windows PowerShell에 `irm`을 사용할 예정입니다. 설치 프로그램은 버전별 릴리스 압축본을 SHA-256으로 검증한 뒤 초기 설정을 시작합니다.
+- **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — 맞춤형 온보딩과 브라우저 자동화
 
 ## 커뮤니티와 지원
 

@@ -23,6 +23,7 @@ import '../styles/site.css';
 const DemoApp = lazy(() => import('../demo/DemoApp'));
 const DEMO_APP = '/demo/app';
 const inDemo = window.location.pathname === DEMO_APP || window.location.pathname.startsWith(`${DEMO_APP}/`);
+document.body.classList.toggle('is-product-demo', inDemo);
 
 // The address says the language (PRD v2.1.2 S2: `/en/…`, `/zh/…`, no prefix = ko), and the router's
 // basename carries the prefix so every link keeps it. The login and the demo without a prefix — where

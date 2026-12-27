@@ -6,7 +6,7 @@
 // (staging) and how it walks there, what it does (the wave, a pretend typing patter within the stroke
 // limits, the scroll, the stamp at every workflow, the pointing at the gap and the price), that the
 // content never shakes, what may show in front of the content (occlusion), the story (2026-11-14 —
-// who it is for, the problem and why now, the AI team, the workflows with the old 맡기기 folded in),
+// who it is for, the problem and why now, the AI agent team, the workflows with the old 맡기기 folded in),
 // the gap chart, the org chart with its team members and its team modal, the workflows' flow and
 // approval tiers (= approvals.py), the prices, the buttons, and the regression for the penguin that
 // appeared and then disappeared.
@@ -123,7 +123,7 @@ function stubLayout() {
   Object.defineProperty(window, 'innerHeight', { value: SCREEN, configurable: true });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     const st = STOPS.find((x) => x.anchor === this.id);
-    const top = st ? Y(st.anchor) - window.scrollY : 0;
+    const top = this.id === 'faq' ? TRACK_LEN * SCREEN - window.scrollY : st ? Y(st.anchor) - window.scrollY : 0;
     const height = st ? 1 : SCREEN;
     return { top, bottom: top + height, left: 0, right: 0, width: 0, height, x: 0, y: top, toJSON() {} } as DOMRect;
   });
@@ -330,21 +330,24 @@ describe('stepping the slides', () => {
     landing();
     const nav = screen.getByRole('navigation', { name: 'Sections' });
     const links = [...nav.querySelectorAll<HTMLAnchorElement>(':scope > ol > li > a')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(SECTIONS.map((s) => `#landing-${s.id}`));
-    for (const a of within(nav).getAllByRole('link')) expect(STOPS.map((st) => `#${st.anchor}`)).toContain(a.getAttribute('href'));
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([...SECTIONS.map((s) => `#landing-${s.id}`), '#faq']);
+    for (const a of within(nav).getAllByRole('link')) expect([...STOPS.map((st) => `#${st.anchor}`), '#faq']).toContain(a.getAttribute('href'));
     expect(links[0].getAttribute('aria-current')).toBe('step');
     scrollTo(Y('landing-problem'));
     expect(links[1].getAttribute('aria-current')).toBe('step');
     expect(links[1].className).toBe('is-on');
     expect(links[0].getAttribute('aria-current')).toBeNull();
     // section names only — no numbers (user, 2026-11-09)
-    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'The problem', 'Now', 'AI team', 'Workflows', 'Pricing', 'Contact']);
+    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'The problem', 'Now', 'AI agent team', 'Workflows', 'Pricing', 'Contact', 'FAQ']);
     // under 워크플로우: a small dot per workflow, pointing at its stop; the one up is marked
     const dots = within(nav).getAllByRole('link', { name: /^(Finance|Sourcing|Social media)$/ });
     expect(dots.map((a) => a.getAttribute('href'))).toEqual(['#landing-workflows', '#landing-workflows-sourcing', '#landing-workflows-sns']);
     scrollTo(Y('landing-workflows-sourcing'));
     expect(links[4].getAttribute('aria-current')).toBe('step');
     expect(dots.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+    scrollTo(TRACK_LEN * SCREEN);
+    expect(links.at(-1)?.getAttribute('aria-current')).toBe('step');
+    expect(links[6].getAttribute('aria-current')).toBeNull();
     expect(nav.textContent).not.toMatch(/\d/);
     expect(nav.querySelector('.landing-progress-index')).toBeNull();
   });
@@ -365,11 +368,11 @@ describe('stepping the slides', () => {
   it('every heading is plain HTML, the section number above it is gone', () => {
     live();
     landing();
-    expect(screen.getByRole('heading', { level: 1, name: 'An AI team that works by your company’s rules' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'An AI agent team that works by your company’s rules' })).toBeTruthy();
     for (const name of [
-      'You pay for AI. Is the work still the same?',
-      'The companies that start now pull ahead',
-      'An AI team built around your company, working alongside your team',
+      'Why are you still doing the work?',
+      'Start the next review with what you learned',
+      'An AI agent team built around your company, working alongside your team',
       'Ask in one line. It stops where you need to approve.',
       'Setup from ₩6,000,000. Consultations are free.',
       'Try it, then decide',
@@ -508,6 +511,12 @@ describe('natural scroll (2026-11-24 — "스크롤할 때마다 내려가면서
     expect(window.location.hash).toBe('#landing-pricing');
     act(() => void vi.advanceTimersByTime(2000));
     expect(window.scrollY).toBe(Y('landing-pricing'));
+    const tab = screen.getByTestId('landing-workflow-tab-sourcing');
+    fireEvent.pointerOver(tab, { pointerType: 'touch' });
+    expect(window.location.hash).toBe('#landing-pricing');
+    fireEvent.pointerOver(tab, { pointerType: 'mouse' });
+    act(() => void vi.advanceTimersByTime(2000));
+    expect(window.scrollY).toBe(Y('landing-workflows-sourcing'));
     fireEvent.click(screen.getByTestId('landing-workflow-tab-sns'));
     act(() => void vi.advanceTimersByTime(2000));
     expect(window.scrollY).toBe(Y('landing-workflows-sns'));
@@ -605,7 +614,11 @@ describe('the scene: the content centred, the penguin around it', () => {
     expect(org.querySelector('[data-rod]')).toBeTruthy();
     expect(org.querySelectorAll('[data-front]')).toHaveLength(2); // the paper shown so far + the roll
     const workflows = screen.getByTestId('landing-scene-workflows');
-    expect(workflows.querySelector('.landing-approve')!.textContent).toContain('Approve');
+    expect(workflows.querySelector('.workflow-status')).toBeTruthy();
+    expect(workflows.querySelector('.workflow-result')).toBeTruthy();
+    expect(document.querySelector('.landing-copy .workflow-result')).toBeNull();
+    expect(document.querySelector('[data-slide="hero"] .contact-orbit')).toBeNull();
+    expect(document.querySelector('[data-slide="contact"] .contact-orbit')).toBeTruthy();
     expect(workflows.querySelector('[data-hand]')).toBeNull();
     // each section's staging (sections.ts — one act per section, the two cards share the wave)
     // the workflows type (2026-11-14 ②): the prompt box is the card's top row; the stamp is the card's own animation
@@ -656,7 +669,7 @@ describe('where the penguin stands (staging)', () => {
     expect(headOf(p).y).toBeLessThan(box.top);
   });
 
-  it('unroll (AI 팀, v3): behind the middle of the paper’s top edge, upright, both wings out on the rod; the face above it', () => {
+  it('unroll (AI 에이전트 팀, v3): behind the middle of the paper’s top edge, upright, both wings out on the rod; the face above it', () => {
     const s = spotFor('unroll', box, h, false);
     expect(s.x).toBe(box.left + box.width / 2); // behind the paper, in the middle
     expect(s.lean).toBe(0);
@@ -840,10 +853,8 @@ describe('the acting', () => {
     go(STAMP_MS + APPROVED_AFTER_MS + 50);
     expect(card().getAttribute('data-state')).toBe('approved');
     expect(within(card()).getByText('Approved')).toBeTruthy();
-    expect(card().querySelector('[data-testid="landing-stamp-mark"]')).toBeTruthy();
-    expect(card().lastElementChild!.className).toBe('landing-approval-actions');
-    expect(css).toMatch(/\.landing-approval\.is-pressed \.landing-approve \{[^}]*translate: 0 1px;/);
-    expect(css).toMatch(/\.landing-approval:not\(\.is-waiting\) \.landing-stamp-mark \{[^}]*opacity: 0\.9;/);
+    expect(card().querySelector('.workflow-status svg')).toBeTruthy();
+    expect(card().querySelector('.landing-approval-actions')).toBeNull();
     expect(css).toMatch(/\.landing-workflow-pieces li\.is-on \.landing-task-chip \{[^}]*outline-color: var\(--accent\);/);
     expect(css).toMatch(/\.landing-task-chip > \.icon \{[^}]*color: var\(--ok\);/);
     // the next example (the next third of the block): it starts from the beginning, at the same speed
@@ -957,7 +968,7 @@ describe('the acting', () => {
     expect(team()).toBe(0); // not acting: drawn
   });
 
-  it('the paper unrolls on time when the AI team arrives; passed it stays unrolled, ahead it is rolled; the tug and the wave stay small and slow', () => {
+  it('the paper unrolls on time when the AI agent team arrives; passed it stays unrolled, ahead it is rolled; the tug and the wave stay small and slow', () => {
     const go = actClock();
     render(
       <I18nProvider locale="en">
@@ -1539,7 +1550,7 @@ describe('stacked fallback', () => {
   });
 });
 
-describe('section 3: the AI team (the org chart — agents and team members) and the team modal', () => {
+describe('section 3: the AI agent team (the org chart — agents and team members) and the team modal', () => {
   it('a circle (2026-12-05): the owner talks to the core (Chief · FDE), the other agents on a ring around them, team by team — a swarm', () => {
     landing('ko');
     const org = screen.getByTestId('landing-org');
@@ -1583,8 +1594,8 @@ describe('section 3: the AI team (the org chart — agents and team members) and
     // the message (2026-11-24 — "결정은 사람, 모든 일이 남아요, 에이전트/사람 태그 제거. 설명도 () 제거해서 좀 줄여"):
     // the title, a short plain lead, the three domain lines, see all — no legend, no other lines, no brackets
     const copy = document.querySelector('[data-slide="org"] .landing-copy')!;
-    expect(copy.querySelector('h2')!.textContent).toBe('회사에 맞춘 AI 팀이 팀원 옆에서 일해요');
-    expect(copy.querySelector('.landing-lead')!.textContent).toBe('구축할 때 회사가 하는 일을 듣고 AI 팀을 꾸려요. 업종마다 맡기는 일이 달라요.');
+    expect(copy.querySelector('h2')!.textContent).toBe('회사에 맞춘 AI 에이전트 팀이 팀원 옆에서 일해요');
+    expect(copy.querySelector('.landing-lead')!.textContent).toBe('구축할 때 회사가 하는 일을 듣고 AI 에이전트 팀을 꾸려요. 업종마다 맡기는 일이 달라요.');
     expect(copy.textContent).not.toMatch(/[()（）]/);
     expect(copy.querySelector('.landing-legend')).toBeNull();
     expect(copy.querySelectorAll('.landing-points')).toHaveLength(1);
@@ -1647,11 +1658,11 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
   it('문제: general-purpose AI answers but does not get the work done — it does not know the company, carry the work on or stop where it must', () => {
     landing('ko');
     const slide = document.querySelector('[data-slide="problem"]') as HTMLElement;
-    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI 는 결제했는데, 일은 그대로인가요?');
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('AI를 구독해도 일은 왜 그대로일까요?');
     const copy = slide.querySelector('.landing-copy')!.textContent!;
-    expect(copy).toContain('범용 AI 는 묻는 말에');
+    expect(copy).toContain('마진 기준과 납기 조건');
     expect(copy).not.toMatch(/ChatGPT|Claude/); // removed 2026-12-05
-    expect(copy).toContain('여러 AI 에이전트가 일을 나눠 맡게');
+    expect(copy).toContain('누가 최종 승인하는지');
     expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['우리 회사를 몰라요', '이어서 하지 못해요', '멈출 곳을 몰라요']);
     // the picture: a question, the general AI's answer, and four steps still undone — five words
     const ask = within(slide).getByTestId('landing-ask');
@@ -1671,11 +1682,11 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
     expect(SECTIONS.find((x) => x.id === 'problem')!.act).toBe('point');
   });
 
-  it('지금: the industry has started, the gap widens faster, start now — no numbers in either section', () => {
+  it('지금: show how past decisions inform the next quote — no numbers in either section', () => {
     landing('ko');
     const slide = document.querySelector('[data-slide="now"]') as HTMLElement;
-    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('지금 시작한 회사가 앞서 나가요');
-    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['업계는 이미 시작했어요', '격차는 점점 더 빠르게 벌어져요', '지금 시작하면 앞설 수 있어요']);
+    expect(within(slide).getByRole('heading', { level: 2 }).textContent).toBe('다음 견적은 지난번 기준으로 검토해요');
+    expect([...slide.querySelectorAll('.landing-points b')].map((b) => b.textContent)).toEqual(['판단 기준을 정해요', '예외를 기록해요', '다음 업무에 적용해요']);
     expect(document.querySelector('.landing-progress')!.textContent).toContain('지금');
     expect(document.querySelector('.landing-progress')!.textContent).not.toContain('왜 지금');
     // no statistic anywhere (no source to cite — so no numbers at all)
@@ -1689,7 +1700,7 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
   it('the copy the user gave (2026-11-25 ②): the hero line, no "(워크플로우)", AI 에이전트가', () => {
     landing('ko');
     expect(screen.getByText('소규모 비즈니스를 위한 맞춤형 AI 에이전트 구축').closest('[data-slide="hero"]')).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 팀');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 에이전트 팀');
     expect(document.querySelector('.landing')!.textContent).not.toContain('(워크플로우)');
     expect(document.querySelector('.landing')!.textContent).not.toMatch(/AI 가 /);
   });
@@ -1697,20 +1708,20 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
   it('the picture: two lines from one start, a bracket where they part, four words — no axis values', () => {
     landing('ko');
     const chart = screen.getByTestId('landing-gap');
-    expect([...chart.querySelectorAll('.landing-gap-label')].map((l) => l.textContent)).toEqual(['AI 팀', '구독만', '격차', '지금']);
-    expect(chart.querySelectorAll('.landing-gap-lines path')).toHaveLength(3); // the two lines and the bracket
+    expect([...chart.querySelectorAll('.landing-gap-label')].map((l) => l.textContent)).toEqual(['AI 에이전트 팀', '매번 새 대화', '누적 기준', '지금']);
+    expect(chart.querySelectorAll('.landing-gap-lines path')).toHaveLength(4); // the area, two lines and bracket
     expect(chart.querySelector('text')).toBeNull();
-    // the paid subscription is the icon under the flat line; the AI team is penguins at the top of the climbing one
+    // the paid subscription is the icon under the flat line; the AI agent team is penguins at the top of the climbing one
     expect(chart.querySelector('.landing-gap-label.is-sub svg')).toBeTruthy();
     expect(chart.querySelectorAll('.landing-gap-label.is-team svg.penguin')).toHaveLength(3);
     // the picture says it in words for screen readers
-    expect(chart.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^같은 곳에서 출발한 두 회사/);
+    expect(chart.querySelector('figure')!.getAttribute('aria-label')).toMatch(/^견적 검토 예시/);
   });
 
-  it('who it is for: the three domains in the first section and, one line each, in the AI team (what that business hands over) — the workflows are shared examples', () => {
+  it('who it is for: the three domains in the first section and, one line each, in the AI agent team (what that business hands over) — the workflows are shared examples', () => {
     landing('ko');
     expect(DOMAINS).toEqual(['logistics', 'commerce', 'it']);
-    // "업종은 AI 팀 섹션에서 다뤄" (2026-11-14): the lines sit in the AI team's message, not the workflows'
+    // "업종은 AI 에이전트 팀 섹션에서 다뤄" (2026-11-14): the lines sit in the AI agent team's message, not the workflows'
     const lines = [...screen.getByTestId('landing-domain-lines').querySelectorAll('li')];
     expect(screen.getByTestId('landing-domain-lines').closest('[data-slide="org"]')).toBeTruthy();
     expect(lines.map((li) => [li.querySelector('b')!.textContent, !!li.querySelector('svg')])).toEqual([
@@ -1725,7 +1736,7 @@ describe('문제 · 지금 — the pain and the stakes (2026-11-14, split 2026-1
     ]);
     const workflows = document.querySelector('[data-slide="workflows"] .landing-copy')!;
     expect(workflows.querySelector('.landing-domain-lines')).toBeNull();
-    expect(workflows.textContent).toContain('아래 세 가지는 업종과 관계없이 쓰는 예시예요.');
+    expect(workflows.textContent).toContain('세 가지 업무를 예시로 살펴보세요.');
     // on a phone the message is the title and the lead only — the domain lines go too since the message
     // sits above the picture (2026-12-05), or the org chart under them would be cut
     const phone = css.slice(css.indexOf('@media (max-width: 860px)'));
@@ -1795,12 +1806,11 @@ describe('section 4: three workflows — what runs on its own, where it stops fo
       expect(gates[0].querySelector('.chip')!.textContent).toMatch(/^팀 승인 · (비즈니스|브랜드)$/);
       expect(gates[1].querySelector('.chip')!.textContent).toBe('대표 승인');
       expect(gates[1].textContent).not.toContain('돈이 나가는 일이라');
-      // the button is the card's last row, after the owner's approval
-      expect(card.lastElementChild!.querySelector('.landing-approve')!.textContent).toBe('승인');
+      expect(gates[1].querySelector('.workflow-status')!.textContent).toBe('승인 대기');
     });
     expect(cards[2].querySelector('.landing-workflow-gate[data-tier="team"] .chip')!.textContent).toBe('팀 승인 · 브랜드');
     // why it stops is in the message: before money goes out, the owner approves
-    expect(document.querySelector('[data-slide="workflows"] .landing-lead')!.textContent).toContain('돈이 나가는 일 앞에서는 멈추고 대표님 승인을 기다려요.');
+    expect(document.querySelector('[data-slide="workflows"] .landing-lead')!.textContent).toContain('발주나 결제처럼 중요한 결정은 직접 승인하세요.');
     // the note says only finance works today (PRD §3.5.4 — no present-tense promise for sourcing · SNS)
     expect(document.querySelector('[data-slide="workflows"] .landing-aside')!.textContent).toContain('재무 관리는 지금 바로 써요. 상품 소싱 · SNS 마케팅은 구축할 때 회사가 쓰는 서비스에 맞춰 연결해요.');
   });
@@ -1827,7 +1837,7 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
     ['ko', '600만원부터', 'VAT 별도', '무료', '상담 신청하기'],
     ['en', 'from ₩6,000,000', 'plus VAT', 'Free', 'Request a consultation'],
     ['zh-CN', '600万韩元起', '不含增值税', '免费', '申请咨询'],
-  ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, usage at cost — no other amount', (locale, build, vat, free, cta) => {
+  ] as const)('%s: the 3-month build from ₩6,000,000 (VAT on top), the call free, monthly knowledge subscription', (locale, build, vat, free, cta) => {
     stubMotion(true);
     landing(locale);
     const scene = screen.getByTestId('landing-scene-pricing');
@@ -1835,9 +1845,9 @@ describe('section 5: pricing (user decision 2026-11-12)', () => {
     expect(cards).toHaveLength(3);
     expect(cards[0].querySelector('.landing-price-amount')!.textContent).toBe(`${build}${vat}`);
     expect(cards[1].querySelector('.landing-price-amount')!.textContent).toBe(free);
-    // the only amount on the slide is the build's (3 = the three months)
+    // The monthly knowledge base price is independent of the three-month setup.
     const slide = document.querySelector('[data-slide="pricing"]')!.textContent!;
-    expect(new Set(amounts(slide))).toEqual(new Set(locale === 'en' ? ['6,000,000', '3'] : ['600', '3']));
+    expect(new Set(amounts(slide))).toEqual(new Set(locale === 'en' ? ['6,000,000', '3', '300,000'] : ['600', '3', '30']));
     expect(within(document.querySelector('[data-slide="pricing"]') as HTMLElement).getByRole('button', { name: cta })).toBeTruthy();
   });
 
@@ -1866,7 +1876,7 @@ describe('section 1: the penguin alone (2026-11-24 — "첫번째 섹션은 인�
     expect(standSpot(box)).toEqual({ x: 950, y: 640, h: 440, lean: 0, turn: 0 });
     expect(standSpot(box).h).toBeGreaterThan(penguinHeight({ width: 720, height: 836 }, false));
     expect(SECTIONS[0].act).toBe('wave');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 팀');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('우리 회사의 기준대로 일하는 AI 에이전트 팀');
     expect(TEAMS.length).toBe(5);
   });
 
@@ -1973,9 +1983,9 @@ describe('the buttons', () => {
 
   it('the brand in the top bar, on the last card and in the footer is agenxy — lower case in every language, Korean particles after a vowel', () => {
     for (const [locale, line] of [
-      ['ko', 'agenxy는 소규모 비즈니스의 일을 나눠 맡는 AI 팀이에요.'],
-      ['en', 'agenxy is an AI team that shares the work of running a small business.'],
-      ['zh-CN', 'agenxy 是一支为小企业分担工作的 AI 团队。'],
+      ['ko', 'agenxy는 소규모 비즈니스의 일을 나눠 맡는 AI 에이전트 팀이에요.'],
+      ['en', 'agenxy is an AI agent team that shares the work of running a small business.'],
+      ['zh-CN', 'agenxy 是一支为小企业分担工作的 AI 代理团队。'],
     ] as const) {
       cleanup();
       landing(locale);
