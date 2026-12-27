@@ -41,3 +41,16 @@ jobs:
       - name: Scan every branch and tag (weekly)
         if: github.event_name == 'schedule'
         run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --no-banner --log-opts="--all" .'
+      # This repository is public and customer repositories are not (PRD v2.1.3 §3.2). Documents and
+      # data exports are where customer data would slip in, so they are allowed only in folders that
+      # hold made-up companies or published papers. Never extend the list for a real customer.
+      - name: No data files outside the reviewed folders
+        run: |
+          found=$(git ls-files -- \
+            ':(icase)*.csv' ':(icase)*.tsv' ':(icase)*.xls' ':(icase)*.xlsx' ':(icase)*.xlsm' \
+            ':(icase)*.doc' ':(icase)*.docx' ':(icase)*.hwp' ':(icase)*.hwpx' ':(icase)*.pdf' \
+            ':(icase)*.zip' ':(icase)*.db' ':(icase)*.sqlite' ':(icase)*.sqlite3' ':(icase)*.dump' \
+            ':(icase)*.eml' ':(icase)*.msg' ':(icase)*.pem' ':(icase)*.p12' ':(icase)*.pfx' \
+            ':(exclude)prototype/fde-agent/' ':(exclude)docs/ideation/reference/' \
+            ':(exclude)docs/reports/paper/' ':(exclude)identity/logo/')
+          [ -z "$found" ] || { echo "::error::Data files do not belong in this public repository"; echo "$found"; exit 1; }

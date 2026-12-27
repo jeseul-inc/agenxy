@@ -59,6 +59,14 @@ uv run solosquad add workspace <사업> --org <org> -s ~/clients/<고객>  # org
 
 고객 솔루션 디렉터리(`~/clients/<고객>`)는 **고객의 비공개 git 리포**로 관리한다. 데이터(`~/.solosquad/v2/data/<solution-id>/…` — `core.db` · org 마다 `org.db` · 워크스페이스마다 `office.db`)는 git 밖이다.
 
+**고객 리포의 보안 기본값** (PRD v2.1.3 §3.2 — 로컬 · 클라우드 공통)
+
+1. 리포는 **고객 명의 계정의 비공개 리포**로 만든다. agenxy 공개 저장소의 포크나 브랜치로 만들지 않는다.
+2. `.gitignore` 에 `.env*` · `*.pem` · `*.key` · `*.db` · `*.xlsx` · `*.csv` · `*.pdf` 를 넣는다. 원본 자료와 비밀 값은 커밋하지 않는다.
+3. 첫 푸시 전에 `gitleaks git --redact .` 으로 이력을 확인한다.
+4. **로컬에서 돌리면** 디스크 암호화(FileVault · BitLocker)와 화면 잠금을 켜고, 밖에서 들어오는 포트는 열지 않는다.
+5. **클라우드에서 돌리면** 계정 2단계 인증을 켜고, 관리 접속은 고객 계정의 전용 역할로만 한다(§1). 오래 쓰는 접근 키를 제슬에 두지 않는다.
+
 **서버 설정은 `core/server.yaml` 한 곳이다(I41).** `init --type` · `--server-country` 가 여기에 적고, 접속 주소는 직접 넣는다:
 
 ```yaml
@@ -142,6 +150,7 @@ uv run solosquad service install -s $S
 
 - [ ] 클라우드 · 도메인 · 버킷 · 모델 계정 · 청구가 모두 **고객 명의**다
 - [ ] 대표가 웹으로 로그인하고 OTP 가 등록돼 있다. 대표가 휴대폰을 잃었을 때의 복구 절차를 안내했다: 서버에 접속할 수 있는 사람(FDE 또는 고객 IT 담당)이 `solosquad accounts reset-totp <대표>` · `solosquad accounts reset-passkeys <대표>` → 대표는 비밀번호로 로그인해 새 기기를 등록한다
+- [ ] 고객 리포가 고객 명의의 비공개 리포이고 `gitleaks git --redact .` 결과가 0건이다
 - [ ] 비밀 저장소 키 사본(`keys/secrets.key`)을 고객 비밀 관리 서비스에 보관했다
 - [ ] `solosquad profile show` 의 체크리스트가 모두 ✓ 다
 - [ ] `solosquad validate` 오류 0 · `doctor` 실패 0
