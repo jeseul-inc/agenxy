@@ -312,9 +312,34 @@ Clarity keeps recordings 30 days and heatmaps 13 months (its own retention, as t
 
 ## Deploy
 
-**Routine deploys are Claude's (2026-12-20 — user: "니가 배포해").** Once a PR is merged to main
-and main's CI is green, Claude deploys from an up-to-date `main`: `cd marketing && npm run deploy`
-(step 7), then checks agenxy.app serves the new build. Never from a feature branch.
+**agenxy.app goes out through GitHub Actions, after the owner approves** (PRD v2.1.3 D3, user
+2026-12-27 — replaces the hand deploy delegated on 2026-12-20). `.github/workflows/deploy-site.yml`:
+
+1. A merge to main with green CI starts `Deploy site`. It compares the commit with
+   `agenxy.app/version.txt` and stops there when nothing the site is built from changed.
+2. It builds the site without any secret, then waits. The owner opens the run, reads the list of
+   changed files in its summary, and presses **Review deployments → production → Approve**. A newer
+   merge replaces a run that is still waiting.
+3. It deploys, then checks that the live site serves this commit and that the main pages answer.
+
+- **D1 migrations are not run by the workflow.** When a merge adds a file to `marketing/migrations/`
+  the summary says so: run `npm run migrate:remote` before approving.
+- **Again by hand:** Actions → Deploy site → Run workflow (main only; same approval).
+- **`www/`** is a Worker of its own and is not covered (step 8).
+- **The token** (`CLOUDFLARE_API_TOKEN`) is a secret of the `production` environment, not of the
+  repository, so no other workflow can read it — the engine release must never use this
+  environment. Only the owner creates, enters and replaces it. `CLOUDFLARE_ACCOUNT_ID` is a plain
+  environment variable.
+- **When Actions is down:** `npm run deploy` in `marketing/` from an up-to-date, green main, with the
+  owner's go-ahead. It leaves no `version.txt`, so the next workflow run deploys again.
+
+### Rollback
+
+1. Cloudflare dashboard → Workers → `agenxy-site` → Deployments → the last good version → Rollback
+   (or `cd marketing && npx wrangler rollback`). Pages and Worker code go back together, at once.
+2. D1 data and migrations do not go back. A migration must therefore work with the previous Worker.
+3. Revert the commit on main. The next `Deploy site` run compares with the rolled-back version, so
+   leave it unapproved until the revert is in.
 
 The one-time setup below (Cloudflare login, D1, secrets, the domain) stays with the owner:
 
