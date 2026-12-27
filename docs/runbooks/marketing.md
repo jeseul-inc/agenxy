@@ -328,8 +328,9 @@ Clarity keeps recordings 30 days and heatmaps 13 months (its own retention, as t
 - **`www/`** is a Worker of its own and is not covered (step 8).
 - **The token** (`CLOUDFLARE_API_TOKEN`) is a secret of the `production` environment, not of the
   repository, so no other workflow can read it — the engine release must never use this
-  environment. Only the owner creates, enters and replaces it. `CLOUDFLARE_ACCOUNT_ID` is a plain
-  environment variable.
+  environment. Only the owner creates, enters and replaces it. `CLOUDFLARE_ACCOUNT_ID` sits
+  beside it only to stay out of the public logs. Token permissions: Workers Scripts (edit) on the
+  account and Workers Routes (edit) on the `agenxy.app` zone, nothing else.
 - **When Actions is down:** `npm run deploy` in `marketing/` from an up-to-date, green main, with the
   owner's go-ahead. It leaves no `version.txt`, so the next workflow run deploys again.
 
