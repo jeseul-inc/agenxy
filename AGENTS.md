@@ -23,14 +23,14 @@ out what the code already says.
 | `python/` | v2 engine: CLI, agent runtime, harness adapters, web API |
 | `web/` | Customer web app, and the landing and demo screens (marketing build) |
 | `marketing/` | Cloudflare Worker behind agenxy.app |
-| `agents/` `skills/` `teams/` `crons/` `knowledge/` `user/` | What ships to a customer as the org package |
-| `docs/` | Plans and design, never shipped: `prd/` `roadmap.md` `architecture.md` `ideation/` `research/` |
-| `docs/manual/` `CHANGELOG.md` `README*.md` | Public documents: Korean and English manual, README in four languages |
+| `agents/` `skills/` `teams/` `crons/` `user/` | What ships to a customer as the org package |
+| `docs/` | Organization, ideas, research, reports and active business areas. Keep out of packages. See `skills/docs/SKILL.md` |
+| `docs/product/manual/` `CHANGELOG.md` `README*.md` | Public documents: Korean and English manual, README in four languages |
 | `DESIGN.md` | Design rules for every screen. Read it before touching UI |
 | `identity/` `prototype/` | Brand records and experiments, never shipped |
 
-The current state and past decisions are in `docs/roadmap.md` (§5.3 versions, §6 decision log).
-How v2 is built is in `docs/architecture.md` §13.11 and in the PRD of the version that built it.
+The current state and past decisions are in `docs/product/roadmap.md` (§5.3 versions, §6 decision log).
+How v2 is built is in `docs/product/architecture.md` §13.11 and in the PRD of the version that built it.
 
 ## Commands
 
@@ -64,7 +64,7 @@ customers, are in `skills/docs/references/versioning.md`. Read them before you p
 
 - `0.0.1` changes something that exists. `0.1` makes something new possible or changes how the product
   is installed or deployed. `1` is a pivot and only the owner decides it.
-- Every version has a PRD in `docs/prd/` (form: `skills/prd/SKILL.md`), an INDEX row and a roadmap row
+- Every version has a PRD in `docs/product/prd/` (form: `skills/prd/SKILL.md`), an INDEX row and a roadmap row
   before work starts. That is how a number is claimed.
 - Build in parallel, but merge code and release in number order. A PR that only changes PRDs or other
   docs can merge at any time. If your version finishes first, set it to `검증 대기`, leave the PR open
