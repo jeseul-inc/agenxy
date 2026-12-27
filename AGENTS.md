@@ -72,7 +72,11 @@ customers, are in `skills/docs/references/versioning.md`. Read them before you p
   acceptance criteria again and record it in PRD §7.
 - A new feature in the middle pushes later versions back one at a time
   (`release_queue.py shift --at N.N.N`, preview first). Released numbers never move.
-- A merge is not a release. agenxy.app is deployed separately after the merge.
+- Each PRD says when its version is done, as a checklist under `## 완료 조건`: shipped and checked live
+  for a product change, the goal reached for work that ships nothing. Every box ticked means `완료`. A
+  merge alone is never enough; agenxy.app is deployed after the merge, once the owner approves.
+- A PRD is a living document. Update it in the pull request that changes the facts: decisions, what
+  turned out differently, check results, what was learned.
 
 ## Working alongside other tools
 
@@ -101,11 +105,12 @@ Several AI tools work here at the same time, so:
 
 - Published migrations: `src/migrations/scripts/**` and `marketing/migrations/**`. Add a new one.
 - `src/engine/**`: v1's evaluation contract, frozen until v1 is removed.
-- Published CHANGELOG entries, released PRDs and git tags. Corrections go into the next version.
+- Published CHANGELOG entries and git tags. Corrections go into the next version. In a finished PRD the
+  goal, completion conditions and decisions stay as they were; dated results and lessons may be added.
 - Decision IDs and closed decisions in PRDs. Supersede them, don't delete them.
 
 ## Needs the owner's yes
 
 - Merging to `main`, deploying, publishing, tagging a release.
-- Swapping version numbers, or releasing out of order.
+- Swapping version numbers, releasing out of order, or loosening a PRD's completion conditions.
 - Force-pushing `main` or a tag (never), `--no-verify`, deleting data or someone else's branch.

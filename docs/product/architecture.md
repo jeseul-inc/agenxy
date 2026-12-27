@@ -1526,9 +1526,9 @@ templates/
 - 단위(0.0.1 · 0.1 · 1) · 상태 · 배포 순서 · 끼워넣기는 고객사와 같은 규칙을 쓴다 — 정본
   [`skills/docs/references/versioning.md`](../../skills/docs/references/versioning.md). 규칙은 v2.0.0 부터 적용한다(v2.1.5).
 - CI 의 `docs` 작업이 `release_queue.py check` 로 겹침 · 순서 · INDEX/로드맵 누락을 막는다.
-- `배포 완료`의 대상은 PRD 가 정한다 — agenxy.app(머지 뒤 따로 배포) · 고객 서버 · 릴리스 배포물(v2.2.0 부터).
+- 버전의 완료는 각 PRD 의 `## 완료 조건`이 정한다(결정 81). 제품을 내보내는 버전의 반영 대상은 agenxy.app(머지 뒤 승인하면 배포) · 고객 서버 · 릴리스 배포물(v2.2.0 부터) 가운데 그 PRD 가 고른 것이다.
 - 파일 위치 · 명명: `docs/product/prd/v<N.N.N>_<name>.md`, 목록은 `docs/product/prd/INDEX.md`(분류 · 배치는 `docs` 스킬).
-- 배포 완료된 PRD 는 고치지 않는다(완성도 100). 이후 바뀐 사실은 다음 버전 PRD 의 §7 결과 또는 §1 배경에 쓴다.
+- 완료된 PRD 의 목표 · 완료 조건 · 결정은 고치지 않는다. 뒤에 나온 측정값과 배운 것은 그 PRD §7 에 날짜와 함께 더하고, 제품을 더 고칠 일은 다음 버전 PRD 로 연다.
 
 ### 14.3 핫픽스 PRD 양식
 

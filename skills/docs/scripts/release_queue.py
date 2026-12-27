@@ -5,14 +5,15 @@ PRD number = product version = release order. This script reads `docs/product/pr
 and answers the questions a model should not answer from memory:
 
     release_queue.py check                     is the queue consistent? (exit 1 when it is not)
-    release_queue.py next                      what is released, what is next, who has to wait
+    release_queue.py next                      what is done, what the next one still needs, who waits
     release_queue.py shift --at 2.2.0          free that number: what moves where (preview)
     release_queue.py shift --at 2.2.0 --apply  rename the files, titles and links
 
 Run it from the repository root, or pass `--root`. Standard library only (Python 3.9+), so it
 works in any repository, whatever language the product is written in.
 
-The state of a version is the first word after `**상태:**` in the PRD's header block. A
+The state of a version is the first word after `**상태:**` in the PRD's header block. Each PRD says
+for itself when it is done, as a checklist under `## 완료 조건`; `완료` means every box is ticked. A
 repository that adopts the rules later writes `<!-- release-queue: since=3.4.2 -->` in
 `docs/product/prd/INDEX.md`; versions before that are left alone.
 """
@@ -30,14 +31,8 @@ from pathlib import Path
 
 Version = tuple[int, int, int]
 
-PLANNED, BUILDING, WAITING, RELEASED, HELD = (
-    "계획",
-    "개발 중",
-    "검증 대기",
-    "배포 완료",
-    "보류",
-)
-STATES = (PLANNED, BUILDING, WAITING, RELEASED, HELD)
+PLANNED, BUILDING, WAITING, DONE, HELD = "계획", "개발 중", "검증 대기", "완료", "보류"
+STATES = (PLANNED, BUILDING, WAITING, DONE, HELD)
 # Words older or English PRDs use for the same five states.
 ALIASES = {
     "초안": PLANNED,
@@ -47,9 +42,11 @@ ALIASES = {
     "진행": BUILDING,
     "in progress": BUILDING,
     "awaiting release": WAITING,
-    "배포됨": RELEASED,
-    "frozen": RELEASED,
-    "released": RELEASED,
+    "배포 완료": DONE,
+    "배포됨": DONE,
+    "frozen": DONE,
+    "released": DONE,
+    "done": DONE,
     "on hold": HELD,
 }
 
@@ -57,6 +54,11 @@ FILE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)_[^/]+\.md$")
 ANY_VERSION_FILE = re.compile(r"^v\d+(\.\d+)*[_-][^/]+\.md$", re.IGNORECASE)
 STATE = re.compile(r"\*\*(?:상태|status)\s*:?\*\*\s*:?\s*(.+)", re.IGNORECASE)
 EXCEPTION = re.compile(r"\*\*(?:순서 예외|order exception)\s*:?\*\*\s*:?\s*(.+)", re.IGNORECASE)
+CONDITIONS = re.compile(
+    r"^##[ \t]+(?:완료 조건|completion conditions?)\b[^\n]*\n(.*?)(?=^##[ \t]|\Z)",
+    re.IGNORECASE | re.MULTILINE | re.DOTALL,
+)
+BOX = re.compile(r"^[ \t]*[-*][ \t]+\[([ xX])\][ \t]+(.+)$", re.MULTILINE)
 SINCE = re.compile(r"release-queue:\s*since=(\d+)\.(\d+)\.(\d+)")
 HEADER_LINES = 25
 TEXT_SUFFIXES = {
@@ -72,6 +74,11 @@ class Prd:
     state: str | None
     raw_state: str
     exception: str | None
+    conditions: list[tuple[bool, str]]  # (ticked, text), empty when the PRD has not set any
+
+    @property
+    def left(self) -> list[str]:
+        return [text for ticked, text in self.conditions if not ticked]
 
     @property
     def label(self) -> str:
@@ -100,13 +107,19 @@ def read_state(raw: str) -> str | None:
     return None
 
 
+def read_conditions(text: str) -> list[tuple[bool, str]]:
+    section = CONDITIONS.search(text)
+    return [(m[1] != " ", m[2].strip()) for m in BOX.finditer(section[1])] if section else []
+
+
 def load(directory: Path) -> list[Prd]:
     out = []
     for path in sorted(directory.glob("*.md")):
         m = FILE.match(path.name)
         if m is None:
             continue
-        lines = path.read_text(encoding="utf-8").splitlines()
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines()
         title = next((line for line in lines if line.startswith("# ")), "")
         header = lines[:HEADER_LINES]
         state = next((s[1] for line in header if (s := STATE.search(line))), "")
@@ -119,6 +132,7 @@ def load(directory: Path) -> list[Prd]:
                 read_state(state),
                 state[:60],
                 exception,
+                read_conditions(text),
             )
         )
     return sorted(out, key=lambda p: p.version)
@@ -161,18 +175,24 @@ def check(root: Path, directory: Path) -> tuple[list[str], list[str]]:
         if p.state is None:
             found = f"found {p.raw_state!r}" if p.raw_state else "none found"
             problems.append(f"{p.path.name}: 상태 must start with {' · '.join(STATES)} ({found})")
+        if not p.conditions:  # set before work starts, so a plan only gets a reminder
+            (notes if p.state in (PLANNED, HELD, None) else problems).append(
+                f"{p.path.name}: no checklist under '## 완료 조건'"
+            )
+        elif p.state == DONE and p.left:
+            problems.append(f"{p.path.name}: {p.label} is done but still open: {'; '.join(p.left)}")
 
-    # A number may only be released once every lower number is.
+    # A number may only be done once every lower number is.
     open_below: list[Prd] = []
     for p in prds:
-        if p.state != RELEASED:
+        if p.state != DONE:
             open_below.append(p)
         elif open_below:
             names = ", ".join(b.label for b in open_below)
             if p.exception:
-                notes.append(f"{p.label}: released before {names} by exception: {p.exception}")
+                notes.append(f"{p.label}: done before {names} by exception: {p.exception}")
             else:
-                problems.append(f"{p.path.name}: {p.label} is released but {names} is not")
+                problems.append(f"{p.path.name}: {p.label} is done but {names} is not")
 
     index = directory / "INDEX.md"
     if prds and not index.is_file():
@@ -195,13 +215,6 @@ def check(root: Path, directory: Path) -> tuple[list[str], list[str]]:
             if not re.search(rf"{re.escape(p.label)}(?!\.?\d)", text)
         ]
 
-    tags = git_tags(root)
-    if tags:  # a shallow checkout has none
-        notes += [
-            f"{p.label}: released, but there is no git tag {p.label}"
-            for p in prds
-            if p.state == RELEASED and p.version not in tags
-        ]
     return problems, notes
 
 
@@ -227,20 +240,24 @@ def queue(directory: Path) -> str:
     prds = managed(directory)
     if not prds:
         return "No versioned PRDs yet. The first one starts the queue."
-    released = [p for p in prds if p.state == RELEASED]
-    waiting = [p for p in prds if p.state != RELEASED]
-    out = [f"Last released: {released[-1].label if released else 'none'}"]
+    done = [p for p in prds if p.state == DONE]
+    waiting = [p for p in prds if p.state != DONE]
+    out = [f"Last done: {done[-1].label if done else 'none'}"]
     if not waiting:
         return "\n".join([*out, "Nothing is waiting."])
     head, rest = waiting[0], waiting[1:]
-    out.append(f"Next to release: {head.label} ({head.state or 'state unknown'}) {head.path.name}")
+    out.append(f"Next: {head.label} ({head.state or 'state unknown'}) {head.path.name}")
+    if not head.conditions:
+        out.append("  No completion conditions yet: propose them and let the owner decide.")
+    out += [f"  left: {text}" for text in head.left]
     if head.state == HELD:
         out.append("  It is on hold and blocks the rest: ask the owner to swap its number.")
     elif head.state == WAITING:
-        out.append("  Its turn: rebase on the last release, review overlaps, re-run acceptance.")
+        out.append("  Its turn: rebase on the last finished version, review overlaps, re-run acceptance.")
     for p in rest:
         ready = " - finished, must wait" if p.state == WAITING else ""
-        out.append(f"After that: {p.label} ({p.state or 'state unknown'}){ready}")
+        count = f", {len(p.left)} of {len(p.conditions)} conditions left" if p.conditions else ""
+        out.append(f"After that: {p.label} ({p.state or 'state unknown'}{count}){ready}")
     return "\n".join(out)
 
 
@@ -254,12 +271,12 @@ class ShiftError(Exception):
 def plan_shift(directory: Path, at: Version) -> list[tuple[Prd, Version]]:
     """The moves that free `at`, highest number first. A gap in the numbers absorbs the rest."""
     prds = load(directory)
-    blocked = [p for p in prds if p.state == RELEASED and p.version >= at]
+    blocked = [p for p in prds if p.state == DONE and p.version >= at]
     tagged = [v for v in git_tags(directory) if v >= at]
     if blocked or tagged:
         last = max([p.version for p in blocked] + tagged)
         raise ShiftError(
-            f"{show(at)} is not after the last release {show(last)}. Released numbers never move: "
+            f"{show(at)} is not after {show(last)}, the last one done or tagged. Those never move: "
             f"pick a number after {show(last)}."
         )
     major, minor, patch = at
@@ -377,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prd-dir", default="docs/product/prd", help="PRD folder, relative to the root")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="exit 1 when the queue is inconsistent")
-    sub.add_parser("next", help="what is released, what is next, what waits")
+    sub.add_parser("next", help="what is done, what the next one still needs, what waits")
     p_shift = sub.add_parser("shift", help="free a number for a new version (preview by default)")
     p_shift.add_argument("--at", type=parse_version, required=True, metavar="N.N.N")
     p_shift.add_argument("--apply", action="store_true", help="make the changes")
