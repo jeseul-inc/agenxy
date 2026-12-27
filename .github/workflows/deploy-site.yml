@@ -22,7 +22,7 @@ concurrency:
 
 env:
   SITE: https://agenxy.app
-  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+  SHA: ${{ github.sha }} # main's newest commit, for both triggers; never a ref from the event
 
 jobs:
   check:
@@ -31,17 +31,27 @@ jobs:
       || github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: read # did CI pass on this commit?
+      contents: read
     outputs:
       deploy: ${{ steps.diff.outputs.deploy }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.SHA }}
           fetch-depth: 0
           persist-credentials: false
       - id: diff
-        name: Does this commit change the live site?
+        name: Is CI green here, and does this commit change the live site?
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&event=push&status=success" --jq .total_count)
+          if [ "$green" = 0 ]; then
+            echo "CI has not passed on $SHA (a newer commit?). Nothing to deploy." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           deploy=true
           live=$(curl -fsS --max-time 20 "$SITE/version.txt" | tr -d '[:space:]' || true)
           if [[ "$live" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$live^{commit}"; then
@@ -54,9 +64,11 @@ jobs:
           fi
           {
             echo "Live: ${live:-unknown} · this commit: $SHA · deploy: $deploy"
-            printf '```\n%s\n```\n' "$changed"
+            echo
+            echo "    ${changed//$'\n'/$'\n'    }"
+            echo
             if grep -q '^marketing/migrations/' <<< "$changed"; then
-              echo "**D1 migrations changed.** Run \`npm run migrate:remote\` in marketing/ before approving."
+              echo "**D1 migrations changed.** Run 'npm run migrate:remote' in marketing/ before approving."
             fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
@@ -70,7 +82,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.SHA }}
           fetch-depth: 0 # the sitemap's lastmod comes from the history
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -101,7 +112,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.SHA }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
