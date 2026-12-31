@@ -249,9 +249,33 @@ async def test_switching_a_scheduled_workflow(engines: Engines, tmp_path: Path) 
 
 async def test_an_agent_step_goes_to_the_agent_it_names(engines: Engines) -> None:
     ask = company_asker(engines.company)
-    assert await ask("engineer", "만들어줘", "wf-1", "build") == "engineer done"
+    assert await ask("engineer", "만들어줘", "wf-1", "build", "출시 · 만들기") == "engineer done"
     assert await ask("pm", "정리해줘", "wf-1", "plan") == "pm done"  # same thread, next step
     assert await ask("nobody", "안녕", "wf-1", "hello") == "chief done"  # not in this company
+    # the thread the work shows on is named in the workflow's own words, not `workflow step (x)`
+    assert engines.company.store.thread("wf-1-agent")["title"] == "출시 · 만들기"
+
+
+async def test_an_agent_step_thread_is_titled_after_the_workflow_and_step(engines: Engines) -> None:
+    titles: list[str] = []
+
+    async def ask(agent: str, prompt: str, wf_thread: str, step_id: str, title: str) -> str:
+        titles.append(title)
+        return "done"
+
+    (engines.c.ctx.org_root / "workflows" / "ask.yaml").write_text(
+        "name: ask\ntitle: 질문 워크플로\nsteps:\n"
+        "  - {id: q, title: 리서처에게 묻기, agent: researcher, prompt: '찾아줘'}\n",
+        encoding="utf-8",
+    )
+    wf = WorkflowEngine(engines.c.ctx.org_root, engines.c.ctx.data_dir, engines.artifacts, ask)
+    await wf.start()
+    try:
+        _, rid = await wf.run_now("ask", {})
+        await _status(wf, rid, RunStatus.SUCCESS)
+    finally:
+        await wf.stop()
+    assert titles == ["질문 워크플로 · 리서처에게 묻기"]
 
 
 # ---------------------------------------------------------------------- API

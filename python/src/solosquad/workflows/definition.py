@@ -124,11 +124,12 @@ class WorkflowDef(BaseModel):
             "schedule": self.schedule,
             "team": self.team,
             "inputs": [i.model_dump() for i in self.inputs],
-            "steps": [{"id": s.id, "type": s.type, "title": _step_title(s)} for s in self.steps],
+            "steps": [{"id": s.id, "type": s.type, "title": step_title(s)} for s in self.steps],
         }
 
 
-def _step_title(s: Step) -> str:
+def step_title(s: Step) -> str:
+    """What people read for a step: its approval title, its own title, else `agent: id`."""
     if s.approval:
         # a title that reads a run's value (`… {{ steps.pay.total }}`) has none before a run
         return " ".join(_PLACEHOLDER.sub("", s.approval.title).split()) or s.id
