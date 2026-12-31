@@ -218,7 +218,7 @@
       <li>
         <a data-target="s1" class="active">1. Getting started</a>
         <ul class="sub">
-          <li><a href="#s1-1">1.1 What SoloSquad v2 is</a></li>
+          <li><a href="#s1-1">1.1 About agenxy v2</a></li>
           <li><a href="#s1-2">1.2 What changed from v1</a></li>
           <li><a href="#s1-3">1.3 Current status</a></li>
         </ul>
@@ -235,10 +235,11 @@
       <li>
         <a data-target="s3">3. Concepts</a>
         <ul class="sub">
-          <li><a href="#s3-1">3.1 Customer · org · workspace</a></li>
+          <li><a href="#s3-1">3.1 Entre, Company and Workspace</a></li>
           <li><a href="#s3-2">3.2 Agents · teams · skills</a></li>
           <li><a href="#s3-3">3.3 Threads · runs · crons · workflows</a></li>
           <li><a href="#s3-4">3.4 Connections and harnesses</a></li>
+          <li><a href="#s3-5">3.5 Where tasks run</a></li>
         </ul>
       </li>
       <li>
@@ -306,8 +307,8 @@
 <section id="s1" class="active">
   <h2><span class="num">1.</span>Getting started</h2>
 
-  <h3 id="s1-1">1.1 What SoloSquad v2 is</h3>
-  <p><strong>SoloSquad</strong> is an <strong>AI agent company</strong> for small businesses. You hand work to the lead agent, <strong>Chief</strong>, and Chief passes it to specialist agents — product, engineering, data, sales, finance, marketing — until it is done. v2 is the engine that runs this company <strong>24/7 on the customer's own server</strong>.</p>
+  <h3 id="s1-1">1.1 About agenxy v2</h3>
+  <p><strong>agenxy</strong> is an <strong>AI agent company</strong> for small businesses. You hand work to the lead agent, <strong>Chief</strong>, and Chief passes it to specialist agents — product, engineering, data, sales, finance, marketing — until it is done. v2 is the engine that runs this company <strong>24/7 on the customer's own server</strong>.</p>
   <ul>
     <li><strong>Many tasks run at once</strong>, and after a crash or a reboot they <strong>pick up where they stopped</strong>.</li>
     <li>It <strong>creates work on a schedule</strong> (crons) and <strong>waits for a person</strong> before risky commands.</li>
@@ -327,7 +328,7 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
     <tr><td>How work moves</td><td>Chief → PM → specialist, each step a fresh call (delegation)</td><td><strong>swarm</strong> — the working agent hands control to the next (handoff), which keeps reading the same conversation</td></tr>
     <tr><td>Where you talk</td><td>Discord · Slack bot</td><td>CLI (<code>solosquad chat</code>) · customer web (<code>solosquad serve</code>). Messengers return in v2.5</td></tr>
     <tr><td>LLMs</td><td>Claude Code only</td><td>Four harnesses (claude-code · codex · opencode · lite) · many connections shared by limits and budgets</td></tr>
-    <tr><td>Units</td><td>workspace → org → repository</td><td>customer → org (business) → workspace (office)</td></tr>
+    <tr><td>Units</td><td>workspace → org → repository</td><td>Entre → Company → Workspace</td></tr>
     <tr><td>Resuming</td><td>session files</td><td>graph checkpoints — finished steps never run again</td></tr>
   </table>
   <p>There is no migration from a v1 workspace to v2; v2 is a fresh install (→ <a href="#s9-3">9.3</a>).</p>
@@ -383,13 +384,17 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
 <section id="s3">
   <h2><span class="num">3.</span>Concepts</h2>
 
-  <h3 id="s3-1">3.1 Customer · org · workspace</h3>
-  <p>v2 has three levels.</p>
+  <h3 id="s3-1">3.1 Entre, Company and Workspace</h3>
+  <p><strong>Entre → Company → Workspace</strong></p>
+  <p>Start with your company and workspace. Your first Entre gets a name such as “Seungwon’s Entre” automatically. You can rename it in settings.</p>
+  <p>If you run an online shop alone, start with one Entre, one Company and the default Workspace. Split sourcing and order fulfillment into separate Workspaces when their teams or processes diverge.</p>
   <ul>
-    <li><strong>Customer (solution)</strong> — one customer = one private git repository. The owner's details, connections and server settings live in <code>core/</code>.</li>
-    <li><strong>Org (business)</strong> — one company the owner runs, with its agent team, knowledge, workflows and crons. A customer can have several (<code>solosquad add org</code>).</li>
-    <li><strong>Workspace (office)</strong> — a business unit inside an org, with its execution policy, timezone and retention, and its own database (<code>solosquad add workspace</code>).</li>
+    <li>An <strong>Entre</strong> is an independent environment for one or more companies. You can keep separate Entres for different clients on the same computer.</li>
+    <li>A <strong>Company</strong> has its own team and operating rules. If you also run a café, add it as another Company in the same Entre.</li>
+    <li>A <strong>Workspace</strong> groups related work within a Company. It has its own execution policy, time zone, retention settings and run history.</li>
   </ul>
+  <p>The <strong>Office</strong> is a view for monitoring and controlling work. A quote comparison started in the sourcing Workspace is the same task when viewed in the Office.</p>
+  <p>In current commands, <code>--solution</code> selects the configuration repository, <code>--org</code> the Company and <code>-w</code> the Workspace. <a href="#s4-4">Add companies and workspaces</a></p>
   <p>Agents and skills are looked up <strong>workspace → org team → engine bundle</strong>; the first hit wins. To change a bundled definition, copy it into the org's <code>team/</code> and add <code>derived_from: &lt;name&gt;@&lt;version&gt;</code> — so an engine update can tell you what changed underneath.</p>
 
   <h3 id="s3-2">3.2 Agents · teams · skills</h3>
@@ -425,6 +430,15 @@ uv run solosquad chat -s ~/clients/moa</code></pre>
     <strong>The guard on codex and opencode</strong>
     These CLIs have no pre-execution hook, so the engine kills the process as soon as a tool call is reported. A command that starts in that same instant can still run. The codex and opencode adapters are not yet verified against live binaries (fixture-tested only).
   </div>
+  <h3 id="s3-5">3.5 Where tasks run</h3>
+  <p>One server currently runs multiple Workspaces. <strong>Distributing work across computers is planned.</strong></p>
+  <p>Use your laptop as the Entre default and run the shop in the cloud. Both inventory and accounting use the shop’s server.</p>
+  <ol>
+    <li>Choose a default computer for the Entre.</li>
+    <li>Override it only for companies that need a different location.</li>
+    <li>Each Workspace uses its Company’s server. Connecting multiple repositories or an external sandbox does not change that server.</li>
+  </ol>
+  <p>Tasks will use these settings automatically. If the Company server is offline, its tasks wait. Moving them to another server requires approval. <a href="#s8-1">See key terms</a></p>
 </section>
 
 <!-- ========================== SECTION 4 ========================== -->
@@ -618,10 +632,14 @@ solosquad maintenance -s ~/clients/moa                 # apply the retention rul
 
   <h3 id="s8-1">8.1 Key terms</h3>
   <dl class="terms">
-    <dt>customer (solution)</dt><dd>One customer's private git repository: <code>core/</code> + <code>orgs/</code>.</dd>
-    <dt>org (business)</dt><dd>One company the owner runs: team · knowledge · workflows · crons.</dd>
-    <dt>workspace (office)</dt><dd>A business unit in an org; the unit of execution policy, timezone, retention and database.</dd>
-    <dt>Chief</dt><dd>The default agent. Talks with people, hands work on, and owns the resource policy (<code>policy.yaml</code>).</dd>
+    <dt>Entre</dt><dd>An independent environment that can move between servers.</dd>
+    <dt>Company</dt><dd>A business within an Entre, called an org in current commands.</dd>
+    <dt>Workspace</dt><dd>An area of work such as sourcing, payments or development.</dd>
+    <dt>Office</dt><dd>The view where you see agents, track progress and control tasks.</dd>
+    <dt>Chief · FDE</dt><dd>Chief coordinates work and reports results. The v2.3.0 design pairs one Chief per Entre with one FDE for setup and improvement.</dd>
+    <dt>Engine · Host · Instance · Runtime</dt><dd>The Engine is the software. A Host is a computer, an Instance is a running server, and a Runtime executes the work.</dd>
+    <dt>Definition · State · Data Source</dt><dd>Definitions describe how to work. State includes progress and history. Data sources include connected ERP systems and external databases.</dd>
+    <dt>Automation · Schedule</dt><dd>Automation starts work under specified conditions. A schedule sets the timing. Current scheduled jobs use cron.</dd>
     <dt>swarm · handoff</dt><dd>The active agent passes control to the next, which keeps reading the same conversation.</dd>
     <dt>thread · run</dt><dd>One conversation and one execution on it.</dd>
     <dt>checkpoint</dt><dd>Graph state saved at every step — what resuming after a restart relies on.</dd>

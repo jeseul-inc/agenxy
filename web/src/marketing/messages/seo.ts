@@ -107,7 +107,7 @@ export const CHAPTER_WORDS: Record<Locale, Record<ChapterSlug, string>> = {
   ko: {
     'getting-started': 'agenxy 엔진 SoloSquad가 무엇인지, v1과 무엇이 다른지, 지금 어디까지 왔는지 설명해요. 소규모 비즈니스의 AI 에이전트 회사를 자기 서버에서 24시간 돌리는 엔진이에요.',
     'how-it-works': '요청 하나가 엔진의 층을 지나 처리되는 순서, 상태를 저장하고 멈춘 자리에서 이어서 하는 방식, 에이전트가 읽는 맥락을 설명해요.',
-    concepts: '고객사 · 사업 · 사무실, 에이전트 · 팀 · 스킬, 대화 · 실행 · 예약 작업 · 워크플로우, 연결과 하네스 같은 기본 개념을 정리했어요.',
+    concepts: 'agenxy의 앙트레, 회사, 워크스페이스와 사무실의 차이를 예시로 알아보고 에이전트, 스킬, 워크플로와 실행 환경을 살펴보세요.',
     install: 'Python 3.12와 uv로 엔진을 설치하고 첫 회사를 만드는 순서예요. 필요한 도구, 저장소 받기, init 명령, 사업과 사무실 추가까지 다뤄요.',
     connections: 'Claude 구독 로그인과 API 키로 AI 제공사를 연결하는 방법이에요. 연결 확인, 켜고 끄기, 배분 규칙과 한도 설정도 함께 다뤄요.',
     usage: '대화로 일을 맡기고, 승인하고, 예약 작업과 워크플로우를 돌리고, 웹에서 확인하는 방법을 명령어 예시와 함께 설명해요.',
@@ -118,7 +118,7 @@ export const CHAPTER_WORDS: Record<Locale, Record<ChapterSlug, string>> = {
   en: {
     'getting-started': 'What SoloSquad, the engine behind agenxy, is, how it differs from v1 and where it stands today: an AI agent company for small businesses that runs around the clock on your own server.',
     'how-it-works': 'How one request flows through the engine’s layers, how state is saved and work resumes where it stopped, and what context the agents read.',
-    concepts: 'The basic ideas behind the engine: customers, orgs and workspaces; agents, teams and skills; threads, runs, crons and workflows; connections and harnesses.',
+    concepts: 'Learn how an Entre, Company and Workspace fit together in agenxy, how the Office shows work, and where agents run tasks.',
     install: 'Install the engine with Python 3.12 and uv and create your first customer: the tools you need, getting the repository, the init command, and adding orgs and workspaces.',
     connections: 'Connect AI providers with a Claude subscription login or API keys, check and switch connections, and set routing rules and budgets.',
     usage: 'Hand over work in a conversation, approve it, run crons and workflows, and follow it on the web, with command examples.',
@@ -129,7 +129,7 @@ export const CHAPTER_WORDS: Record<Locale, Record<ChapterSlug, string>> = {
   'zh-CN': {
     'getting-started': '介绍 agenxy 的引擎 SoloSquad 是什么、与 v1 有何不同以及目前的进展：在你自己的服务器上全天运行的小企业 AI 代理公司。文档为英文。',
     'how-it-works': '说明一个请求如何经过引擎的各层、状态如何保存并从中断处继续，以及代理读取哪些上下文。文档为英文。',
-    concepts: '整理引擎的基本概念：客户、业务与工作区，代理、团队与技能，对话、运行与工作流，连接与运行框架。文档为英文。',
+    concepts: '了解 agenxy 的 Entre、公司、工作区与办公室视图，以及智能体运行任务的位置。文档为英文。',
     install: '用 Python 3.12 和 uv 安装引擎并创建第一个公司：所需工具、获取代码库、init 命令以及添加业务和工作区。文档为英文。',
     connections: '用 Claude 订阅登录或 API 密钥连接 AI 服务商，检查和开关连接，并设置分配规则与上限。文档为英文。',
     usage: '介绍如何通过对话交办工作、审批、运行定时工作和工作流，并在网页上查看，附命令示例。文档为英文。',

@@ -176,7 +176,7 @@ export default defineConfig(({ mode }) => {
       // rules with the marketing Worker and CLI (marketing/scripts/lib — one source of truth)
       // the developer pages read the manual and the changelog from the repository (2026-12-20) — a single
       // file is matched with its query (`?raw`), so the changelog is listed both ways
-      fs: { allow: [here, join(here, '..', 'marketing', 'scripts', 'lib'), join(here, '..', 'manual'), join(here, '..', 'CHANGELOG.md'), join(here, '..', 'CHANGELOG.md?raw')] },
+      fs: { allow: [here, join(here, '..', 'marketing', 'scripts', 'lib'), join(here, '..', 'docs', 'product', 'manual'), join(here, '..', 'CHANGELOG.md'), join(here, '..', 'CHANGELOG.md?raw')] },
       // SOLOSQUAD_API points the proxy at another engine (a second local demo on its own port);
       // in marketing mode /api is the marketing Worker (`wrangler dev`, 8787)
       proxy: { '/api': { target: process.env.SOLOSQUAD_API ?? (marketing ? 'http://127.0.0.1:8787' : 'http://127.0.0.1:7420'), changeOrigin: false } },
