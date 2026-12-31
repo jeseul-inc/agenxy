@@ -1,7 +1,7 @@
 // node src/render.mjs still 1.2 3.4 …   → out/still/<t>.jpg
 // node src/render.mjs video [from] [to] [name]  → out/<name>.mp4 (picture only)
-import fs from 'fs'; import http from 'http'; import os from 'os'; import path from 'path'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module';
-const R = path.resolve(import.meta.dirname, '..'), PW = process.env.PLAYWRIGHT_FROM ?? os.homedir() + '/agenxy-demo/tools/package.json'; const { chromium } = createRequire(PW)('playwright-core');
+import fs from 'fs'; import http from 'http'; import path from 'path'; import { spawn, execFileSync } from 'child_process'; import { createRequire } from 'module';
+const R = path.resolve(import.meta.dirname, '..'), PW = process.env.PLAYWRIGHT_FROM ?? import.meta.url; const { chromium } = createRequire(PW)('playwright-core');
 const FR = {}; for (const f of fs.readdirSync(R + '/footage').filter(x => x.endsWith('.mp4'))) { const n = f.slice(0, -4), d = `${R}/out/frames/${n}`; if (!fs.existsSync(d)) { fs.mkdirSync(d, { recursive: true }); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${R}/footage/${f}`, '-vf', 'fps=30', '-q:v', '2', `${d}/%05d.jpg`]); } FR[n] = fs.readdirSync(d).length; }
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(R) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[f.split('.').pop()] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await new Promise(r => srv.on('listening', r));
