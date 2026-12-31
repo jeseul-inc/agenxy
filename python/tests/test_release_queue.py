@@ -27,14 +27,18 @@ rq = _load()
 
 
 def repo(root: Path, versions: dict[str, str], since: str | None = None) -> Path:
-    """A repository with one PRD per version; the value is the text after `**상태:**`."""
+    """A repository with one PRD per version; the value is the text after `**상태:**`. What is done
+    has its completion conditions ticked, the rest still has one open."""
     prd = root / "docs" / "product" / "prd"
     prd.mkdir(parents=True)
     rows = [f"<!-- release-queue: since={since} -->"] if since else []
     for v, state in versions.items():
         name = f"v{v}_feature-{v.replace('.', '-')}.md"
+        box = "x" if rq.read_state(state) == rq.DONE else " "
         (prd / name).write_text(
-            f"# v{v} — Feature\n\n> **상태:** {state}\n\nBuilt on v{v}.\n", encoding="utf-8"
+            f"# v{v} — Feature\n\n> **상태:** {state}\n\n## 완료 조건\n\n- [x] C1 passes\n"
+            f"- [{box}] checked live\n\n## 1. 목표\n\n- [ ] a task\n\nBuilt on v{v}.\n",
+            encoding="utf-8",
         )
         rows.append(f"| [{name}]({name}) | **{v}** |")
     (prd / "INDEX.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
@@ -54,7 +58,7 @@ def names(root: Path) -> list[str]:
 
 
 def test_a_consistent_queue_passes(tmp_path: Path) -> None:
-    r = repo(tmp_path, {"1.0.0": "배포 완료 (2026-01-01)", "1.0.1": "개발 중", "1.1.0": "계획"})
+    r = repo(tmp_path, {"1.0.0": "완료 (2026-01-01)", "1.0.1": "개발 중", "1.1.0": "계획"})
     assert run(r, "check") == 0
 
 
@@ -63,7 +67,7 @@ def test_a_later_number_released_first_is_an_error(
 ) -> None:
     r = repo(tmp_path, {"2.1.2": "개발 중", "2.1.3": "배포 완료"})
     assert run(r, "check") == 1
-    assert "v2.1.3 is released but v2.1.2 is not" in capsys.readouterr().out
+    assert "v2.1.3 is done but v2.1.2 is not" in capsys.readouterr().out
 
 
 def test_a_recorded_exception_is_a_note(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -108,9 +112,53 @@ def test_next_makes_the_finished_later_version_wait(
     r = repo(tmp_path, {"2.1.1": "배포 완료", "2.1.2": "개발 중", "2.1.3": "검증 대기"})
     assert run(r, "next") == 0
     out = capsys.readouterr().out
-    assert "Last released: v2.1.1" in out
-    assert "Next to release: v2.1.2" in out
-    assert "After that: v2.1.3 (검증 대기) - finished, must wait" in out
+    assert "Last done: v2.1.1" in out
+    assert "Next: v2.1.2" in out
+    assert "  left: checked live\n" in out
+    assert "a task" not in out  # only the boxes of the completion section count
+    assert "After that: v2.1.3 (검증 대기, 1 of 2 conditions left) - finished, must wait" in out
+
+
+def test_what_is_watched_blocks_nothing_and_shows_when_it_is_due(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    r = repo(tmp_path, {"1.0.0": "완료", "1.0.1": "계획"})
+    path = r / "docs" / "product" / "prd" / "v1.0.0_feature-1-0-0.md"
+    watch = (
+        "## 관찰 영역\n\n- [ ] 4주 뒤 · PM — traffic\n- [ ] 2999-01-01 · PM — later\n"
+        "- [ ] 2020-01-01 · PM — sooner\n- [x] 2020-01-02 · PM — looked at\n\n## 1. 목표"
+    )
+    path.write_text(path.read_text(encoding="utf-8").replace("## 1. 목표", watch), encoding="utf-8")
+    assert run(r, "check") == 0
+    assert run(r, "next") == 0
+    assert capsys.readouterr().out.split("Watching (blocks nothing):\n")[1].splitlines() == [
+        "  v1.0.0: 2020-01-01 · PM — sooner  DUE",
+        "  v1.0.0: 2999-01-01 · PM — later",
+        "  v1.0.0: 4주 뒤 · PM — traffic",
+    ]
+
+
+def test_done_means_every_condition_of_that_prd_is_ticked(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    r = repo(tmp_path, {"1.0.0": "완료", "1.0.1": "개발 중", "1.1.0": "계획"})
+    prd = r / "docs" / "product" / "prd"
+    assert run(r, "check") == 0
+
+    first = prd / "v1.0.0_feature-1-0-0.md"
+    text = first.read_text(encoding="utf-8")
+    first.write_text(text.replace("- [x] checked", "- [ ] checked"), encoding="utf-8")
+    assert run(r, "check") == 1
+    assert "v1.0.0 is done but still open: checked live" in capsys.readouterr().out
+    first.write_text(text, encoding="utf-8")
+
+    for name, code in (("v1.1.0_feature-1-1-0.md", 0), ("v1.0.1_feature-1-0-1.md", 1)):
+        path = prd / name  # a plan is reminded, work that has started must have conditions
+        path.write_text(
+            path.read_text(encoding="utf-8").replace("## 완료 조건", "## 메모"), encoding="utf-8"
+        )
+        assert run(r, "check") == code
+        assert f"{name}: no checklist under '## 완료 조건'" in capsys.readouterr().out
 
 
 def test_shift_previews_and_then_moves_minors_with_their_patches(tmp_path: Path) -> None:

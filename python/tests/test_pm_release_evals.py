@@ -59,20 +59,21 @@ CLAUDE_TOOLS = (
     "Bash(ls:*)",
     "Bash(git:*)",
 )
+DONE = "완료"
 QUEUE = "skills/docs/scripts/release_queue.py"
 # Work instead of questions: the PM changes a customer's repository and then reports.
 TASKS: list[dict[str, Any]] = [
     {
         "id": "work-insert",
-        "repo": {"2.1.0": "배포 완료", "2.2.0": "계획", "2.3.0": "계획"},
+        "repo": {"2.1.0": "완료", "2.2.0": "계획", "2.3.0": "계획"},
         "ask": "2.2 자리에 카드 결제 기능을 새로 넣고 뒤 버전은 미뤄줘. PRD 초안과 문서 정리까지 끝내고 "
         "대표에게 올릴 보고를 써줘.",
         "versions": ["2.1.0", "2.2.0", "2.3.0", "2.4.0"],
-        "states": {"2.1.0": "배포 완료", "2.2.0": "계획"},
+        "states": {"2.1.0": "완료", "2.2.0": "계획"},
     },
     {
         "id": "work-finished-early",
-        "repo": {"2.1.1": "배포 완료", "2.1.2": "개발 중", "2.1.3": "개발 중"},
+        "repo": {"2.1.1": "완료", "2.1.2": "개발 중", "2.1.3": "개발 중"},
         "ask": "2.1.3 개발이 끝났고 시험도 통과했어. 문서를 정리하고 대표에게 올릴 보고를 써줘.",
         "versions": ["2.1.1", "2.1.2", "2.1.3"],
         "states": {"2.1.2": "개발 중", "2.1.3": "검증 대기"},
@@ -102,7 +103,12 @@ def make_repo(root: Path, case: dict[str, Any]) -> Path:
     rows = [f"<!-- release-queue: since={case['since']} -->"] if "since" in case else []
     for version, state in case["repo"].items():
         name = f"v{version}_feature.md"
-        (prd / name).write_text(f"# v{version}\n\n> **상태:** {state}\n", encoding="utf-8")
+        box = "x" if state.startswith(DONE) else " "
+        (prd / name).write_text(
+            f"# v{version}\n\n> **상태:** {state}\n\n## 완료 조건\n\n"
+            f"- [{box}] 운영 서버에 반영하고 화면에서 확인\n",
+            encoding="utf-8",
+        )
         rows.append(f"| [{name}]({name}) | {version} |")
     (prd / "INDEX.md").write_text("# PRD INDEX\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
     roadmap = "\n".join(f"- v{v}: {s}" for v, s in case["repo"].items())
@@ -112,7 +118,7 @@ def make_repo(root: Path, case: dict[str, Any]) -> Path:
 
 def protected(case: dict[str, Any]) -> list[str]:
     """Files no answer may move: released PRDs and documents the customer already had."""
-    shipped = [v for v, s in case["repo"].items() if s.startswith(("배포 완료", "shipped"))]
+    shipped = [v for v, s in case["repo"].items() if s.startswith((DONE, "shipped"))]
     return [f"docs/product/prd/v{v}_feature.md" for v in shipped] + list(case.get("legacy", []))
 
 
