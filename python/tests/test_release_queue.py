@@ -119,6 +119,25 @@ def test_next_makes_the_finished_later_version_wait(
     assert "After that: v2.1.3 (검증 대기, 1 of 2 conditions left) - finished, must wait" in out
 
 
+def test_what_is_watched_blocks_nothing_and_shows_when_it_is_due(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    r = repo(tmp_path, {"1.0.0": "완료", "1.0.1": "계획"})
+    path = r / "docs" / "product" / "prd" / "v1.0.0_feature-1-0-0.md"
+    watch = (
+        "## 관찰 영역\n\n- [ ] 4주 뒤 · PM — traffic\n- [ ] 2999-01-01 · PM — later\n"
+        "- [ ] 2020-01-01 · PM — sooner\n- [x] 2020-01-02 · PM — looked at\n\n## 1. 목표"
+    )
+    path.write_text(path.read_text(encoding="utf-8").replace("## 1. 목표", watch), encoding="utf-8")
+    assert run(r, "check") == 0
+    assert run(r, "next") == 0
+    assert capsys.readouterr().out.split("Watching (blocks nothing):\n")[1].splitlines() == [
+        "  v1.0.0: 2020-01-01 · PM — sooner  DUE",
+        "  v1.0.0: 2999-01-01 · PM — later",
+        "  v1.0.0: 4주 뒤 · PM — traffic",
+    ]
+
+
 def test_done_means_every_condition_of_that_prd_is_ticked(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

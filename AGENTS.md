@@ -75,6 +75,8 @@ customers, are in `skills/docs/references/versioning.md`. Read them before you p
 - Each PRD says when its version is done, as a checklist under `## 완료 조건`: shipped and checked live
   for a product change, the goal reached for work that ships nothing. Every box ticked means `완료`. A
   merge alone is never enough; agenxy.app is deployed after the merge, once the owner approves.
+- What can only be checked later goes under `## 관찰 영역` (when, who, what) and does not hold up the next
+  version. Known defects and anything you can check now stay in the conditions.
 - A PRD is a living document. Update it in the pull request that changes the facts: decisions, what
   turned out differently, check results, what was learned.
 

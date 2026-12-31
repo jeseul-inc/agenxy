@@ -13,7 +13,8 @@ Run it from the repository root, or pass `--root`. Standard library only (Python
 works in any repository, whatever language the product is written in.
 
 The state of a version is the first word after `**상태:**` in the PRD's header block. Each PRD says
-for itself when it is done, as a checklist under `## 완료 조건`; `완료` means every box is ticked. A
+for itself when it is done, as a checklist under `## 완료 조건`; `완료` means every box is ticked. What
+is checked later sits under `## 관찰 영역` as `- [ ] YYYY-MM-DD · who — what` and blocks nothing. A
 repository that adopts the rules later writes `<!-- release-queue: since=3.4.2 -->` in
 `docs/product/prd/INDEX.md`; versions before that are left alone.
 """
@@ -54,9 +55,12 @@ FILE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)_[^/]+\.md$")
 ANY_VERSION_FILE = re.compile(r"^v\d+(\.\d+)*[_-][^/]+\.md$", re.IGNORECASE)
 STATE = re.compile(r"\*\*(?:상태|status)\s*:?\*\*\s*:?\s*(.+)", re.IGNORECASE)
 EXCEPTION = re.compile(r"\*\*(?:순서 예외|order exception)\s*:?\*\*\s*:?\s*(.+)", re.IGNORECASE)
-CONDITIONS = re.compile(
-    r"^##[ \t]+(?:완료 조건|completion conditions?)\b[^\n]*\n(.*?)(?=^##[ \t]|\Z)",
-    re.IGNORECASE | re.MULTILINE | re.DOTALL,
+CONDITIONS, WATCH = (
+    re.compile(
+        rf"^##[ \t]+(?:{heading})\b[^\n]*\n(.*?)(?=^##[ \t]|\Z)",
+        re.IGNORECASE | re.MULTILINE | re.DOTALL,
+    )
+    for heading in ("완료 조건|completion conditions?", "관찰 영역|watch list")
 )
 BOX = re.compile(r"^[ \t]*[-*][ \t]+\[([ xX])\][ \t]+(.+)$", re.MULTILINE)
 SINCE = re.compile(r"release-queue:\s*since=(\d+)\.(\d+)\.(\d+)")
@@ -75,6 +79,7 @@ class Prd:
     raw_state: str
     exception: str | None
     conditions: list[tuple[bool, str]]  # (ticked, text), empty when the PRD has not set any
+    watch: list[tuple[bool, str]]  # looked at after the version is done
 
     @property
     def left(self) -> list[str]:
@@ -107,8 +112,8 @@ def read_state(raw: str) -> str | None:
     return None
 
 
-def read_conditions(text: str) -> list[tuple[bool, str]]:
-    section = CONDITIONS.search(text)
+def read_boxes(heading: re.Pattern[str], text: str) -> list[tuple[bool, str]]:
+    section = heading.search(text)
     return [(m[1] != " ", m[2].strip()) for m in BOX.finditer(section[1])] if section else []
 
 
@@ -132,7 +137,8 @@ def load(directory: Path) -> list[Prd]:
                 read_state(state),
                 state[:60],
                 exception,
-                read_conditions(text),
+                read_boxes(CONDITIONS, text),
+                read_boxes(WATCH, text),
             )
         )
     return sorted(out, key=lambda p: p.version)
@@ -244,7 +250,7 @@ def queue(directory: Path) -> str:
     waiting = [p for p in prds if p.state != DONE]
     out = [f"Last done: {done[-1].label if done else 'none'}"]
     if not waiting:
-        return "\n".join([*out, "Nothing is waiting."])
+        return "\n".join([*out, "Nothing is waiting.", *watching(done)])
     head, rest = waiting[0], waiting[1:]
     out.append(f"Next: {head.label} ({head.state or 'state unknown'}) {head.path.name}")
     if not head.conditions:
@@ -258,7 +264,21 @@ def queue(directory: Path) -> str:
         ready = " - finished, must wait" if p.state == WAITING else ""
         count = f", {len(p.left)} of {len(p.conditions)} conditions left" if p.conditions else ""
         out.append(f"After that: {p.label} ({p.state or 'state unknown'}{count}){ready}")
-    return "\n".join(out)
+    return "\n".join(out + watching(done))
+
+
+def watching(done: list[Prd]) -> list[str]:
+    """What finished versions still have to look at, by date, undated ones last."""
+    today = datetime.date.today().isoformat()
+    rows = []
+    for p in done:
+        for ticked, text in p.watch:
+            if not ticked:
+                date = m[0] if (m := re.match(r"\d{4}-\d{2}-\d{2}", text)) else ""
+                due = "  DUE" if date and date <= today else ""
+                rows.append((date or "9999", f"  {p.label}: {text}{due}"))
+    rows.sort(key=lambda r: r[0])
+    return ["Watching (blocks nothing):", *(row for _, row in rows)] if rows else []
 
 
 # ---------------------------------------------------------------------------- shift
