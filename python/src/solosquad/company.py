@@ -44,6 +44,10 @@ from solosquad.swarm import SwarmState, create_handoff_tool, create_swarm, hando
 MAX_HANDOFFS = 6
 """Per-agent cap on handoff targets — every agent except Chief (decision 58)."""
 DEFAULT_ENTRY = "chief"
+CUT_OFF = (
+    "\n\nAn earlier attempt at this was cut off by a usage limit. Part of the work may already "
+    "be done: check before repeating it. It had said:\n{said}"
+)
 APPROVAL = re.compile(rf"{MARKER}:([0-9a-f]+):(.*)")
 CATEGORY = re.compile(r"^\[([a-z_]+)\]\s*(.*)$", re.DOTALL)
 
@@ -257,6 +261,7 @@ class AgentNode:
 
         excluded: set[str] = set()
         last_error = ""
+        cut_off = ""  # what an activation had said when its connection ran out of quota
         for _attempt in range(self.rt.max_attempts):
             try:
                 selection = self.rt.router.select(
@@ -278,7 +283,7 @@ class AgentNode:
                 )
             mcp = [handoff_mcp.server_spec(self.handoffs)] if self.handoffs else []
             request = SpawnRequest(
-                prompt=self._prompt(messages, window),
+                prompt=self._prompt(messages, window) + cut_off,
                 system_prompt=system_prompt,
                 model=selection.model,
                 cwd=Path(state.get("workdir") or self.rt.ctx.workspace_root),
@@ -323,6 +328,7 @@ class AgentNode:
                             self.rt.router.mark_limited(selection.connection.id, event.resets_at)
                             limited = True
                         elif isinstance(event, Error):
+                            limited = limited or event.rate_limited
                             if event.retryable:
                                 retry_error = event.message
                             else:
@@ -354,8 +360,11 @@ class AgentNode:
             )
             stopped = approval is not None or blocked is not None
             failed = not stopped and (end is None or end.stop_reason == "error")
-            if (limited or retry_error) and failed and not texts and handoff is None:
+            # Running out of quota halfway is not an answer: the next connection finishes it.
+            if failed and handoff is None and (limited or (retry_error and not texts)):
                 excluded.add(selection.connection.id)
+                if texts:
+                    cut_off = CUT_OFF.format(said="".join(texts).strip()[-2000:])
                 last_error = retry_error or "rate limited"
                 continue
             if failed and not texts and handoff is None:

@@ -11,7 +11,7 @@ import json
 import shlex
 import sys
 from collections.abc import AsyncIterator, Iterator
-from typing import Any
+from typing import Any, Literal
 
 from solosquad.harness.base import AuthStatus, BaseHarness, Capabilities, SpawnRequest
 from solosquad.harness.events import (
@@ -131,11 +131,24 @@ def _usage(raw: object) -> Usage:
     )
 
 
+# Claude Code's words for a quota window → ours. `warning` and `exceeded` are what older
+# versions sent.
+RATE_LIMIT_STATUS: dict[str, Literal["allowed", "warning", "exceeded"]] = {
+    "allowed": "allowed",
+    "allowed_warning": "warning",
+    "warning": "warning",
+    "rejected": "exceeded",
+    "exceeded": "exceeded",
+}
+
+
 def translate(obj: dict[str, Any]) -> Iterator[LlmStreamEvent]:
     kind = obj.get("type")
     if kind == "system" and obj.get("subtype") == "init":
         yield Start(session_id=obj.get("session_id"), model=obj.get("model"))
     elif kind == "assistant":
+        if obj.get("error") == "rate_limit":
+            return  # "You've hit your limit" is the CLI's notice, not the agent's answer
         for block in (obj.get("message") or {}).get("content") or []:
             if block.get("type") == "text" and block.get("text"):
                 yield TextDelta(block["text"])
@@ -154,14 +167,16 @@ def translate(obj: dict[str, Any]) -> Iterator[LlmStreamEvent]:
                 )
     elif kind == "rate_limit_event":
         info = obj.get("rate_limit_info") or {}
-        status = info.get("status")
-        if status in ("allowed", "warning", "exceeded"):
+        status = RATE_LIMIT_STATUS.get(str(info.get("status")))
+        if status is not None:
             yield RateLimit(status, info.get("resetsAt"), info.get("rateLimitType"))
     elif kind == "result":
-        if obj.get("is_error"):
-            yield Error(str(obj.get("result") or obj.get("subtype")), retryable=False)
+        failed = bool(obj.get("is_error"))
+        if failed:
+            limited = obj.get("api_error_status") == 429
+            yield Error(str(obj.get("result") or obj.get("subtype")), limited, limited)
         yield End(
-            stop_reason=obj.get("stop_reason") or obj.get("subtype"),
+            stop_reason="error" if failed else obj.get("stop_reason") or obj.get("subtype"),
             usage=_usage(obj.get("usage")),
             cost_usd=obj.get("total_cost_usd"),
             result_text=obj.get("result"),

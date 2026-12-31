@@ -77,6 +77,8 @@ class End:
 class Error:
     message: str
     retryable: bool = False
+    rate_limited: bool = False
+    """Refused for usage, not broken: another connection can take the same work over."""
 
 
 LlmStreamEvent = Start | TextDelta | ToolUse | ToolResult | RateLimit | End | Error

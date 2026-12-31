@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ from solosquad.company import AgentError, AgentNode, approval_card, build_compan
 from solosquad.context import Resolver
 from solosquad.extensions import EngineCustomization
 from solosquad.graph import START, Command, StateGraph
+from solosquad.harness import claude_code
 from solosquad.harness.base import SpawnRequest
 from solosquad.harness.events import End, Error, RateLimit, Start, TextDelta, ToolResult, ToolUse
 from solosquad.harness.guard import GuardPolicy
@@ -146,6 +148,48 @@ async def test_rate_limited_connection_falls_back_and_tells_chief(tmp_path: Path
     assert [e.kind for e in c.escalations] == ["rate_limited"]
     await app.ainvoke({"messages": [user("again")]}, cfg("t2"))
     assert len(c.harnesses["max"].requests) == 1, "a limited connection is skipped until it resets"
+
+
+def _claude_limit() -> list[Any]:
+    raw = Path(__file__).parent / "golden" / "claude-usage-limit-2.1.358.jsonl"
+    lines = raw.read_text(encoding="utf-8").splitlines()
+    events = [e for line in lines for e in claude_code.translate(json.loads(line))]
+    return [replace(e, resets_at=9e12) if isinstance(e, RateLimit) else e for e in events]
+
+
+async def test_c5_a_real_claude_limit_moves_the_work_to_another_connection(tmp_path: Path) -> None:
+    c = Company(tmp_path)
+    c.scripts["max"] = lambda req: [Start(), *_claude_limit()]
+    out = await build_company(c.rt).ainvoke({"messages": [user("hello")]}, cfg("t"))
+    assert out["messages"][-1].text == "chief done"
+    assert c.router.limited_until["max"] == 9e12
+    assert [e.kind for e in c.escalations] == ["rate_limited"]
+
+
+async def test_c5_a_limit_halfway_is_finished_by_another_connection(tmp_path: Path) -> None:
+    c = Company(tmp_path)
+    c.scripts["max"] = lambda req: [Start(), TextDelta("wrote half the report"), *_claude_limit()]
+    out = await build_company(c.rt).ainvoke({"messages": [user("hello")]}, cfg("t"))
+    assert out["messages"][-1].text == "chief done", "half an answer is not the answer"
+    assert "wrote half the report" in c.harnesses["router"].requests[0].prompt
+
+
+async def test_c5_no_connection_left_is_an_error_not_an_answer(tmp_path: Path) -> None:
+    c = Company(tmp_path)
+    for conn in ("max", "router"):
+        c.scripts[conn] = lambda req: [Start(), TextDelta("half"), *_claude_limit()]
+    with pytest.raises(AgentError, match="5-hour limit"):
+        await build_company(c.rt).ainvoke({"messages": [user("hello")]}, cfg("t"))
+
+
+async def test_c6_an_inactive_connection_is_never_a_candidate(tmp_path: Path) -> None:
+    c = Company(tmp_path)  # one subscription (picked first) and one API key
+    c.connections[0].active = False
+    await build_company(c.rt).ainvoke({"messages": [user("x")]}, cfg("t"))
+    assert [e["connection_id"] for e in c.ledger.entries()] == ["router"]
+    c.connections[1].active = False
+    with pytest.raises(AgentError, match="no usable connection"):
+        await build_company(c.rt).ainvoke({"messages": [user("x")]}, cfg("t2"))
 
 
 async def test_workspace_policy_filters_connections(tmp_path: Path) -> None:
