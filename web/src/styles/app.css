@@ -332,7 +332,9 @@
   margin: 0;
   color: var(--ink-2);
   font-size: 14px;
-  white-space: pre-wrap;
+}
+.approval-summary .prose {
+  font-size: 14px;
 }
 
 .approval-meta {

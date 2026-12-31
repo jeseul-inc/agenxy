@@ -8,6 +8,7 @@ import { AgentIcon } from '../characters/PenguinIcon';
 import { kindLabel, useI18n, type MessageKey } from '../i18n';
 import { ICON } from '../icons';
 import { useAgentName } from '../lib/agentNames';
+import { useWorkflowTitle } from '../lib/workflowNames';
 import { agentsIn, endedAt, filterDone, groupTasks, type DoneFilter, type Period, type WorkKind } from '../lib/tasks';
 import { useLinks } from '../scope';
 import { RUN_STATUS } from './WorkflowsView';
@@ -131,6 +132,7 @@ export function ReviewCard({ artifact: a, from }: { artifact: Artifact; from?: R
   const { w: toWs } = useLinks();
   const { ws: wsApi } = useScopedApi();
   const { t, fmt, locale } = useI18n();
+  const workflowTitle = useWorkflowTitle();
   const review = useAction(() => wsApi.post<Artifact>(`/artifacts/${a.id}/review`), [keys.artifacts, keys.work, keys.digest]);
   return (
     <article className="panel approval-card review-card" data-testid="review-card">
@@ -145,7 +147,7 @@ export function ReviewCard({ artifact: a, from }: { artifact: Artifact; from?: R
         </span>
       </header>
       <p className="approval-meta">
-        {a.workflow ? t('approvals.fromWorkflow', { name: a.workflow }) : t('tasks.kind.artifact')}
+        {a.workflow ? t('approvals.fromWorkflow', { name: workflowTitle(a.workflow) }) : t('tasks.kind.artifact')}
         {from && (
           <>
             {' · '}
