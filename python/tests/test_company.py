@@ -353,3 +353,10 @@ def test_routing_marks_are_not_words_for_a_person() -> None:
     assert ROUTING_MARK.sub("", "[kind:chat]\n1. 순이익") == "1. 순이익"
     assert ROUTING_MARK.sub("", "찾아볼게요.[kind:chat]\n\n결과") == "찾아볼게요.\n결과"
     assert ROUTING_MARK.sub("", "[출처](https://a.kr) [1]") == "[출처](https://a.kr) [1]"
+
+
+def test_handoff_descriptions_carry_the_name_people_read(tmp_path: Path) -> None:
+    c = Company(tmp_path)
+    h = derive_handoffs(c.rt.resolver, ["chief", "pm", "engineer"])
+    assert h["chief"]["pm"] == "프로덕트 매니저 · Product Manager — Plans the work"
+    assert h["chief"]["engineer"] == "Builds it"  # no display_name: the description alone

@@ -193,7 +193,9 @@ def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> 
                 given = row[cols["type"]]
                 label = str(given).strip() if pd.notna(given) else ""
                 if not label:
-                    review.append({"row": line, "reason": "구분이 비어 있음", "value": str(raw)})
+                    review.append(
+                        {"row": line, "reason": "구분이 비어 있음", "value": f"{amount:,.0f}"}
+                    )
                     continue
                 kind = _kind(label)
                 if kind is None:

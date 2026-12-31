@@ -399,6 +399,21 @@ class AgentNode:
         return update
 
 
+def _handoff_words(spec: Any) -> str:
+    """The handoff tool's description: the agent's name as people read it (`display_name`,
+    Korean then English), so an agent telling the owner who took the job says 리서처, not
+    `researcher`."""
+    names = spec.extra.get("display_name")
+    shown = (
+        [str(names[k]) for k in ("ko", "en") if isinstance(names, dict) and names.get(k)]
+        if isinstance(names, dict)
+        else []
+    )
+    if not shown:
+        return str(spec.description)
+    return f"{' · '.join(shown)} — {spec.description}"
+
+
 def derive_handoffs(resolver: Resolver, agents: list[str]) -> dict[str, dict[str, str]]:
     specs = {a: resolver.agent(a).spec for a in agents}
     teams = resolver.teams()
@@ -415,7 +430,7 @@ def derive_handoffs(resolver: Resolver, agents: list[str]) -> dict[str, dict[str
         targets = [t for t in dict.fromkeys(targets) if t in specs and t != a]
         if a != DEFAULT_ENTRY:
             targets = targets[:MAX_HANDOFFS]
-        out[a] = {t: specs[t].description for t in targets}
+        out[a] = {t: _handoff_words(specs[t]) for t in targets}
     return out
 
 

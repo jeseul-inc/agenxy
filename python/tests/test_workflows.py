@@ -68,12 +68,12 @@ def test_pnl_leaves_an_empty_type_to_a_person_and_tells_what_moved(tmp_path: Pat
     out = finance_pnl(str(f))
     # a cost typed as a positive number with no 구분 must not become revenue
     assert out["revenue"] == 2_000_000 and out["expenses"] == 550_000
-    assert out["needs_review"][-1] == {"row": 9, "reason": "구분이 비어 있음", "value": "320000"}
+    assert out["needs_review"][-1] == {"row": 9, "reason": "구분이 비어 있음", "value": "320,000"}
     details = out["details"].splitlines()
     assert "2026-11: 매출 800,000 · 비용 100,000 · 순이익 700,000" in details
     assert "- 매출 상품매출: 1,200,000 → 800,000 (-400,000)" in details
     assert "- 비용 광고비: 300,000 → 0 (-300,000)" in details
-    assert "- 9행: 구분이 비어 있음 (320000)" in details
+    assert "- 9행: 구분이 비어 있음 (320,000)" in details
 
 
 def test_pnl_from_xlsx_with_signed_amounts(tmp_path: Path) -> None:
