@@ -378,7 +378,9 @@ def company_asker(company: RunManager, timeout_s: float = 30 * 60) -> AskAgent:
         ]
         rid = mine[0]["id"] if mine else None
         if rid is None or mine[0]["status"] == "error":
-            rid = await company.submit(tid, f"[workflow job for {agent}] {prompt}", source=tag)
+            rid = await company.submit_job(
+                tid, agent, f"[workflow job for {agent}] {prompt}", source=tag
+            )
         run = await company.wait(rid, timeout_s)
         if run["status"] != "success":
             raise RuntimeError(f"agent step ended {run['status']}: {run.get('error')}")

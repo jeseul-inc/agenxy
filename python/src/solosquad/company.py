@@ -45,6 +45,8 @@ MAX_HANDOFFS = 6
 """Per-agent cap on handoff targets — every agent except Chief (decision 58)."""
 DEFAULT_ENTRY = "chief"
 APPROVAL = re.compile(rf"{MARKER}:([0-9a-f]+):(.*)")
+# Chief's hints for the v1 messenger adapter (`[kind:chat]`) — never words for a person
+ROUTING_MARK = re.compile(r"[ \t]*\[(?:kind|creation_case):[^\]\n]*\][ \t]*\n?")
 CATEGORY = re.compile(r"^\[([a-z_]+)\]\s*(.*)$", re.DOTALL)
 
 
@@ -372,6 +374,7 @@ class AgentNode:
             hook({"agent": self.name, "thread_id": thread_id}, {"text": "".join(texts)})
 
         text = "".join(texts).strip() or (end.result_text if end and end.result_text else "")
+        text = ROUTING_MARK.sub("", text).strip()
         if blocked is not None:
             text = f"{text}\n(blocked by guard: {blocked})".strip()
         parts: list[Any] = [TextPart(text)] if text else []

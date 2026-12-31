@@ -11,6 +11,7 @@ import type {
 } from '../api/types.gen';
 import { useI18n } from '../i18n';
 import { PnlView } from './PnlView';
+import { Prose } from './Prose';
 import { Placeholder } from './Status';
 import { AdPlanView, PayablesView, PurchaseOrderView, SnsCalendarView, SnsPostsView, SupplierComparisonView } from './WorkProducts';
 
@@ -21,7 +22,7 @@ export function ArtifactBody({ artifact }: { artifact: Artifact }) {
     case 'finance.pnl':
       return <PnlView data={artifact.data as unknown as PnlData} />;
     case 'brief':
-      return <p className="brief-text">{(artifact.data as unknown as BriefData).text}</p>;
+      return <Prose text={(artifact.data as unknown as BriefData).text} />;
     case 'finance.payables':
       return <PayablesView data={artifact.data as unknown as PayablesData} />;
     case 'sourcing.comparison':

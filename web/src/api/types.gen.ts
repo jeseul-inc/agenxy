@@ -842,6 +842,7 @@ export interface PnlData {
   needs_review: PnlReviewRow[];
   rows: number;
   summary: string;
+  details: string;
 }
 /**
  * This interface was referenced by `SoloSquadWebApi`'s JSON-Schema

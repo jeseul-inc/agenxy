@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
-import { useAction, useApprovals, useKeys, useScopedApi, useWorkflowRuns, useWorkflows, useWorkflowState } from '../api/queries';
+import { useAction, useApprovals, useArtifact, useKeys, useScopedApi, useWorkflowRuns, useWorkflows, useWorkflowState } from '../api/queries';
 import type { Run, Upload, WorkflowRunCreated, WorkflowSummary } from '../api/types.gen';
 import { ApprovalCard } from '../components/ApprovalCard';
 import { Loading, Placeholder, QueryError, SavedLine } from '../components/Status';
@@ -325,16 +325,25 @@ export function WorkflowRunView() {
           <h2 className="panel-title">{t('workflows.made')}</h2>
           <ul className="run-list">
             {v.artifacts.map((id) => (
-              <li key={id}>
-                <Link className="run-row" to={toWs(`/tasks/artifacts/${id}`)}>
-                  <ICON.artifacts className="run-row-icon" />
-                  <span className="run-row-title is-id">{id}</span>
-                </Link>
-              </li>
+              <MadeRow key={id} id={id} />
             ))}
           </ul>
         </section>
       )}
     </div>
+  );
+}
+
+/** One work product of a run, by its title (its id until that is known). */
+function MadeRow({ id }: { id: string }) {
+  const { w: toWs } = useLinks();
+  const title = useArtifact(id).data?.title;
+  return (
+    <li>
+      <Link className="run-row" to={toWs(`/tasks/artifacts/${id}`)}>
+        <ICON.artifacts className="run-row-icon" />
+        <span className={`run-row-title ${title ? '' : 'is-id'}`}>{title || id}</span>
+      </Link>
+    </li>
   );
 }

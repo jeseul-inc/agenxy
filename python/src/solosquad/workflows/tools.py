@@ -48,6 +48,7 @@ EXPENSE = {
     "비용", "지출", "expense", "cost", "costs",
     "支出", "费用", "成本", "营业成本", "主营业务成本", "管理费用", "销售费用", "支",
 }  # fmt: skip
+MAX_DETAIL = 20
 _CURRENCY = re.compile(r"[₩￦¥￥$€]|원|元|人民币|RMB|KRW|CNY", re.IGNORECASE)
 _CJK_DATE = re.compile(r"^\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?\s*$")
 
@@ -120,6 +121,41 @@ def _kind(label: str) -> str | None:
     return "revenue" if label in REVENUE else "expense" if label in EXPENSE else None
 
 
+def _details(
+    summary: str,
+    by_month: list[dict[str, Any]],
+    monthly: dict[tuple[str, str], dict[str, float]],
+    review: list[dict[str, Any]],
+) -> str:
+    """The statement as text for an agent step: months, the last month against the one before
+    (differences worked out here, so no model does the arithmetic) and the rows to check."""
+    lines = [summary]
+    lines += [
+        f"{m['month']}: 매출 {m['revenue']:,.0f} · 비용 {m['expenses']:,.0f} · "
+        f"순이익 {m['net']:,.0f}"
+        for m in by_month
+    ]
+    if len(by_month) >= 2:
+        before, last = by_month[-2]["month"], by_month[-1]["month"]
+        moved = sorted(
+            ((kind, a, per.get(before, 0.0), per.get(last, 0.0))
+             for (kind, a), per in monthly.items()),
+            key=lambda c: -abs(c[3] - c[2]),
+        )  # fmt: skip
+        lines.append(f"계정별 {before} → {last} (변화가 큰 순):")
+        lines += [
+            f"- {'매출' if kind == 'revenue' else '비용'} {a}: {was:,.0f} → {now:,.0f} "
+            f"({now - was:+,.0f})"
+            for kind, a, was, now in moved[:MAX_DETAIL]
+        ]
+    if review:
+        lines.append(f"확인 필요 {len(review)}행:")
+        lines += [f"- {r['row']}행: {r['reason']} ({r['value']})" for r in review[:MAX_DETAIL]]
+        if len(review) > MAX_DETAIL:
+            lines.append(f"- 외 {len(review) - MAX_DETAIL}행")
+    return "\n".join(lines)
+
+
 def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> dict[str, Any]:
     df = _read(file)
     cols = _columns(df)
@@ -128,6 +164,7 @@ def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> 
     revenue: dict[str, float] = {}
     expenses: dict[str, float] = {}
     months: dict[str, dict[str, float]] = {}
+    monthly: dict[tuple[str, str], dict[str, float]] = {}  # (type, account) → month → amount
     dates: list[pd.Timestamp] = []
     # line = the spreadsheet row a person sees: +1 for the header, +1 for one-based
     for line, (_, row) in enumerate(df.iterrows(), start=2):
@@ -150,8 +187,14 @@ def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> 
             if amount is None:
                 review.append({"row": line, "reason": "금액을 읽을 수 없음", "value": str(raw)})
                 continue
-            if "type" in cols and pd.notna(row[cols["type"]]):
-                label = str(row[cols["type"]]).strip()
+            if "type" in cols:
+                # an empty 구분 is a question for a person: the sign alone would book a cost
+                # typed as a positive number as revenue
+                given = row[cols["type"]]
+                label = str(given).strip() if pd.notna(given) else ""
+                if not label:
+                    review.append({"row": line, "reason": "구분이 비어 있음", "value": str(raw)})
+                    continue
                 kind = _kind(label)
                 if kind is None:
                     review.append({"row": line, "reason": "구분을 알 수 없음", "value": label})
@@ -175,6 +218,8 @@ def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> 
                 month = when.strftime("%Y-%m")
                 m = months.setdefault(month, {"revenue": 0.0, "expenses": 0.0})
                 m["revenue" if kind == "revenue" else "expenses"] += value
+                per = monthly.setdefault((str(kind), account), {})
+                per[month] = per.get(month, 0.0) + value
     total_rev = round(sum(revenue.values()), 2)
     total_exp = round(sum(expenses.values()), 2)
     net = round(total_rev - total_exp, 2)
@@ -206,6 +251,7 @@ def finance_pnl(file: str, currency: str = "KRW", period: str | None = None) -> 
         "needs_review": review,
         "rows": len(df),
         "summary": summary,
+        "details": _details(summary, by_month, monthly, review),
     }
 
 

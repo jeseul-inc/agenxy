@@ -8,7 +8,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { I18nProvider, type Locale } from '../src/i18n';
 import { parseChangelog } from '../src/marketing/dev/changelog';
 import { CHAPTER_SLUGS, manualFor } from '../src/marketing/dev/manual';
-import { parseBlocks } from '../src/marketing/dev/markdown';
+import { parseBlocks } from '../src/lib/markdown';
 import { MarketingApp } from '../src/marketing/MarketingApp';
 
 vi.mock('../src/landing/MascotCanvas', () => ({ default: () => null }));

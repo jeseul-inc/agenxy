@@ -7,6 +7,7 @@ import { useApprovals, useKeys, useRuns, useScopedApi, useThreadState } from '..
 import type { ChatMessage, RunCreated, ThreadCreated } from '../api/types.gen';
 import { ApprovalCard } from '../components/ApprovalCard';
 import type { PromptHandoff } from '../components/CommandBar';
+import { Prose } from '../components/Prose';
 import { SuggestionStrip } from '../components/SuggestionStrip';
 import { AgentIcon, Mascot } from '../characters/PenguinIcon';
 import { useI18n } from '../i18n';
@@ -124,7 +125,7 @@ export function ChatView() {
                   )}
                   <div className="chat-bubble">
                     {m.role !== 'user' && m.name && <span className="chat-name">{nameOf(m.name)}</span>}
-                    {messageText(m)}
+                    {m.role === 'user' ? messageText(m) : <Prose text={messageText(m)} />}
                   </div>
                 </div>
               ))}
@@ -135,7 +136,7 @@ export function ChatView() {
                   </span>
                   <div className="chat-bubble">
                     {stream.agent && <span className="chat-name">{nameOf(stream.agent)}</span>}
-                    {stream.text}
+                    <Prose text={stream.text} />
                   </div>
                 </div>
               )}

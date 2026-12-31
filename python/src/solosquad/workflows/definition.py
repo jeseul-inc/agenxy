@@ -54,6 +54,8 @@ class Approval(BaseModel):
 
 class Step(BaseModel):
     id: str
+    title: str = ""
+    """What people read on the step; an approval step shows its card's title instead."""
     tool: str | None = None
     with_: dict[str, Any] = Field(default_factory=dict, alias="with")
     approval: Approval | None = None
@@ -130,6 +132,8 @@ def _step_title(s: Step) -> str:
     if s.approval:
         # a title that reads a run's value (`… {{ steps.pay.total }}`) has none before a run
         return " ".join(_PLACEHOLDER.sub("", s.approval.title).split()) or s.id
+    if s.title:
+        return s.title
     if s.agent:
         return f"{s.agent}: {s.id}"
     return s.id

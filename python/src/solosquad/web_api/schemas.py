@@ -605,6 +605,8 @@ class PnlData(Closed):
     needs_review: list[PnlReviewRow]
     rows: int
     summary: str
+    details: str = ""
+    """The same statement as text, for an agent step — months, changes by account, rows to check."""
 
 
 class BriefData(Open):

@@ -345,3 +345,11 @@ def test_the_shipped_pm_carries_the_release_rules(tmp_path: Path, repo_root: Pat
     assert all(p.is_file() for p in paths)
     assert (repo_root / "skills" / "docs" / "references" / "versioning.md").is_file()
     assert report.dropped == []
+
+
+def test_routing_marks_are_not_words_for_a_person() -> None:
+    from solosquad.company import ROUTING_MARK
+
+    assert ROUTING_MARK.sub("", "[kind:chat]\n1. 순이익") == "1. 순이익"
+    assert ROUTING_MARK.sub("", "찾아볼게요.[kind:chat]\n\n결과") == "찾아볼게요.\n결과"
+    assert ROUTING_MARK.sub("", "[출처](https://a.kr) [1]") == "[출처](https://a.kr) [1]"

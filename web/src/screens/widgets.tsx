@@ -11,6 +11,7 @@ import { PnlSummary } from '../components/PnlView';
 import { AgentIcon } from '../characters/PenguinIcon';
 import { ApprovalCard } from '../components/ApprovalCard';
 import { ArtifactBody } from '../components/ArtifactBody';
+import { ProseLine } from '../components/Prose';
 import { CostSection } from '../components/Cost';
 import { Loading, Placeholder, QueryError } from '../components/Status';
 import { kindLabel, useI18n } from '../i18n';
@@ -210,7 +211,7 @@ function ArtifactSummary({ artifact: a, when }: { artifact: Artifact; when: stri
       {pnl ? (
         <PnlSummary data={pnl} />
       ) : a.kind === 'brief' ? (
-        <p className="brief-text is-clamped">{(a.data as unknown as BriefData).text}</p>
+        <p className="brief-text is-clamped"><ProseLine text={(a.data as unknown as BriefData).text} /></p>
       ) : (
         <ArtifactBody artifact={a} />
       )}

@@ -62,6 +62,20 @@ def test_pnl_from_a_korean_ledger(tmp_path: Path) -> None:
     assert "순이익 1,450,000" in out["summary"] and "확인 필요 2행" in out["summary"]
 
 
+def test_pnl_leaves_an_empty_type_to_a_person_and_tells_what_moved(tmp_path: Path) -> None:
+    f = tmp_path / "ledger.csv"
+    f.write_text(LEDGER_CSV + "2026-11-08,,물류비,320000\n", encoding="utf-8")
+    out = finance_pnl(str(f))
+    # a cost typed as a positive number with no 구분 must not become revenue
+    assert out["revenue"] == 2_000_000 and out["expenses"] == 550_000
+    assert out["needs_review"][-1] == {"row": 9, "reason": "구분이 비어 있음", "value": "320000"}
+    details = out["details"].splitlines()
+    assert "2026-11: 매출 800,000 · 비용 100,000 · 순이익 700,000" in details
+    assert "- 매출 상품매출: 1,200,000 → 800,000 (-400,000)" in details
+    assert "- 비용 광고비: 300,000 → 0 (-300,000)" in details
+    assert "- 9행: 구분이 비어 있음 (320000)" in details
+
+
 def test_pnl_from_xlsx_with_signed_amounts(tmp_path: Path) -> None:
     f = tmp_path / "ledger.xlsx"
     pd.DataFrame(
@@ -231,6 +245,13 @@ async def test_switching_a_scheduled_workflow(engines: Engines, tmp_path: Path) 
         assert engines.artifacts.find(kind="brief")[0].data["text"] == "chief done"
     finally:
         await wf.stop()
+
+
+async def test_an_agent_step_goes_to_the_agent_it_names(engines: Engines) -> None:
+    ask = company_asker(engines.company)
+    assert await ask("engineer", "만들어줘", "wf-1", "build") == "engineer done"
+    assert await ask("pm", "정리해줘", "wf-1", "plan") == "pm done"  # same thread, next step
+    assert await ask("nobody", "안녕", "wf-1", "hello") == "chief done"  # not in this company
 
 
 # ---------------------------------------------------------------------- API

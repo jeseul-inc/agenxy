@@ -107,6 +107,7 @@ export const PNL: PnlData = {
   needs_review: [{ row: 7, reason: '금액을 읽을 수 없음', value: 'abc' }],
   rows: 7,
   summary: '순이익 1,450,000',
+  details: '',
 };
 
 export const pnlArtifact = (over: Partial<Artifact> = {}): Artifact => ({

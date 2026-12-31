@@ -121,10 +121,10 @@ class RunManager:
         tid = run["thread_id"]
         snap = await self.graph.aget_state({"configurable": {"thread_id": tid}})
         ids = {m.id for m in snap.values.get("messages") or [] if isinstance(m, Message)}
-        if run["kind"] == "message" and _input_id(run["id"]) not in ids:
+        if run["kind"] in ("message", "job") and _input_id(run["id"]) not in ids:
             return self.store.create_run(
                 tid,
-                "message",
+                run["kind"],
                 run["input"],
                 f"crash-resume|{run['source']}",
                 created=run["created"],
@@ -189,6 +189,18 @@ class RunManager:
             self.store.create_thread(text[:40] if text else thread_id, thread_id=thread_id)
         kind = "message" if text is not None else "continue"
         rid = self.store.create_run(thread_id, kind, text, source)
+        self._done[rid] = asyncio.Event()
+        await self._queue.put(rid)
+        self._publish({"event": "run.created", "run_id": rid, "thread_id": thread_id})
+        return rid
+
+    async def submit_job(
+        self, thread_id: str, agent: str, text: str, *, source: str = "user"
+    ) -> str:
+        """A message for one named agent — it answers itself instead of Chief triaging it."""
+        if self.store.thread(thread_id) is None:
+            self.store.create_thread(text[:40], thread_id=thread_id)
+        rid = self.store.create_run(thread_id, "job", {"agent": agent, "text": text}, source)
         self._done[rid] = asyncio.Event()
         await self._queue.put(rid)
         self._publish({"event": "run.created", "run_id": rid, "thread_id": thread_id})
@@ -339,6 +351,14 @@ class RunManager:
         if run["kind"] == "message":
             message = Message("user", (TextPart(str(run["input"])),), id=_input_id(rid))
             graph_input: Any = {"messages": [message], **self.thread_defaults(tid)}
+        elif run["kind"] == "job":
+            job = dict(run["input"] or {})
+            message = Message("user", (TextPart(str(job["text"])),), id=_input_id(rid))
+            graph_input = {
+                "messages": [message],
+                "active_agent": str(job["agent"]),
+                **self.thread_defaults(tid),
+            }
         elif run["kind"] == "resume":
             graph_input = Command(resume=run["input"])
         elif run["kind"] == "input":
