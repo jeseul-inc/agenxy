@@ -177,6 +177,17 @@ describe('POST /api/inquiry', () => {
     expect(log.results).toEqual([{ actor: 'system', action: 'created', detail: '{"source":"demo_login","requests":["consult"]}' }]);
   });
 
+  it('C52: the news consent is stored on its own, with the page language and the consent text version', async () => {
+    const body = await request({ requests: ['consult'], consent_news: true, locale: 'zh-CN' });
+    expect((await post(body)).status).toBe(200);
+    expect(await env.DB.prepare('SELECT consent_required, consent_news, consent_version, locale FROM inquiries WHERE email = ?1').bind(body.email).first()).toEqual({
+      consent_required: 1,
+      consent_news: 1,
+      consent_version: env.CONSENT_VERSION,
+      locale: 'zh-CN',
+    });
+  });
+
   it('refuses an invalid request with the fields, and stores nothing', async () => {
     const before = await count();
     const r = await post(await request({ email: 'nope', consent_required: false }));

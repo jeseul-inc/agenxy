@@ -459,6 +459,18 @@ describe('the request modal', () => {
     expect(done.textContent).not.toMatch(/[가-힣]/);
   });
 
+  it('C52: every consent starts off, the news one apart from the required ones; the Chinese text says the data is kept outside China', async () => {
+    stubSite();
+    site('/demo', 'zh-CN');
+    fireEvent.click(screen.getByTestId('demo-apply'));
+    const dialog = await screen.findByRole('dialog', { name: '申请咨询' });
+    const boxes = [...dialog.querySelectorAll<HTMLInputElement>('.inquiry-consent input[type="checkbox"]')];
+    expect(boxes).toHaveLength(3); // required · demo usage · news
+    expect(boxes.map((b) => b.checked)).toEqual([false, false, false]);
+    expect(dialog.textContent).toContain('位于中国境外');
+    expect([...dialog.querySelectorAll('a')].some((a) => a.getAttribute('href')?.endsWith('/privacy'))).toBe(true);
+  });
+
   it('a refusal from the server keeps what was typed and says why', async () => {
     stubSite({ inquiry: () => new Response(JSON.stringify({ error: 'invalid', fields: { email: 'invalid' } }), { status: 400 }) });
     const dialog = await open();

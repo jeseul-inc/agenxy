@@ -1307,7 +1307,7 @@ def _service(
                 found.workspace(workspace)
         except LayoutError as e:
             raise _fail(str(e)) from e
-    spec = ServiceSpec(solution.resolve(), org, workspace, port)
+    spec = ServiceSpec(solution.resolve(), org, workspace, port, path=os.environ.get("PATH", ""))
     return spec, plan(spec, Path.home())
 
 
