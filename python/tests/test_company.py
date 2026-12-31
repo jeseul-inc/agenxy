@@ -360,3 +360,25 @@ def test_handoff_descriptions_carry_the_name_people_read(tmp_path: Path) -> None
     h = derive_handoffs(c.rt.resolver, ["chief", "pm", "engineer"])
     assert h["chief"]["pm"] == "프로덕트 매니저 · Product Manager — Plans the work"
     assert h["chief"]["engineer"] == "Builds it"  # no display_name: the description alone
+
+
+async def test_talk_between_tool_calls_is_not_the_answer(tmp_path: Path) -> None:
+    """A person reads the words after the last tool call, not "let me look that up"."""
+    c = Company(tmp_path)
+
+    def script(req: SpawnRequest) -> Any:
+        if agent_of(req) != "chief":
+            return reply("ok")
+        return [
+            Start(),
+            TextDelta("자료를 찾아볼게요.\n"),
+            ToolUse("t1", "read_file", {"path": "prices.md"}),
+            ToolResult("t1", "A 9,900원 · B 비공개"),
+            TextDelta("| 업체 | 가격 |\n| A | 9,900원 |\n| B | 비공개 |"),
+            End("end_turn"),
+        ]
+
+    c.scripts["max"] = script
+    app = build_company(c.rt)
+    out = await app.ainvoke({"messages": [user("가격을 비교해 줘")]}, cfg("talk"))
+    assert out["messages"][-1].text == "| 업체 | 가격 |\n| A | 9,900원 |\n| B | 비공개 |"

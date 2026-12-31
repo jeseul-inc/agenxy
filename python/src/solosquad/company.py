@@ -292,6 +292,7 @@ class AgentNode:
                 else None,
             )
             texts: list[str] = []
+            final_from = 0  # where the words after the last tool call begin
             handoff: tuple[str, str, str] | None = None
             approval: dict[str, Any] | None = None
             blocked: str | None = None
@@ -312,12 +313,15 @@ class AgentNode:
                             target = handoff_target(event.name)
                             if target and target in self.handoffs and handoff is None:
                                 handoff = (target, event.id, str(event.input.get("task") or ""))
-                            elif stream_guard:
-                                stop = self._stream_guard(event, granted)
-                                if stop is not None:
-                                    approval, blocked = stop
-                                    break  # closing the stream kills the CLI process
+                            else:
+                                final_from = len(texts)
+                                if stream_guard:
+                                    stop = self._stream_guard(event, granted)
+                                    if stop is not None:
+                                        approval, blocked = stop
+                                        break  # closing the stream kills the CLI process
                         elif isinstance(event, ToolResult):
+                            final_from = len(texts)
                             m = APPROVAL.search(event.content)
                             if m and approval is None:
                                 approval = self._pending(m.group(1), m.group(2))
@@ -373,7 +377,14 @@ class AgentNode:
         for hook in self.rt.customization.after_activation:
             hook({"agent": self.name, "thread_id": thread_id}, {"text": "".join(texts)})
 
-        text = "".join(texts).strip() or (end.result_text if end and end.result_text else "")
+        # What a person reads is the answer, not the agent's talk between tool calls
+        # ("let me search…"): keep the words after the last tool call; the harness's own
+        # final text and the whole stream are fallbacks.
+        text = (
+            "".join(texts[final_from:]).strip()
+            or (end.result_text.strip() if end and end.result_text else "")
+            or "".join(texts).strip()
+        )
         text = ROUTING_MARK.sub("", text).strip()
         if blocked is not None:
             text = f"{text}\n(blocked by guard: {blocked})".strip()
