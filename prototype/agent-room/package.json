@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "live": "node relay.mjs",
+    "start": "python3 -m http.server 4195 --bind 127.0.0.1"
+  }
+}

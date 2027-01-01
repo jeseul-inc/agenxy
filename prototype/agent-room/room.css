@@ -1,0 +1,556 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  display: flex;
+  height: 100dvh;
+  padding: 12px 12px 12px 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+button,
+.row,
+header,
+.network,
+.stack,
+.message,
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 560;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.4;
+}
+button:hover {
+  background: var(--surface-2);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+svg,
+.face,
+.me {
+  flex: none;
+}
+.push {
+  margin-left: auto;
+}
+.face,
+.me {
+  border-radius: 24%;
+  display: block;
+}
+.me {
+  width: 34px;
+  height: 34px;
+  background: var(--line);
+  text-align: center;
+  line-height: 34px;
+  font-size: 14px;
+}
+nav,
+main,
+aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+}
+nav {
+  width: clamp(218px, 18vw, 285px);
+  padding: 0 14px;
+  flex: none;
+}
+picture {
+  padding: 15px 10px 23px;
+}
+.wide {
+  width: 100%;
+  flex: none;
+  min-height: 42px;
+}
+.wide span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+nav .wide {
+  font-size: 15px;
+}
+nav .wide:has(small) {
+  font-size: 14px;
+  gap: 6px;
+}
+.new {
+  background: var(--surface);
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px var(--line);
+}
+.active,
+.new svg,
+strong,
+.accent,
+.branch svg:last-child {
+  color: var(--accent);
+}
+nav i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+label,
+small,
+.base,
+.base a {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+small {
+  white-space: nowrap;
+}
+label {
+  display: block;
+  margin: 25px 10px 9px;
+}
+.base {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.base a {
+  display: block;
+  padding: 10px;
+}
+main,
+aside,
+dialog {
+  background: var(--surface);
+}
+main {
+  flex: 1;
+}
+aside {
+  width: clamp(385px, 34vw, 560px);
+  border-left: 1px solid var(--line);
+}
+[hidden],
+.mobile {
+  display: none;
+}
+header {
+  padding: 0 24px;
+  height: 66px;
+  flex: none;
+  font-size: 18px;
+  font-weight: 690;
+  border-bottom: 1px solid var(--line);
+}
+em,
+.badge {
+  background: var(--surface-2);
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-weight: 550;
+  color: var(--ink-2);
+  font-style: normal;
+}
+section {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.welcome {
+  display: flex;
+}
+.intro {
+  width: min(790px, 92%);
+  margin: auto;
+  padding: 30px 0 12px;
+  text-align: center;
+}
+.network {
+  width: min(470px, 95%);
+  justify-content: space-between;
+  margin: auto;
+  position: relative;
+  gap: 0;
+}
+.network:before {
+  content: "";
+  position: absolute;
+  inset: 26px 7% auto;
+  border-top: 2px dotted var(--line-strong);
+}
+.person {
+  z-index: 1;
+  background: var(--surface);
+  flex-direction: column;
+  font-size: 13px;
+  gap: 9px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.person:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+.person:hover img {
+  transform: translateY(-3px);
+}
+h1 {
+  font-size: clamp(25px, 2.4vw, 38px);
+  margin: 24px 0 4px;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+}
+p {
+  color: var(--ink-2);
+  margin: 8px 0 24px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  border: 1px solid var(--line);
+  padding: 17px 20px;
+}
+.card:hover,
+.option:hover {
+  border-color: var(--accent);
+}
+.card .row {
+  font-size: 14px;
+  font-weight: 670;
+}
+.card .row svg:first-child {
+  color: var(--accent);
+}
+.card .row svg:last-child {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.card > span {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 490;
+}
+.stack {
+  gap: 0;
+  padding-left: 4px;
+  margin-top: auto;
+}
+.stack img {
+  margin-left: -4px;
+  box-shadow: 0 0 0 2px var(--surface);
+  border-radius: 50%;
+}
+footer {
+  width: min(790px, 92%);
+  margin: 16px auto 24px;
+}
+#ask {
+  border: 1px solid var(--line-strong);
+  padding: 12px 14px 10px;
+}
+#ask:focus-within {
+  border-color: var(--accent);
+}
+textarea {
+  width: 100%;
+  resize: none;
+  outline: none;
+  min-height: 38px;
+}
+#ask .row {
+  gap: 0;
+  color: var(--ink-2);
+}
+.primary,
+.primary:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  justify-content: center;
+}
+.primary:hover {
+  filter: brightness(0.92);
+}
+#feed > article {
+  width: min(760px, 90%);
+  padding: 26px 0;
+  margin: auto;
+  border-bottom: 1px solid var(--line);
+}
+.message {
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+.avatar {
+  padding: 0;
+}
+.message > div {
+  min-width: 0;
+  flex: 1;
+}
+.copy,
+.result p {
+  white-space: pre-line;
+}
+.branch,
+.file {
+  margin: 10px 0 0;
+  background: var(--surface-2);
+  flex-wrap: wrap;
+}
+aside section {
+  padding: 0 22px 18px;
+  font-size: 15px;
+}
+aside .message {
+  margin-bottom: 17px;
+}
+aside .copy small {
+  margin-left: 10px;
+}
+aside .copy {
+  display: inline;
+}
+aside .copy small:after {
+  display: block;
+  content: "";
+}
+.context {
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.context button {
+  white-space: nowrap;
+  padding-inline: 2px;
+  color: var(--accent);
+}
+.working {
+  font-size: 14px;
+  color: var(--accent);
+}
+h3 {
+  font-size: 17px;
+  margin: 20px 0 10px;
+}
+.option,
+.result,
+blockquote {
+  border: 1px solid var(--line);
+  padding: 14px;
+  width: 100%;
+  margin: 8px 0;
+}
+.option svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.option b {
+  font-size: 16px;
+}
+.option small {
+  display: block;
+  white-space: normal;
+  margin-top: 4px;
+}
+dialog {
+  width: min(520px, 94%);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-overlay);
+  color: inherit;
+}
+dialog::backdrop {
+  background: var(--scrim);
+}
+dialog article {
+  padding: 22px;
+}
+dialog label {
+  margin: 0 0 15px;
+}
+input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 9px;
+  font-size: 16px;
+}
+dialog .card {
+  padding: 12px;
+}
+dialog .card span {
+  font-size: 14px;
+}
+@media (max-width: 1060px) {
+  body:has(aside:not([hidden])) main {
+    display: none;
+  }
+  aside {
+    flex: 1;
+  }
+}
+@media (max-width: 780px) {
+  body {
+    padding: 0;
+  }
+  nav {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+  }
+  .menu nav {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 250px;
+    background: var(--bg);
+    box-shadow: 0 0 0 100vw var(--scrim);
+    z-index: 3;
+  }
+  header {
+    height: 54px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+  .intro {
+    padding: 24px 0 0;
+  }
+  .person {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .person img {
+    width: 36px;
+    height: 36px;
+  }
+  .network:before {
+    top: 18px;
+  }
+  footer {
+    margin: 8px auto 12px;
+  }
+  .intro p {
+    font-size: 14px;
+    margin: 7px 0 18px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .card > span {
+    font-size: 15px;
+  }
+  .cards {
+    gap: 8px;
+  }
+  h1 {
+    margin-top: 18px;
+  }
+  .card .row {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .card .row svg:last-child {
+    display: none;
+  }
+  aside section {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .card {
+    padding: 12px 10px;
+  }
+  .card .row svg {
+    width: 15px;
+  }
+  .card > span {
+    font-size: 14px;
+  }
+  .person {
+    font-size: 12px;
+  }
+  .network {
+    width: 100%;
+  }
+  .intro p {
+    max-width: 275px;
+    margin-inline: auto;
+  }
+  .card .stack img {
+    width: 21px;
+    height: 21px;
+  }
+  #ask {
+    padding: 9px;
+  }
+  textarea {
+    font-size: 15px;
+  }
+  dialog .cards {
+    grid-template-columns: 1fr;
+  }
+  dialog .stack {
+    display: none;
+  }
+}
+#reply {
+  margin: 12px 20px 16px;
+}
+#reply input {
+  min-width: 0;
+  font-size: 14px;
+}
+#reply button {
+  padding: 11px;
+}
+.connect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 10px;
+  font-weight: 550;
+}
+.connect:hover {
+  background: var(--surface-2);
+}

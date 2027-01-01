@@ -1,0 +1,233 @@
+body {
+  padding: 0;
+}
+main {
+  margin: auto;
+  width: min(100%, 900px);
+  height: 100dvh;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+#feed {
+  padding: 22px 6%;
+}
+article {
+  max-width: 725px;
+  margin: 0 auto 18px;
+}
+section h1 {
+  font-size: 26px;
+}
+footer {
+  margin: 12px auto;
+}
+select {
+  font: inherit;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 0;
+  min-width: 0;
+  max-width: 70%;
+}
+button {
+  flex: none;
+}
+p {
+  margin: 5px 0 16px;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+small {
+  white-space: normal;
+}
+#ask {
+  margin-bottom: 6px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+#feed .row {
+  color: var(--accent);
+  font-weight: 650;
+}
+#feed .row i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#feed .row.claude {
+  color: var(--warn);
+}
+header picture {
+  padding: 0;
+}
+header {
+  font-size: 16px;
+}
+.wide {
+  border: 1px solid var(--line);
+  margin: 12px 0;
+}
+@media (max-width: 450px) {
+  header {
+    padding: 0 12px;
+  }
+  select {
+    font-size: 12px;
+  }
+  #ask {
+    padding: 8px;
+  }
+  #ask button {
+    font-size: 13px;
+  }
+}
+#compose textarea {
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+#compose button {
+  margin-top: 12px;
+}
+#feed h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+#review,
+#decision,
+#outcome,
+#invites {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  overflow: visible;
+}
+#owner {
+  display: flex;
+  flex-direction: column;
+}
+#owner[hidden] {
+  display: none;
+}
+#invites {
+  order: -1;
+}
+#decision textarea {
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+#owner .primary {
+  margin-top: 12px;
+}
+#turns b,
+#outcome h2 {
+  color: var(--accent);
+}
+#progress,
+#turns > p:first-child {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 12px;
+}
+#roomInfo h1 {
+  margin: 8px 0 14px;
+  font-size: 21px;
+}
+#starter .faces {
+  display: flex;
+  margin-top: 36px;
+  gap: 8px;
+}
+.faces img,
+.inviteRow img {
+  width: 36px;
+  height: 36px;
+  border-radius: 24%;
+}
+#starter p,
+#invites p {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+#compose textarea {
+  min-height: 120px;
+}
+#links {
+  margin-bottom: 12px;
+}
+.inviteRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inviteRow small {
+  display: block;
+}
+.inviteRow button,
+#handoff button {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+.inviteRow button.push {
+  color: var(--accent);
+}
+#handoff {
+  padding: 20px;
+  max-width: min(94vw, 375px);
+}
+#qr svg {
+  display: block;
+  margin: 18px auto;
+  background: white;
+  max-width: 100%;
+  height: auto;
+}
+#conversation .row {
+  margin-bottom: 20px;
+}
+#conversation p {
+  overflow-wrap: anywhere;
+}
+#feed #roomInfo {
+  color: var(--ink);
+}
+#example {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  #feed {
+    padding: 12px 4%;
+  }
+  .inviteRow {
+    gap: 6px;
+  }
+  .inviteRow img {
+    width: 28px;
+    height: 28px;
+  }
+  .inviteRow small {
+    font-size: 12px;
+  }
+  .inviteRow button {
+    font-size: 13px;
+  }
+}
+#invites p {
+  white-space: normal;
+  margin: 4px 0 10px;
+}
+#links .inviteRow button {
+  min-height: 40px;
+}
+#feed #conversation p {
+  margin-bottom: 20px;
+}
+#roomInfo h1 {
+  font-size: 20px;
+}
