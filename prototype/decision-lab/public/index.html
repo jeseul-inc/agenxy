@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenxy Decision Lab</title>
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/design/global.css">
+  <link rel="stylesheet" href="/design/Workspace.css">
+  <link rel="stylesheet" href="/design/design.css">
+  <link rel="stylesheet" href="/lab.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <div class="lab-frame">
+    <aside class="lab-rail" aria-label="실험 탐색">
+      <div class="lab-brand"><span>Agenxy</span><strong>Decision Lab</strong></div>
+      <button class="btn lab-new" id="new-run" type="button">실험 설정</button>
+      <h2>실행 기록</h2>
+      <nav id="history" aria-label="실행 기록"></nav>
+    </aside>
+    <main class="workspace-card lab-workspace">
+      <div id="status" role="status" aria-live="polite" hidden></div>
+      <section id="setup">
+        <header class="lab-heading">
+          <h1>실험 설정</h1>
+          <p>동일한 기획 과제로 자연어 기획과 구조화된 의사결정을 비교합니다.</p>
+        </header>
+        <form id="setup-form">
+          <div class="lab-config">
+            <div class="lab-panel lab-input">
+              <div class="lab-section-heading"><h2>기획 과제</h2>
+                <label class="lab-case">사례 선택<select id="case"></select></label>
+              </div>
+              <label>제목<input name="title" required maxlength="6000"></label>
+              <label>제품 및 사업 배경<textarea name="context" rows="3" required maxlength="6000"></textarea></label>
+              <label>해결하고자 하는 문제<textarea name="problem" rows="2" required maxlength="6000"></textarea></label>
+              <label>의사결정 목표<textarea name="objective" rows="2" required maxlength="6000"></textarea></label>
+              <label>제약조건<textarea name="constraints" rows="3" aria-describedby="constraint-format" maxlength="6000"></textarea></label>
+              <p class="lab-hint" id="constraint-format">한 줄에 하나씩 입력하세요. 수치 검사는 <code>지표 | &lt;= 또는 &gt;= 또는 = | 숫자 | 단위</code> 형식을 사용합니다.</p>
+              <label>사전에 확보한 정보 및 근거<textarea name="evidence" rows="4" aria-describedby="evidence-format" maxlength="6000"></textarea></label>
+              <p class="lab-hint" id="evidence-format">한 줄에 하나씩 입력하세요. 각 항목에 근거 ID가 부여됩니다.</p>
+            </div>
+            <div class="lab-options">
+              <fieldset class="lab-panel">
+                <legend>실행 모드</legend>
+                <label class="lab-choice"><input name="mode" type="radio" value="fixture" checked>합성 사례 시연</label>
+                <label class="lab-choice"><input name="mode" type="radio" value="manual">응답 가져오기</label>
+                <label class="lab-choice"><input name="mode" type="radio" value="live" disabled>실제 모델</label>
+                <p class="lab-hint" id="mode-help"></p>
+              </fieldset>
+              <fieldset class="lab-panel">
+                <legend>비교군</legend>
+                <div id="arms"></div>
+                <p class="lab-hint">두 구조화 실험군은 같은 모델 응답을 공유합니다. 규칙 적용군은 위반 발견 시 선택을 차단합니다.</p>
+              </fieldset>
+              <div class="lab-panel lab-input" id="recording" hidden>
+                <button class="btn" id="get-prompts" type="button">작성 지침 JSON 받기</button>
+                <label>작성 모델 또는 작성자<input name="recordedModel" maxlength="200"></label>
+                <label>응답 작성 방법<textarea name="provenance" rows="2" maxlength="1000"></textarea></label>
+                <label>비교군별 응답 JSON<textarea name="outputs" rows="5" spellcheck="false" aria-describedby="recording-format"></textarea></label>
+                <p class="lab-hint" id="recording-format">narrative, pm, structured 키에 각각의 응답 객체를 넣으세요. 검증군은 structured 응답을 재사용합니다.</p>
+              </div>
+              <button class="btn is-primary" id="submit" type="submit" disabled>실험 실행</button>
+            </div>
+          </div>
+        </form>
+      </section>
+      <section id="results" hidden></section>
+    </main>
+  </div>
+</body>
+</html>

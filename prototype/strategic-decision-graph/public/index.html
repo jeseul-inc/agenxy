@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenxy · Strategic Decision Graph</title>
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/design/global.css">
+  <link rel="stylesheet" href="/design/Workspace.css">
+  <link rel="stylesheet" href="/design/design.css">
+  <link rel="stylesheet" href="/ui.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar-local">
+      <div class="brand"><span>Agenxy R&amp;D</span><strong>Strategic<br>Decision Graph</strong></div>
+      <label for="document-select">원본 문서</label>
+      <select id="document-select"></select>
+      <label for="search">기록 찾기</label>
+      <input id="search" type="search" placeholder="ID 또는 제목">
+      <label class="toggle-local"><input id="all-nodes" type="checkbox"> 모든 기록 보기</label>
+      <nav id="node-list" aria-label="문서 기록"></nav>
+      <a class="export-link" href="/api/graph" download="strategic-decision-graph.json">그래프 JSON 다운로드</a>
+    </aside>
+    <main class="workspace-card">
+      <div id="notice" aria-live="polite" hidden></div>
+      <div id="content">
+        <header class="page-head" id="heading"></header>
+        <section class="workbench" aria-label="결정과 문서 탐색">
+          <div id="traces" class="panel-local"></div>
+          <div id="source" class="panel-local"></div>
+        </section>
+        <div id="comparison"></div>
+        <section id="details" class="pane-pair"></section>
+        <section id="feedback" class="pane-pair"></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

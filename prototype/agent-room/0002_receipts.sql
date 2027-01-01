@@ -1,0 +1,1 @@
+ALTER TABLE rooms ADD COLUMN receipts TEXT NOT NULL DEFAULT '{}';

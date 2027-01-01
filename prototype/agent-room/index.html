@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>agenxy · Agent Room</title>
+  <link href="tokens.css" rel="stylesheet" />
+  <link href="room.css" rel="stylesheet" />
+  <body>
+    <nav></nav>
+    <main>
+      <header></header>
+      <section id="feed"></section>
+      <footer>
+        <form id="ask">
+          <textarea
+            rows="1"
+            maxlength="500"
+            placeholder="내 에이전트들에게 부탁할 일을 적어 주세요"
+            aria-label="전체 대화"
+          ></textarea>
+          <div class="row">
+            <button
+              type="button"
+              onclick="mention()"
+              aria-label="에이전트 언급"
+              id="mention"
+            ></button
+            ><button type="button" onclick="suggest()" id="examples">
+              추천 요청</button
+            ><button
+              class="primary push"
+              aria-label="보내기"
+              id="send"
+            ></button>
+          </div>
+        </form>
+      </footer>
+    </main>
+    <aside hidden></aside>
+    <dialog></dialog>
+    <script src="icons.js"></script>
+    <script src="scenarios.js"></script>
+    <script src="room.js"></script>
+  </body>
+</html>
