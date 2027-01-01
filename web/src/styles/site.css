@@ -899,9 +899,9 @@
 }
 
 /* ── `/company` (marketing/Company.tsx, 2026-12-05): the landing's pinned stage and its left-margin
-   section names (landing.css), three slides — the logo study across the whole width, the values, the
+   section names (landing.css), three slides — the logo across the whole width, the vision and mission, the
    partners ── */
-.company-slide.is-wisdom .landing-scene {
+.company-slide:is(.is-wisdom, .is-purpose) .landing-scene {
   grid-column: 1 / -1;
 }
 
@@ -910,9 +910,25 @@
   transition: border-color 0.3s ease;
 }
 
-.company[data-mode="live"][data-section="wisdom"] .landing-grid span + span {
+.company[data-mode="live"]:is([data-section="wisdom"], [data-section="purpose"]) .landing-grid span + span {
   border-left-color: transparent;
 }
+
+.company-purpose {
+  text-align: center;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.company-purpose dl { margin: 0; }
+.company-purpose dt { font-size: clamp(14px, 1.2vw, 18px); }
+.company-purpose dd {
+  margin: 0.55em 0 0;
+  font-size: clamp(21px, 3.15vw, 48px);
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+}
+.company-purpose dd + dt { margin-top: clamp(36px, 8vh, 92px); }
 
 .company-values {
   display: flex;
