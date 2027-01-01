@@ -24,6 +24,9 @@ class ServiceSpec:
     workspace: str | None
     port: int
     python: str = sys.executable
+    # launchd and systemd start a unit with a bare PATH, where `claude` · `codex` · `opencode`
+    # (Homebrew, npm, ~/.local/bin) are not found: the unit carries the installer's PATH
+    path: str = ""
 
     @property
     def label(self) -> str:
@@ -46,6 +49,12 @@ class ServiceSpec:
 
 def launchd_plist(spec: ServiceSpec, log_dir: Path) -> str:
     args = "\n".join(f"    <string>{escape(a)}</string>" for a in spec.argv)
+    env = (
+        "  <key>EnvironmentVariables</key>\n"
+        f"  <dict><key>PATH</key><string>{escape(spec.path)}</string></dict>\n"
+        if spec.path
+        else ""
+    )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -55,7 +64,7 @@ def launchd_plist(spec: ServiceSpec, log_dir: Path) -> str:
   <array>
 {args}
   </array>
-  <key>RunAtLoad</key><true/>
+{env}  <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>10</integer>
   <key>StandardOutPath</key><string>{escape(str(log_dir / "out.log"))}</string>
@@ -66,12 +75,15 @@ def launchd_plist(spec: ServiceSpec, log_dir: Path) -> str:
 
 
 def systemd_unit(spec: ServiceSpec) -> str:
+    # systemd reads \\ and " as quoting and % as a specifier inside Environment=
+    path = spec.path.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+    env = f'Environment="PATH={path}"\n' if path else ""
     return f"""[Unit]
 Description=SoloSquad {spec.title}
 After=network-online.target
 
 [Service]
-ExecStart={shlex.join(spec.argv)}
+{env}ExecStart={shlex.join(spec.argv)}
 Restart=always
 RestartSec=10
 

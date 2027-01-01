@@ -61,7 +61,11 @@ CLAUDE_LINES = [
     },
     {
         "type": "rate_limit_event",
-        "rate_limit_info": {"status": "warning", "resetsAt": 123, "rateLimitType": "five_hour"},
+        "rate_limit_info": {
+            "status": "allowed_warning",
+            "resetsAt": 123,
+            "rateLimitType": "five_hour",
+        },
     },
     {
         "type": "result",
@@ -73,6 +77,20 @@ CLAUDE_LINES = [
         "stop_reason": "end_turn",
     },
 ]
+
+
+def test_claude_usage_limit() -> None:
+    """What Claude Code 2.1.358 prints when the plan's window is used up — recorded from the
+    real CLI against a local server that answers 429 with the subscription limit headers."""
+    raw = (Path(__file__).parent / "golden" / "claude-usage-limit-2.1.358.jsonl").read_text(
+        encoding="utf-8"
+    )
+    events = [e for line in raw.splitlines() for e in claude_code.translate(json.loads(line))]
+    notice = "You've hit your 5-hour limit · resets 7:19pm (UTC)"
+    assert events[0] == RateLimit("exceeded", 1798744751, "five_hour")
+    assert events[1] == Error(notice, retryable=True, rate_limited=True)
+    assert isinstance(events[2], End) and events[2].stop_reason == "error"
+    assert len(events) == 3, "the notice is not an answer"
 
 
 def test_claude_translation() -> None:

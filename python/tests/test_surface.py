@@ -84,6 +84,30 @@ def test_service_plans(tmp_path: Path) -> None:
     assert win.path is None and win.enable[0][:2] == ["schtasks", "/Create"]
 
 
+def test_the_service_finds_the_command_line_tools(tmp_path: Path) -> None:
+    """launchd and systemd start with a bare PATH: the unit carries the installer's own, so
+    `claude` · `codex` · `opencode` are found as they were in the terminal."""
+    where = "/opt/homebrew/bin:/Users/a & b/.local/bin:/odd%dir:/usr/bin"
+    spec = ServiceSpec(Path("/srv/elon"), None, None, 7420, python="/opt/py", path=where)
+    mac = plan(spec, tmp_path, "Darwin").content
+    assert mac is not None
+    assert plistlib.loads(mac.encode())["EnvironmentVariables"] == {"PATH": where}
+    linux = plan(spec, tmp_path, "Linux").content
+    assert linux is not None
+    assert f'Environment="PATH={where.replace("%", "%%")}"\n' in linux
+
+
+def test_service_install_keeps_this_terminals_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from solosquad import cli
+
+    monkeypatch.setenv("PATH", "/opt/tools/bin:/usr/bin")
+    monkeypatch.setattr(cli.Path, "home", lambda: tmp_path)
+    spec, _ = cli._service(tmp_path, None, None, 7420)
+    assert spec.path == "/opt/tools/bin:/usr/bin"
+
+
 @pytest.fixture
 def openai_server() -> Iterator[str]:
     class Handler(BaseHTTPRequestHandler):

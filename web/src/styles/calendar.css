@@ -671,8 +671,14 @@
   color: var(--ink-2);
 }
 
+/* beside the tags: never wider than the sheet (a phone's was 30px too wide) */
+.cal-tags > .cal-inline-add {
+  width: min(100%, 260px);
+}
+
 .cal-inline-add input {
   flex: 1;
+  width: 0;
   min-width: 120px;
   border: 0;
   background: transparent;

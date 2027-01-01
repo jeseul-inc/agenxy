@@ -131,8 +131,8 @@ flowchart TD
 
 ## [路线图](docs/product/roadmap.md)
 
-- **[v2.0 · Python](python/pyproject.toml)** — 正在准备通过 PyPI 发布。在软件包发布前，请使用上面的源码运行方式。
-- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — 网页工作区、审批与报告
+- **[v2.0 · Python](python/pyproject.toml)** — 正在准备通过 PyPI 发布。在软件包发布前，请使用上面的源码运行方式。网页工作区、审批与报告也属于 v2.0。
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — 官网、演示与咨询申请
 - **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — 草案计划在 macOS 和 Linux 上使用 `curl`，在 Windows PowerShell 中使用 `irm`。安装程序将通过 SHA-256 校验版本压缩包，再进入初始设置。
 - **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — 引导式配置和浏览器自动化
 

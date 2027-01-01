@@ -131,8 +131,8 @@ v1 では Discord ボットがメッセージを Chief に渡します。ルー�
 
 ## [ロードマップ](docs/product/roadmap.md)
 
-- **[v2.0 · Python](python/pyproject.toml)** — PyPI での公開を準備中です。公開までは上記の手順でソースから実行してください。
-- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — Web ワークスペース、承認と報告
+- **[v2.0 · Python](python/pyproject.toml)** — PyPI での公開を準備中です。公開までは上記の手順でソースから実行してください。 Web ワークスペース、承認、報告も v2.0 に含まれます。
+- **[v2.1](docs/product/prd/v2.1.0_customer-web.md)** — ホームページ、デモ、相談の申し込み
 - **[v2.2 · curl / irm](docs/product/prd/v2.2.0_curl-irm-distribution.md)** — 草案では macOS と Linux に `curl`、Windows PowerShell に `irm` を使う予定です。インストーラーはバージョン別のアーカイブを SHA-256 で検証してから初期設定を開始します。
 - **[v2.3](docs/product/prd/v2.3.0_fde-agent-and-browser.md)** — 導入支援とブラウザー自動化
 

@@ -5,10 +5,13 @@ PRD v2.1.0: W10 · W11 · W14 · I12 · I13 · I26 · I27 · C16 (workflow run) 
 
 from __future__ import annotations
 
+import asyncio
 import shutil
 from collections.abc import AsyncIterator
+from datetime import datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import pytest
@@ -28,6 +31,7 @@ from solosquad.workflows.tools import finance_pnl
 TEMPLATE = (
     Path(__file__).resolve().parents[1] / "src/solosquad/workflows/templates/monthly-pnl.yaml"
 )
+SEOUL = ZoneInfo("Asia/Seoul")
 LEDGER_CSV = (
     "날짜,구분,계정,금액\n"
     '2026-10-01,매출,상품매출,"1,200,000"\n'
@@ -335,3 +339,60 @@ def test_validate_catches_broken_workflows(tmp_path: Path, repo_root: Path) -> N
         "WORKFLOW_KIND_UNKNOWN",
         "WORKFLOW_AGENT_UNKNOWN",
     } <= codes
+
+
+async def test_c16_a_due_schedule_runs_to_the_approval(
+    engines: Engines, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """C16 — on a fake clock: every time the schedule comes due a run starts on its own new
+    thread, its steps are told in order, and it stops at the approval."""
+    (engines.c.ctx.org_root / "workflows" / "close.yaml").write_text(
+        "name: close\nschedule: '30 8 * * *'\nsteps:\n"
+        "  - {id: collect, agent: chief, prompt: collect}\n"
+        "  - {id: check, agent: chief, prompt: check}\n"
+        "  - {id: review, approval: {title: 확인, summary: ok}}\n"
+        "  - {id: report, agent: chief, prompt: report}\n",
+        encoding="utf-8",
+    )
+    now = {"t": datetime(2099, 1, 1, 8, 0, tzinfo=SEOUL)}
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz: Any = None) -> datetime:
+            return now["t"].astimezone(tz)
+
+    monkeypatch.setattr("apscheduler.schedulers.base.datetime", Clock)
+    wf = engines.new_engine()
+    told: list[tuple[str, str]] = []
+    wf.on_step = lambda tid, _name, _index, step, _status: told.append((tid, step))
+    await wf.start()
+    try:
+        scheduler = wf.manager._scheduler
+        assert scheduler is not None
+        waiting: list[str] = []
+        for day in (1, 2):
+            now["t"] = datetime(2099, 1, day, 8, 29, tzinfo=SEOUL)
+            scheduler.wakeup()
+            await asyncio.sleep(0.05)
+            assert len(wf.manager.store.runs()) == day - 1, "not due yet"
+            now["t"] = datetime(2099, 1, day, 8, 30, tzinfo=SEOUL)
+            scheduler.wakeup()
+            async with asyncio.timeout(5):
+                while len(wf.manager.store.runs()) < day:
+                    await asyncio.sleep(0.01)
+            run = next(r for r in wf.manager.store.runs() if r["thread_id"] not in waiting)
+            assert run["source"] == "cron:wf:close"
+            run = await _status(wf, run["id"], RunStatus.INTERRUPTED)
+            assert run["interrupts"][0]["value"]["step"] == "review"
+            waiting.append(run["thread_id"])
+        assert len(set(waiting)) == 2, "one thread per run: an unanswered approval blocks nothing"
+        for tid in waiting:
+            assert [s for t, s in told if t == tid] == ["collect", "check"]
+    finally:
+        await wf.stop()
+
+
+def test_a_workflow_that_needs_an_upload_is_not_scheduled(engines: Engines) -> None:
+    f = engines.c.ctx.org_root / "workflows" / "monthly-pnl.yaml"
+    f.write_text(f.read_text(encoding="utf-8") + "\nschedule: '0 9 1 * *'\n", encoding="utf-8")
+    assert engines.new_engine()._cron("monthly-pnl") is None

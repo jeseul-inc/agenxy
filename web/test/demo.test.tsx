@@ -133,6 +133,35 @@ describe('the engine', () => {
     e.stop();
   });
 
+  it.each([
+    ['finance-monthly', 'approved'],
+    ['finance-monthly', 'declined'],
+    ['product-sourcing', 'approved'],
+    ['product-sourcing', 'declined'],
+    ['sns-marketing', 'approved'],
+    ['sns-marketing', 'declined'],
+  ] as const)('C60: %s plays to its end, the last approval %s — each approval holds until the visitor answers', async (name, last) => {
+    vi.useFakeTimers();
+    const e = new DemoEngine(DATA.ko, ACCOUNT, { pace: FAST });
+    const tid = (post(e, `${W}/workflows/${name}/run`, {}).body as { thread_id: string }).thread_id;
+    const card = () => get<ApprovalItem[]>(e, `${W}/approvals`)[0]?.card.step;
+    const state = () => get<WorkflowThreadState>(e, `${W}/workflow-threads/${tid}/state`).values;
+    const stops: string[] = [];
+    for (const answer of ['approved', last]) {
+      await until(() => !!card() && !stops.includes(card()!));
+      const stop = card()!;
+      stops.push(stop);
+      const outputs = Object.keys(state().outputs);
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect([card(), Object.keys(state().outputs)]).toEqual([stop, outputs]); // nothing moves by itself
+      post(e, `${W}/workflow-threads/${tid}/resume`, { value: answer });
+    }
+    await until(() => state().status === 'done');
+    expect(stops).toHaveLength(2);
+    expect(get<ApprovalItem[]>(e, `${W}/approvals`)).toEqual([]);
+    e.stop();
+  });
+
   it('a request in a conversation: Chief answers from the script, hands it over and starts its workflow', async () => {
     vi.useFakeTimers();
     const e = new DemoEngine(DATA.en, ACCOUNT, { pace: FAST });

@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { addDays, monthGrid, rangeOf, readQuery, weekDays, writeQuery } from '../src/lib/calendar';
 import { RAIL_KEY, isRailShortcut } from '../src/shell/rail';
+import { CalendarLive } from '../src/live/CalendarLive';
 import { Shell } from '../src/shell/Shell';
 import { CalendarView } from '../src/views/calendar/CalendarView';
 import { calendarDemo, engineData, QuietEventSource, stubEngine } from './fixtures';
@@ -118,6 +119,31 @@ describe('the calendar screen', () => {
     expect(url).toContain('to=2026-12-06');
     expect(url).toContain('kind=work');
     expect(url).toContain('done=false');
+  });
+
+  it('C39: a note on the account stream refetches the open screen, no reload', async () => {
+    const { calls } = stubEngine(calendarData());
+    const source = { onopen: null, onmessage: null, onerror: null, close: () => {} } as unknown as EventSource;
+    const opened: string[] = [];
+    renderWith(
+      <>
+        <CalendarLive
+          factory={(url) => {
+            opened.push(url);
+            return source as never;
+          }}
+        />
+        <CalendarView />
+      </>,
+      'ko',
+      { path: `/calendar?view=list&date=${TODAY}`, me: me() },
+    );
+    await screen.findByTestId('list');
+    expect(opened).toEqual(['/api/calendar/events']);
+    const reads = () => calls.filter((c) => c.url.startsWith('/api/calendar/items?')).length;
+    const before = reads();
+    act(() => source.onmessage!({ data: JSON.stringify({ ts: 1, event: 'calendar.changed', kind: 'work', org: 'tesla', workspace: null, item_id: 'ci-r1' }) } as MessageEvent));
+    await waitFor(() => expect(reads()).toBeGreaterThan(before));
   });
 
   it('quick add: a day opens the form and the new entry opens in the sheet', async () => {
