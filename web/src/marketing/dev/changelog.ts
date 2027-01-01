@@ -1,7 +1,7 @@
 // The changelog page's content (2026-12-20): the repository's CHANGELOG.md as it is (Keep a Changelog),
 // split into its releases. English only — the file is written in English.
 import source from '../../../../CHANGELOG.md?raw';
-import { type Block, parseBlocks } from './markdown';
+import { type Block, parseBlocks } from '../../lib/markdown';
 
 export interface Release {
   /** "Unreleased" or a version like 1.4.3 */

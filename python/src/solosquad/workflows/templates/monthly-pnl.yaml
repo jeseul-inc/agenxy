@@ -12,6 +12,7 @@ inputs:
     accept: [xlsx, csv]
 steps:
   - id: compute
+    title: 손익 계산
     tool: finance.pnl
     with:
       file: "{{ inputs.ledger }}"
@@ -26,11 +27,13 @@ steps:
       risk: low
       category: review
   - id: brief
+    title: 재무 요약
     agent: finance
     prompt: >-
       대표에게 이번 손익표를 3줄로 요약해줘 — 순이익, 지난달과 크게 달라진 항목, 확인이 필요한 행.
-      숫자는 아래 그대로 쓰고 새로 계산하지 마.
-      {{ steps.compute.summary }}
+      숫자는 아래 그대로 쓰고 새로 계산하지 마. 필요한 자료는 아래가 전부이니 파일을 찾지 마.
+      인사말 없이 번호를 붙인 3줄만 답해.
+      {{ steps.compute.details }}
     save_as:
       kind: brief
       title: 손익 요약

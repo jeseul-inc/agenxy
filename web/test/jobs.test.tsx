@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { Run } from '../src/api/types.gen';
 import { JobList, type Job } from '../src/components/JobList';
 import { translate } from '../src/i18n';
-import { openRuns, status } from '../src/live/jobs';
+import { openRuns, status, stepWords } from '../src/live/jobs';
 import { renderWith } from './helpers';
 
 function run(over: Partial<Run>): Run {
@@ -67,5 +67,29 @@ describe('live work panel — a finished workflow is not waiting for approval', 
     const runs = [run({ id: 'r1', status: 'interrupted', ended: null })];
     renderWith(<JobList jobs={jobs(runs)} />);
     expect(screen.getByText(waiting)).toBeTruthy();
+  });
+});
+
+describe('stepWords', () => {
+  const steps = [
+    { id: 'research', title: '공급처 조사' },
+    { id: 'review', title: '공급처 확인' },
+  ];
+  it('names a step the way the workflow file does, not by its id', () => {
+    const log = [
+      { at: 1, text: 'research' },
+      { at: 2, text: 'research: 후보 3곳을 찾았습니다' },
+      { at: 3, text: 'review' },
+    ];
+    expect(stepWords(log, steps).map((l) => l.text)).toEqual([
+      '공급처 조사',
+      '공급처 조사: 후보 3곳을 찾았습니다',
+      '공급처 확인',
+    ]);
+  });
+  it('leaves a line alone when it is not a step of this workflow', () => {
+    const log = [{ at: 1, text: 'chief: 정리 중' }, { at: 2, text: 'researching' }];
+    expect(stepWords(log, steps)).toEqual(log);
+    expect(stepWords(log, [])).toBe(log);
   });
 });

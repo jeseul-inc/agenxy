@@ -11,11 +11,13 @@ import { PnlSummary } from '../components/PnlView';
 import { AgentIcon } from '../characters/PenguinIcon';
 import { ApprovalCard } from '../components/ApprovalCard';
 import { ArtifactBody } from '../components/ArtifactBody';
+import { ProseLine } from '../components/Prose';
 import { CostSection } from '../components/Cost';
 import { Loading, Placeholder, QueryError } from '../components/Status';
 import { kindLabel, useI18n } from '../i18n';
 import { ICON } from '../icons';
 import { agentName, useAgentName } from '../lib/agentNames';
+import { useWorkflowTitle } from '../lib/workflowNames';
 import { cronText } from '../lib/cron';
 import { teamName } from '../lib/names';
 import { taskCounts } from '../lib/tasks';
@@ -100,6 +102,7 @@ export function TodoWidget() {
   const { w: toWs } = useLinks();
   const { t, fmt, locale } = useI18n();
   const nameOf = useAgentName();
+  const workflowTitle = useWorkflowTitle();
   const approvals = useApprovals();
   const reviews = useArtifacts({ needs_review: true, limit: 20 });
   const mine = (approvals.data ?? []).filter((a) => a.can_approve);
@@ -110,7 +113,7 @@ export function TodoWidget() {
       key: `a-${a.run_id}`,
       icon: <ICON.person className="run-row-icon" />,
       title: a.card.title,
-      meta: a.source === 'workflow' ? t('approvals.fromWorkflow', { name: a.card.workflow ?? '' }) : t('approvals.fromAgent', { name: nameOf(a.card.agent) }),
+      meta: a.source === 'workflow' ? t('approvals.fromWorkflow', { name: workflowTitle(a.card.workflow) }) : t('approvals.fromAgent', { name: nameOf(a.card.agent) }),
       chip: t('widget.todoApprove'),
       when: a.created,
       to: toWs('/tasks#todo'),
@@ -210,7 +213,7 @@ function ArtifactSummary({ artifact: a, when }: { artifact: Artifact; when: stri
       {pnl ? (
         <PnlSummary data={pnl} />
       ) : a.kind === 'brief' ? (
-        <p className="brief-text is-clamped">{(a.data as unknown as BriefData).text}</p>
+        <p className="brief-text is-clamped"><ProseLine text={(a.data as unknown as BriefData).text} /></p>
       ) : (
         <ArtifactBody artifact={a} />
       )}

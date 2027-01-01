@@ -45,6 +45,8 @@ MAX_HANDOFFS = 6
 """Per-agent cap on handoff targets — every agent except Chief (decision 58)."""
 DEFAULT_ENTRY = "chief"
 APPROVAL = re.compile(rf"{MARKER}:([0-9a-f]+):(.*)")
+# Chief's hints for the v1 messenger adapter (`[kind:chat]`) — never words for a person
+ROUTING_MARK = re.compile(r"[ \t]*\[(?:kind|creation_case):[^\]\n]*\][ \t]*\n?")
 CATEGORY = re.compile(r"^\[([a-z_]+)\]\s*(.*)$", re.DOTALL)
 
 
@@ -290,6 +292,7 @@ class AgentNode:
                 else None,
             )
             texts: list[str] = []
+            final_from = 0  # where the words after the last tool call begin
             handoff: tuple[str, str, str] | None = None
             approval: dict[str, Any] | None = None
             blocked: str | None = None
@@ -310,12 +313,15 @@ class AgentNode:
                             target = handoff_target(event.name)
                             if target and target in self.handoffs and handoff is None:
                                 handoff = (target, event.id, str(event.input.get("task") or ""))
-                            elif stream_guard:
-                                stop = self._stream_guard(event, granted)
-                                if stop is not None:
-                                    approval, blocked = stop
-                                    break  # closing the stream kills the CLI process
+                            else:
+                                final_from = len(texts)
+                                if stream_guard:
+                                    stop = self._stream_guard(event, granted)
+                                    if stop is not None:
+                                        approval, blocked = stop
+                                        break  # closing the stream kills the CLI process
                         elif isinstance(event, ToolResult):
+                            final_from = len(texts)
                             m = APPROVAL.search(event.content)
                             if m and approval is None:
                                 approval = self._pending(m.group(1), m.group(2))
@@ -371,7 +377,15 @@ class AgentNode:
         for hook in self.rt.customization.after_activation:
             hook({"agent": self.name, "thread_id": thread_id}, {"text": "".join(texts)})
 
-        text = "".join(texts).strip() or (end.result_text if end and end.result_text else "")
+        # What a person reads is the answer, not the agent's talk between tool calls
+        # ("let me search…"): keep the words after the last tool call; the harness's own
+        # final text and the whole stream are fallbacks.
+        text = (
+            "".join(texts[final_from:]).strip()
+            or (end.result_text.strip() if end and end.result_text else "")
+            or "".join(texts).strip()
+        )
+        text = ROUTING_MARK.sub("", text).strip()
         if blocked is not None:
             text = f"{text}\n(blocked by guard: {blocked})".strip()
         parts: list[Any] = [TextPart(text)] if text else []
@@ -396,6 +410,21 @@ class AgentNode:
         return update
 
 
+def _handoff_words(spec: Any) -> str:
+    """The handoff tool's description: the agent's name as people read it (`display_name`,
+    Korean then English), so an agent telling the owner who took the job says 리서처, not
+    `researcher`."""
+    names = spec.extra.get("display_name")
+    shown = (
+        [str(names[k]) for k in ("ko", "en") if isinstance(names, dict) and names.get(k)]
+        if isinstance(names, dict)
+        else []
+    )
+    if not shown:
+        return str(spec.description)
+    return f"{' · '.join(shown)} — {spec.description}"
+
+
 def derive_handoffs(resolver: Resolver, agents: list[str]) -> dict[str, dict[str, str]]:
     specs = {a: resolver.agent(a).spec for a in agents}
     teams = resolver.teams()
@@ -412,7 +441,7 @@ def derive_handoffs(resolver: Resolver, agents: list[str]) -> dict[str, dict[str
         targets = [t for t in dict.fromkeys(targets) if t in specs and t != a]
         if a != DEFAULT_ENTRY:
             targets = targets[:MAX_HANDOFFS]
-        out[a] = {t: specs[t].description for t in targets}
+        out[a] = {t: _handoff_words(specs[t]) for t in targets}
     return out
 
 

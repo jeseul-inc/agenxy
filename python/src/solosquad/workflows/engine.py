@@ -32,11 +32,13 @@ from solosquad.messages import Message
 from solosquad.runtime import CronSpec, RunManager
 from solosquad.runtime.store import RunStore
 from solosquad.storage import OFFICE_DB
-from solosquad.workflows.definition import Step, WorkflowDef, load_workflows, render
+from solosquad.workflows.definition import Step, WorkflowDef, load_workflows, render, step_title
 from solosquad.workflows.tools import TOOLS
 
-AskAgent = Callable[[str, str, str, str], Awaitable[str]]
-"""(agent, prompt, workflow thread id, step id) → the company's final answer."""
+AskAgent = Callable[[str, str, str, str, str], Awaitable[str]]
+"""(agent, prompt, workflow thread id, step id, title) → the company's final answer. The
+title names the thread the step's work is shown on, in the words of the workflow file
+(`상품 소싱 검토 · 공급처 조사`), so the live task list reads like the rest of the office."""
 StepHook = Callable[[str, str, int, str, str], None]
 """(thread id, workflow, step number, step id, status after it) — told after every step."""
 
@@ -356,18 +358,21 @@ class WorkflowEngine:
         if self.ask_agent is None:
             raise RuntimeError("this office has no agent company to hand the step to")
         prompt = str(render(step.prompt, scope))
-        text = await self.ask_agent(step.agent, prompt, tid, step.id)
+        title = f"{wf.title or wf.name} · {step_title(step)}"
+        text = await self.ask_agent(step.agent, prompt, tid, step.id, title)
         return {"text": text, "agent": step.agent}
 
 
 def company_asker(company: RunManager, timeout_s: float = 30 * 60) -> AskAgent:
     """An agent step = a message to the company on a thread tied to the workflow run."""
 
-    async def ask(agent: str, prompt: str, wf_thread: str, step_id: str) -> str:
+    async def ask(agent: str, prompt: str, wf_thread: str, step_id: str, title: str = "") -> str:
         tid = f"{wf_thread}-agent"
         tag = f"workflow:{wf_thread}:{step_id}"
         if company.store.thread(tid) is None:
-            company.create_thread(f"workflow step ({agent})", {"workflow_thread": wf_thread}, tid)
+            company.create_thread(
+                title or f"workflow step ({agent})", {"workflow_thread": wf_thread}, tid
+            )
         # A step re-runs after a crash (the graph re-executes the node): reuse the company
         # run already made for this step instead of asking twice — a recovered run keeps
         # the tag as `crash-resume|<tag>`.
@@ -378,7 +383,9 @@ def company_asker(company: RunManager, timeout_s: float = 30 * 60) -> AskAgent:
         ]
         rid = mine[0]["id"] if mine else None
         if rid is None or mine[0]["status"] == "error":
-            rid = await company.submit(tid, f"[workflow job for {agent}] {prompt}", source=tag)
+            rid = await company.submit_job(
+                tid, agent, f"[workflow job for {agent}] {prompt}", source=tag
+            )
         run = await company.wait(rid, timeout_s)
         if run["status"] != "success":
             raise RuntimeError(f"agent step ended {run['status']}: {run.get('error')}")

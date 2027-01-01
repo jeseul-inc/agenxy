@@ -1,6 +1,6 @@
-// A small Markdown reader for CHANGELOG.md (2026-12-20): headings, paragraphs, lists (nested by indent),
+// A small Markdown reader for CHANGELOG.md, and since 2026-12-31 for what agents write (chat, briefs): headings, paragraphs, lists (nested by indent),
 // fenced code, tables, and inline code · bold · emphasis · links. It builds React elements — no HTML string
-// is ever injected — and only what the changelog uses; anything else is shown as plain text.
+// is ever injected — and only what those two use; anything else is shown as plain text.
 import type { ReactNode } from 'react';
 
 export type Block =
@@ -25,7 +25,8 @@ const cells = (line: string) =>
     .split('|')
     .map((c) => c.trim());
 
-export function parseBlocks(lines: string[]): Block[] {
+/** `breaks` keeps a paragraph's own line breaks (an agent's answer); a wrapped source file joins them. */
+export function parseBlocks(lines: string[], breaks = false): Block[] {
   const out: Block[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -86,7 +87,7 @@ export function parseBlocks(lines: string[]): Block[] {
           else nested.push(next);
           i++;
         }
-        items.push({ text: text.join(' '), children: parseBlocks(nested) });
+        items.push({ text: text.join(' '), children: parseBlocks(nested, breaks) });
       }
       out.push({ kind: 'list', ordered, items });
       continue;
@@ -100,12 +101,12 @@ export function parseBlocks(lines: string[]): Block[] {
       para.push(line.trim());
       i++;
     }
-    out.push({ kind: 'p', text: para.join(' ') });
+    out.push({ kind: 'p', text: para.join(breaks ? '\n' : ' ') });
   }
   return out;
 }
 
-const INLINE = /(`+)([\s\S]*?)\1|\*\*([^*]+)\*\*|__([^_]+)__|\[([^\]]+)\]\(([^)\s]+)\)|(?<![\w*])\*([^*\s][^*]*?)\*(?!\w)|(?<![\w_])_([^_\s][^_]*?)_(?!\w)/g;
+const INLINE = /(`+)([\s\S]*?)\1|\*\*([^*]+)\*\*|__([^_]+)__|\[([^\]]+)\]\(([^)\s]+)\)|(?<![\w*])\*([^*\s][^*]*?)\*(?!\w)|(?<![\w_])_([^_\s][^_]*?)_(?!\w)|(https?:\/\/[\w\-.~:/?#@!$&+,;=%]*[\w\-~/#=&%])/g;
 
 export function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
@@ -128,6 +129,12 @@ export function inline(text: string): ReactNode[] {
         ),
       );
     } else if (m[7] ?? m[8]) out.push(<em key={k++}>{inline(m[7] ?? m[8])}</em>);
+    else if (m[9])
+      out.push(
+        <a key={k++} href={m[9]} target="_blank" rel="noopener noreferrer">
+          {m[9]}
+        </a>,
+      );
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));

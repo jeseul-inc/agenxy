@@ -2,6 +2,7 @@ import { useLinks } from '../scope';
 import { Link, useParams } from 'react-router-dom';
 
 import { useAction, useArtifact, useKeys, useScopedApi } from '../api/queries';
+import { useWorkflowTitle } from '../lib/workflowNames';
 import type { Artifact } from '../api/types.gen';
 import { ArtifactBody } from '../components/ArtifactBody';
 import { Loading, QueryError } from '../components/Status';
@@ -16,11 +17,13 @@ export function ArtifactView() {
   const { id } = useParams<{ id: string }>();
   const { t, fmt } = useI18n();
   const q = useArtifact(id);
+  const titleOf = useWorkflowTitle();
   const review = useAction(() => wsApi.post<Artifact>(`/artifacts/${id}/review`), [keys.artifacts, keys.work]);
 
   if (q.isPending) return <div className="view"><Loading /></div>;
   if (q.error) return <div className="view"><QueryError error={q.error} /></div>;
   const a = q.data;
+  const workflowTitle = titleOf(a.workflow);
 
   return (
     <div className="view">
@@ -38,7 +41,7 @@ export function ArtifactView() {
             {a.workflow && (
               <>
                 {' · '}
-                <Link to={a.thread_id ? toWs(`/workflows/${a.workflow}/runs/${a.thread_id}`) : toWs(`/workflows/${a.workflow}`)}>{a.workflow}</Link>
+                <Link to={a.thread_id ? toWs(`/workflows/${a.workflow}/runs/${a.thread_id}`) : toWs(`/workflows/${a.workflow}`)}>{workflowTitle}</Link>
               </>
             )}
             {a.reviewed_by && ` · ${t('artifact.reviewedBy', { name: a.reviewed_by })}`}
@@ -50,10 +53,13 @@ export function ArtifactView() {
             {t('artifact.markReviewed')}
           </button>
         ) : (
-          <span className="chip is-ok">
-            <ICON.done size={14} />
-            {t('artifact.reviewed')}
-          </span>
+          // "reviewed" only when a person did: a brief never asked for a review
+          a.reviewed_by && (
+            <span className="chip is-ok">
+              <ICON.done size={14} />
+              {t('artifact.reviewed')}
+            </span>
+          )
         )}
       </header>
       {a.needs_review && (

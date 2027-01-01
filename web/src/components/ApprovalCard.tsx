@@ -9,6 +9,8 @@ import { categoryLabel, useI18n, type MessageKey } from '../i18n';
 import { AgentIcon } from '../characters/PenguinIcon';
 import { ICON } from '../icons';
 import { useAgentName } from '../lib/agentNames';
+import { useWorkflowTitle } from '../lib/workflowNames';
+import { Prose } from './Prose';
 import { teamName } from '../lib/names';
 
 /** Why this person cannot answer the card — the same rule the server applies (decision 51). */
@@ -34,6 +36,7 @@ export function ApprovalCard({ item, compact = false, from }: { item: ApprovalIt
   const [error, setError] = useState<string | null>(null);
   const answer = useAction((value: Decision) => decide(scope, item, value), [keys.approvals, keys.runs, keys.workflowRuns(), keys.work, keys.digest]);
   const nameOf = useAgentName();
+  const workflowTitle = useWorkflowTitle();
   const blocked = blockedReason(item);
   const card = item.card;
   const workflowLink = item.source === 'workflow' && card.workflow ? `/workflows/${card.workflow}/runs/${item.thread_id}` : null;
@@ -59,9 +62,13 @@ export function ApprovalCard({ item, compact = false, from }: { item: ApprovalIt
           <span className={`chip ${RISK[card.risk] ?? ''}`}>{t('approvals.risk', { risk: RISK_LABEL[card.risk] ? t(RISK_LABEL[card.risk]) : card.risk })}</span>
         </span>
       </header>
-      {card.summary && <p className="approval-summary">{card.summary}</p>}
+      {card.summary && (
+        <div className="approval-summary">
+          <Prose text={card.summary} />
+        </div>
+      )}
       <p className="approval-meta">
-        {item.source === 'workflow' ? t('approvals.fromWorkflow', { name: card.workflow ?? '' }) : t('approvals.fromAgent', { name: nameOf(card.agent) })}
+        {item.source === 'workflow' ? t('approvals.fromWorkflow', { name: workflowTitle(card.workflow) }) : t('approvals.fromAgent', { name: nameOf(card.agent) })}
         {from && (
           <>
             {' · '}

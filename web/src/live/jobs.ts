@@ -7,7 +7,7 @@ import type { Job } from '../components/JobList';
 import { useI18n } from '../i18n';
 import { useAgentName } from '../lib/agentNames';
 import { teamName } from '../lib/names';
-import { useLive } from './LiveProvider';
+import { useLive, type LogLine } from './LiveProvider';
 
 const ACTIVE = new Set(['pending', 'running', 'interrupted']);
 
@@ -26,6 +26,19 @@ export function openRuns(runs: Run[]): Run[] {
     if (!seen || r.created > seen.created) newest.set(r.thread_id, r);
   }
   return runs.filter((r) => ACTIVE.has(r.status) && newest.get(r.thread_id) === r);
+}
+
+/** A workflow's live notes name steps by id (`research`, `research: …`); people read the
+ * step's title from the workflow file (`공급처 조사`). */
+export function stepWords(log: LogLine[], steps: { id: string; title: string }[]): LogLine[] {
+  if (steps.length === 0 || log.length === 0) return log;
+  const titles = new Map(steps.map((s) => [s.id, s.title]));
+  return log.map((line) => {
+    const sep = line.text.indexOf(': ');
+    const head = sep < 0 ? line.text : line.text.slice(0, sep);
+    const title = titles.get(head);
+    return title === undefined || title === head ? line : { ...line, text: title + line.text.slice(head.length) };
+  });
 }
 
 export function status(run: Run): Job['status'] {
@@ -86,7 +99,7 @@ export function useJobs(): { jobs: Job[]; doneToday: number; loading: boolean } 
       startedAt: r.started ?? r.created,
       steps: def?.steps.map((s) => s.title) ?? [],
       stepIndex: values?.step ?? 0,
-      log: live.logs[r.id] ?? [],
+      log: stepWords(live.logs[r.id] ?? [], def?.steps ?? []),
       link: def ? toWs(`/workflows/${def.name}/runs/${r.thread_id}`) : undefined,
     };
   });

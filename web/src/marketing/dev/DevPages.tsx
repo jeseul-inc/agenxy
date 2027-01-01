@@ -11,7 +11,7 @@ import { SITE } from '../messages/site';
 import { SitePage } from '../SiteHeader';
 import { changelog } from './changelog';
 import { CHAPTER_SLUGS, chapterPath, manualFor } from './manual';
-import { Blocks } from './markdown';
+import { Blocks } from '../../lib/markdown';
 
 /** After a page change, go to the address's anchor (or the top); the fixed top bar is left clear by CSS. */
 function useAnchorScroll(key: string) {

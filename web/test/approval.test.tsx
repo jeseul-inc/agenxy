@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CSRF_HEADER, setCsrf } from '../src/api/client';
 import { ApprovalCard, blockedReason } from '../src/components/ApprovalCard';
 import { translate } from '../src/i18n';
+import { engineData, stubEngine } from './fixtures';
 import { approval, renderWith } from './helpers';
 
 describe('approval card buttons follow can_approve (decision 51)', () => {
@@ -47,3 +48,23 @@ describe('approval card buttons follow can_approve (decision 51)', () => {
     expect((init.headers as Record<string, string>)[CSRF_HEADER]).toBe('csrf-1');
   });
 });
+
+describe('approval card words are for a person', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it('draws the summary markdown and names the workflow by its title', async () => {
+    stubEngine(engineData());
+    const item = approval({ source: 'workflow', thread_id: 'wf-th' }, { workflow: 'monthly-pnl', summary: '**순이익** 1,200,000원 · [출처](https://example.com)' });
+    renderWith(<ApprovalCard item={item} />, 'en');
+    const card = screen.getByTestId('approval-card');
+    expect(card.querySelector('.approval-summary strong')?.textContent).toBe('순이익');
+    expect(card.textContent).not.toContain('**');
+    expect(card.querySelector('.approval-summary a')?.getAttribute('href')).toBe('https://example.com');
+    await waitFor(() => expect(card.textContent).toContain('Monthly P&L'));
+    expect(card.textContent).not.toContain('monthly-pnl');
+  });
+});
+

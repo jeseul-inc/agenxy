@@ -3449,6 +3449,10 @@
         },
         "summary": {
           "type": "string"
+        },
+        "details": {
+          "default": "",
+          "type": "string"
         }
       },
       "required": [
@@ -3461,7 +3465,8 @@
         "by_month",
         "needs_review",
         "rows",
-        "summary"
+        "summary",
+        "details"
       ],
       "type": "object",
       "title": "PnlData"

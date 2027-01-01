@@ -345,3 +345,40 @@ def test_the_shipped_pm_carries_the_release_rules(tmp_path: Path, repo_root: Pat
     assert all(p.is_file() for p in paths)
     assert (repo_root / "skills" / "docs" / "references" / "versioning.md").is_file()
     assert report.dropped == []
+
+
+def test_routing_marks_are_not_words_for_a_person() -> None:
+    from solosquad.company import ROUTING_MARK
+
+    assert ROUTING_MARK.sub("", "[kind:chat]\n1. 순이익") == "1. 순이익"
+    assert ROUTING_MARK.sub("", "찾아볼게요.[kind:chat]\n\n결과") == "찾아볼게요.\n결과"
+    assert ROUTING_MARK.sub("", "[출처](https://a.kr) [1]") == "[출처](https://a.kr) [1]"
+
+
+def test_handoff_descriptions_carry_the_name_people_read(tmp_path: Path) -> None:
+    c = Company(tmp_path)
+    h = derive_handoffs(c.rt.resolver, ["chief", "pm", "engineer"])
+    assert h["chief"]["pm"] == "프로덕트 매니저 · Product Manager — Plans the work"
+    assert h["chief"]["engineer"] == "Builds it"  # no display_name: the description alone
+
+
+async def test_talk_between_tool_calls_is_not_the_answer(tmp_path: Path) -> None:
+    """A person reads the words after the last tool call, not "let me look that up"."""
+    c = Company(tmp_path)
+
+    def script(req: SpawnRequest) -> Any:
+        if agent_of(req) != "chief":
+            return reply("ok")
+        return [
+            Start(),
+            TextDelta("자료를 찾아볼게요.\n"),
+            ToolUse("t1", "read_file", {"path": "prices.md"}),
+            ToolResult("t1", "A 9,900원 · B 비공개"),
+            TextDelta("| 업체 | 가격 |\n| A | 9,900원 |\n| B | 비공개 |"),
+            End("end_turn"),
+        ]
+
+    c.scripts["max"] = script
+    app = build_company(c.rt)
+    out = await app.ainvoke({"messages": [user("가격을 비교해 줘")]}, cfg("talk"))
+    assert out["messages"][-1].text == "| 업체 | 가격 |\n| A | 9,900원 |\n| B | 비공개 |"
