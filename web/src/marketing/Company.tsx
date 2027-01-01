@@ -4,7 +4,7 @@
 // the message of the next one rises in from below, the picture fades over — and their names in the
 // left margin. Reduced motion and short screens get the sections stacked. Three sections:
 //   나의 슬기 — the final company mark and the slogan under it
-//   핵심 가치 — the three values
+//   비전 · 미션
 //   고객/파트너 — the partners (clients on hold)
 // The top bar and the footer are every page's (SiteHeader.tsx · SiteFooter.tsx).
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
@@ -18,9 +18,12 @@ import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import '../styles/landing.css';
 
+const SHOW_VALUES = false;
+
 export const COMPANY_SECTIONS = [
   { id: 'wisdom', label: 'company.section.wisdom' },
-  { id: 'values', label: 'company.section.values' },
+  { id: 'purpose', label: 'company.section.purpose' },
+  ...(SHOW_VALUES ? [{ id: 'values', label: 'company.section.values' } as const] : []),
   { id: 'partners', label: 'company.section.partners' },
 ] as const satisfies readonly { id: string; label: MessageKey }[];
 type CompanySection = (typeof COMPANY_SECTIONS)[number]['id'];
@@ -119,6 +122,19 @@ export function Company() {
       </>,
     ),
     slide(
+      'purpose',
+      null,
+      <div className="company-purpose">
+        <h2 id="company-purpose-title" className="sr-only">{t('company.section.purpose')}</h2>
+        <dl>
+          <dt className="landing-mono">{t('company.vision')}</dt>
+          <dd>{t('company.vision.text')}</dd>
+          <dt className="landing-mono">{t('company.mission')}</dt>
+          <dd>{t('company.mission.text')}</dd>
+        </dl>
+      </div>,
+    ),
+    SHOW_VALUES && slide(
       'values',
       <>
         <h2 id="company-values-title" className="landing-title">

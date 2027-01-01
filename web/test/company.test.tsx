@@ -57,11 +57,11 @@ describe('the family sites under the logo', () => {
 });
 
 describe('/company: like the landing — slides and their names in the left margin (2026-12-05)', () => {
-  it('three sections: 나의 슬기 · 핵심 가치 · 고객/파트너, named in the left margin, on a pinned stage', () => {
+  it('three sections: 나의 슬기 · 비전 · 미션 · 고객/파트너, named in the left margin, on a pinned stage', () => {
     site('/company');
     const nav = screen.getByRole('navigation', { name: '회사 소개 목차' });
-    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['나의 슬기', '핵심 가치', '고객/파트너']);
-    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#company-wisdom', '#company-values', '#company-partners']);
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['나의 슬기', '비전 · 미션', '고객/파트너']);
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#company-wisdom', '#company-purpose', '#company-partners']);
     expect(nav.className).toBe('landing-progress');
     const page = screen.getByTestId('site-company');
     expect(page.getAttribute('data-mode')).toBe('live');
@@ -70,13 +70,11 @@ describe('/company: like the landing — slides and their names in the left marg
     expect(page.querySelectorAll('.landing-slide.is-on')).toHaveLength(1);
   });
 
-  it('핵심 가치: the three, tidied up; 고객/파트너: the three partners by name, clients on hold', () => {
+  it('비전 · 미션: values hidden; 고객/파트너: the three partners by name, clients on hold', () => {
     site('/company');
-    const values = screen.getByTestId('company-values');
-    expect(within(values).getAllByRole('listitem').map((li) => li.querySelector('b')?.textContent)).toEqual(['기백', '나만의 무기', '뒷길']);
-    expect(values.textContent).toContain('구조적 장벽에 홀로 도전하는 기백');
-    expect(values.textContent).toContain('한계를 다시 정의하는 나만의 무기');
-    expect(values.textContent).toContain('옳은 방향으로 가는 뒷길을 열어 주는 힘');
+    expect(screen.queryByTestId('company-values')).toBeNull();
+    expect(screen.getByText('나의 슬기를 다해 더 나은 우리')).toBeTruthy();
+    expect(screen.getByText('상상하는 사람, 실행하는 AI')).toBeTruthy();
     const partners = screen.getByTestId('company-partners');
     expect(within(partners).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['클로베어', '부르르에이아이', 'Outstanding Pros']);
     expect(partners.textContent).not.toContain('고객');
@@ -95,9 +93,9 @@ describe('/company: the final 제슬 wordmark and archived letter studies', () =
   it('the page: the mark in the middle, five jamo, the family menu and the footer', () => {
     site('/company');
     const page = screen.getByTestId('site-company');
-    expect(within(page).getByRole('heading', { level: 1 }).textContent).toBe('제슬 · 나의 슬기를 다하라');
+    expect(within(page).getByRole('heading', { level: 1 }).textContent).toBe('제슬 · 제슬을 다하라');
     // the slogan under the mark, not the typefaces' names (2026-12-05)
-    expect(within(page).getByText('나의 슬기를 다하라')).toBeTruthy();
+    expect(within(page).getByText('제슬을 다하라')).toBeTruthy();
     expect(page.textContent).not.toMatch(/Noto|Gugi|Nanum/);
     const logo = screen.getByRole('img', { name: '제슬 로고' });
     expect(logo.getAttribute('viewBox')).toBe('-4 -6 290 164');

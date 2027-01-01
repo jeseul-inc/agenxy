@@ -37,7 +37,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
     },
     '/company': {
       title: '제슬 회사 소개 · agenxy',
-      description: '주식회사 제슬(Jeseul)은 소규모 비즈니스용 AX 솔루션 agenxy를 만드는 서울의 회사예요. 제슬의 핵심 가치와 파트너를 소개해요.',
+      description: '주식회사 제슬(Jeseul)은 소규모 비즈니스용 AX 솔루션 agenxy를 만드는 서울의 회사예요. 제슬의 비전과 미션, 파트너를 소개해요.',
     },
     '/changelog': {
       title: '변경 로그 | agenxy',
@@ -61,7 +61,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
     },
     '/company': {
       title: 'About Jeseul · agenxy',
-      description: 'Jeseul is the company in Seoul, Korea that makes agenxy, the AX solution for small businesses. Read about its values and partners.',
+      description: 'Jeseul is the company in Seoul, Korea that makes agenxy, the AX solution for small businesses. Read about its vision, mission and partners.',
     },
     '/changelog': {
       title: 'Changelog · agenxy',
@@ -85,7 +85,7 @@ export const PAGE_WORDS: Record<Locale, Record<MainPage, PageWords>> = {
     },
     '/company': {
       title: 'Jeseul 公司介绍 · agenxy',
-      description: 'Jeseul 是位于韩国首尔的公司，开发面向小企业的 AX 解决方案 agenxy。这里介绍公司的核心价值和合作伙伴。',
+      description: 'Jeseul 是位于韩国首尔的公司，开发面向小企业的 AX 解决方案 agenxy。这里介绍公司的愿景、使命和合作伙伴。',
     },
     '/changelog': {
       title: '更新日志 · agenxy',
