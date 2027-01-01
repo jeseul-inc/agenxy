@@ -30,3 +30,6 @@ b9f25fc2f8201f6eb67c7e44cc32cc557d363722:src/analyze/ledger.ts:generic-api-key:2
 
 # xoxb- placeholder in a guide
 f6da62a79088174e8500add6dc1cecd966316e79:docs/setup-guide.md:generic-api-key:239
+
+# Static asset list: tokens.css followed by PretendardVariable.woff2
+1a588cf0c7af85f21ccc603215eae2eebc7ba08a:prototype/agent-room/relay.mjs:generic-api-key:53
