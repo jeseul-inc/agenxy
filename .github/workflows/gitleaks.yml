@@ -46,11 +46,21 @@ jobs:
       # hold made-up companies or published papers. Never extend the list for a real customer.
       - name: No data files outside the reviewed folders
         run: |
+          # Only the two reviewed public Jeseul cards. Any replacement needs review.
+          reviewed=()
+          while read -r digest path; do
+            if [[ -f "$path" && ! -L "$path" && "$(sha256sum "$path")" == "$digest  $path" ]]; then
+              reviewed+=(":(exclude,literal)$path")
+            fi
+          done <<'CARDS'
+          270ddd5d65e2d70b8c62f4ce09c7655882e4e98b7f2dcfeebebcbc7cccbd1862 identity/business-card/jeseul-card-85x55.pdf
+          4930dd333b614a81ddb28c517cc1fb54bfc804791daaf335dc4fcae5b3342fea identity/business-card/jeseul-card-bleed-2mm.pdf
+          CARDS
           found=$(git ls-files -- \
             ':(icase)*.csv' ':(icase)*.tsv' ':(icase)*.xls' ':(icase)*.xlsx' ':(icase)*.xlsm' \
             ':(icase)*.doc' ':(icase)*.docx' ':(icase)*.hwp' ':(icase)*.hwpx' ':(icase)*.pdf' \
             ':(icase)*.zip' ':(icase)*.db' ':(icase)*.sqlite' ':(icase)*.sqlite3' ':(icase)*.dump' \
             ':(icase)*.eml' ':(icase)*.msg' ':(icase)*.pem' ':(icase)*.p12' ':(icase)*.pfx' \
             ':(exclude)prototype/fde-agent/' ':(exclude)docs/ideation/reference/' \
-            ':(exclude)docs/reports/paper/' ':(exclude)identity/logo/')
+            ':(exclude)docs/reports/paper/' ':(exclude)identity/logo/' "${reviewed[@]}")
           [ -z "$found" ] || { echo "::error::Data files do not belong in this public repository"; echo "$found"; exit 1; }
