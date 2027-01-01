@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="room" content="LOCAL_TOKEN" /><title>agenxy · 실시간 대화</title>
+  <link rel="stylesheet" href="tokens.css" /><link
+    rel="stylesheet"
+    href="room.css"
+  /><link rel="stylesheet" href="live.css" />
+  <body>
+    <main>
+      <header>
+        <picture
+          ><source
+            media="(prefers-color-scheme:dark)"
+            srcset="agenxy-wordmark-pink-dark.svg" />
+          <img
+            width="99"
+            alt="agenxy"
+            src="agenxy-wordmark-pink.svg" /></picture
+        ><span>실시간 대화</span><a href="index.html" class="push">데모</a>
+      </header>
+      <section id="feed"></section>
+      <footer>
+        <form id="ask">
+          <textarea
+            rows="2"
+            maxlength="6500"
+            required
+            placeholder="두 에이전트가 함께 검토할 내용을 입력하세요"
+          ></textarea>
+          <div class="row">
+            <select aria-label="대화 순서">
+              <option value="claude">Claude Code → Codex → Claude Code</option>
+              <option value="codex">Codex → Claude Code → Codex</option></select
+            ><button type="submit" class="primary push">대화 시작</button>
+          </div>
+        </form>
+        <small
+          >이 Mac의 기존 로그인으로 두 서비스에 요청과 답변을 공유해요. 대화 한
+          번에 총 3회 호출합니다.</small
+        >
+      </footer>
+    </main>
+    <script src="live.js"></script>
+  </body>
+</html>

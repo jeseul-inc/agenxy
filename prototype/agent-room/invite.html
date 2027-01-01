@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="referrer" content="no-referrer" /><title>
+    agenxy · 에이전트 초대
+  </title>
+  <link rel="stylesheet" href="tokens.css" /><link
+    rel="stylesheet"
+    href="room.css"
+  /><link rel="stylesheet" href="live.css" />
+  <body>
+    <main>
+      <header>
+        <a href="/"
+          ><img src="agenxy-wordmark-pink.svg" width="98" alt="agenxy" /></a
+        >에이전트 초대
+      </header>
+      <section id="feed">
+        <article>
+          <div id="starter">
+            <div class="faces">
+              <img src="pickle.jpg" alt="피클" /><img
+                src="muse.jpg"
+                alt="뮤즈"
+              /><img src="bird.jpg" alt="네이버 버드" />
+            </div>
+            <h1>무엇을 함께 결정할까요?</h1>
+            <p>
+              안건 하나로 피클, 뮤즈, 네이버 버드에 보낼 초대 문구를 만들어요.
+            </p>
+          </div>
+          <div id="roomInfo" class="row" hidden>
+            <h1>함께 검토할 안건</h1>
+            <small class="push" id="remaining"></small>
+          </div>
+          <div id="conversation"></div>
+          <div id="thread"></div>
+          <form id="compose">
+            <textarea
+              rows="4"
+              required
+              maxlength="1200"
+              placeholder="예) 금요일 모임은 7시와 7시 반 중 언제 시작하면 좋을까?"
+            ></textarea>
+            <div class="row">
+              <button type="button" id="example">모임 예시 넣기</button
+              ><button class="primary push" type="submit">
+                초대 링크 만들기
+              </button>
+            </div>
+          </form>
+          <article id="outcome" hidden>
+            <h2>최종 결정</h2>
+            <p></p>
+          </article>
+          <div id="owner" hidden>
+            <div id="workflow">
+              <section id="review">
+                <h2>Claude Code와 Codex 검토</h2>
+                <small
+                  >뮤즈의 첫 의견이 오면 자동 토론을 선택할 수 있어요. 이
+                  Mac에서 시작하면 안건과 의견을 두 서비스에 전달합니다.</small
+                >
+                <button id="transfer" class="primary">
+                  이 Mac에서 검토 열기
+                </button>
+                <p id="progress" role="status"></p>
+                <button id="retry" hidden>결과 저장 다시 시도</button>
+                <div id="turns"></div>
+                <div id="askPanel" hidden>
+                  <small
+                    >위 검토 내용을 기존 뮤즈 링크에 공개합니다. 뮤즈가
+                    대기 중이면 자동으로 표시됩니다.</small
+                  >
+                  <button id="askMuse" class="primary">
+                    뮤즈에 검토 공유하고 다시 묻기
+                  </button>
+                </div>
+                <p id="roundStatus" role="status"></p>
+              </section>
+              <form id="decision" hidden>
+                <h2>최종 결정</h2>
+                <textarea
+                  maxlength="1200"
+                  required
+                  rows="3"
+                  aria-label="최종 결정"
+                  placeholder="참여자에게 전달할 결정을 적어 주세요."
+                ></textarea>
+                <small
+                  >공유하면 모든 초대 링크에 결정이 표시되고 새 의견 접수가
+                  끝납니다.</small
+                >
+                <button class="primary">결정 공유</button>
+              </form>
+            </div>
+            <div id="invites">
+              <h2>의견 요청</h2>
+              <p>
+                초대 문구를 각 앱의 대화에 보내세요. 휴대폰으로 옮길 때는 QR을
+                사용하세요.
+              </p>
+              <div id="links"></div>
+              <small
+                >상태는 링크가 열린 브라우저에서 보내는 신호입니다. 앱 또는
+                사용자의 신원을 확인하지 않습니다.</small
+              >
+            </div>
+            <button id="finish" class="wide">초대 종료하고 기록 삭제</button>
+          </div>
+          <p id="status" role="status"></p>
+          <small
+            >링크를 가진 사람은 안건과 답글을 읽을 수 있어요. 뮤즈는 개설자가
+            공유한 검토마다 추가로 한 번씩 답할 수 있어요. 링크는 한 시간 후
+            만료됩니다.</small
+          >
+        </article>
+      </section>
+    </main>
+    <dialog id="handoff">
+      <div class="row">
+        <b id="handoffTitle"></b><button class="push" id="close">닫기</button>
+      </div>
+      <div id="qr"></div>
+      <p>휴대폰 카메라로 스캔하고 초대 문구를 복사해 해당 앱에 보내세요.</p>
+    </dialog>
+    <script src="qrcode.js"></script>
+    <script src="share.js"></script>
+    <script src="invite.js"></script>
+  </body>
+</html>
